@@ -5,4 +5,7 @@ import CppStd.U.Memory05.Global
 import CppStd.U.Memory05.Monotonic
 import CppStd.U.Memory05.Pool
 import CppStd.U.Memory05.ScopedAdaptor
+import CppStd.U.Memory05.PolymorphicNotes
+import CppStd.U.Memory05.PoolGranularity
+import CppStd.U.Memory05.AdaptorTypes
 import CppStd.U.Memory05.Examples

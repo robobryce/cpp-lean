@@ -9,7 +9,7 @@ and [re.submatch]. This file gives minimal local models of them: a
 `BidirectionalIterator` range `[first, last)` over characters is modeled as a
 `List charT` together with `Nat` positions, and the behavior of the regular
 expression's finite state machine is a parameter (`Matcher`), as the draft
-defers it to ECMA-262 ([re.grammar]/20).
+defers it to ECMA-262 ([re.grammar]/14).
 -/
 
 namespace CppStd.Text06
@@ -224,7 +224,7 @@ structure WellFormedCaps (s : List charT) (p : Nat) (mark : Nat) (caps : List Su
     (caps[n]!.matched = false → caps[n]! = ⟨p, p, false⟩)
 
 /-- A regular expression object whose finite state machine is matched against
-a character sequence ([re.grammar]/20): a parameter of the algorithms of
+a character sequence ([re.grammar]/14): a parameter of the algorithms of
 [re.alg]. The draft delegates the behavior of the machine to ECMA-262; here it
 is given by two functions: the match attempt at a single position (used by
 `regex_search`) and the attempt that must consume a whole sequence (used by

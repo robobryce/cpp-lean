@@ -10,3 +10,6 @@ import CppStd.U.Declarations02.Mptr
 import CppStd.U.Declarations02.Array
 import CppStd.U.Declarations02.Fct
 import CppStd.U.Declarations02.FctDefault
+import CppStd.U.Declarations02.FctDeprecation
+import CppStd.U.Declarations02.FctOverload
+import CppStd.U.Declarations02.FctDefaultCtx

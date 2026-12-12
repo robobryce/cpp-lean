@@ -6,6 +6,7 @@ import CppStd.U.Memory02.Single
 import CppStd.U.Memory02.Runtime
 import CppStd.U.Memory02.Create
 import CppStd.U.Memory02.Special
+import CppStd.U.Memory02.Notes
 
 /-!
 # [unique.ptr] Class template `unique_ptr`
@@ -50,3 +51,4 @@ def subclauses : List (String × Nat) :=
 example : subclauses.length = 22 ∧ (subclauses.map (·.2)).foldl (· + ·) 0 = 122 := by decide
 
 end CppStd.Memory02
+

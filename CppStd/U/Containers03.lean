@@ -9,6 +9,10 @@ import CppStd.U.Containers03.Unord.Except
 import CppStd.U.Containers03.Unord.Merge
 import CppStd.U.Containers03.Unord.Types
 import CppStd.U.Containers03.Unord.Complexity
+import CppStd.U.Containers03.Unord.NodeHandle
+import CppStd.U.Containers03.Unord.MergeIters
+import CppStd.U.Containers03.Unord.Hint
+import CppStd.U.Containers03.Unord.Transparent
 import CppStd.U.Containers03.Seq
 import CppStd.U.Containers03.Array
 import CppStd.U.Containers03.Deque
@@ -22,7 +26,10 @@ Formalization of `containers.tex` lines 4130–6491 of the C++ working draft:
   requirements ([unord.req], [unord.req.general], [unord.req.except]) — an
   abstract model `UState` of an unordered container with buckets, hashing,
   equivalent-key groups, iterator stability, complexity bounds, exception
-  safety and container equality.
+  safety and container equality. `Unord/NodeHandle.lean`, `MergeIters.lean`,
+  `Hint.lean` and `Transparent.lean` add the node-handle state after
+  `insert(nh)`, the iterator invalidation of `merge`, the hint-dependent
+  complexity and the type-level constraints on the `a_tran` overloads.
 - `CppStd.Containers03.Sequences`: the sequence container headers and the
   `iter-value-type` alias ([sequences], [sequences.general]).
 - `CppStd.Containers03.Array`: the class template `array<T, N>`

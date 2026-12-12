@@ -11,7 +11,7 @@ import CppStd.U.Classes01.Ctor
 import CppStd.U.Classes01.CopyCtor
 import CppStd.U.Classes01.CopyAssign
 import CppStd.U.Classes01.Dtor
-
+import CppStd.U.Classes01.Notes
 /-!
 # [class] Classes — unit `classes-01`
 
@@ -23,6 +23,7 @@ of the C++ working draft (`classes.tex`, lines 1–2402).
 The module `CppStd.U.Classes01.Model` defines the class model (`ClassShape`,
 `DataMember`, `BaseClass`, `ClassFacts`, `SMF`, ...) and the derived
 decidable equality for the shared `CppType`/`QualType`; the other helper
-modules each cover one group of subclauses, in draft order.
+modules each cover one group of subclauses, in draft order; `Notes.lean` formalizes
+the cross-referenced content of the notes [class.prop]/5, /7 and
+[class.mem.general]/21–22.
 -/
-

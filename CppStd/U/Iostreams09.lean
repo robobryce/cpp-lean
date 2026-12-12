@@ -5,6 +5,10 @@ import CppStd.U.Iostreams09.PathOps
 import CppStd.U.Iostreams09.PathMore
 import CppStd.U.Iostreams09.Enums
 import CppStd.U.Iostreams09.FileStatus
+import CppStd.U.Iostreams09.Cvt
+import CppStd.U.Iostreams09.Req
+import CppStd.U.Iostreams09.Obs
+import CppStd.U.Iostreams09.Gen
 
 /-!
 # Unit `iostreams-09`: class `path`, `filesystem_error`, the enumerations and `file_status`
@@ -22,7 +26,10 @@ that defines class `path` ([fs.class.path.general] … [fs.path.hash]), class
 | [fs.path.construct], [fs.path.assign], [fs.path.append], [fs.path.concat], [fs.path.modifiers], [fs.path.native.obs], [fs.path.generic.obs], [fs.path.compare], [fs.path.decompose], [fs.path.query], [fs.enum.path.format] | `CppStd.U.Iostreams09.Path` |
 | [fs.path.generic]/8 (normal form), [fs.path.gen], [fs.path.itr], [fs.path.io], [fs.path.nonmember], [fs.path.fmtr], [fs.path.hash] | `CppStd.U.Iostreams09.PathOps` |
 | [fs.class.path.general]/4, [fs.path.fmt.cvt]/5, /7-8, [fs.path.type.cvt]/2, [fs.path.req], [fs.path.assign], [fs.path.native.obs], [fs.path.generic.obs]/4, /6, worked examples of [fs.path.append], [fs.path.modifiers], [fs.path.query], iterator laws | `CppStd.U.Iostreams09.PathMore` |
-| [fs.enum.file.type], [fs.enum.copy.opts], [fs.enum.perms], [fs.enum.perm.opts], [fs.enum.dir.opts] | `CppStd.U.Iostreams09.Enums` |
+| [fs.path.fmt.cvt]/1, /3, /4, /6, /8 (Windows `G(N(g)) = g`, no-conversion and disambiguation remarks, store model, unspecified conversions), [fs.path.type.cvt]/3 | `CppStd.U.Iostreams09.Cvt` |
+| [fs.path.req]/2-3 (source requirements and conversion), object identity of move construction and assignment ([fs.path.construct]/2-3, [fs.path.assign]/3, /5), locale constructor ([fs.path.construct]/6), constant-time `swap` ([fs.path.modifiers]/15) | `CppStd.U.Iostreams09.Req` |
+| allocator-based `string()`/`generic_string()` ([fs.path.native.obs]/5-7, [fs.path.generic.obs]/3-7), `stem() + extension()` ([fs.path.decompose]/13) | `CppStd.U.Iostreams09.Obs` |
+| Windows forms of the modifier and generation examples, path equality versus equivalence ([fs.path.nonmember]/4, [fs.path.gen]/6, /9), iterator invalidation ([fs.path.itr]/3) | `CppStd.U.Iostreams09.Gen` |
 | [fs.class.filesystem.error.general], [fs.filesystem_error.members], [fs.class.file.status.general], [fs.file.status.cons], [fs.file.status.obs], [fs.file.status.mods] | `CppStd.U.Iostreams09.FileStatus` |
 
 ## Model

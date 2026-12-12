@@ -6,6 +6,7 @@ import CppStd.U.Iostreams07.FstreamBasic
 import CppStd.U.Iostreams07.Filebuf
 import CppStd.U.Iostreams07.FilebufVirtuals
 import CppStd.U.Iostreams07.Fstreams
+import CppStd.U.Iostreams07.FilebufGeneral
 
 /-!
 # [iostreams] — [span.streams] and [file.streams]

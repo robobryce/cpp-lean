@@ -149,7 +149,7 @@
   {
    "label": "mem.poly.allocator.mem",
    "paragraphs": 20,
-   "formalized": 18,
+   "formalized": 20,
    "decls": [
     "CppStd.Memory05.PolymorphicAllocator.allocate",
     "CppStd.Memory05.PolymorphicAllocator.allocate_overflow",
@@ -171,9 +171,45 @@
     "CppStd.Memory05.PolymorphicAllocator.deleteObject",
     "CppStd.Memory05.PolymorphicAllocator.selectOnContainerCopyConstruction",
     "CppStd.Memory05.PolymorphicAllocator.resource",
-    "CppStd.Memory05.sizeOverflow"
+    "CppStd.Memory05.sizeOverflow",
+    "CppStd.Memory05.ptrType",
+    "CppStd.Memory05.voidPtrType",
+    "CppStd.Memory05.TypeIdentity",
+    "CppStd.Memory05.StaticCastablePointer",
+    "CppStd.Memory05.StaticCastablePointer_void",
+    "CppStd.Memory05.StaticCastablePointer_void_void",
+    "CppStd.Memory05.StaticCastablePointer_refl",
+    "CppStd.Memory05.StaticCastablePointer_char_int",
+    "CppStd.Memory05.StaticCastablePointer_to_void",
+    "CppStd.Memory05.PolymorphicAllocator.allocateObject_noOverflow",
+    "CppStd.Memory05.PolymorphicAllocator.allocateBytes_address_casts",
+    "CppStd.Memory05.FT",
+    "CppStd.Memory05.FT.mentions",
+    "CppStd.Memory05.FT.deduces",
+    "CppStd.Memory05.TemplateSignature",
+    "CppStd.Memory05.TemplateSignature.deduced",
+    "CppStd.Memory05.TemplateSignature.callWithoutExplicit",
+    "CppStd.Memory05.TemplateSignature.callWithoutExplicit_iff",
+    "CppStd.Memory05.allocateObjectSignature",
+    "CppStd.Memory05.newObjectSignature",
+    "CppStd.Memory05.allocateObjectSignature_needsExplicit",
+    "CppStd.Memory05.newObjectSignature_needsExplicit",
+    "CppStd.Memory05.allocateObjectSignature_T_in_return",
+    "CppStd.Memory05.newObjectSignature_T_in_return",
+    "CppStd.Memory05.CtorForm",
+    "CppStd.Memory05.UsesAllocatorConstruction.select",
+    "CppStd.Memory05.UsesAllocatorConstruction.select_of_uses",
+    "CppStd.Memory05.UsesAllocatorConstruction.select_of_uses_second",
+    "CppStd.Memory05.UsesAllocatorConstruction.select_not_uses",
+    "CppStd.Memory05.UsesAllocatorConstruction.select_none_iff",
+    "CppStd.Memory05.ConstructorOps",
+    "CppStd.Memory05.UsesAllocatorConstruction.WellFormed",
+    "CppStd.Memory05.PolymorphicAllocator.constructConformance",
+    "CppStd.Memory05.ObjectOperations.constructOf",
+    "CppStd.Memory05.ObjectOperations.ofUsesAllocator",
+    "CppStd.Memory05.PolymorphicAllocator.construct_of_usesAllocator"
    ],
-   "gaps": "The ill-formedness remarks for T being an array of unbounded bound and the notes on over-aligned types are not restated as static constraints; new_object's construction of class types with base classes / non-default constructors is abstracted into ObjectOperations rather than the core-language object model."
+   "gaps": "Uses-allocator construction itself ([allocator.uses.construction]) and the core-language constructors of T are parameters (ConstructorOps); type identity for the identity pointer conversion is a parameter (TypeIdentity). The draft range contains no remarks on arrays of unbounded bound or over-aligned types."
   },
   {
    "label": "mem.poly.allocator.eq",
@@ -276,7 +312,7 @@
   {
    "label": "mem.res.pool.mem",
    "paragraphs": 9,
-   "formalized": 8,
+   "formalized": 9,
    "decls": [
     "CppStd.Memory05.PoolResource.release",
     "CppStd.Memory05.PoolResource.release_effects",
@@ -292,9 +328,22 @@
     "CppStd.Memory05.Pool.replenish",
     "CppStd.Memory05.updatePool",
     "CppStd.Memory05.PoolResource.doAllocate_free_accepts",
-    "CppStd.Memory05.PoolResource.accepts"
+    "CppStd.Memory05.PoolResource.accepts",
+    "CppStd.Memory05.Rounding",
+    "CppStd.Memory05.PoolGranularity",
+    "CppStd.Memory05.Rounding.round_of_multiple",
+    "CppStd.Memory05.PoolResource.optionsRounded",
+    "CppStd.Memory05.PoolResource.optionsRounded_multiples",
+    "CppStd.Memory05.PoolResource.optionsRounded_close",
+    "CppStd.Memory05.PoolResource.optionsRounded_zero_replaced",
+    "CppStd.Memory05.PoolResource.optionsRounded_eq",
+    "CppStd.Memory05.PoolResource.optionsRounded_exact",
+    "CppStd.Memory05.PoolGranularity.unit_multiples",
+    "CppStd.Memory05.PoolResource.optionsRounded_unit",
+    "CppStd.Memory05.PoolResource.doAllocate_large_satisfies",
+    "CppStd.Memory05.PoolResource.doAllocate_large_returns"
    ],
-   "gaps": "The rounding of the options returned by options() to an unspecified granularity is not modeled (the effective values are returned); the destructor's 'calls release()' is captured by PoolResource.destroy."
+   "gaps": ""
   },
   {
    "label": "mem.res.monotonic.buffer",
@@ -386,28 +435,49 @@
     "CppStd.Memory05.AllocatorTraits",
     "CppStd.Memory05.AllocNode",
     "CppStd.Memory05.AllocNode.innerAllocatorType",
-    "CppStd.Memory05.AllocNode.single_recursion"
+    "CppStd.Memory05.AllocNode.single_recursion",
+    "CppStd.Memory05.AllocNode.allocatorTypes",
+    "CppStd.Memory05.AllocNode.ofTypes",
+    "CppStd.Memory05.AllocNode.ofTypes_allocatorTypes",
+    "CppStd.Memory05.AllocNode.ofTypes_allocatorTypes_adaptor",
+    "CppStd.Memory05.AllocNode.ofTypes_allocatorTypes_noInner",
+    "CppStd.Memory05.AllocNode.rebind"
    ],
-   "gaps": "The synopsis of <scoped_allocator> is the signature set of AllocatorTraits/AllocNode/ScopedAdaptor; the exposition-only scoped_allocator_wrapper class is represented by AllocNode and the recursion limit by AllocNode.single_recursion."
+   "gaps": "The exposition-only scoped_allocator_wrapper class is represented by AllocNode and the recursion limit by AllocNode.single_recursion."
   },
   {
    "label": "allocator.adaptor.types",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Memory05.AllocNode.innerAllocatorType",
     "CppStd.Memory05.AllocNode.traits",
     "CppStd.Memory05.AllocNode.traits_isAlwaysEqual",
     "CppStd.Memory05.AllocNode.traits_propagateCopy",
     "CppStd.Memory05.AllocNode.traits_propagateCopy_noInner",
-    "CppStd.Memory05.AllocNode.traits_isAlwaysEqual_noInner"
+    "CppStd.Memory05.AllocNode.traits_isAlwaysEqual_noInner",
+    "CppStd.Memory05.TraitTypes",
+    "CppStd.Memory05.TraitsTypes",
+    "CppStd.Memory05.AllocNode.inheritedTypes",
+    "CppStd.Memory05.AllocNode.inheritedTypes_adaptor",
+    "CppStd.Memory05.AllocNode.inheritedTypes_noInner",
+    "CppStd.Memory05.AllocNode.outermostTypes",
+    "CppStd.Memory05.AllocNode.outermostTypes_eq_inherited",
+    "CppStd.Memory05.AllocNode.outermostTypes_leaf",
+    "CppStd.Memory05.AllocNode.rebind",
+    "CppStd.Memory05.AllocNode.rebind_innerAllocatorType",
+    "CppStd.Memory05.AllocNode.rebind_outermost",
+    "CppStd.Memory05.AllocNode.traits_propagateMove",
+    "CppStd.Memory05.AllocNode.traits_propagateSwap",
+    "CppStd.Memory05.AllocNode.traits_propagateMove_noInner",
+    "CppStd.Memory05.AllocNode.traits_propagateSwap_noInner"
    ],
-   "gaps": "The member typedefs that are inherited unchanged from allocator_traits<OuterAlloc> (pointer, size_type, difference_type, value_type, ...) are not restated individually; the nested allocator_traits<scoped_allocator_adaptor> specialisation is AllocNode.traits."
+   "gaps": "The member types of a plain allocator's allocator_traits are a parameter (TraitsTypes), as types are not part of AllocatorTraits."
   },
   {
    "label": "allocator.adaptor.cnstr",
    "paragraphs": 9,
-   "formalized": 7,
+   "formalized": 9,
    "decls": [
     "CppStd.Memory05.ScopedAdaptor.default",
     "CppStd.Memory05.ScopedAdaptor.build",
@@ -415,14 +485,34 @@
     "CppStd.Memory05.ScopedAdaptor.copy",
     "CppStd.Memory05.ScopedAdaptor.move",
     "CppStd.Memory05.ScopedAdaptor.converting",
-    "CppStd.Memory05.AdaptorConstraints"
+    "CppStd.Memory05.AdaptorConstraints",
+    "CppStd.Memory05.DefaultConstructibility",
+    "CppStd.Memory05.AllocNode.mapValueInit",
+    "CppStd.Memory05.AllocNode.mapValueInit_cons_some",
+    "CppStd.Memory05.List.mapM_valueInit_eq_none_iff",
+    "CppStd.Memory05.List.mapM_valueInit_ne_none_iff",
+    "CppStd.Memory05.ScopedAdaptor.ofValues",
+    "CppStd.Memory05.Option.map_eq_some_iff''",
+    "CppStd.Memory05.ScopedAdaptor.defaultChecked",
+    "CppStd.Memory05.ScopedAdaptor.defaultChecked_eq_some",
+    "CppStd.Memory05.ScopedAdaptor.defaultChecked_noInner",
+    "CppStd.Memory05.ScopedAdaptor.defaultChecked_noInner_none",
+    "CppStd.Memory05.ScopedAdaptor.defaultChecked_total",
+    "CppStd.Memory05.ScopedAdaptor.defaultConformance",
+    "CppStd.Memory05.ScopedAdaptor.defaultConformance_iff",
+    "CppStd.Memory05.ScopedAdaptor.defaultConformance_checked",
+    "CppStd.Memory05.ScopedAdaptor.converting_eq_some",
+    "CppStd.Memory05.ScopedAdaptor.converting_eq_none",
+    "CppStd.Memory05.ScopedAdaptor.converting_rvalue_eq_some",
+    "CppStd.Memory05.ScopedAdaptor.copy_shape",
+    "CppStd.Memory05.ScopedAdaptor.copy_allocators"
    ],
-   "gaps": "The destructor (trivial) and the exact 'shall not participate in overload resolution unless is_constructible_v<OuterAlloc, const OuterAlloc&>' constraints on the converting constructor from an adaptor without inner allocators are modeled as AdaptorConstraints predicates but the ill-formed cases (default-constructibility mandates) are only partially stated."
+   "gaps": ""
   },
   {
    "label": "allocator.adaptor.members",
    "paragraphs": 11,
-   "formalized": 9,
+   "formalized": 11,
    "decls": [
     "CppStd.Memory05.ScopedAdaptor.innerAllocator'",
     "CppStd.Memory05.ScopedAdaptor.outerAllocator'",
@@ -442,9 +532,22 @@
     "CppStd.Memory05.ScopedAdaptor.construct",
     "CppStd.Memory05.ScopedAdaptor.destroy",
     "CppStd.Memory05.ScopedAdaptor.selectOnCopy",
-    "CppStd.Memory05.ScopedAdaptor.selectOnCopy_shape"
+    "CppStd.Memory05.ScopedAdaptor.selectOnCopy_shape",
+    "CppStd.Memory05.TraitTypes",
+    "CppStd.Memory05.AllocNode.inheritedTypes",
+    "CppStd.Memory05.AllocNode.outermostTypes",
+    "CppStd.Memory05.AllocNode.outermostTypes_eq_inherited",
+    "CppStd.Memory05.ScopedAdaptor.outermostTypes",
+    "CppStd.Memory05.ScopedAdaptor.outerAllocatorConst",
+    "CppStd.Memory05.ScopedAdaptor.outerAllocatorConst_eq",
+    "CppStd.Memory05.ScopedAdaptor.allocateWithHint",
+    "CppStd.Memory05.ScopedAdaptor.allocateWithHint_ignoreHint",
+    "CppStd.Memory05.ScopedAdaptor.assign",
+    "CppStd.Memory05.ScopedAdaptor.assign_allocators",
+    "CppStd.Memory05.ScopedAdaptor.destroyObject",
+    "CppStd.Memory05.ScopedAdaptor.destroyObject_noEffect"
    ],
-   "gaps": "The paragraph giving the member types of OUTERMOST_ALLOC_TRAITS(*this) and the remarks on uses-allocator construction with allocator_traits::construct being ill-formed for a converted constant allocator are not stated; uses-allocator construction is abstracted into the usesArgs parameter of construct."
+   "gaps": "uses-allocator construction remains abstracted into the usesArgs parameter of construct; the hinted allocate overload of the outer allocator is a parameter."
   },
   {
    "label": "scoped.adaptor.operators",

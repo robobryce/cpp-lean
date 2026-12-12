@@ -92,7 +92,7 @@ theorem containerEq_of_vals_eq (E : Env T A) (h : EqualityComparable E.eq) {a b 
 *Preconditions*: `T` is *Cpp17CopyInsertable* into `X`.
 *Postconditions*: `u == v`. *Complexity*: linear. -/
 def copyCtorSpec (E : Env T A) : Spec (CState T A) (CState T A) where
-  expects := fun _ => E.cm.CopyInsertable
+  expects := fun _ => some (E.cm.CopyInsertable)
   ensures := fun v u => containerEq E u v = true
   complexity := fun _ => some .linear
   measure := fun v => v.size
@@ -225,8 +225,8 @@ def iterCompare (s : CState T A) (i j : Iter) : Option Ordering :=
 *Complexity*: constant. -/
 def iterCompareSpec (E : Env T A) : Spec (CState T A × Iter × Iter) Ordering where
   result := fun _ => some .strongOrdering
-  constraints := IterCategory.randomAccess ≤ E.iterCat
-  expects := fun (s, i, j) => s.Valid i.pos ∧ s.Valid j.pos
+  constraints := some (IterCategory.randomAccess ≤ E.iterCat)
+  expects := fun (s, i, j) => some (s.Valid i.pos ∧ s.Valid j.pos)
   ensures := fun (s, i, j) o => iterCompare s i j = some o
   complexity := fun _ => some .constant
 
@@ -238,7 +238,7 @@ def iterCompareSpec (E : Env T A) : Spec (CState T A × Iter × Iter) Ordering w
 *Complexity*: constant if `c.size() != b.size()`, linear otherwise.
 *Remarks*: `==` is an equivalence relation (`containerEq_equivalence`). -/
 def eqSpec (E : Env T A) : Spec (CState T A × CState T A) Bool where
-  expects := fun _ => EqualityComparable E.eq
+  expects := fun _ => some (EqualityComparable E.eq)
   result := fun _ => some .bool
   ensures := fun (c, b) r => r = containerEq E c b
   complexity := fun (c, b) => some (if c.size ≠ b.size then .constant else .linear)
@@ -506,9 +506,9 @@ than `array` and `inplace_vector`; input `(a, b, fa, fb)`.
 def swapFullSpec (E : Env T A) (F : Type) (fnSwappable : Prop) :
     Spec (CState T A × CState T A × F × F) (SwapOut T A F) where
   result := fun _ => some .void
-  expects := fun (a, b, _, _) =>
+  expects := fun (a, b, _, _) => some (
     fnSwappable ∧ (E.traits.pocs = true → E.req.allocSwappable) ∧
-    swapBehavior E.traits a.alloc b.alloc = .defined
+    swapBehavior E.traits a.alloc b.alloc = .defined)
   ensures := fun (a, b, fa, fb) o =>
     E.isArrayLike = false →
       o.a'.elems = b.elems ∧ o.b'.elems = a.elems ∧ o.elementOps = 0 ∧
@@ -763,7 +763,7 @@ structure MeetsContainerRequirements (I : Implementation) (E : Env T A) (Tty : C
   cbegin : cbeginSpec.Meets B.cbegin
   cend : cendSpec.Meets B.cend
   /-- `i <=> j` is only required when its *Constraints* are satisfied. -/
-  iterCompare : (iterCompareSpec E).constraints → (iterCompareSpec E).Meets B.iterCompare
+  iterCompare : (iterCompareSpec E).ConstraintsHold → (iterCompareSpec E).Meets B.iterCompare
   eq : (eqSpec E).Meets B.eq
   ne : (neSpec E).Meets B.ne
   swap : (swapSpec E).Meets B.swap

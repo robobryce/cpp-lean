@@ -5,6 +5,8 @@ import CppStd.U.Threads08.Rcu
 import CppStd.U.Threads08.RcuBase
 import CppStd.U.Threads08.RcuDomain
 import CppStd.U.Threads08.Hp
+import CppStd.U.Threads08.SafereclGeneral
+import CppStd.U.Threads08.HpHolderRef
 
 /-!
 # [saferecl] Safe reclamation
@@ -29,7 +31,12 @@ The helper modules hold the formalization:
   functions ([saferecl.rcu.domain]);
 * `CppStd.U.Threads08.Hp` — hazard pointers ([saferecl.hp.general]),
   `<hazard_pointer>` synopsis, `hazard_pointer_obj_base<T, D>`
-  ([saferecl.hp.base]) and `hazard_pointer` ([saferecl.hp.holder]).
+  ([saferecl.hp.base]) and `hazard_pointer` ([saferecl.hp.holder]);
+* `CppStd.U.Threads08.SafereclGeneral` — the contents of the subclause and
+  access-deletion races ([saferecl.general]/1) and RCU as a synchronization
+  mechanism without mutual exclusion ([saferecl.rcu.general]/1);
+* `CppStd.U.Threads08.HpHolderRef` — object identity for `hazard_pointer`
+  objects and the `*this` returned by `operator=` ([saferecl.hp.holder.ctor]/6).
 
 This module ties them together into one model of safe reclamation.
 -/
@@ -51,6 +58,13 @@ properties of `Execution`. -/
 theorem saferecl_general_relations {x : Execution} {a b : Eval} (h : x.sb a b = true) :
     x.hb a b = true ∧ x.shb a b = true :=
   ⟨x.sb_hb _ _ h, x.sb_shb _ _ h⟩
+
+/-- [saferecl.general]/1: the safe-reclamation techniques the subclause
+contains, with the header declaring each one. -/
+theorem saferecl_contents (t : ReclamationTechnique) :
+    t ∈ safereclContents ∧ t.header = (match t with
+      | .rcu => "<rcu>" | .hazardPointers => "<hazard_pointer>") := by
+  cases t <;> decide
 
 /-! ## [rcu.syn] Header `<rcu>` synopsis -/
 
@@ -135,5 +149,38 @@ theorem SafeReclamation.protected_not_reclaimed (m : SafeReclamation) (X : Point
   intro A hA
   exact not_possiblyReclaimable_of_protected (x := m.exec.toExecution) (X := X) E hE hassoc hbegun
     (fun e he => hopen e he A) (m.hpConforming X A R hA)
+
+/-- [saferecl.general]/1: the access-deletion race resolved straightforwardly
+by RCU. A reader accesses `X` inside a region `R` of RCU protection that is
+open when the updater schedules the deletion `F` of `X`: no access-deletion
+race between the access and the deletion. -/
+theorem SafeReclamation.open_region_resolves (m : SafeReclamation) {t : ThreadId} {d : DomainId}
+    {R : Region (m.trace t d)} {a E F : Eval} (objLoc : Pointer → MemLoc) {X : Pointer}
+    (hs : m.schedules E F = some d)
+    (hopen : m.sb (m.regionStart t d R) E = true)
+    (hinside : m.sb (m.regionStart t d R) a = true ∧ m.sb a (m.regionEnd t d R) = true) :
+    ¬ AccessDeletionRace m.toExecution objLoc m.reclaimed X a F :=
+  open_region_resolves_access_deletion_race m.exec m.protection objLoc m.reclaimed hs hopen hinside
+
+/-- [saferecl.general]/1: the access-deletion race resolved by hazard pointers.
+An object `X` retired while protected by an ongoing epoch `E` is never
+reclaimed, so no evaluation (in particular no access sequenced after the start
+of `E`) races with the deletion of `X`. -/
+theorem SafeReclamation.protected_no_access_deletion_race (m : SafeReclamation)
+    (objLoc : Pointer → MemLoc) (X : Pointer) (E : ProtectionEpoch) (hE : E ∈ m.epochs)
+    (hassoc : E.assoc = some X) (R : Eval) (hR : m.retiredIn X = some R)
+    (hbegun : m.hb E.start R = true)
+    (hopen : ∀ e, E.endedBy e → ∀ A, m.shb e A = false) (a d : Eval) :
+    ¬ AccessDeletionRace m.toExecution objLoc m.reclaimed X a d :=
+  fun hr => (protected_not_reclaimed m X E hE hassoc R hR hbegun hopen d)
+    (show d ∈ m.reclaimed X from hr.deletion)
+
+
+/-- [saferecl.hp.holder.ctor]/6: the reference returned by `operator=` denotes
+`*this` after the assignment (`moveAssign_returns_denotes_this`). -/
+theorem holder_moveAssign_returns_this (e : Eval) (st : HolderStore) (s : HpState)
+    (this other : ObjectId) :
+    (moveAssign e st s this other).result = thisRef this :=
+  moveAssign_returns_this e st s this other
 
 end CppStd.Threads08

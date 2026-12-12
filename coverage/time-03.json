@@ -1,0 +1,610 @@
+{
+ "unit": "time-03",
+ "module": "CppStd.U.Time03",
+ "labels": [
+  {
+   "label": "time.cal.year",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.Year",
+    "CppStd.Time03.Year.Storage",
+    "CppStd.Time03.Year.storageId",
+    "CppStd.Time03.Year.swo",
+    "CppStd.Time03.Year.diff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.year.overview",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time03.Year",
+    "CppStd.Time03.Year.Storage",
+    "CppStd.Time03.Year.min",
+    "CppStd.Time03.Year.max",
+    "CppStd.Time03.Year.exists_ofInt",
+    "CppStd.Time03.Year.swo"
+   ],
+   "gaps": "/2 (trivially copyable, standard-layout) is a type-property of the class, not modeled."
+  },
+  {
+   "label": "time.cal.year.members",
+   "paragraphs": 20,
+   "formalized": 20,
+   "decls": [
+    "CppStd.Time03.Year.ofInt",
+    "CppStd.Time03.Year.ofInt_inRange",
+    "CppStd.Time03.Year.preInc",
+    "CppStd.Time03.Year.postInc",
+    "CppStd.Time03.Year.incState",
+    "CppStd.Time03.Year.preDec",
+    "CppStd.Time03.Year.postDec",
+    "CppStd.Time03.Year.decState",
+    "CppStd.Time03.Year.addAssign",
+    "CppStd.Time03.Year.subAssign",
+    "CppStd.Time03.Year.addYears",
+    "CppStd.Time03.Year.subYears",
+    "CppStd.Time03.Year.unaryPlus",
+    "CppStd.Time03.Year.neg",
+    "CppStd.Time03.Year.isLeap",
+    "CppStd.Time03.Year.toInt",
+    "CppStd.Time03.Year.ok",
+    "CppStd.Time03.Year.ok_iff",
+    "CppStd.Time03.Year.min",
+    "CppStd.Time03.Year.min_ok",
+    "CppStd.Time03.Year.max",
+    "CppStd.Time03.Year.max_ok"
+   ],
+   "gaps": "The ++/-- and +=/-= overflows of the range [-32767, 32767] are defined through the storage parameter Year.Storage (truncation is the implementation's choice); the returns of the postfix forms are modeled as the pair (new state, old value) and the reference-returning forms as the new value."
+  },
+  {
+   "label": "time.cal.year.nonmembers",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Time03.Year.eq",
+    "CppStd.Time03.Year.cmp",
+    "CppStd.Time03.Year.cmp_lt",
+    "CppStd.Time03.Year.cmp_gt",
+    "CppStd.Time03.Year.eq_refl",
+    "CppStd.Time03.Year.eq_symm",
+    "CppStd.Time03.Year.eq_trans",
+    "CppStd.Time03.Year.cmp_irrefl",
+    "CppStd.Time03.Year.cmp_trans",
+    "CppStd.Time03.Year.eq_of_incomp",
+    "CppStd.Time03.Year.addYears",
+    "CppStd.Time03.Year.addYearsComm",
+    "CppStd.Time03.Year.subYears",
+    "CppStd.Time03.Year.diff",
+    "CppStd.Time03.Year.streamOut",
+    "CppStd.Time03.Year.fromStreamYear",
+    "CppStd.Time03.Year.ofLiteral",
+    "CppStd.Time03.Year.ofLiteral_inRange"
+   ],
+   "gaps": "operator<< is the abstract Formatter application with format string \"{}\"; from_stream is the generic fromStream model; operator\"\"y stores through Year.Storage."
+  },
+  {
+   "label": "time.cal.wd",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.Weekday",
+    "CppStd.Time03.Weekday.Storage",
+    "CppStd.Time03.Weekday.storageId"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.wd.overview",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time03.Weekday",
+    "CppStd.Time03.Weekday.Storage",
+    "CppStd.Time03.Weekday.eq_refl",
+    "CppStd.Time03.Weekday.addDays_assoc"
+   ],
+   "gaps": "/2 (trivially copyable, standard-layout) not modeled."
+  },
+  {
+   "label": "time.cal.wd.members",
+   "paragraphs": 22,
+   "formalized": 21,
+   "decls": [
+    "CppStd.Time03.Weekday.ofUnsigned",
+    "CppStd.Time03.Weekday.ofUnsigned_inRange",
+    "CppStd.Time03.Weekday.sunday",
+    "CppStd.Time03.Weekday.monday",
+    "CppStd.Time03.Weekday.tuesday",
+    "CppStd.Time03.Weekday.wednesday",
+    "CppStd.Time03.Weekday.thursday",
+    "CppStd.Time03.Weekday.friday",
+    "CppStd.Time03.Weekday.saturday",
+    "CppStd.Time03.Weekday.ofSysDays",
+    "CppStd.Time03.Weekday.ofSysDays_epoch",
+    "CppStd.Time03.Weekday.ofLocalDays",
+    "CppStd.Time03.Weekday.ofLocalDays_spec",
+    "CppStd.Time03.Weekday.preInc",
+    "CppStd.Time03.Weekday.postInc",
+    "CppStd.Time03.Weekday.preDec",
+    "CppStd.Time03.Weekday.postDec",
+    "CppStd.Time03.Weekday.addAssign",
+    "CppStd.Time03.Weekday.subAssign",
+    "CppStd.Time03.Weekday.cEncoding",
+    "CppStd.Time03.Weekday.isoEncoding",
+    "CppStd.Time03.Weekday.ok",
+    "CppStd.Time03.Weekday.addDays",
+    "CppStd.Time03.Weekday.addDays_ok",
+    "CppStd.Time03.Weekday.diff",
+    "CppStd.Time03.Weekday.diff_spec",
+    "CppStd.Time03.Weekday.last"
+   ],
+   "gaps": "/3 is an example (static_asserts on sys_days conversions); it is not separately formalized."
+  },
+  {
+   "label": "time.cal.wd.nonmembers",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Time03.Weekday.eq",
+    "CppStd.Time03.Weekday.addDays",
+    "CppStd.Time03.Weekday.addDaysComm",
+    "CppStd.Time03.Weekday.subDays",
+    "CppStd.Time03.Weekday.diff",
+    "CppStd.Time03.Weekday.diff_spec",
+    "CppStd.Time03.Weekday.euclidMod",
+    "CppStd.Time03.Weekday.euclidMod_emod",
+    "CppStd.Time03.Weekday.euclidMod_lt",
+    "CppStd.Time03.Weekday.euclidMod7_int",
+    "CppStd.Time03.Weekday.streamOut",
+    "CppStd.Time03.Weekday.fromStreamWeekday"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.wdidx",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.WeekdayIndexed",
+    "CppStd.Time03.WeekdayIndexed.Storage",
+    "CppStd.Time03.WeekdayIndexed.storageId"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.wdidx.overview",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time03.WeekdayIndexed",
+    "CppStd.Time03.WeekdayIndexed.Storage",
+    "CppStd.Time03.WeekdayIndexed.ofMk",
+    "CppStd.Time03.WeekdayIndexed.ofMk_inRange",
+    "CppStd.Time03.WeekdayIndexed.ok_iff",
+    "CppStd.Time03.Weekday.index"
+   ],
+   "gaps": "/3 (trivially copyable, standard-layout) not modeled."
+  },
+  {
+   "label": "time.cal.wdidx.members",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Time03.WeekdayIndexed.ofMk",
+    "CppStd.Time03.WeekdayIndexed.weekday",
+    "CppStd.Time03.WeekdayIndexed.index",
+    "CppStd.Time03.WeekdayIndexed.ok",
+    "CppStd.Time03.WeekdayIndexed.ok_iff"
+   ],
+   "gaps": "The internal encoding of the unspecified representation is the parameter WeekdayIndexed.Storage."
+  },
+  {
+   "label": "time.cal.wdidx.nonmembers",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time03.WeekdayIndexed.eq",
+    "CppStd.Time03.WeekdayIndexed.eq_refl",
+    "CppStd.Time03.WeekdayIndexed.eq_symm",
+    "CppStd.Time03.WeekdayIndexed.eq_trans",
+    "CppStd.Time03.WeekdayIndexed.eq_iff",
+    "CppStd.Time03.WeekdayIndexed.ext",
+    "CppStd.Time03.WeekdayIndexed.streamOut"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.wdlast",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.WeekdayLast"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.wdlast.overview",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time03.WeekdayLast",
+    "CppStd.Time03.Weekday.ofWeekday",
+    "CppStd.Time03.Weekday.last"
+   ],
+   "gaps": "/3 (trivially copyable, standard-layout) not modeled."
+  },
+  {
+   "label": "time.cal.wdlast.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time03.WeekdayLast.ofWeekday",
+    "CppStd.Time03.WeekdayLast.weekday",
+    "CppStd.Time03.WeekdayLast.ok"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.wdlast.nonmembers",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time03.WeekdayLast.eq",
+    "CppStd.Time03.WeekdayLast.eq_refl",
+    "CppStd.Time03.WeekdayLast.eq_symm",
+    "CppStd.Time03.WeekdayLast.eq_trans",
+    "CppStd.Time03.WeekdayLast.eq_iff",
+    "CppStd.Time03.WeekdayLast.ext",
+    "CppStd.Time03.WeekdayLast.streamOut"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.md",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.MonthDay"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.md.overview",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time03.MonthDay",
+    "CppStd.Time03.MonthDay.swo",
+    "CppStd.Time03.MonthDay.cmp_swo",
+    "CppStd.Time03.MonthDay.eq_iff_cmp_eq"
+   ],
+   "gaps": "/2 (trivially copyable, standard-layout) not modeled."
+  },
+  {
+   "label": "time.cal.md.members",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Time03.MonthDay.ofMk",
+    "CppStd.Time03.MonthDay.month",
+    "CppStd.Time03.MonthDay.day",
+    "CppStd.Time03.MonthDay.ok",
+    "CppStd.Time03.MonthDay.ok_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.md.nonmembers",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Time03.MonthDay.eq",
+    "CppStd.Time03.MonthDay.eq_refl",
+    "CppStd.Time03.MonthDay.eq_symm",
+    "CppStd.Time03.MonthDay.eq_trans",
+    "CppStd.Time03.MonthDay.cmp",
+    "CppStd.Time03.MonthDay.swo",
+    "CppStd.Time03.MonthDay.cmp_swo",
+    "CppStd.Time03.MonthDay.eq_iff_cmp_eq",
+    "CppStd.Time03.MonthDay.streamOut",
+    "CppStd.Time03.MonthDay.fromStreamMonthDay"
+   ],
+   "gaps": "The note that operator<=> does not use ok() is captured by cmp being defined on the raw members."
+  },
+  {
+   "label": "time.cal.mdlast",
+   "paragraphs": 9,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Time03.MonthDayLast",
+    "CppStd.Time03.MonthDayLast.ofMk",
+    "CppStd.Time03.MonthDayLast.month",
+    "CppStd.Time03.MonthDayLast.ok",
+    "CppStd.Time03.MonthDayLast.eq",
+    "CppStd.Time03.MonthDayLast.eq_refl",
+    "CppStd.Time03.MonthDayLast.eq_symm",
+    "CppStd.Time03.MonthDayLast.eq_trans",
+    "CppStd.Time03.MonthDayLast.cmp",
+    "CppStd.Time03.MonthDayLast.swo",
+    "CppStd.Time03.MonthDayLast.cmp_swo",
+    "CppStd.Time03.MonthDayLast.eq_iff_cmp_eq",
+    "CppStd.Time03.MonthDayLast.streamOut",
+    "CppStd.Time03.Month.divLast",
+    "CppStd.Time03.LastSpec.divMonth"
+   ],
+   "gaps": "/2 (note on the m/last and last/m spellings) is only illustrated by the operator/ definitions Month.divLast/LastSpec.divMonth; /3 (trivially copyable, standard-layout) not modeled."
+  },
+  {
+   "label": "time.cal.mwd",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.MonthWeekday"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.mwd.overview",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time03.MonthWeekday",
+    "CppStd.Time03.Month.divWdi"
+   ],
+   "gaps": "/3 (trivially copyable, standard-layout) not modeled; /2 is an example checked by #guard."
+  },
+  {
+   "label": "time.cal.mwd.members",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Time03.MonthWeekday.ofMk",
+    "CppStd.Time03.MonthWeekday.month",
+    "CppStd.Time03.MonthWeekday.weekdayIndexed",
+    "CppStd.Time03.MonthWeekday.ok",
+    "CppStd.Time03.MonthWeekday.ok_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.mwd.nonmembers",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time03.MonthWeekday.eq",
+    "CppStd.Time03.MonthWeekday.eq_refl",
+    "CppStd.Time03.MonthWeekday.eq_symm",
+    "CppStd.Time03.MonthWeekday.eq_trans",
+    "CppStd.Time03.MonthWeekday.eq_iff",
+    "CppStd.Time03.MonthWeekday.streamOut"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.mwdlast",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.MonthWeekdayLast"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.mwdlast.overview",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time03.MonthWeekdayLast",
+    "CppStd.Time03.Month.divWdl"
+   ],
+   "gaps": "/3 (trivially copyable, standard-layout) not modeled; /2 is an example checked by #guard."
+  },
+  {
+   "label": "time.cal.mwdlast.members",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Time03.MonthWeekdayLast.ofMk",
+    "CppStd.Time03.MonthWeekdayLast.month",
+    "CppStd.Time03.MonthWeekdayLast.weekdayLast",
+    "CppStd.Time03.MonthWeekdayLast.ok",
+    "CppStd.Time03.MonthWeekdayLast.ok_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.mwdlast.nonmembers",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time03.MonthWeekdayLast.eq",
+    "CppStd.Time03.MonthWeekdayLast.eq_refl",
+    "CppStd.Time03.MonthWeekdayLast.eq_symm",
+    "CppStd.Time03.MonthWeekdayLast.eq_trans",
+    "CppStd.Time03.MonthWeekdayLast.eq_iff",
+    "CppStd.Time03.MonthWeekdayLast.streamOut"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.ym",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.YearMonth"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.ym.overview",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time03.YearMonth",
+    "CppStd.Time03.YearMonth.swo",
+    "CppStd.Time03.YearMonth.cmp_swo",
+    "CppStd.Time03.YearMonth.eq_iff_cmp_eq",
+    "CppStd.Time03.YearMonth.cmp_trans",
+    "CppStd.Time03.YearMonth.eq_of_incomp",
+    "CppStd.Time03.YearMonth.eq_symm",
+    "CppStd.Time03.YearMonth.eq_trans"
+   ],
+   "gaps": "/2 (trivially copyable, standard-layout) not modeled."
+  },
+  {
+   "label": "time.cal.ym.members",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": [
+    "CppStd.Time03.YearMonth.ofMk",
+    "CppStd.Time03.YearMonth.year",
+    "CppStd.Time03.YearMonth.month",
+    "CppStd.Time03.YearMonth.ok",
+    "CppStd.Time03.YearMonth.ok_iff",
+    "CppStd.Time03.YearMonth.totalMonths",
+    "CppStd.Time03.YearMonth.ofTotalMonths",
+    "CppStd.Time03.YearMonth.ofTotalMonths_month_range",
+    "CppStd.Time03.YearMonth.ofTotalMonths_month_int",
+    "CppStd.Time03.YearMonth.ofTotalMonths_month_ok",
+    "CppStd.Time03.YearMonth.addMonths",
+    "CppStd.Time03.YearMonth.subMonths",
+    "CppStd.Time03.YearMonth.addYears",
+    "CppStd.Time03.YearMonth.subYears",
+    "CppStd.Time03.YearMonth.addAssignMonths",
+    "CppStd.Time03.YearMonth.subAssignMonths",
+    "CppStd.Time03.YearMonth.addAssignYears",
+    "CppStd.Time03.YearMonth.subAssignYears",
+    "CppStd.Time03.YearMonth.addMonths_spec"
+   ],
+   "gaps": "The months-versus-years constraint is the MonthsConstraint of Prelim.lean; the spec of += months (z.ok() && z - ym == dm) is proved under the side condition that the resulting year is representable (YearMonth.addMonths_spec), since a year_month cannot be ok() otherwise."
+  },
+  {
+   "label": "time.cal.ym.nonmembers",
+   "paragraphs": 16,
+   "formalized": 15,
+   "decls": [
+    "CppStd.Time03.YearMonth.eq",
+    "CppStd.Time03.YearMonth.eq_iff",
+    "CppStd.Time03.YearMonth.ext",
+    "CppStd.Time03.YearMonth.cmp",
+    "CppStd.Time03.YearMonth.swo",
+    "CppStd.Time03.YearMonth.cmp_swo",
+    "CppStd.Time03.YearMonth.eq_iff_cmp_eq",
+    "CppStd.Time03.YearMonth.cmp_refl",
+    "CppStd.Time03.YearMonth.eq_refl",
+    "CppStd.Time03.YearMonth.addMonths",
+    "CppStd.Time03.YearMonth.addMonths_spec",
+    "CppStd.Time03.YearMonth.subMonths",
+    "CppStd.Time03.YearMonth.diff",
+    "CppStd.Time03.YearMonth.addYears",
+    "CppStd.Time03.YearMonth.addYearsComm",
+    "CppStd.Time03.YearMonth.subYears",
+    "CppStd.Time03.YearMonth.streamOut",
+    "CppStd.Time03.YearMonth.fromStreamYearMonth",
+    "CppStd.Time03.Year.divMonth",
+    "CppStd.Time03.Year.divMonthN"
+   ],
+   "gaps": "/5 (complexity O(1) of operator+) is not stated as a Lean theorem: addMonths is a fixed number of arithmetic operations on Int, but no cost model is defined."
+  },
+  {
+   "label": "time.cal.ymd",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Time03.YearMonthDay",
+    "CppStd.Time03.YearMonthDayLast",
+    "CppStd.Time03.Formatter3"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.ymd.overview",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time03.YearMonthDay",
+    "CppStd.Time03.YearMonthDay.swo",
+    "CppStd.Time03.YearMonthDay.cmp_swo",
+    "CppStd.Time03.YearMonthDay.eq_iff_cmp_eq",
+    "CppStd.Time03.YearMonthDay.cmp_trans",
+    "CppStd.Time03.YearMonthDay.eq_of_incomp",
+    "CppStd.Time03.YearMonthDay.eq_symm",
+    "CppStd.Time03.YearMonthDay.eq_trans"
+   ],
+   "gaps": "/2 (trivially copyable, standard-layout) not modeled."
+  },
+  {
+   "label": "time.cal.ymd.members",
+   "paragraphs": 23,
+   "formalized": 22,
+   "decls": [
+    "CppStd.Time03.YearMonthDay.ofMk",
+    "CppStd.Time03.YearMonthDay.ofYmdl",
+    "CppStd.Time03.YearMonthDayLast.ofYm",
+    "CppStd.Time03.YearMonthDay.ofSysDays",
+    "CppStd.Time03.YearMonthDay.ofLocalDays",
+    "CppStd.Time03.YearMonthDay.ofLocalDays_spec",
+    "CppStd.Time03.YearMonthDay.year",
+    "CppStd.Time03.YearMonthDay.month",
+    "CppStd.Time03.YearMonthDay.day",
+    "CppStd.Time03.YearMonthDay.ok",
+    "CppStd.Time03.YearMonthDay.ok_iff",
+    "CppStd.Time03.YearMonthDay.addMonths",
+    "CppStd.Time03.YearMonthDay.addAssignMonths",
+    "CppStd.Time03.YearMonthDay.subAssignMonths",
+    "CppStd.Time03.YearMonthDay.addAssignYears",
+    "CppStd.Time03.YearMonthDay.subAssignYears",
+    "CppStd.Time03.YearMonthDay.toSysDays",
+    "CppStd.Time03.YearMonthDay.toSysDays_ok",
+    "CppStd.Time03.YearMonthDay.toSysDays_ym_ok",
+    "CppStd.Time03.YearMonthDay.toSysDays_unspec",
+    "CppStd.Time03.YearMonthDay.toLocalDays",
+    "CppStd.Time03.YearMonthDay.toLocalDays_spec",
+    "CppStd.Time03.YearMonthDay.roundTrip_ofSysDays",
+    "CppStd.Time03.SysDaysRoundTrip",
+    "CppStd.Time03.SysDaysRoundTripRange",
+    "CppStd.Time03.roundTripLow",
+    "CppStd.Time03.roundTripHigh"
+   ],
+   "gaps": "/20 (remarks): the round trip sys_days -> year_month_day -> sys_days for days in [-12687428, 11248737] is stated (SysDaysRoundTripRange) and checked on sample points, and roundTrip_ofSysDays proves it under hypotheses on the civil_from_days algorithm, but the algorithm's correctness (that every value in the range yields a valid, representable date) is not proved."
+  },
+  {
+   "label": "time.cal.ymd.nonmembers",
+   "paragraphs": 16,
+   "formalized": 16,
+   "decls": [
+    "CppStd.Time03.YearMonthDay.eq",
+    "CppStd.Time03.YearMonthDay.eq_iff",
+    "CppStd.Time03.YearMonthDay.ext",
+    "CppStd.Time03.YearMonthDay.cmp",
+    "CppStd.Time03.YearMonthDay.swo",
+    "CppStd.Time03.YearMonthDay.cmp_swo",
+    "CppStd.Time03.YearMonthDay.eq_iff_cmp_eq",
+    "CppStd.Time03.YearMonthDay.cmp_refl",
+    "CppStd.Time03.YearMonthDay.eq_refl",
+    "CppStd.Time03.YearMonthDay.addMonths",
+    "CppStd.Time03.YearMonthDay.addMonthsComm",
+    "CppStd.Time03.YearMonthDay.addMonths_ok_of_day_28",
+    "CppStd.Time03.YearMonthDay.subMonths",
+    "CppStd.Time03.YearMonthDay.addYears",
+    "CppStd.Time03.YearMonthDay.addYearsComm",
+    "CppStd.Time03.YearMonthDay.subYears",
+    "CppStd.Time03.YearMonthDay.streamOut",
+    "CppStd.Time03.YearMonthDay.fromStreamYearMonthDay",
+    "CppStd.Time03.YearMonth.divDay",
+    "CppStd.Time03.YearMonth.divDayN",
+    "CppStd.Time03.Year.divMonthDay",
+    "CppStd.Time03.Year.divMonthDayN",
+    "CppStd.Time03.MonthDay.divYear",
+    "CppStd.Time03.MonthDay.divYearN",
+    "CppStd.Time03.YearMonth.divLast",
+    "CppStd.Time03.Year.divMdl",
+    "CppStd.Time03.YearMonthDay.addYears_feb29_not_leap"
+   ],
+   "gaps": "/5 (note: ok() holds if day() is in [1d, 28d]) is proved with the additional hypothesis that the resulting year is representable (YearMonthDay.addMonths_ok_of_day_28); /11 (note on February 29th and non-leap years) is proved as YearMonthDay.addYears_feb29_not_leap, likewise under representability of the resulting year."
+  }
+ ]
+}

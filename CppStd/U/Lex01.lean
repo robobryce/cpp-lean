@@ -20,3 +20,5 @@ import CppStd.U.Lex01.Nullptr
 import CppStd.U.Lex01.Ext
 import CppStd.U.Lex01.Pptoken
 import CppStd.U.Lex01.Phases
+import CppStd.U.Lex01.StringUnits
+import CppStd.U.Lex01.ExtOps

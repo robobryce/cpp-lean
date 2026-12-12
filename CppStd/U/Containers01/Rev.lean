@@ -166,7 +166,7 @@ relationship.
 b.end(), synth-three-way)`. *Complexity*: linear. -/
 def threeWaySpec (E : Env T A) : Spec (CState T A × CState T A) Ordering where
   result := fun _ => some .synthThreeWayResult
-  expects := fun _ => (E.req.threeWayComparable ∧ E.threeWay.isSome = true) ∨ LtTotalOrder E.lt
+  expects := fun _ => some ((E.req.threeWayComparable ∧ E.threeWay.isSome = true) ∨ LtTotalOrder E.lt)
   ensures := fun (a, b) r => r = lexCompareThreeWay (synthThreeWay E) a.vals b.vals
   complexity := fun _ => some .linear
   measure := fun (a, b) => a.size + b.size
@@ -274,7 +274,7 @@ def getAllocatorSpec : Spec (CState T A) A where
 *Postconditions*: `u.empty()` returns `true`, `u.get_allocator() == A()`.
 *Complexity*: constant. -/
 def aaDefaultCtorSpec (E : Env T A) : Spec Unit (CState T A) where
-  expects := fun _ => E.req.allocDefaultConstructible
+  expects := fun _ => some (E.req.allocDefaultConstructible)
   ensures := fun _ u => u.elems = [] ∧ E.traits.eq u.alloc E.traits.default = true
   complexity := fun _ => some .constant
 
@@ -290,7 +290,7 @@ def aaAllocCtorSpec (E : Env T A) : Spec A (CState T A) where
 *Postconditions*: `u == t`, `u.get_allocator() == m`.
 *Complexity*: linear. -/
 def aaCopyAllocCtorSpec (E : Env T A) : Spec (CState T A × A) (CState T A) where
-  expects := fun _ => E.cm.CopyInsertable
+  expects := fun _ => some (E.cm.CopyInsertable)
   ensures := fun (t, m) u => containerEq E u t = true ∧ E.traits.eq u.alloc m = true
   complexity := fun _ => some .linear
   measure := fun (t, _) => t.size
@@ -315,7 +315,7 @@ theorem aaMoveCtor_allocator (tr : AllocTraits A) (rv u rv' : CState T A) (arg :
 that `rv` had before this construction, `u.get_allocator() == m`.
 *Complexity*: constant if `m == rv.get_allocator()`, otherwise linear. -/
 def aaMoveAllocCtorSpec (E : Env T A) : Spec (CState T A × A) (CState T A × CState T A) where
-  expects := fun _ => E.cm.MoveInsertable
+  expects := fun _ => some (E.cm.MoveInsertable)
   ensures := fun (rv, m) (u, _) =>
     (u.elems = rv.elems ∨ u.vals = rv.vals) ∧ E.traits.eq u.alloc m = true
   complexity := fun (rv, m) => some (if E.traits.eq m rv.alloc then .constant else .linear)
@@ -334,7 +334,7 @@ theorem aaMoveAllocCtor_vals (E : Env T A) (rv u rv' : CState T A) (m : A)
 *Complexity*: linear. -/
 def aaCopyAssignSpec (E : Env T A) : Spec (CState T A × CState T A) (CState T A) where
   result := fun _ => some .xRef
-  expects := fun _ => E.cm.CopyInsertable ∧ E.req.copyAssignable
+  expects := fun _ => some (E.cm.CopyInsertable ∧ E.req.copyAssignable)
   ensures := fun (_, t) a' => containerEq E a' t = true
   complexity := fun _ => some .linear
   measure := fun (a, t) => a.size + t.size
@@ -351,7 +351,7 @@ object, `a` is equal to the value that `rv` had before this assignment.
 def aaMoveAssignSpec (E : Env T A) :
     Spec (CState T A × CState T A × Bool) (MoveAssignOut T A) where
   result := fun _ => some .xRef
-  expects := fun _ => E.traits.pocma = false → E.cm.MoveInsertable ∧ E.req.moveAssignable
+  expects := fun _ => some (E.traits.pocma = false → E.cm.MoveInsertable ∧ E.req.moveAssignable)
   ensures := fun (a, rv, same) o =>
     AllAssignedOrDestroyed a o ∧ (same = false → o.t'.vals = rv.vals)
   complexity := fun _ => some .linear

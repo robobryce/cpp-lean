@@ -123,7 +123,7 @@
   {
    "label": "linalg.layout.packed.overview",
    "paragraphs": 6,
-   "formalized": 5,
+   "formalized": 6,
    "decls": [
     "CppStd.Numerics06.packedCaseA",
     "CppStd.Numerics06.packedIndex",
@@ -131,9 +131,63 @@
     "CppStd.Numerics06.packedIndex_lt_required_span_size",
     "CppStd.Numerics06.packedIndex_of_gt",
     "CppStd.Numerics06.packedIndex_of_le",
-    "CppStd.Numerics06.packedIndex_symm"
+    "CppStd.Numerics06.packedIndex_symm",
+    "CppStd.Numerics06.idxOf_map_of_inj",
+    "CppStd.Numerics06.idxOf_range",
+    "CppStd.Numerics06.packedLineLen",
+    "CppStd.Numerics06.packedLineK",
+    "CppStd.Numerics06.packedPair",
+    "CppStd.Numerics06.packedLine",
+    "CppStd.Numerics06.packedLineOf",
+    "CppStd.Numerics06.packedWithin",
+    "CppStd.Numerics06.packedKey",
+    "CppStd.Numerics06.packedInnerKey",
+    "CppStd.Numerics06.packedEntry",
+    "CppStd.Numerics06.packedLine_length",
+    "CppStd.Numerics06.packedLine_key",
+    "CppStd.Numerics06.packedLine_innerKey",
+    "CppStd.Numerics06.packedLine_mem",
+    "CppStd.Numerics06.packedLine_pairwise",
+    "CppStd.Numerics06.packedLine_nodup",
+    "CppStd.Numerics06.packedEntry_spec",
+    "CppStd.Numerics06.packedEntry_mem",
+    "CppStd.Numerics06.packedLine_idxOf",
+    "CppStd.Numerics06.tri_le_sq",
+    "CppStd.Numerics06.tri_sub_tri",
+    "CppStd.Numerics06.packedOrderFrom",
+    "CppStd.Numerics06.packedOrder",
+    "CppStd.Numerics06.packedOrderFrom_cons",
+    "CppStd.Numerics06.packedOrderFrom_eq_nil",
+    "CppStd.Numerics06.packedOrderFrom_length",
+    "CppStd.Numerics06.packedOrderFrom_key_ge",
+    "CppStd.Numerics06.packedOrder_mem",
+    "CppStd.Numerics06.packedOrder_length",
+    "CppStd.Numerics06.packedOrder_length_eq_required_span_size",
+    "CppStd.Numerics06.packedOrder_nodup",
+    "CppStd.Numerics06.packedOrderFrom_idxOf",
+    "CppStd.Numerics06.packedOrder_idxOf",
+    "CppStd.Numerics06.packedIndex_eq_idxOf_entry",
+    "CppStd.Numerics06.packedEntry_of_mem",
+    "CppStd.Numerics06.packedIndex_min_max",
+    "CppStd.Numerics06.packedOrder_length_lt",
+    "CppStd.Numerics06.packedOrder_getElem",
+    "CppStd.Numerics06.packedOrder_exhaustive",
+    "CppStd.Numerics06.List.Pairwise.imp_mem_of_mem",
+    "CppStd.Numerics06.packedOrder_pairwise",
+    "CppStd.Numerics06.packedOrder_columnMajor_pairwise",
+    "CppStd.Numerics06.packedOrder_rowMajor_pairwise",
+    "CppStd.Numerics06.packedOrder_columnMajor_eq_swapped",
+    "CppStd.Numerics06.packedOrder_rowMajor_eq_swapped",
+    "CppStd.Numerics06.BlasPackedKind",
+    "CppStd.Numerics06.blasPackedTypes",
+    "CppStd.Numerics06.DescribesBlasPackedLayout",
+    "CppStd.Numerics06.describesBlasPackedLayout",
+    "CppStd.Numerics06.blasPackedOffset",
+    "CppStd.Numerics06.blasPackedOffset_lt",
+    "CppStd.Numerics06.blasPackedOffset_symmetric",
+    "CppStd.Numerics06.blasPackedOffset_triangular"
    ],
-   "gaps": "Prose description and figure of the storage scheme; captured only through the exposition-only index function and its proved properties."
+   "gaps": "The storage scheme is a list of `(row, column)` pairs (`packedOrder`) whose `k`-th element is at offset `k` (`packedOrder_idxOf`, `packedOrder_getElem`); the column-major/row-major packing order of the figure is `packedOrder_columnMajor_pairwise`/`packedOrder_rowMajor_pairwise`, the BLAS SP/HP/TP types are read through `blasPackedOffset`. The figure itself is not a normative paragraph."
   },
   {
    "label": "linalg.layout.packed.cons",
@@ -637,7 +691,7 @@
   {
    "label": "linalg.algs.blas1.dot",
    "paragraphs": 13,
-   "formalized": 11,
+   "formalized": 13,
    "decls": [
     "CppStd.Numerics06.argmax",
     "CppStd.Numerics06.dotMandate",
@@ -654,14 +708,31 @@
     "CppStd.Numerics06.dotc_default_init",
     "CppStd.Numerics06.dotc_effect",
     "CppStd.Numerics06.dotc_terms",
-    "CppStd.Numerics06.vecTerms"
+    "CppStd.Numerics06.vecTerms",
+    "CppStd.Numerics06.ExecutionPolicy",
+    "CppStd.Numerics06.dotWithPolicy",
+    "CppStd.Numerics06.dotWithPolicy_eq",
+    "CppStd.Numerics06.dotWithPolicy_indep",
+    "CppStd.Numerics06.dotResult_perm",
+    "CppStd.Numerics06.dotWithPolicy_default_init",
+    "CppStd.Numerics06.dotcWithPolicy",
+    "CppStd.Numerics06.dotcWithPolicy_effect",
+    "CppStd.Numerics06.dotcWithPolicy_default_init",
+    "CppStd.Numerics06.Digits",
+    "CppStd.Numerics06.HigherPrecision",
+    "CppStd.Numerics06.Converts",
+    "CppStd.Numerics06.AtLeastPrecision",
+    "CppStd.Numerics06.accTerms",
+    "CppStd.Numerics06.dotAccResult",
+    "CppStd.Numerics06.foldl_hom",
+    "CppStd.Numerics06.dotAccResult_eq"
    ],
-   "gaps": "Remarks on the precision of intermediate sums (floating-point rounding is not modeled); the execution-policy overloads are represented only by the absence of an execution-policy parameter."
+   "gaps": "Floating-point rounding is not modeled: the Remarks clause (/6) is formalized as the theorem that a sum accumulated in any type of at least `Scalar`'s precision whose products and sums are the exact images of those of the input types yields the reference value (`dotAccResult_eq`); that a higher-precision floating-point type computes those products exactly is a hypothesis, not derived from an IEEE model. The execution-policy overloads (`dotWithPolicy`, `dotcWithPolicy`) are modeled: the policy only chooses the order of the addends, and every order gives the reference value (`dotResult_perm`)."
   },
   {
    "label": "linalg.algs.blas1.nrm2",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Numerics06.Sqrt",
     "CppStd.Numerics06.sumOfSquares",
@@ -669,9 +740,21 @@
     "CppStd.Numerics06.vectorTwoNorm",
     "CppStd.Numerics06.vectorTwoNormMandate",
     "CppStd.Numerics06.vectorTwoNorm_sum",
-    "CppStd.Numerics06.vectorTwoNorm_zero_init"
+    "CppStd.Numerics06.vectorTwoNorm_zero_init",
+    "CppStd.Numerics06.vectorTwoNormWithPolicy",
+    "CppStd.Numerics06.vectorTwoNormWithPolicy_eq",
+    "CppStd.Numerics06.vectorTwoNormWithPolicy_default",
+    "CppStd.Numerics06.sumOfSquares_perm",
+    "CppStd.Numerics06.vectorTwoNormAcc",
+    "CppStd.Numerics06.foldl_hom_map",
+    "CppStd.Numerics06.vectorTwoNormAcc_eq",
+    "CppStd.Numerics06.ValueType",
+    "CppStd.Numerics06.isFloatingOrComplex",
+    "CppStd.Numerics06.vectorTwoNormMandate'",
+    "CppStd.Numerics06.vectorTwoNorm_nat",
+    "CppStd.Numerics06.sqrt_nat_spec"
    ],
-   "gaps": "The Mandates clause's floating-point/complex requirement is approximated by a `ValueKind` parameter and a convertibility flag; `std::sqrt` is an abstract `Sqrt` operation."
+   "gaps": "The Mandates clause is now `vectorTwoNormMandate'`: the value types are classified by `ValueType` (floating-point fundamental/extended type or `complex` thereof) and the convertibility of the sum of squares to `Scalar` is a conversion function. `std::sqrt` is still the abstract `Sqrt` operation on a general `Scalar` (it is instantiated concretely by `Nat.sqrt` on `Nat`); as for `dot`, the precision Remarks clause is a theorem under the hypothesis that the higher-precision accumulation is exact."
   },
   {
    "label": "linalg.algs.blas1.asum",
@@ -692,7 +775,7 @@
   {
    "label": "linalg.algs.blas1.iamax",
    "paragraphs": 4,
-   "formalized": 3,
+   "formalized": 4,
    "decls": [
     "CppStd.Numerics06.StrictOrder",
     "CppStd.Numerics06.argmax",
@@ -703,9 +786,19 @@
     "CppStd.Numerics06.sizeTypeMax",
     "CppStd.Numerics06.vectorIdxAbsMax",
     "CppStd.Numerics06.vectorIdxAbsMax_spec",
-    "CppStd.Numerics06.vectorIdxAbsMax_zero"
+    "CppStd.Numerics06.vectorIdxAbsMax_zero",
+    "CppStd.Numerics06.vectorIdxAbsMaxWithPolicy",
+    "CppStd.Numerics06.vectorIdxAbsMaxWithPolicy_eq",
+    "CppStd.Numerics06.iamaxMeasureArithmetic",
+    "CppStd.Numerics06.iamaxMeasureOther",
+    "CppStd.Numerics06.vectorIdxAbsMax_arithmetic",
+    "CppStd.Numerics06.vectorIdxAbsMax_other",
+    "CppStd.Numerics06.SizeType",
+    "CppStd.Numerics06.vectorIdxAbsMaxTyped",
+    "CppStd.Numerics06.vectorIdxAbsMaxTyped_eq",
+    "CppStd.Numerics06.vectorIdxAbsMaxTyped_zero"
    ],
-   "gaps": "The `T{}`/`size_type` default and the execution-policy overloads are not modeled; the absolute-value function is a parameter."
+   "gaps": "The measure `T` is `abs-if-needed` for arithmetic element types and `abs-if-needed(real-if-needed(x)) + abs-if-needed(imag-if-needed(x))` otherwise (`iamaxMeasureArithmetic`, `iamaxMeasureOther`); the result as a value of `size_type` is `vectorIdxAbsMaxTyped` with `numeric_limits<size_type>::max()` for an empty vector, and the execution-policy overload is `vectorIdxAbsMaxWithPolicy`. No remaining gap."
   },
   {
    "label": "linalg.algs.blas1.matfrobnorm",

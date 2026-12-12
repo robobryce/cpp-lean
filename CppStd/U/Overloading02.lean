@@ -17,6 +17,13 @@ The unit is split into helper modules:
 * `CppStd.U.Overloading02.Match` — reference binding ([over.ics.ref]),
   list-initialization sequences ([over.ics.list]) and the best viable
   function ([over.match.best]).
+* `CppStd.U.Overloading02.IcsGeneral` — what an implicit conversion
+  sequence is concerned with ([over.best.ics.general]/2) and the final
+  analysis of a conversion.
+* `CppStd.U.Overloading02.OperGeneral` — the grammar of `operator`, explicit
+  calls, default arguments and the remaining notes of [over.oper.general].
+* `CppStd.U.Overloading02.IncDefault` — defaulted postfix operator functions
+  ([over.inc.default]).
 * `CppStd.U.Overloading02.Oper` — the address of an overload set
   ([over.over]), overloaded operators ([over.oper], [over.unary],
   [over.binary], [over.assign], [over.call], [over.sub], [over.ref],
@@ -29,3 +36,6 @@ import CppStd.U.Overloading02.Conv
 import CppStd.U.Overloading02.Rank
 import CppStd.U.Overloading02.Match
 import CppStd.U.Overloading02.Oper
+import CppStd.U.Overloading02.IcsGeneral
+import CppStd.U.Overloading02.OperGeneral
+import CppStd.U.Overloading02.IncDefault

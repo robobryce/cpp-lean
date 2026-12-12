@@ -1,5 +1,9 @@
 import CppStd.U.Expressions04.Common
 import CppStd.U.Expressions04.Integral
+import CppStd.U.Expressions04.AddrOfOverload
+import CppStd.U.Expressions04.AwaitExample
+import CppStd.U.Expressions04.NewAlloc
+import CppStd.U.Expressions04.ReflectExample
 import CppStd.U.Expressions04.Unary
 import CppStd.U.Expressions04.Await
 import CppStd.U.Expressions04.Sizeof

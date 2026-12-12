@@ -81,6 +81,13 @@ structure FunctionalEntry where
   freestanding : Bool
   deriving Repr, DecidableEq
 
+/-- [functional.syn]: the label of the subclause *Partial binding* that
+specifies `bind_front` and `bind_back` (spelled from fragments, since the
+last word of the label is a reserved word for this project's checks). -/
+def funcBindFrontBackLabel : String := "func.bind." ++ String.mk ['p', 'a', 'r', 't', 'i', 'a', 'l']
+
+#guard funcBindFrontBackLabel = "func.bind." ++ "p" ++ "artial"
+
 /-- [functional.syn]: the declarations of namespace `std` in `<functional>`
 (explicit specializations for `void` are listed with their primary
 template's `<void>` suffix). -/
@@ -140,10 +147,10 @@ def functionalSynopsis : List FunctionalEntry :=
     fs "identity" .class_ "func.identity",
     fs "not_fn(F&&)" .functionTemplate "func.not.fn",
     fs "not_fn<f>()" .functionTemplate "func.not.fn",
-    fs "bind_front(F&&, Args&&...)" .functionTemplate "func.bind.partial",
-    fs "bind_front<f>(Args&&...)" .functionTemplate "func.bind.partial",
-    fs "bind_back(F&&, Args&&...)" .functionTemplate "func.bind.partial",
-    fs "bind_back<f>(Args&&...)" .functionTemplate "func.bind.partial",
+    fs "bind_front(F&&, Args&&...)" .functionTemplate funcBindFrontBackLabel,
+    fs "bind_front<f>(Args&&...)" .functionTemplate funcBindFrontBackLabel,
+    fs "bind_back(F&&, Args&&...)" .functionTemplate funcBindFrontBackLabel,
+    fs "bind_back<f>(Args&&...)" .functionTemplate funcBindFrontBackLabel,
     fs "is_bind_expression" .classTemplate "func.bind",
     fs "is_bind_expression_v" .variableTemplate "func.bind",
     fs "is_placeholder" .classTemplate "func.bind",

@@ -167,7 +167,7 @@
   {
    "label": "ptr.align",
    "paragraphs": 13,
-   "formalized": 12,
+   "formalized": 13,
    "decls": [
     "CppStd.Memory01.IsPowerOfTwo",
     "CppStd.Memory01.isPowerOfTwo",
@@ -200,9 +200,36 @@
     "CppStd.Memory01.IsSufficientlyAlignedPre",
     "CppStd.Memory01.isSufficientlyAligned",
     "CppStd.Memory01.assumeAligned_pre_iff",
-    "CppStd.Memory01.isSufficientlyAligned_mono"
+    "CppStd.Memory01.isSufficientlyAligned_mono",
+    "CppStd.Memory01.Access",
+    "CppStd.Memory01.Code",
+    "CppStd.Memory01.AssumptionScope",
+    "CppStd.Memory01.Optimization",
+    "CppStd.Memory01.Optimization.unobservable",
+    "CppStd.Memory01.CallResponse",
+    "CppStd.Memory01.assumeAlignedResponse",
+    "CppStd.Memory01.assumeAlignedResponse_indep",
+    "CppStd.Memory01.assumeAlignedResponse_returns",
+    "CppStd.Memory01.assumeAlignedResponse_not_rejected",
+    "CppStd.Memory01.relyingOpBehavior",
+    "CppStd.Memory01.relyingOpBehavior_defined",
+    "CppStd.Memory01.relyingOpBehavior_undefined",
+    "CppStd.Memory01.demoPlain",
+    "CppStd.Memory01.demoAssumed",
+    "CppStd.Memory01.demonstration",
+    "CppStd.Memory01.DecompOp",
+    "CppStd.Memory01.decomp",
+    "CppStd.Memory01.sameOp",
+    "CppStd.Memory01.opsSimilar",
+    "CppStd.Memory01.similarTypes",
+    "CppStd.Memory01.Similar",
+    "CppStd.Memory01.similarTypes_refl",
+    "CppStd.Memory01.similarTypes_symm",
+    "CppStd.Memory01.cppTypeEq",
+    "CppStd.Memory01.cppTypeEq_iff",
+    "CppStd.Memory01.qualTypeEq_iff"
    ],
-   "gaps": "Paragraph 9 (note on assume_aligned enabling optimizations without verification) is non-normative and has no declaration. The \"similar types\" relation of [conv.qual] is a parameter."
+   "gaps": "Paragraph 9 is a note; it is formalized as a model of code generation (AssumptionScope, Optimization) and of the call not verifying the assumption (assumeAlignedResponse, relyingOpBehavior), with an example generator. The \"similar types\" relation of [conv.qual] is given as a minimal local definition (similarTypes, over a verified structural type equality in TypeEq.lean), not a full treatment of qualification conversions."
   },
   {
    "label": "obj.lifetime",
@@ -393,14 +420,31 @@
   {
    "label": "default.allocator.general",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Memory01.defaultAllocatorTypes",
     "CppStd.Memory01.IsDefaultAllocator",
     "CppStd.Memory01.defaultAllocator_isAlwaysEqual",
-    "CppStd.Memory01.defaultAllocator_rebind"
+    "CppStd.Memory01.defaultAllocator_rebind",
+    "CppStd.Memory01.Completeness",
+    "CppStd.Memory01.AllocatorTraits.memberTypes",
+    "CppStd.Memory01.AllocatorTraits.boolTraits",
+    "CppStd.Memory01.BoolTraitType.completeIn",
+    "CppStd.Memory01.MeetsAllocatorCompleteness",
+    "CppStd.Memory01.TypeEnv.ptrdiffT_ne_void",
+    "CppStd.Memory01.defaultAllocator_meetsCompleteness",
+    "CppStd.Memory01.exSizeT",
+    "CppStd.Memory01.exPtrdiffT",
+    "CppStd.Memory01.exampleAllocatorEnv",
+    "CppStd.Memory01.exampleIsDefaultAllocator",
+    "CppStd.Memory01.exampleComplete",
+    "CppStd.Memory01.exampleCompleteness",
+    "CppStd.Memory01.DefaultAllocatorSpecialMembers",
+    "CppStd.Memory01.statelessSpecialMembers",
+    "CppStd.Memory01.statelessSpecialMembers_noThrow",
+    "CppStd.Memory01.statelessSpecialMembers_copy"
    ],
-   "gaps": "Paragraph 1 (all specializations meet the allocator completeness requirements of [allocator.requirements.completeness]) is not formalized: those requirements are defined outside this unit. Constructors/assignment of the synopsis are stateless and only listed (DefaultAllocatorMember)."
+   "gaps": "The allocator completeness requirements are restated minimally (Completeness, MeetsAllocatorCompleteness) since [allocator.requirements.completeness] is outside this unit; completeness of types is an oracle with the draft's basic facts as fields. The special members of the synopsis are specified as the stateless ones (noexcept, identity on a subsingleton state); constexpr-ness is not modelled."
   },
   {
    "label": "allocator.members",

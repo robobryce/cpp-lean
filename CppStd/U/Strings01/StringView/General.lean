@@ -226,7 +226,7 @@ def StringView.construct (X : Traits) (m : Mem X.char_type) : CtorArg X.char_typ
 theorem StringView.construct_nullptr_deleted (X : Traits) (m : Mem X.char_type) :
     StringView.construct X m .nullptrT = none := rfl
 
-/-- [string.view.cons]/5: `basic_string_view(It begin, End end)`: constraints
+/-- [string.view.cons]/7–/10: `basic_string_view(It begin, End end)`: constraints
 and precondition are parameters; effects: `data_ = to_address(begin)`,
 `size_ = end - begin`; throws when and what `end - begin` throws. -/
 structure IteratorPair (C : Type) where
@@ -251,7 +251,7 @@ def StringView.ofIterators {C : Type} (p : IteratorPair C) : Outcome (StringView
   | .ok n => .ok ⟨p.toAddress, n⟩
   | .error e => .error e
 
-/-- [string.view.cons]/6: `basic_string_view(R&& r)`: constraints are
+/-- [string.view.cons]/11–/14: `basic_string_view(R&& r)`: constraints are
 parameters; effects: `data_ = ranges::data(r)`, `size_ = ranges::size(r)`;
 throws any exception thrown by `ranges::data(r)` and `ranges::size(r)`. -/
 structure RangeSource (C : Type) where

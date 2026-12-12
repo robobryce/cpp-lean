@@ -1,4 +1,5 @@
 import CppStd.Core
+import CppStd.U.Diagnostics02.General
 
 /-!
 # [debugging] Debugging
@@ -499,6 +500,356 @@ theorem breakpointIfDebugging_replaced_false (r : Replacement σ)
 
 end Semantics
 
+/-! ## [debugging.general] General
+
+[debugging.general]/1: "Subclause [debugging] describes functionality to introspect
+and interact with the execution of the program." The scope paragraph is captured as
+the data it states: what the subclause covers (the header `<debugging>` and its
+functions), which kinds of functionality it describes (`Capability`), and which
+facility provides which kind; and, from the note, how a program tracing the
+execution (a `Tracer`) determines the semantics of the facilities. -/
+
+/-- [debugging.general]/1: the scope of subclause [debugging], as data: the
+header whose contents the subclause describes ([debugging.syn]), the
+functionality it describes (one entry per function of the header), and the
+kinds of functionality it describes. -/
+structure Scope where
+  /-- The header whose contents the subclause describes. -/
+  header : String
+  /-- The functionality described: the functions of the header. -/
+  facilities : List Function
+  /-- The kinds of functionality described. -/
+  capabilities : List Capability
+  deriving Repr, DecidableEq
+
+/-- [debugging.general]/1, [debugging.syn]: subclause [debugging] describes
+header `<debugging>`, whose functionality introspects and interacts with the
+execution of the program. -/
+def debuggingScope : Scope where
+  header := "<debugging>"
+  facilities := Function.all
+  capabilities := Capability.all
+
+/-- [debugging.general]/1 with [debugging.syn]: the functionality the
+subclause describes is exactly the synopsis of the header. -/
+theorem debuggingScope_synopsis :
+    debuggingScope.facilities.map Function.declaration = synopsis := rfl
+
+/-- [debugging.general]/1 with [debugging.syn]: every facility in scope is
+declared in namespace `std`, takes no arguments, is `noexcept`, and is a
+freestanding item. -/
+theorem debuggingScope_declarations_ok :
+    ∀ d ∈ debuggingScope.facilities.map Function.declaration,
+      d.«namespace» = "std" ∧ d.params = [] ∧ d.isNoexcept = true ∧ d.freestanding = true := by
+  intro d hd
+  have h1 := synopsis_all_std_nullary d hd
+  have h2 := synopsis_all_noexcept d hd
+  have h3 := synopsis_all_freestanding d hd
+  exact ⟨h1.1, h1.2, h2, h3⟩
+
+/-- [debugging.general]/1: the subclause describes both kinds of
+functionality, introspection and interaction. -/
+theorem debuggingScope_capabilities : debuggingScope.capabilities = Capability.all := rfl
+
+/-- [debugging.general]/1: which of the two kinds of functionality each
+facility of the header provides. `breakpoint` interacts with the execution;
+`is_debugger_present` introspects it; `breakpoint_if_debugging`, being
+equivalent to `if (is_debugger_present()) breakpoint();` ([debugging.utility]/2),
+does both. -/
+def Function.capabilities : Function → Capability → Bool
+  | .breakpoint, .interact => true
+  | .breakpoint, _ => false
+  | .isDebuggerPresent, .introspect => true
+  | .isDebuggerPresent, _ => false
+  | .breakpointIfDebugging, _ => true
+
+/-- [debugging.general]/1: the functions each facility is specified in terms
+of. Only `breakpoint_if_debugging` has an *Effects* clause that calls other
+functions of the header ([debugging.utility]/2). -/
+def Function.callees : Function → List Function
+  | .breakpointIfDebugging => [.isDebuggerPresent, .breakpoint]
+  | _ => []
+
+/-- [debugging.general]/1: every facility in scope provides at least one of
+the kinds of functionality the subclause describes. -/
+theorem debuggingScope_facility_provides (f : Function)
+    (hf : f ∈ debuggingScope.facilities) :
+    ∃ c ∈ debuggingScope.capabilities, f.capabilities c = true := by
+  cases f
+  · exact ⟨.interact, Capability.mem_all _, rfl⟩
+  · exact ⟨.introspect, Capability.mem_all _, rfl⟩
+  · exact ⟨.introspect, Capability.mem_all _, rfl⟩
+
+/-- [debugging.general]/1: every capability provided by a facility in scope is
+one of the kinds of functionality the subclause describes. -/
+theorem debuggingScope_capabilities_subset :
+    ∀ f ∈ debuggingScope.facilities, ∀ c, f.capabilities c = true → c ∈ debuggingScope.capabilities := by
+  intro f hf c hc
+  cases c
+  · simp only [debuggingScope_capabilities, Capability.all]
+    cases f <;> cases hc <;> decide
+  · simp only [debuggingScope_capabilities, Capability.all]
+    cases f <;> cases hc <;> decide
+
+/-- [debugging.general]/1: conversely, each kind of functionality in scope is
+provided by some facility of the subclause. -/
+theorem debuggingScope_capability_provided (c : Capability)
+    (hc : c ∈ debuggingScope.capabilities) :
+    ∃ f ∈ debuggingScope.facilities, f.capabilities c = true := by
+  cases c
+  · exact ⟨.isDebuggerPresent, Function.mem_all _, rfl⟩
+  · exact ⟨.breakpoint, Function.mem_all _, rfl⟩
+
+/-- [debugging.general]/1: `breakpoint_if_debugging` is the only facility
+that both introspects and interacts with the execution. -/
+theorem capabilities_both_iff (f : Function) :
+    f.capabilities .introspect = true ∧ f.capabilities .interact = true ↔
+      f = Function.breakpointIfDebugging := by
+  cases f <;> simp [Function.capabilities]
+
+/-- [debugging.general]/1 with [debugging.syn]: a facility that interacts
+with the execution returns nothing (`void`): the interaction consists in
+what happens to the execution, not in a value handed back to the caller. -/
+theorem capabilities_interact_returnType (f : Function)
+    (h : f.capabilities .interact = true) : f.declaration.returnType = .void := by
+  cases f <;> simp [Function.capabilities] at h <;> rfl
+
+/-- [debugging.general]/1 with [debugging.syn]: `is_debugger_present` is the
+only facility that returns information about the execution. -/
+theorem capabilities_introspect_only_iff (f : Function) :
+    (f.capabilities .introspect = true ∧ f.capabilities .interact = false) ↔
+      f.declaration.returnType = .bool := by
+  cases f <;> simp [Function.capabilities, Function.declaration] <;> rfl
+
+/-- [debugging.general]/1, [debugging.utility]/2: the kinds of functionality
+`breakpoint_if_debugging` provides are exactly those of the facilities its
+*Effects* clause calls: it introspects because it calls
+`is_debugger_present()` and interacts because it calls `breakpoint()`. -/
+theorem breakpointIfDebugging_capabilities_eq_callees (c : Capability) :
+    Function.breakpointIfDebugging.capabilities c =
+      (Function.breakpointIfDebugging.callees.any fun g => g.capabilities c) := by
+  cases c <;> decide
+
+/-- [debugging.general]/1: the execution of a facility in state `s`, as the
+`Completion` of its call; `void` results are generalized away so that the
+facilities can be compared uniformly. -/
+def facilitySemantics (I : Implementation σ) (P : Program σ) (f : Function) (s : σ) :
+    Completion σ (match f with
+      | .breakpoint => Unit
+      | .breakpointIfDebugging => Unit
+      | .isDebuggerPresent => Bool) :=
+  match f with
+  | .breakpoint => breakpoint I s
+  | .breakpointIfDebugging => breakpointIfDebugging I P s
+  | .isDebuggerPresent => isDebuggerPresent I P s
+
+/-- [debugging.general]/1 with [debugging.utility]/2: the behavior of
+`breakpoint_if_debugging` is determined by the facilities it is specified in
+terms of, so two implementations and programs that agree on those agree on
+every facility of the header. -/
+theorem facilities_congr {σ : Type} (I : Implementation σ) (P : Program σ) (I' : Implementation σ) (P' : Program σ)
+    (hb : ∀ s, breakpoint I s = breakpoint I' s)
+    (hq : ∀ s, isDebuggerPresent I P s = isDebuggerPresent I' P' s) :
+    ∀ (f : Function) (s : σ), facilitySemantics I P f s = facilitySemantics I' P' f s := by
+  intro f s
+  cases f
+  · exact hb s
+  · exact breakpointIfDebugging_congr I P I' P' hb hq s
+  · exact hq s
+
+/-! ### The tracing program of the note
+
+[debugging.general]/1 note: "The facilities provided by the debugging
+functionality interact with a program that could be tracing the execution of
+a C++ program, such as a debugger." Every tracer yields an implementation
+whose facilities interact with it exactly as the notes of [debugging.utility]/1
+and /4 describe. -/
+
+/-- [debugging.utility]/1 note: a handoff to the tracing program, as the
+completion of the call that handed execution to it: resumption is a normal
+return and termination is the end of the program. -/
+def Handoff.toCompletion {σ : Type} : Handoff σ → Completion σ Unit
+  | .resume s => .returns () s
+  | .terminate => .ends
+
+/-- [debugging.general]/1 note: a handoff completion never exits via an
+exception, so `noexcept` enforcement leaves it unchanged. -/
+theorem Handoff.toCompletion_not_throw {σ : Type} (h : Handoff σ) :
+    (h.toCompletion).isThrow = false := by
+  cases h <;> rfl
+
+/-- [debugging.general]/1 note with [debugging.utility]/1 and /4 notes: the
+implementation in which the facilities interact with the tracing program
+`t`. `breakpoint` ends the program when no tracer is present, and otherwise
+hands execution to the tracer; the default `is_debugger_present` is the
+tracer's immediate, uncached query, leaving the state unchanged. -/
+def Tracer.toImplementation {σ : Type} (t : Tracer σ) : Implementation σ where
+  breakpointSemantics s := if t.present s then (t.handoff s).toCompletion else .ends
+  defaultIsDebuggerPresent := { pre := fun _ => true, body := fun s => .returns (t.query s) s }
+  default_noPreconditions := fun _ => rfl
+
+/-- [debugging.utility]/1 note with [debugging.general]/1 note: under a
+tracer-derived implementation, `breakpoint` hands execution to the tracer
+when it is present and otherwise ends the program. -/
+theorem breakpoint_toImplementation {σ : Type} (t : Tracer σ) (s : σ) :
+    breakpoint t.toImplementation s =
+      if t.present s then (t.handoff s).toCompletion else .ends := by
+  simp only [breakpoint, Tracer.toImplementation]
+  split
+  · rw [Completion.enforceNoexcept_of_not_throw _ (Handoff.toCompletion_not_throw _)]
+  · rfl
+
+/-- [debugging.utility]/1 note: "If there is no debugger present, execution
+of the program can end abnormally" — with no tracer present, `breakpoint`
+ends the program. -/
+theorem breakpoint_toImplementation_absent {σ : Type} (t : Tracer σ) (s : σ)
+    (h : t.present s = false) : breakpoint t.toImplementation s = .ends := by
+  rw [breakpoint_toImplementation, h]; rfl
+
+/-- [debugging.utility]/1 note: when the tracer terminates the program, so
+does `breakpoint`. -/
+theorem breakpoint_toImplementation_terminate {σ : Type} (t : Tracer σ) (s : σ)
+    (h : t.present s = true) (ht : t.handoff s = .terminate) :
+    breakpoint t.toImplementation s = .ends := by
+  rw [breakpoint_toImplementation, h, ht]; rfl
+
+/-- [debugging.utility]/1 note: "the debugger resumes execution of the
+program as if the function was not invoked" — when the tracer resumes the
+program in the state it was handed it, `breakpoint` returns normally in that
+very state: as if it had not been invoked. -/
+theorem breakpoint_toImplementation_resume_same {σ : Type} (t : Tracer σ) (s : σ)
+    (h : t.present s = true) (hr : t.handoff s = .resume s) :
+    breakpoint t.toImplementation s = .returns () s := by
+  rw [breakpoint_toImplementation, h, hr]; rfl
+
+/-- [debugging.utility]/1 note: in general the tracer resumes execution in
+whatever state it chooses; `breakpoint` returns normally there. -/
+theorem breakpoint_toImplementation_resume {σ : Type} (t : Tracer σ) (s s' : σ)
+    (h : t.present s = true) (hr : t.handoff s = .resume s') :
+    breakpoint t.toImplementation s = .returns () s' := by
+  rw [breakpoint_toImplementation, h, hr]; rfl
+
+/-- [debugging.utility]/1 note: a call to `breakpoint` under a tracer-derived
+implementation is either a normal return (after resumption) or the end of the
+program (by the tracer, or for want of one); it never exits via an exception. -/
+theorem breakpoint_toCompletion {σ : Type} (t : Tracer σ) (s : σ) :
+    ∃ s', breakpoint t.toImplementation s = .returns () s' ∨
+      breakpoint t.toImplementation s = .ends := by
+  rw [breakpoint_toImplementation]
+  split
+  · cases t.handoff s with
+    | resume r => exact ⟨r, .inl rfl⟩
+    | terminate => exact ⟨s, .inr rfl⟩
+  · exact ⟨s, .inr rfl⟩
+
+/-- [debugging.utility]/4 note with [debugging.general]/1 note: the default
+`is_debugger_present` under a tracer-derived implementation is the tracer's
+query: it returns whether the program is being traced, in the current state,
+and changes nothing. -/
+theorem isDebuggerPresent_toImplementation {σ : Type} (t : Tracer σ) (s : σ) :
+    isDebuggerPresent t.toImplementation (Program.mk (σ := σ) none) s =
+      .returns (t.query s) s := by
+  simp [isDebuggerPresent, isDebuggerPresentDefinition, Tracer.toImplementation,
+    Completion.enforceNoexcept]
+
+/-- [debugging.utility]/4 note with [debugging.general]/1 note: the query
+answers `true` exactly when the program is being traced. -/
+theorem isDebuggerPresent_toImplementation_iff {σ : Type} (t : Tracer σ) (s : σ)
+    (b : Bool) : isDebuggerPresent t.toImplementation (Program.mk (σ := σ) none) s =
+      .returns b s ↔ b = t.present s := by
+  rw [isDebuggerPresent_toImplementation]
+  cases b <;> simp [Tracer.query]
+
+/-- [debugging.general]/1: introspection does not interact with the
+execution: a call to `is_debugger_present` that returns, returns in the state
+it was made in, and it never ends the program, whatever the tracer. -/
+theorem isDebuggerPresent_toImplementation_not_ends {σ : Type} (t : Tracer σ) (s : σ) :
+    isDebuggerPresent t.toImplementation (Program.mk (σ := σ) none) s ≠ .ends := by
+  rw [isDebuggerPresent_toImplementation]
+  intro h
+  cases h
+
+/-- [debugging.general]/1 note with [debugging.utility]/2: under a
+tracer-derived implementation, `breakpoint_if_debugging` introspects the
+execution and interacts with it only if the tracer is present: without a
+tracer it is a no-op, with one it is `breakpoint`. -/
+theorem breakpointIfDebugging_toImplementation {σ : Type} (t : Tracer σ) (s : σ) :
+    breakpointIfDebugging t.toImplementation (Program.mk (σ := σ) none) s =
+      if t.present s then (t.handoff s).toCompletion else .returns () s := by
+  have hq := isDebuggerPresent_toImplementation (σ := σ) t s
+  simp only [Tracer.query] at hq
+  cases Bool.eq_false_or_eq_true (t.present s) with
+  | inl ht =>
+    rw [ht] at hq
+    rw [breakpointIfDebugging_of_present _ _ _ _ hq, breakpoint_toImplementation, ht]
+    rfl
+  | inr hf =>
+    rw [hf] at hq
+    rw [breakpointIfDebugging_of_absent _ _ _ _ hq, hf]
+    rfl
+
+/-- [debugging.general]/1: `breakpoint_if_debugging` interacts with the
+execution (hands it to the tracer, possibly ending the program) only when
+its introspection reports a tracer; otherwise it leaves the state unchanged. -/
+theorem breakpointIfDebugging_toImplementation_of_absent {σ : Type} (t : Tracer σ) (s : σ)
+    (h : t.present s = false) :
+    breakpointIfDebugging t.toImplementation (Program.mk (σ := σ) none) s =
+      .returns () s := by
+  rw [breakpointIfDebugging_toImplementation, h]; rfl
+
+theorem breakpointIfDebugging_toImplementation_of_present {σ : Type} (t : Tracer σ) (s : σ)
+    (h : t.present s = true) :
+    breakpointIfDebugging t.toImplementation (Program.mk (σ := σ) none) s =
+      breakpoint t.toImplementation s := by
+  rw [breakpointIfDebugging_toImplementation, breakpoint_toImplementation, h]
+  rfl
+
+/-- [debugging.general]/1: every tracer gives an implementation meeting the
+*Required behavior* of `is_debugger_present` ([debugging.utility]/3): the
+tracer's query has no preconditions. -/
+theorem tracer_implementation_noPreconditions {σ : Type} (t : Tracer σ) :
+    (t.toImplementation.defaultIsDebuggerPresent).NoPreconditions :=
+  t.toImplementation.default_noPreconditions
+
+/-- [debugging.general]/1: the facilities interact with the tracer only: two
+tracers that agree on where the program is traced and on how they respond to
+a handoff yield the same implementation. -/
+theorem Tracer.toImplementation_congr {σ : Type} (t t' : Tracer σ)
+    (hp : ∀ s, t.present s = t'.present s)
+    (hh : ∀ s, t.handoff s = t'.handoff s) :
+    t.toImplementation = t'.toImplementation := by
+  rw [Tracer.ext t t' hp hh]
+
+/-- [debugging.general]/1: with no tracer ever present, `breakpoint` always
+ends the program, `is_debugger_present` always answers `false`, and
+`breakpoint_if_debugging` never interacts. -/
+theorem facilities_absent {σ : Type} [Inhabited σ] (s : σ) :
+    breakpoint (Tracer.absent σ).toImplementation s = .ends ∧
+    isDebuggerPresent (Tracer.absent σ).toImplementation (Program.mk (σ := σ) none) s =
+      .returns false s ∧
+    breakpointIfDebugging (Tracer.absent σ).toImplementation (Program.mk (σ := σ) none) s =
+      .returns () s := by
+  refine ⟨breakpoint_toImplementation_absent _ s (Tracer.absent_present σ s), ?_, ?_⟩
+  · rw [isDebuggerPresent_toImplementation]; rfl
+  · rw [breakpointIfDebugging_toImplementation_of_absent _ s (Tracer.absent_present σ s)]
+
+/-- [debugging.general]/1: with a tracer always present that resumes the
+program unchanged, `breakpoint` returns as if it had not been invoked,
+`is_debugger_present` always answers `true`, and `breakpoint_if_debugging`
+is `breakpoint`. -/
+theorem facilities_transparent {σ : Type} (s : σ) :
+    breakpoint (Tracer.transparent σ).toImplementation s = .returns () s ∧
+    isDebuggerPresent (Tracer.transparent σ).toImplementation (Program.mk (σ := σ) none) s =
+      .returns true s ∧
+    breakpointIfDebugging (Tracer.transparent σ).toImplementation (Program.mk (σ := σ) none) s =
+      .returns () s := by
+  refine ⟨breakpoint_toImplementation_resume_same _ s (Tracer.transparent_present σ s)
+    (Tracer.transparent_handoff σ s), ?_, ?_⟩
+  · rw [isDebuggerPresent_toImplementation]; rfl
+  · rw [breakpointIfDebugging_toImplementation_of_present _ s (Tracer.transparent_present σ s),
+      breakpoint_toImplementation_resume_same _ s (Tracer.transparent_present σ s)
+        (Tracer.transparent_handoff σ s)]
+
 /-! ## A sample implementation following the notes of [debugging.utility]
 
 The notes are not normative; this instance shows that the parameters can be
@@ -528,8 +879,39 @@ def impl : Implementation State where
   defaultIsDebuggerPresent := { pre := fun _ => true, body := fun s => .returns s.traced s }
   default_noPreconditions := fun _ => rfl
 
+-- [debugging.general]/1 note: the sample implementation is the one derived
+-- from a tracer that is present exactly when `traced` and always resumes the
+-- program, counting the halt on the debugger side.
+example : Sample.impl =
+    (Tracer.mk (fun s => s.traced) fun s => .resume { s with halts := s.halts + 1 }).toImplementation :=
+  rfl
+
+-- [debugging.general]/1: the scope of the subclause.
+#guard debuggingScope.header = "<debugging>"
+#guard debuggingScope.facilities.map Function.declaration = synopsis
+#guard debuggingScope.capabilities = [.introspect, .interact]
+#guard Function.breakpoint.capabilities .interact = true
+#guard Function.breakpoint.capabilities .introspect = false
+#guard Function.isDebuggerPresent.capabilities .introspect = true
+#guard Function.isDebuggerPresent.capabilities .interact = false
+#guard Function.breakpointIfDebugging.capabilities .introspect = true
+#guard Function.breakpointIfDebugging.capabilities .interact = true
+#guard Function.breakpointIfDebugging.callees = [.isDebuggerPresent, .breakpoint]
+
 /-- A program without a replacement ([debugging.utility]/5). -/
 def plain : Program State := { replacement := none }
+
+-- [debugging.general]/1 note: the facilities under a tracer that is never
+-- present (execution can end abnormally; no interaction) and under one that is
+-- always present and resumes unchanged (as if `breakpoint` was not invoked).
+#guard breakpoint (Tracer.mk (fun _ : State => false) (fun _ => .terminate)).toImplementation
+  ⟨true, 0⟩ = .ends
+#guard breakpointIfDebugging
+  (Tracer.mk (fun _ : State => false) (fun _ => .terminate)).toImplementation plain ⟨true, 0⟩ =
+  .returns () ⟨true, 0⟩
+#guard breakpoint (Tracer.transparent State).toImplementation ⟨true, 0⟩ = .returns () ⟨true, 0⟩
+#guard breakpointIfDebugging (Tracer.transparent State).toImplementation plain ⟨true, 0⟩ =
+  .returns () ⟨true, 0⟩
 
 /-- A well-formed replacement declaration ([dcl.fct.def.replace]/1). -/
 def goodDecl : ReplacementDeclaration :=

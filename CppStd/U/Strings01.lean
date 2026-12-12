@@ -7,6 +7,7 @@ import CppStd.U.Strings01.StringView.Find
 import CppStd.U.Strings01.StringView.Ops
 import CppStd.U.Strings01.StringView.NonMember
 import CppStd.U.Strings01.BasicString
+import CppStd.U.Strings01.Scope
 
 /-!
 # Unit `strings-01`: [strings.general], [char.traits], [string.view], [string.classes.general],
@@ -33,4 +34,8 @@ members from [basic.string.cons] onwards belong to later units).
   [string.view.hash], [string.view.literals].
 - `CppStd.U.Strings01.BasicString`: [string.classes.general], [string.syn],
   [basic.string.general], [string.require].
+- `CppStd.U.Strings01.Scope`: the scope paragraphs [strings.general]/1 (components
+  manipulating sequences of char-like types), [char.traits.general]/2 and /3 (the
+  members `traits` provides; the `(charT, traits)` pair and ill-formedness), and
+  [string.view.cons]/11 (the lvalue `d` and the constraints of the `(R&&)` constructor).
 -/

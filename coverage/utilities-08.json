@@ -125,7 +125,7 @@
   {
    "label": "unord.hash",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Utilities08.HashStatus",
     "CppStd.Utilities08.hashEnabledByHeader",
@@ -142,9 +142,26 @@
     "CppStd.Utilities08.EnabledHash.not_disabled",
     "CppStd.Utilities08.EnabledHash.value",
     "CppStd.Utilities08.EnabledHash.hashCompatible",
-    "CppStd.Utilities08.EnabledHash.identity"
+    "CppStd.Utilities08.EnabledHash.identity",
+    "CppStd.Utilities08.UnorderedContainerKind",
+    "CppStd.Utilities08.UnorderedContainerKind.all",
+    "CppStd.Utilities08.UnorderedContainerKind.mem_all",
+    "CppStd.Utilities08.UnorderedContainerKind.name",
+    "CppStd.Utilities08.UnorderedContainerKind.header",
+    "CppStd.Utilities08.UnorderedContainerKind.hasMappedType",
+    "CppStd.Utilities08.HashArg",
+    "CppStd.Utilities08.UnorderedContainerSpec",
+    "CppStd.Utilities08.HashFunctionType",
+    "CppStd.Utilities08.UnorderedContainerSpec.hashFunction",
+    "CppStd.Utilities08.HashFunctionType.status",
+    "CppStd.Utilities08.UnorderedContainerSpec.withDefaultHash",
+    "CppStd.Utilities08.withDefaultHash_hashFunction",
+    "CppStd.Utilities08.withDefaultHash_isHashSpecialization",
+    "CppStd.Utilities08.withDefaultHash_status",
+    "CppStd.Utilities08.HashFunctionType.useConformance",
+    "CppStd.Utilities08.withDefaultHash_useConformance"
    ],
-   "gaps": "/1 (the unordered containers use hash as the default hash function) is a cross-reference to [unord] and is not formalized. In /5 the Cpp17Hash, Cpp17DefaultConstructible, Cpp17CopyAssignable, Cpp17Swappable and transparent-comparison requirements are recorded as boolean traits/named requirements rather than expanded; 'except as noted otherwise' in /3 is a per-specialization flag."
+   "gaps": "In /5 the Cpp17Hash, Cpp17DefaultConstructible, Cpp17CopyAssignable, Cpp17Swappable and transparent-comparison requirements are recorded as boolean traits/named requirements rather than expanded; 'except as noted otherwise' in /3 is a per-specialization flag. /1 is captured through the container's `Hash` template argument (defaulted to hash<Key>) and the status/conformance of that default; the containers themselves are owned by [unord]."
   },
   {
    "label": "bit",
@@ -158,9 +175,38 @@
   {
    "label": "bit.general",
    "paragraphs": 1,
-   "formalized": 0,
-   "decls": [],
-   "gaps": "/1 is a purely descriptive sentence about the purpose of <bit>; no normative content to formalize (the header's components are enumerated under [bit.syn])."
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities08.BitComponent",
+    "CppStd.Utilities08.BitComponent.all",
+    "CppStd.Utilities08.BitComponent.mem_all",
+    "CppStd.Utilities08.BitComponent.eq_function_or_endian",
+    "CppStd.Utilities08.BitHeader",
+    "CppStd.Utilities08.bitHeader",
+    "CppStd.Utilities08.bitHeader_provides_iff",
+    "CppStd.Utilities08.bitHeader_provides_function",
+    "CppStd.Utilities08.bitHeader_provides_endian",
+    "CppStd.Utilities08.BitComponent.subclause",
+    "CppStd.Utilities08.bitSpecifyingSubclauses",
+    "CppStd.Utilities08.BitComponent.subclause_mem",
+    "CppStd.Utilities08.bitSpecifyingSubclauses_specifies",
+    "CppStd.Utilities08.BitWork",
+    "CppStd.Utilities08.BitFunction.work",
+    "CppStd.Utilities08.BitFunction.work_iff",
+    "CppStd.Utilities08.BitFunction.work_manipulate_iff",
+    "CppStd.Utilities08.BitOperand",
+    "CppStd.Utilities08.BitFunction.operand",
+    "CppStd.Utilities08.BitFunction.operand_bitSequence_iff",
+    "CppStd.Utilities08.BitComponent.work",
+    "CppStd.Utilities08.BitComponent.operand",
+    "CppStd.Utilities08.bitHeader_accesses_individualBits",
+    "CppStd.Utilities08.bitHeader_manipulates_individualBits",
+    "CppStd.Utilities08.bitHeader_processes_bitSequences",
+    "CppStd.Utilities08.BitFunction.bitSequence_work",
+    "CppStd.Utilities08.BitComponent.work_eq_none_iff",
+    "CppStd.Utilities08.bitHeader_works_or_endian"
+   ],
+   "gaps": "/1 is a scope sentence; it is captured as data (the header and the components it provides, each tied to its specifying subclause) plus a classification of the components by work (access/manipulate, derived from the synopsis return types) and operand (individual bits/bit sequences, derived from whether the specification speaks of the object representation). The draft does not assign components to its verbs 'access, manipulate and process', so that assignment is a reading of the draft, not normative content."
   },
   {
    "label": "bit.syn",

@@ -213,9 +213,27 @@
   {
    "label": "func.bind.general",
    "paragraphs": 1,
-   "formalized": 0,
-   "decls": [],
-   "gaps": "Index-entry-only paragraph (no normative text); the mechanism is formalized under [func.bind.bind]."
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities07.Binder",
+    "CppStd.Utilities07.BindComponent",
+    "CppStd.Utilities07.bindComponents",
+    "CppStd.Utilities07.Binder.mem_bindComponents",
+    "CppStd.Utilities07.isBindExpression_mem_bindComponents",
+    "CppStd.Utilities07.isPlaceholder_mem_bindComponents",
+    "CppStd.Utilities07.placeholders_mem_bindComponents",
+    "CppStd.Utilities07.BinderCall",
+    "CppStd.Utilities07.BinderCall.call",
+    "CppStd.Utilities07.IsBinderResult",
+    "CppStd.Utilities07.bindPartial_isBinderResult",
+    "CppStd.Utilities07.bindFull_isBinderResult",
+    "CppStd.Utilities07.memFn_isBinderResult",
+    "CppStd.Utilities07.isBindExpressionOrPlaceholder",
+    "CppStd.Utilities07.isBindExpressionOrPlaceholder_bindExpr",
+    "CppStd.Utilities07.isBindExpressionOrPlaceholder_placeholder",
+    "CppStd.Utilities07.isBindExpressionOrPlaceholder_other"
+   ],
+   "gaps": ""
   },
   {
    "label": "func.bind.isbind",
@@ -277,7 +295,7 @@
   {
    "label": "func.bind.place",
    "paragraphs": 4,
-   "formalized": 3,
+   "formalized": 4,
    "decls": [
     "CppStd.Utilities07.PlaceholderImpl",
     "CppStd.Utilities07.PlaceholderImpl.placeholders",
@@ -286,9 +304,18 @@
     "CppStd.Utilities07.PlaceholderImpl.copy",
     "CppStd.Utilities07.PlaceholderImpl.assign",
     "CppStd.Utilities07.PlaceholderImpl.copy_nothrow",
-    "CppStd.Utilities07.PlaceholderImpl.assign_nothrow"
+    "CppStd.Utilities07.PlaceholderImpl.assign_nothrow",
+    "CppStd.Utilities07.PlaceholderDeclForm",
+    "CppStd.Utilities07.PlaceholderDeclForm.recommended",
+    "CppStd.Utilities07.PlaceholderDeclForm.isConstexpr",
+    "CppStd.Utilities07.PlaceholderDeclForm.linkage",
+    "CppStd.Utilities07.PlaceholderDeclForm_linkage",
+    "CppStd.Utilities07.PlaceholderDeclForm.placeholderType",
+    "CppStd.Utilities07.PlaceholderDeclForm.placeholderType_irrelevant",
+    "CppStd.Utilities07.PlaceholderDeclForm.is_placeholder",
+    "CppStd.Utilities07.PlaceholderDeclForm.classify_irrelevant"
    ],
-   "gaps": "Paragraph 4 is a recommended declaration form (inline constexpr vs extern) with no semantic content to formalize."
+   "gaps": ""
   },
   {
    "label": "func.memfn",
@@ -314,27 +341,74 @@
   {
    "label": "func.wrap.general",
    "paragraphs": 3,
-   "formalized": 2,
+   "formalized": 3,
    "decls": [
     "CppStd.Utilities07.CallWrapper",
     "CppStd.Utilities07.Wrapper",
     "CppStd.Utilities07.Wrapper.toCallWrapper",
     "CppStd.Utilities07.Wrapper.toCallWrapper_call",
     "CppStd.Utilities07.WrapperKind.owns",
-    "CppStd.Utilities07.WrapperKind.copyable"
+    "CppStd.Utilities07.WrapperKind.copyable",
+    "CppStd.Utilities07.wrapKinds",
+    "CppStd.Utilities07.wrapKinds_subclauseOrder",
+    "CppStd.Utilities07.WrapperKind.mem_wrapKinds",
+    "CppStd.Utilities07.CallableObject",
+    "CppStd.Utilities07.Wrapper.ctorF_encapsulates",
+    "CppStd.Utilities07.Wrapper.encapsulates",
+    "CppStd.Utilities07.Wrapper.encapsulates_iff",
+    "CppStd.Utilities07.ArgPass",
+    "CppStd.Utilities07.ArgPass.apply",
+    "CppStd.Utilities07.ArgPass.apply_type",
+    "CppStd.Utilities07.ArgPass.copies",
+    "CppStd.Utilities07.passArgs",
+    "CppStd.Utilities07.passArgs_alias",
+    "CppStd.Utilities07.passArgs_nil",
+    "CppStd.Utilities07.passArgs_type",
+    "CppStd.Utilities07.passArgs_nil_type",
+    "CppStd.Utilities07.passArgs_nil_byValue",
+    "CppStd.Utilities07.IsByValue",
+    "CppStd.Utilities07.nestedInvoke",
+    "CppStd.Utilities07.nestedInvoke_alias",
+    "CppStd.Utilities07.nestedInvoke_eq_invoke",
+    "CppStd.Utilities07.aliasExamplePasses",
+    "CppStd.Utilities07.aliasExamplePasses_length",
+    "CppStd.Utilities07.aliasExamplePasses_copies_le",
+    "CppStd.Utilities07.aliasExamplePasses_copies",
+    "CppStd.Utilities07.aliasExample_types",
+    "CppStd.Utilities07.AvoidsDoubleWrapping",
+    "CppStd.Utilities07.Wrapper.isDoubleWrapped",
+    "CppStd.Utilities07.WrapperNesting",
+    "CppStd.Utilities07.Wrapper.ctorUnwrapped",
+    "CppStd.Utilities07.Wrapper.ctorUnwrapped_not_doubleWrapped",
+    "CppStd.Utilities07.Wrapper.ctorUnwrapped_avoidsDoubleWrapping",
+    "CppStd.Utilities07.Wrapper.ctorF_doubleWrapped",
+    "CppStd.Utilities07.Wrapper.ctorF_doubleWraps",
+    "CppStd.Utilities07.Wrapper.ctorUnwrapped_call"
    ],
-   "gaps": "Paragraph 3 is a permission for argument aliasing and paragraph 1 an index entry; no requirement to formalize beyond the call-wrapper model."
+   "gaps": ""
   },
   {
    "label": "func.wrap.badcall",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Utilities07.bad_function_call",
     "CppStd.Utilities07.Exn.bad_function_call",
-    "CppStd.Utilities07.Wrapper.invoke_empty_throws_bad_function_call"
+    "CppStd.Utilities07.Wrapper.invoke_empty_throws_bad_function_call",
+    "CppStd.Utilities07.ExceptionType",
+    "CppStd.Utilities07.ExceptionType.base",
+    "CppStd.Utilities07.ExceptionType.base_badFunctionCall",
+    "CppStd.Utilities07.ExceptionType.overridesWhat",
+    "CppStd.Utilities07.Exn.exceptionType",
+    "CppStd.Utilities07.BadFunctionCallImpl",
+    "CppStd.Utilities07.BadFunctionCallImpl.whatOf",
+    "CppStd.Utilities07.BadFunctionCallImpl.whatOf_bad_function_call",
+    "CppStd.Utilities07.BadFunctionCallImpl.whatOf_isSome",
+    "CppStd.Utilities07.Wrapper.invoke_empty_type",
+    "CppStd.Utilities07.Wrapper.invoke_empty_what",
+    "CppStd.Utilities07.Wrapper.invoke_empty_overrides"
    ],
-   "gaps": "The virtual member const char* what() is not modelled (no exception class hierarchy in CppStd.Core)."
+   "gaps": ""
   },
   {
    "label": "func.wrap.func",
@@ -362,7 +436,7 @@
   {
    "label": "func.wrap.func.con",
    "paragraphs": 31,
-   "formalized": 27,
+   "formalized": 31,
    "decls": [
     "CppStd.Utilities07.Wrapper.default",
     "CppStd.Utilities07.Wrapper.default_hasTarget",
@@ -405,9 +479,43 @@
     "CppStd.Utilities07.Wrapper.destroyedTarget",
     "CppStd.Utilities07.Wrapper.destroyedTarget_isSome",
     "CppStd.Utilities07.Wrapper.assignFConstraints_function",
-    "CppStd.Utilities07.Wrapper.assignFConstraints"
+    "CppStd.Utilities07.Wrapper.assignFConstraints",
+    "CppStd.Utilities07.SmallObjectType",
+    "CppStd.Utilities07.SmallObjectType_of_isReferenceWrapper",
+    "CppStd.Utilities07.SmallObjectType_of_isFunctionPointer",
+    "CppStd.Utilities07.SmallObjectType_of_small",
+    "CppStd.Utilities07.TargetStorage",
+    "CppStd.Utilities07.StoragePolicy",
+    "CppStd.Utilities07.StoragePolicy.storage",
+    "CppStd.Utilities07.StoragePolicy.storage_inline",
+    "CppStd.Utilities07.StoragePolicy.storage_dynamic",
+    "CppStd.Utilities07.RecommendedStoragePolicy",
+    "CppStd.Utilities07.RecommendedStoragePolicy_small",
+    "CppStd.Utilities07.RecommendedStoragePolicy_dynamic",
+    "CppStd.Utilities07.AllocSemantics",
+    "CppStd.Utilities07.StoragePolicy.initTarget",
+    "CppStd.Utilities07.StoragePolicy.initTarget_inline",
+    "CppStd.Utilities07.StoragePolicy.initTarget_throws",
+    "CppStd.Utilities07.StoragePolicy.initTarget_noBadAlloc",
+    "CppStd.Utilities07.StoragePolicy.copyState",
+    "CppStd.Utilities07.StoragePolicy.copyState_some",
+    "CppStd.Utilities07.Wrapper.copyUnder",
+    "CppStd.Utilities07.Wrapper.copyUnder_some",
+    "CppStd.Utilities07.Wrapper.copyUnder_none",
+    "CppStd.Utilities07.Wrapper.copyUnder_inline",
+    "CppStd.Utilities07.Wrapper.copyUnder_recommended_nothrow",
+    "CppStd.Utilities07.Wrapper.ctorFUnder",
+    "CppStd.Utilities07.Wrapper.ctorFUnder_recommended_nothrow",
+    "CppStd.Utilities07.RecommendedWrapImpl",
+    "CppStd.Utilities07.RecommendedWrapImpl.small_inline'",
+    "CppStd.Utilities07.RecommendedWrapImpl.copyUnder_small",
+    "CppStd.Utilities07.LambdaExample",
+    "CppStd.Utilities07.LambdaExample_constraints",
+    "CppStd.Utilities07.LambdaExample_deduces",
+    "CppStd.Utilities07.LambdaExample_signature",
+    "CppStd.Utilities07.FunctionDeduction.fromOperator_sig"
    ],
-   "gaps": "Paragraphs 6, 8 and 16 are recommended implementation notes (small-object optimization) and paragraph 19 is an example; they carry no requirement."
+   "gaps": ""
   },
   {
    "label": "func.wrap.func.mod",

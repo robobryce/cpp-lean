@@ -18,7 +18,7 @@
   {
    "label": "unique.ptr.general",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Memory02.UniquePtr",
     "CppStd.Memory02.State.set",
@@ -34,9 +34,23 @@
     "CppStd.Memory02.Inst.instantiation_independent_of_completeness",
     "CppStd.Memory02.Single.moveConstruct_uniquelyOwned",
     "CppStd.Memory02.Single.opBool_iff_owns",
-    "CppStd.Memory02.Single.destroy_of_owns"
+    "CppStd.Memory02.Single.destroy_of_owns",
+    "CppStd.Memory02.Use",
+    "CppStd.Memory02.uses",
+    "CppStd.Memory02.exitScope",
+    "CppStd.Memory02.runBlock",
+    "CppStd.Memory02.exitScope_nil",
+    "CppStd.Memory02.exitScope_single_of_owns",
+    "CppStd.Memory02.exitScope_single_behavior_of_throws",
+    "CppStd.Memory02.runBlock_exception_disposes",
+    "CppStd.Memory02.runBlock_normal_disposes",
+    "CppStd.Memory02.afterMove",
+    "CppStd.Memory02.moveConstruct_eq_afterMove",
+    "CppStd.Memory02.passOwnership_then_return_disposes",
+    "CppStd.Memory02.returnOwnership_transfers",
+    "CppStd.Memory02.returnOwnership_from_make_unique"
    ],
-   "gaps": "/5 is a note listing typical uses of unique_ptr (non-normative); no declaration."
+   "gaps": ""
   },
   {
    "label": "unique.ptr.dltr",
@@ -119,7 +133,7 @@
   {
    "label": "unique.ptr.single.general",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Memory02.ptrTo",
     "CppStd.Memory02.isRefType",
@@ -143,9 +157,23 @@
     "CppStd.Memory02.Member",
     "CppStd.Memory02.Single.synopsis",
     "CppStd.Memory02.Single.opStarReturnType",
-    "CppStd.Memory02.Runtime.ClientRequirements"
+    "CppStd.Memory02.Runtime.ClientRequirements",
+    "CppStd.Memory02.AllocatorPtrKind",
+    "CppStd.Memory02.AllocatorType",
+    "CppStd.Memory02.AllocatorTraits.pointer",
+    "CppStd.Memory02.AllocatorTraits.pointer_of_nested",
+    "CppStd.Memory02.AllocatorTraits.pointer_default",
+    "CppStd.Memory02.IsAllocatorPointer",
+    "CppStd.Memory02.AllocatorDeleter",
+    "CppStd.Memory02.AllocatorDeleter.inst_pointer",
+    "CppStd.Memory02.AllocatorDeleter.clientRequirements",
+    "CppStd.Memory02.AllocatorTraits.pointer_default_is_default",
+    "CppStd.Memory02.exampleEnv",
+    "CppStd.Memory02.exampleAlloc",
+    "CppStd.Memory02.exampleDeleter",
+    "CppStd.Memory02.cvpType"
    ],
-   "gaps": "/5 is an example about allocator_traits<X> pointer types ([allocator.requirements.general]), which the model cannot express; no declaration. The NullablePointer and Destructible requirements of /3, /4 are recorded as obligations on the ReqEnv parameter rather than defined, since the tables belong to [nullablepointer.requirements] and [utility.arg.requirements]."
+   "gaps": "The content of [allocator.requirements.general] (that the four pointer types meet Cpp17NullablePointer) is a parameter, `IsAllocatorPointer`; the Cpp17Destructible and Cpp17NullablePointer requirements of /3, /4 remain obligations on `ReqEnv` because their tables belong to [utility.arg.requirements] and [nullablepointer.requirements]."
   },
   {
    "label": "unique.ptr.single.ctor",
@@ -245,7 +273,7 @@
   {
    "label": "unique.ptr.single.observers",
    "paragraphs": 10,
-   "formalized": 9,
+   "formalized": 10,
    "decls": [
     "CppStd.Memory02.referenceable",
     "CppStd.Memory02.addLvalueReference",
@@ -260,9 +288,21 @@
     "CppStd.Memory02.Single.opBool",
     "CppStd.Memory02.Single.opBool_iff_owns",
     "CppStd.Memory02.Single.derefBehavior",
-    "CppStd.Memory02.Special.opEqNull_iff"
+    "CppStd.Memory02.Special.opEqNull_iff",
+    "CppStd.Memory02.ArrowUse",
+    "CppStd.Memory02.ArrowUse.wellFormed",
+    "CppStd.Memory02.ArrowUse.wellFormed_requires_complete",
+    "CppStd.Memory02.arrowUse",
+    "CppStd.Memory02.arrowUse_requires_complete",
+    "CppStd.Memory02.arrowUse_inClassDefinition_ok",
+    "CppStd.Memory02.Single.opArrowSpec",
+    "CppStd.Memory02.Single.opArrow_conformance",
+    "CppStd.Memory02.Single.opArrow_eq_get",
+    "CppStd.Memory02.NoexceptSpec.resolve",
+    "CppStd.Memory02.synopsis_opStar_noexcept",
+    "CppStd.Memory02.Single.opStar_conformance_independent_of_noexcept"
    ],
-   "gaps": "/7 is a note (operator-> typically requires complete T); no declaration. noexcept(noexcept(*declval<pointer>())) of operator* is a TypeEnv parameter."
+   "gaps": "noexcept(noexcept(*declval<pointer>())) of operator* is a TypeEnv parameter (`derefNoexcept`); completeness of class types and the member named by `u->m` are parameters of `TypeEnv.isComplete` and of `ArrowUse.member`."
   },
   {
    "label": "unique.ptr.single.modifiers",

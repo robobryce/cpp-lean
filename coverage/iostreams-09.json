@@ -1,644 +1,770 @@
 {
- "unit": "iostreams-09",
- "module": "CppStd.U.Iostreams09",
- "labels": [
-  {
-   "label": "fs.class.path",
-   "paragraphs": 0,
-   "formalized": 0,
-   "status": "full",
-   "decls": [],
-   "gaps": "Section heading only: no numbered paragraphs; groups the subclauses."
-  },
-  {
-   "label": "fs.class.path.general",
-   "paragraphs": 9,
-   "formalized": 9,
-   "status": "full",
-   "decls": [
-    "GenPath",
-    "PathOS",
-    "GenPath.isAbsolute",
-    "GenPath.Wf",
-    "parse",
-    "rootNameLen",
-    "rootNameOf",
-    "words",
-    "isAbsolute_iff_not_relative"
-   ],
-   "gaps": "Encoding conversions are abstract (EncodingConv, see [fs.path.type.cvt]); the implementation-defined meaning of dot-dot relative to a root-directory ([fs.path.generic]/3) is not modelled beyond treating dot-dot as a filename element."
-  },
-  {
-   "label": "fs.path.generic",
-   "paragraphs": 6,
-   "formalized": 6,
-   "status": "full",
-   "decls": [
-    "genericGrammar",
-    "GenPath.Wf",
-    "rootNameOf",
-    "rootNameOf_spec",
-    "rootNameOf_longest",
-    "words",
-    "words_append",
-    "words_joinSep",
-    "parse",
-    "RootStable",
-    "GenPath.isAbsolute"
-   ],
-   "gaps": "The grammar is modelled on lists of characters (no character encoding); 'implementation-defined root-name' is a field of the PathOS operating-system record."
-  },
-  {
-   "label": "fs.path.cvt",
-   "paragraphs": 0,
-   "formalized": 0,
-   "status": "full",
-   "decls": [],
-   "gaps": "Section heading only; the two sub-subclauses carry the paragraphs."
-  },
-  {
-   "label": "fs.path.fmt.cvt",
-   "paragraphs": 8,
-   "formalized": 6,
-   "status": "partial",
-   "decls": [
-    "PathOS.detectedFormat",
-    "PathOS.ofFormat",
-    "detectedFormat_eq",
-    "ofFormat_auto_native",
-    "ofFormat_auto_generic",
-    "PathOS.G",
-    "PathOS.N",
-    "posix_G_N",
-    "posix_N_G",
-    "posix_parse_text",
-    "windows_parse_text",
-    "posix_appendG_converts",
-    "GenPath.isDirectoryPath",
-    "isDirectoryPath_iff_last_elem",
-    "EncodingConv"
-   ],
-   "gaps": "The implementation-defined conversion functions G(n)/N(g) are the fields native_of/generic_of of PathOS; G(N(g)) = g is proved for POSIX and for Windows paths without drive-name-prefixed filenames (checked on examples otherwise), and N(G(n)) = n for native pathnames of POSIX paths. The notes /1, /3, /6 are non-normative."
-  },
-  {
-   "label": "fs.path.type.cvt",
-   "paragraphs": 3,
-   "formalized": 2,
-   "status": "partial",
-   "decls": [
-    "ValueType",
-    "Encoding",
-    "ConvMethod",
-    "encodingOf",
-    "methodOf",
-    "valueTypeOf",
-    "needsConversion",
-    "EncodingConv",
-    "EncodingConv.convertTo",
-    "EncodingConv.convertTo_self",
-    "posix_valueType",
-    "windows_valueType"
-   ],
-   "gaps": "The value type / encoding table is data (encodingOf, methodOf) and no conversion between encodings is actually performed (the conversion is an abstract EncodingConv); the unspecified result of /3 when the target encoding has no representation is not formalized."
-  },
-  {
-   "label": "fs.path.req",
-   "paragraphs": 4,
-   "formalized": 3,
-   "status": "partial",
-   "decls": [
-    "SourceKind",
-    "Source",
-    "Source.effectiveRange",
-    "Source.effectiveRange_string",
-    "Source.effectiveRange_ntcts",
-    "Source.effectiveRange_ntcts_no_nul",
-    "Source.participates",
-    "Source.participates_of_kind",
-    "Source.isValid",
-    "Source.isValid_iff_not_null",
-    "Source.valid_has_range",
-    "PathOS.ofSource",
-    "PathOS.ofSource_eq"
-   ],
-   "gaps": "A `Source` is modelled as its character sequence with a kind; the note /3 and the template-machinery aspects of /2 (which types denote `path`) are not formalized beyond the participates predicate."
-  },
-  {
-   "label": "fs.path.member",
-   "paragraphs": 0,
-   "formalized": 0,
-   "status": "full",
-   "decls": [],
-   "gaps": "Section heading only; the member subclauses carry the paragraphs."
-  },
-  {
-   "label": "fs.path.construct",
-   "paragraphs": 7,
-   "formalized": 6,
-   "status": "partial",
-   "decls": [
-    "PathOS.default",
-    "PathOS.ofFormat",
-    "default_isEmpty",
-    "default_Wf",
-    "PathOS.parse",
-    "matchesGeneric",
-    "PathOS.ofSource"
-   ],
-   "gaps": "Move construction (/2) and the moved-from source (/3) have no model of object identity; the locale constructor (/6) performs a codecvt conversion that is not modelled."
-  },
-  {
-   "label": "fs.path.assign",
-   "paragraphs": 8,
-   "formalized": 7,
-   "status": "partial",
-   "decls": [
-    "PathOS.assignCopy",
-    "PathOS.assignMove",
-    "PathOS.assignSource",
-    "PathOS.assignCopy_self",
-    "PathOS.assignMove_self",
-    "PathOS.assignCopy_native",
-    "PathOS.assignMove_native",
-    "PathOS.assignSource_eq_ofFormat",
-    "PathOS.ofSource"
-   ],
-   "gaps": "The valid-but-unspecified state of a moved-from source (/5) is not modelled; self-assignment having no effect (/1, /3) is proved as an equality."
-  },
-  {
-   "label": "fs.path.append",
-   "paragraphs": 7,
-   "formalized": 7,
-   "status": "full",
-   "decls": [
-    "appendReplaces",
-    "appendPrefix",
-    "appendG",
-    "appendSource",
-    "appendG_of_replaces",
-    "appendPrefix_Wf",
-    "appendG_Wf"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.path.concat",
-   "paragraphs": 4,
-   "formalized": 4,
-   "status": "full",
-   "decls": [
-    "concatG",
-    "concatChar"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.path.modifiers",
-   "paragraphs": 15,
-   "formalized": 14,
-   "status": "partial",
-   "decls": [
-    "clear",
-    "makePreferred",
-    "makePreferredNative",
-    "removeFilename",
-    "replaceFilename",
-    "removeExtension",
-    "replaceExtension",
-    "swap"
-   ],
-   "gaps": "The constant-time complexity of swap (/15) is not formalized; the examples /4, /8, /11 are checked on POSIX (and the Windows preferred separator for /4)."
-  },
-  {
-   "label": "fs.path.native.obs",
-   "paragraphs": 9,
-   "formalized": 8,
-   "status": "partial",
-   "decls": [
-    "native",
-    "PathOS.cStr",
-    "PathOS.stringOf",
-    "PathOS.nativeAsString",
-    "PathOS.cStr_take",
-    "PathOS.cStr_getLast",
-    "PathOS.stringOf_eq",
-    "PathOS.nativeAsString_self",
-    "displayString"
-   ],
-   "gaps": "Allocator-based allocation of the string results (/6) is not modelled; conversions to other value types are abstract (EncodingConv)."
-  },
-  {
-   "label": "fs.path.generic.obs",
-   "paragraphs": 7,
-   "formalized": 5,
-   "status": "partial",
-   "decls": [
-    "genericString",
-    "GenPath.text",
-    "displayString",
-    "PathOS.genericAsString",
-    "PathOS.genericAsString_self"
-   ],
-   "gaps": "Allocator-based allocation and encoding conversion remarks (/4, /6) are not modelled beyond the abstract genericAsString; the example /2 is illustrative."
-  },
-  {
-   "label": "fs.path.compare",
-   "paragraphs": 2,
-   "formalized": 2,
-   "status": "full",
-   "decls": [
-    "compareG",
-    "compareSource",
-    "compareG_eq_iff",
-    "lexCompare"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.path.decompose",
-   "paragraphs": 13,
-   "formalized": 12,
-   "status": "partial",
-   "decls": [
-    "rootNamePath",
-    "rootDirectoryPath",
-    "rootPath",
-    "relativePath",
-    "parentPath",
-    "filenamePath",
-    "stemPath",
-    "extensionPath",
-    "stemStr",
-    "extensionStr",
-    "stem_append_extension"
-   ],
-   "gaps": "The note /13 on stem()+extension() on non-POSIX operating systems is not formalized; the examples /7, /9, /11 are checked on POSIX."
-  },
-  {
-   "label": "fs.path.query",
-   "paragraphs": 12,
-   "formalized": 12,
-   "status": "full",
-   "decls": [
-    "isEmpty",
-    "hasRootName",
-    "hasRootDirectory",
-    "hasRootPath",
-    "hasRelativePath",
-    "hasParentPath",
-    "hasFilename",
-    "hasStem",
-    "hasExtension",
-    "isAbsolute",
-    "isRelative",
-    "GenPath.isAbsolute"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.path.gen",
-   "paragraphs": 10,
-   "formalized": 8,
-   "status": "partial",
-   "decls": [
-    "lexicallyNormal",
-    "lexicallyNormal_no_dot",
-    "lexicallyNormal_default",
-    "normStep",
-    "normDotDot",
-    "normNames",
-    "normTrailing",
-    "PathOS.lexicallyRelative",
-    "PathOS.lexicallyProximate",
-    "lexicallyRelative_rootName",
-    "lexicallyRelative_abs",
-    "lexicallyRelative_self"
-   ],
-   "gaps": "The notes /6, /7, /9, /10 (symlink following, normalization advice) are non-normative; the examples /2, /5 are checked on POSIX."
-  },
-  {
-   "label": "fs.path.itr",
-   "paragraphs": 7,
-   "formalized": 6,
-   "status": "partial",
-   "decls": [
-    "Iterator",
-    "Iterator.deref",
-    "Iterator.atEnd",
-    "Iterator.begin",
-    "Iterator.end",
-    "Iterator.next",
-    "Iterator.prev",
-    "elems_no_root",
-    "Iterator.next_atEnd",
-    "Iterator.deref_begin",
-    "Iterator.deref_end",
-    "Iterator.deref_nth",
-    "Iterator.ext'",
-    "Iterator.idx_eq",
-    "begin_eq_end_default"
-   ],
-   "gaps": "Invalidation of iterators by non-const member functions (/3) is not modelled; the bidirectional-iterator requirements of /2 are captured by equality of iterators, dereference and next/prev."
-  },
-  {
-   "label": "fs.path.io",
-   "paragraphs": 4,
-   "formalized": 4,
-   "status": "full",
-   "decls": [
-    "insertPath",
-    "extractPath",
-    "quotedOut",
-    "readQuoted",
-    "readQuoted.readQuotedBody",
-    "extract_insertPath",
-    "posix_extract_insertPath"
-   ],
-   "gaps": "The quoted manipulator is modelled by quotedOut/readQuoted on lists of characters (no streams or basic_string)."
-  },
-  {
-   "label": "fs.path.nonmember",
-   "paragraphs": 6,
-   "formalized": 5,
-   "status": "partial",
-   "decls": [
-    "pathEq",
-    "pathNe",
-    "pathLt",
-    "pathLe",
-    "pathGt",
-    "pathGe",
-    "pathCmp",
-    "pathLe_iff",
-    "pathLt_or_eq_or_gt",
-    "hashValue",
-    "hashValue_eq",
-    "swap"
-   ],
-   "gaps": "The note /4 (path equality vs path equivalence) is non-normative."
-  },
-  {
-   "label": "fs.path.fmtr",
-   "paragraphs": 0,
-   "formalized": 0,
-   "status": "full",
-   "decls": [],
-   "gaps": "Section heading only."
-  },
-  {
-   "label": "fs.path.fmtr.general",
-   "paragraphs": 0,
-   "formalized": 0,
-   "status": "full",
-   "decls": [],
-   "gaps": "Section heading only; no numbered paragraphs."
-  },
-  {
-   "label": "fs.path.fmtr.funcs",
-   "paragraphs": 6,
-   "formalized": 6,
-   "status": "full",
-   "decls": [
-    "PathFormatSpec",
-    "FormatAlign",
-    "parsePathSpec",
-    "PathFormatSpec.setDebugFormat",
-    "formatPath",
-    "formatPath_setDebugFormat",
-    "formatPath_default",
-    "escapedString",
-    "escapeChar"
-   ],
-   "gaps": "Formatting is on lists of characters; the fill-and-align and width productions are parsed by parsePathSpec/parseAlign/parseWidth and applied by formatPath, but the formatter is not a type-formatter for std::format (no FormatContext)."
-  },
-  {
-   "label": "fs.path.hash",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "hashValue",
-    "stdHash",
-    "stdHash_eq"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.class.filesystem.error",
-   "paragraphs": 0,
-   "formalized": 0,
-   "status": "full",
-   "decls": [],
-   "gaps": "Section heading only."
-  },
-  {
-   "label": "fs.class.filesystem.error.general",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "FilesystemError",
-    "ErrorCode"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.filesystem.error.members",
-   "paragraphs": 7,
-   "formalized": 7,
-   "status": "full",
-   "decls": [
-    "FilesystemError.mk0",
-    "FilesystemError.mk1",
-    "FilesystemError.mk2",
-    "FilesystemError.path1",
-    "FilesystemError.path2",
-    "FilesystemError.what",
-    "what_includes_arg",
-    "mk_code",
-    "mk0_empty",
-    "mk1_path1",
-    "mk1_path2_empty",
-    "mk2_paths"
-   ],
-   "gaps": "System error / error_code is a local ErrorCode record (the <system_error> facility is not part of this unit)."
-  },
-  {
-   "label": "fs.enum",
-   "paragraphs": 0,
-   "formalized": 0,
-   "status": "full",
-   "decls": [],
-   "gaps": "Section heading only."
-  },
-  {
-   "label": "fs.enum.path.format",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "PathFormat",
-    "PathOS.detectedFormat"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.enum.file.type",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "FileType",
-    "not_found_distinct"
-   ],
-   "gaps": "Values are distinct tags; the 'none' tag is modelled by FileType.other."
-  },
-  {
-   "label": "fs.enum.copy.opts",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "CopyOptions",
-    "CopyOptions.or",
-    "CopyOptions.and",
-    "CopyOptions.xor",
-    "CopyOptions.not",
-    "CopyOptions.contains",
-    "CopyOptions.valid",
-    "valid_none",
-    "contains_none",
-    "contains_self",
-    "existingGroup"
-   ],
-   "gaps": "Bitmask constants are Boolean fields of a record; 'unspecified' means the all-false record."
-  },
-  {
-   "label": "fs.enum.perms",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "Perms",
-    "Perms.none",
-    "ownerRead",
-    "ownerWrite",
-    "ownerExec",
-    "ownerAll",
-    "groupRead",
-    "groupWrite",
-    "groupExec",
-    "groupAll",
-    "othersRead",
-    "othersWrite",
-    "othersExec",
-    "othersAll",
-    "all",
-    "setUid",
-    "setGid",
-    "stickyBit",
-    "mask",
-    "unknown",
-    "ownerAll_eq",
-    "all_eq",
-    "mask_cover",
-    "Perms.complement"
-   ],
-   "gaps": "Perms is a natural number with the POSIX octal values; the implementation-defined 'other' permission bits are not modelled."
-  },
-  {
-   "label": "fs.enum.perm.opts",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "PermOptions",
-    "PermOptions.doReplace",
-    "PermOptions.doAdd",
-    "PermOptions.doRemove",
-    "PermOptions.noFollow",
-    "PermOptions.applyTo",
-    "applyTo_replace",
-    "applyTo_add",
-    "applyTo_remove",
-    "applyTo_nofollow"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.enum.dir.opts",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "DirectoryOptions",
-    "DirectoryOptions.followDirSymlink",
-    "DirectoryOptions.skipPermissionDenied",
-    "or_none",
-    "and_none"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.class.file.status",
-   "paragraphs": 0,
-   "formalized": 0,
-   "status": "full",
-   "decls": [],
-   "gaps": "Section heading only."
-  },
-  {
-   "label": "fs.class.file.status.general",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "FileStatus",
-    "FileStatus.equals",
-    "equals_iff",
-    "equals_refl",
-    "equals_symm"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.file.status.cons",
-   "paragraphs": 1,
-   "formalized": 1,
-   "status": "full",
-   "decls": [
-    "FileStatus.make",
-    "FileStatus.default",
-    "FileStatus.mk_type",
-    "FileStatus.make_default"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.file.status.obs",
-   "paragraphs": 2,
-   "formalized": 2,
-   "status": "full",
-   "decls": [
-    "FileStatus.type",
-    "FileStatus.permissions",
-    "FileStatus.copy_obs"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.file.status.mods",
-   "paragraphs": 2,
-   "formalized": 2,
-   "status": "full",
-   "decls": [
-    "FileStatus.setType",
-    "FileStatus.setPermissions",
-    "setType_type",
-    "setPermissions_perms",
-    "setType_permissions"
-   ],
-   "gaps": ""
-  }
- ]
+  "unit": "iostreams-09",
+  "module": "CppStd.U.Iostreams09",
+  "labels": [
+    {
+      "label": "fs.class.path",
+      "paragraphs": 0,
+      "formalized": 0,
+      "status": "full",
+      "decls": [],
+      "gaps": "Section heading only: no numbered paragraphs; groups the subclauses."
+    },
+    {
+      "label": "fs.class.path.general",
+      "paragraphs": 9,
+      "formalized": 9,
+      "status": "full",
+      "decls": [
+        "GenPath",
+        "PathOS",
+        "GenPath.isAbsolute",
+        "GenPath.Wf",
+        "parse",
+        "rootNameLen",
+        "rootNameOf",
+        "words",
+        "isAbsolute_iff_not_relative"
+      ],
+      "gaps": "Encoding conversions are abstract (EncodingConv, see [fs.path.type.cvt]); the implementation-defined meaning of dot-dot relative to a root-directory ([fs.path.generic]/3) is not modelled beyond treating dot-dot as a filename element."
+    },
+    {
+      "label": "fs.path.generic",
+      "paragraphs": 6,
+      "formalized": 6,
+      "status": "full",
+      "decls": [
+        "genericGrammar",
+        "GenPath.Wf",
+        "rootNameOf",
+        "rootNameOf_spec",
+        "rootNameOf_longest",
+        "words",
+        "words_append",
+        "words_joinSep",
+        "parse",
+        "RootStable",
+        "GenPath.isAbsolute"
+      ],
+      "gaps": "The grammar is modelled on lists of characters (no character encoding); 'implementation-defined root-name' is a field of the PathOS operating-system record."
+    },
+    {
+      "label": "fs.path.cvt",
+      "paragraphs": 0,
+      "formalized": 0,
+      "status": "full",
+      "decls": [],
+      "gaps": "Section heading only; the two sub-subclauses carry the paragraphs."
+    },
+    {
+      "label": "fs.path.fmt.cvt",
+      "paragraphs": 8,
+      "formalized": 8,
+      "status": "partial",
+      "decls": [
+        "PathOS.detectedFormat",
+        "PathOS.ofFormat",
+        "detectedFormat_eq",
+        "ofFormat_auto_native",
+        "ofFormat_auto_generic",
+        "PathOS.G",
+        "PathOS.N",
+        "posix_G_N",
+        "posix_N_G",
+        "posix_parse_text",
+        "windows_parse_text",
+        "posix_appendG_converts",
+        "GenPath.isDirectoryPath",
+        "isDirectoryPath_iff_last_elem",
+        "EncodingConv",
+        "CppStd.Iostreams09.PathOS.NoConversionNeeded",
+        "CppStd.Iostreams09.posix_NoConversionNeeded",
+        "CppStd.Iostreams09.PathOS.NoDisambiguation",
+        "CppStd.Iostreams09.PathOS.Disambiguates",
+        "CppStd.Iostreams09.PathOS.PathStore",
+        "CppStd.Iostreams09.PathOS.storeOf",
+        "CppStd.Iostreams09.posix_storeOf_generic",
+        "CppStd.Iostreams09.PathOS.convertsTo",
+        "CppStd.Iostreams09.PathOS.OtherReprChoice",
+        "CppStd.Iostreams09.windows_G_N",
+        "CppStd.Iostreams09.windows_N_G"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.type.cvt",
+      "paragraphs": 3,
+      "formalized": 3,
+      "status": "partial",
+      "decls": [
+        "ValueType",
+        "Encoding",
+        "ConvMethod",
+        "encodingOf",
+        "methodOf",
+        "valueTypeOf",
+        "needsConversion",
+        "EncodingConv",
+        "EncodingConv.convertTo",
+        "EncodingConv.convertTo_self",
+        "posix_valueType",
+        "windows_valueType",
+        "CppStd.Iostreams09.Encoder",
+        "CppStd.Iostreams09.latin1",
+        "CppStd.Iostreams09.latin1_converts",
+        "CppStd.Iostreams09.asciiOrdinary",
+        "CppStd.Iostreams09.asciiOrdinary_not_total",
+        "CppStd.Iostreams09.asciiOrdinary_latin1_unspecified",
+        "CppStd.Iostreams09.PathOS.encodedAs"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.req",
+      "paragraphs": 4,
+      "formalized": 4,
+      "status": "partial",
+      "decls": [
+        "SourceKind",
+        "Source",
+        "Source.effectiveRange",
+        "Source.effectiveRange_string",
+        "Source.effectiveRange_ntcts",
+        "Source.effectiveRange_ntcts_no_nul",
+        "Source.participates",
+        "Source.participates_of_kind",
+        "Source.isValid",
+        "Source.isValid_iff_not_null",
+        "Source.valid_has_range",
+        "PathOS.ofSource",
+        "PathOS.ofSource_eq",
+        "CppStd.Iostreams09.SourceType",
+        "CppStd.Iostreams09.isEncodedCharType",
+        "CppStd.Iostreams09.isStringSpecialization",
+        "CppStd.Iostreams09.hasEncodedValueType",
+        "CppStd.Iostreams09.participatesInOverloadResolution",
+        "CppStd.Iostreams09.participates_iff",
+        "CppStd.Iostreams09.Source.participates_iff_type",
+        "CppStd.Iostreams09.Source.needsConversion",
+        "CppStd.Iostreams09.Source.convertedRange",
+        "CppStd.Iostreams09.Source.convertedRange_self"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.member",
+      "paragraphs": 0,
+      "formalized": 0,
+      "status": "full",
+      "decls": [],
+      "gaps": "Section heading only; the member subclauses carry the paragraphs."
+    },
+    {
+      "label": "fs.path.construct",
+      "paragraphs": 7,
+      "formalized": 7,
+      "status": "partial",
+      "decls": [
+        "PathOS.default",
+        "PathOS.ofFormat",
+        "default_isEmpty",
+        "default_Wf",
+        "PathOS.parse",
+        "matchesGeneric",
+        "PathOS.ofSource",
+        "CppStd.Iostreams09.PathState",
+        "CppStd.Iostreams09.PathState.construct",
+        "CppStd.Iostreams09.PathState.construct_get",
+        "CppStd.Iostreams09.PathState.construct_ne",
+        "CppStd.Iostreams09.PathObjectValid",
+        "CppStd.Iostreams09.PathState.constructMove",
+        "CppStd.Iostreams09.PathState.constructMove_dst",
+        "CppStd.Iostreams09.PathState.constructMove_src_unspecified",
+        "CppStd.Iostreams09.PathState.constructMoveSource",
+        "CppStd.Iostreams09.Locale",
+        "CppStd.Iostreams09.PathOS.ofSourceLocale",
+        "CppStd.Iostreams09.windows_latin1_example",
+        "CppStd.Iostreams09.posix_latin1_example_utf8"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.assign",
+      "paragraphs": 8,
+      "formalized": 8,
+      "status": "partial",
+      "decls": [
+        "PathOS.assignCopy",
+        "PathOS.assignMove",
+        "PathOS.assignSource",
+        "PathOS.assignCopy_self",
+        "PathOS.assignMove_self",
+        "PathOS.assignCopy_native",
+        "PathOS.assignMove_native",
+        "PathOS.assignSource_eq_ofFormat",
+        "PathOS.ofSource",
+        "CppStd.Iostreams09.PathState.assignMove",
+        "CppStd.Iostreams09.PathState.assignMove_self",
+        "CppStd.Iostreams09.PathState.assignMove_dst",
+        "CppStd.Iostreams09.PathState.assignMove_src",
+        "CppStd.Iostreams09.PathState.assignMove_other",
+        "CppStd.Iostreams09.PathState.assignMoveViaSwap",
+        "CppStd.Iostreams09.PathState.assignMoveSource",
+        "CppStd.Iostreams09.PathState.assignMoveSource_dst",
+        "CppStd.Iostreams09.PathState.assignMoveSource_indep"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.append",
+      "paragraphs": 7,
+      "formalized": 7,
+      "status": "full",
+      "decls": [
+        "appendReplaces",
+        "appendPrefix",
+        "appendG",
+        "appendSource",
+        "appendG_of_replaces",
+        "appendPrefix_Wf",
+        "appendG_Wf"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.concat",
+      "paragraphs": 4,
+      "formalized": 4,
+      "status": "full",
+      "decls": [
+        "concatG",
+        "concatChar"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.modifiers",
+      "paragraphs": 15,
+      "formalized": 15,
+      "status": "partial",
+      "decls": [
+        "clear",
+        "makePreferred",
+        "makePreferredNative",
+        "removeFilename",
+        "replaceFilename",
+        "removeExtension",
+        "replaceExtension",
+        "swap",
+        "CppStd.Iostreams09.GenPath.copyCost",
+        "CppStd.Iostreams09.assignCopyCost",
+        "CppStd.Iostreams09.swapCost",
+        "CppStd.Iostreams09.ConstantCost",
+        "CppStd.Iostreams09.swap_constantCost",
+        "CppStd.Iostreams09.swapCost_le_assignCopy",
+        "CppStd.Iostreams09.assignCopy_not_constantCost",
+        "CppStd.Iostreams09.PathState.swap",
+        "CppStd.Iostreams09.PathState.swap_get_left",
+        "CppStd.Iostreams09.PathState.swap_get_right",
+        "CppStd.Iostreams09.PathState.swap_swap",
+        "CppStd.Iostreams09.windows_eq_of_makePreferred",
+        "CppStd.Iostreams09.windows_eq_preferred"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.native.obs",
+      "paragraphs": 9,
+      "formalized": 9,
+      "status": "partial",
+      "decls": [
+        "native",
+        "PathOS.cStr",
+        "PathOS.stringOf",
+        "PathOS.nativeAsString",
+        "PathOS.cStr_take",
+        "PathOS.cStr_getLast",
+        "PathOS.stringOf_eq",
+        "PathOS.nativeAsString_self",
+        "displayString",
+        "CppStd.Iostreams09.Allocator",
+        "CppStd.Iostreams09.BasicString",
+        "CppStd.Iostreams09.AllocatedBy",
+        "CppStd.Iostreams09.defaultAllocator",
+        "CppStd.Iostreams09.PathOS.stringWith",
+        "CppStd.Iostreams09.PathOS.stringWith_chars",
+        "CppStd.Iostreams09.PathOS.stringWith_allocatedBy",
+        "CppStd.Iostreams09.PathOS.native_encoded_string",
+        "CppStd.Iostreams09.PathOS.wstring",
+        "CppStd.Iostreams09.PathOS.u8string",
+        "CppStd.Iostreams09.PathOS.u16string",
+        "CppStd.Iostreams09.PathOS.u32string",
+        "CppStd.Iostreams09.PathOS.convertTo'",
+        "CppStd.Iostreams09.PathOS.named_returns_native",
+        "CppStd.Iostreams09.PathOS.displayStringFormat"
+      ],
+      "gaps": "The conversion performed for a value type other than value_type remains an abstract Encoder/EncodingConv, because the draft leaves the method of conversion unspecified."
+    },
+    {
+      "label": "fs.path.generic.obs",
+      "paragraphs": 7,
+      "formalized": 7,
+      "status": "partial",
+      "decls": [
+        "genericString",
+        "GenPath.text",
+        "displayString",
+        "PathOS.genericAsString",
+        "PathOS.genericAsString_self",
+        "CppStd.Iostreams09.PathOS.genericStringWith",
+        "CppStd.Iostreams09.PathOS.genericStringWith_chars",
+        "CppStd.Iostreams09.PathOS.genericStringWith_allocatedBy",
+        "CppStd.Iostreams09.PathOS.genericStringWith_self",
+        "CppStd.Iostreams09.PathOS.generic_named_returns_text",
+        "CppStd.Iostreams09.PathOS.generic_native_encoded_string",
+        "CppStd.Iostreams09.PathOS.generic_wstring",
+        "CppStd.Iostreams09.PathOS.genericDisplayString",
+        "CppStd.Iostreams09.PathOS.genericDisplayString_text",
+        "CppStd.Iostreams09.windows_generic_wstring"
+      ],
+      "gaps": "The conversion performed for a value type other than value_type remains abstract, as the draft leaves it unspecified."
+    },
+    {
+      "label": "fs.path.compare",
+      "paragraphs": 2,
+      "formalized": 2,
+      "status": "full",
+      "decls": [
+        "compareG",
+        "compareSource",
+        "compareG_eq_iff",
+        "lexCompare"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.decompose",
+      "paragraphs": 13,
+      "formalized": 13,
+      "status": "partial",
+      "decls": [
+        "rootNamePath",
+        "rootDirectoryPath",
+        "rootPath",
+        "relativePath",
+        "parentPath",
+        "filenamePath",
+        "stemPath",
+        "extensionPath",
+        "stemStr",
+        "extensionStr",
+        "stem_append_extension",
+        "CppStd.Iostreams09.GenPath.stemPlusExt",
+        "CppStd.Iostreams09.StemExtRecompose",
+        "CppStd.Iostreams09.posix_StemExtRecompose",
+        "CppStd.Iostreams09.windows_StemExtRecompose",
+        "CppStd.Iostreams09.stemPlusExt_eq_filename",
+        "CppStd.Iostreams09.StemExtRecompose.native_filename",
+        "CppStd.Iostreams09.stemStr_mem",
+        "CppStd.Iostreams09.extensionStr_mem",
+        "CppStd.Iostreams09.stemStr_ne_nil",
+        "CppStd.Iostreams09.wp"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.query",
+      "paragraphs": 12,
+      "formalized": 12,
+      "status": "full",
+      "decls": [
+        "isEmpty",
+        "hasRootName",
+        "hasRootDirectory",
+        "hasRootPath",
+        "hasRelativePath",
+        "hasParentPath",
+        "hasFilename",
+        "hasStem",
+        "hasExtension",
+        "isAbsolute",
+        "isRelative",
+        "GenPath.isAbsolute"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.gen",
+      "paragraphs": 10,
+      "formalized": 9,
+      "status": "partial",
+      "decls": [
+        "lexicallyNormal",
+        "lexicallyNormal_no_dot",
+        "lexicallyNormal_default",
+        "normStep",
+        "normDotDot",
+        "normNames",
+        "normTrailing",
+        "PathOS.lexicallyRelative",
+        "PathOS.lexicallyProximate",
+        "lexicallyRelative_rootName",
+        "lexicallyRelative_abs",
+        "lexicallyRelative_self",
+        "CppStd.Iostreams09.FileSystem",
+        "CppStd.Iostreams09.equivalent",
+        "CppStd.Iostreams09.relativeOperational",
+        "CppStd.Iostreams09.lexicallyRelative_not_operational",
+        "CppStd.Iostreams09.windows_lexicallyNormal_example1",
+        "CppStd.Iostreams09.windows_lexicallyNormal_example2",
+        "CppStd.Iostreams09.windows_lexicallyRelative_example1",
+        "CppStd.Iostreams09.windows_lexicallyRelative_example2",
+        "CppStd.Iostreams09.windows_lexicallyRelative_example3",
+        "CppStd.Iostreams09.windows_lexicallyRelative_example4"
+      ],
+      "gaps": "The notes /7 and /10 (advice to apply lexically_normal() for consistent matching of elements) are non-normative and have no separate Lean content beyond lexicallyNormal_no_dot."
+    },
+    {
+      "label": "fs.path.itr",
+      "paragraphs": 7,
+      "formalized": 7,
+      "status": "partial",
+      "decls": [
+        "Iterator",
+        "Iterator.deref",
+        "Iterator.atEnd",
+        "Iterator.begin",
+        "Iterator.end",
+        "Iterator.next",
+        "Iterator.prev",
+        "elems_no_root",
+        "Iterator.next_atEnd",
+        "Iterator.deref_begin",
+        "Iterator.deref_end",
+        "Iterator.deref_nth",
+        "Iterator.ext'",
+        "Iterator.idx_eq",
+        "begin_eq_end_default",
+        "CppStd.Iostreams09.NonConstMember",
+        "CppStd.Iostreams09.TrackedPath",
+        "CppStd.Iostreams09.TrackedIterator",
+        "CppStd.Iostreams09.TrackedIterator.Valid",
+        "CppStd.Iostreams09.TrackedPath.callNonConst",
+        "CppStd.Iostreams09.TrackedPath.callNonConst_invalidates",
+        "CppStd.Iostreams09.TrackedPath.callNonConst_revision",
+        "CppStd.Iostreams09.TrackedIterator.begin'_valid",
+        "CppStd.Iostreams09.TrackedIterator.end'_valid"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.path.io",
+      "paragraphs": 4,
+      "formalized": 4,
+      "status": "full",
+      "decls": [
+        "insertPath",
+        "extractPath",
+        "quotedOut",
+        "readQuoted",
+        "readQuoted.readQuotedBody",
+        "extract_insertPath",
+        "posix_extract_insertPath"
+      ],
+      "gaps": "The quoted manipulator is modelled by quotedOut/readQuoted on lists of characters (no streams or basic_string)."
+    },
+    {
+      "label": "fs.path.nonmember",
+      "paragraphs": 6,
+      "formalized": 6,
+      "status": "partial",
+      "decls": [
+        "pathEq",
+        "pathNe",
+        "pathLt",
+        "pathLe",
+        "pathGt",
+        "pathGe",
+        "pathCmp",
+        "pathLe_iff",
+        "pathLt_or_eq_or_gt",
+        "hashValue",
+        "hashValue_eq",
+        "swap",
+        "CppStd.Iostreams09.FileSystem",
+        "CppStd.Iostreams09.equivalent",
+        "CppStd.Iostreams09.pathEq_implies_equivalent",
+        "CppStd.Iostreams09.posix_pathEq_implies_equivalent",
+        "CppStd.Iostreams09.equivalent_not_implies_pathEq",
+        "CppStd.Iostreams09.path_foo_ne_bar",
+        "CppStd.Iostreams09.equivalent_foo_bar",
+        "CppStd.Iostreams09.names_trailing_of_relElems_eq",
+        "CppStd.Iostreams09.N_eq_of_pathEq"
+      ],
+      "gaps": "Path equivalence implying equality is refuted on a file system model; equivalence itself (resolution to the same entity) is a parameter of the model, as the draft defines it only through the operational functions of [fs.op]."
+    },
+    {
+      "label": "fs.path.fmtr",
+      "paragraphs": 0,
+      "formalized": 0,
+      "status": "full",
+      "decls": [],
+      "gaps": "Section heading only."
+    },
+    {
+      "label": "fs.path.fmtr.general",
+      "paragraphs": 0,
+      "formalized": 0,
+      "status": "full",
+      "decls": [],
+      "gaps": "Section heading only; no numbered paragraphs."
+    },
+    {
+      "label": "fs.path.fmtr.funcs",
+      "paragraphs": 6,
+      "formalized": 6,
+      "status": "full",
+      "decls": [
+        "PathFormatSpec",
+        "FormatAlign",
+        "parsePathSpec",
+        "PathFormatSpec.setDebugFormat",
+        "formatPath",
+        "formatPath_setDebugFormat",
+        "formatPath_default",
+        "escapedString",
+        "escapeChar"
+      ],
+      "gaps": "Formatting is on lists of characters; the fill-and-align and width productions are parsed by parsePathSpec/parseAlign/parseWidth and applied by formatPath, but the formatter is not a type-formatter for std::format (no FormatContext)."
+    },
+    {
+      "label": "fs.path.hash",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "hashValue",
+        "stdHash",
+        "stdHash_eq"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.class.filesystem.error",
+      "paragraphs": 0,
+      "formalized": 0,
+      "status": "full",
+      "decls": [],
+      "gaps": "Section heading only."
+    },
+    {
+      "label": "fs.class.filesystem.error.general",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "FilesystemError",
+        "ErrorCode"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.filesystem.error.members",
+      "paragraphs": 7,
+      "formalized": 7,
+      "status": "full",
+      "decls": [
+        "FilesystemError.mk0",
+        "FilesystemError.mk1",
+        "FilesystemError.mk2",
+        "FilesystemError.path1",
+        "FilesystemError.path2",
+        "FilesystemError.what",
+        "what_includes_arg",
+        "mk_code",
+        "mk0_empty",
+        "mk1_path1",
+        "mk1_path2_empty",
+        "mk2_paths"
+      ],
+      "gaps": "System error / error_code is a local ErrorCode record (the <system_error> facility is not part of this unit)."
+    },
+    {
+      "label": "fs.enum",
+      "paragraphs": 0,
+      "formalized": 0,
+      "status": "full",
+      "decls": [],
+      "gaps": "Section heading only."
+    },
+    {
+      "label": "fs.enum.path.format",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "PathFormat",
+        "PathOS.detectedFormat"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.enum.file.type",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "FileType",
+        "not_found_distinct"
+      ],
+      "gaps": "Values are distinct tags; the 'none' tag is modelled by FileType.other."
+    },
+    {
+      "label": "fs.enum.copy.opts",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "CopyOptions",
+        "CopyOptions.or",
+        "CopyOptions.and",
+        "CopyOptions.xor",
+        "CopyOptions.not",
+        "CopyOptions.contains",
+        "CopyOptions.valid",
+        "valid_none",
+        "contains_none",
+        "contains_self",
+        "existingGroup"
+      ],
+      "gaps": "Bitmask constants are Boolean fields of a record; 'unspecified' means the all-false record."
+    },
+    {
+      "label": "fs.enum.perms",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "Perms",
+        "Perms.none",
+        "ownerRead",
+        "ownerWrite",
+        "ownerExec",
+        "ownerAll",
+        "groupRead",
+        "groupWrite",
+        "groupExec",
+        "groupAll",
+        "othersRead",
+        "othersWrite",
+        "othersExec",
+        "othersAll",
+        "all",
+        "setUid",
+        "setGid",
+        "stickyBit",
+        "mask",
+        "unknown",
+        "ownerAll_eq",
+        "all_eq",
+        "mask_cover",
+        "Perms.complement"
+      ],
+      "gaps": "Perms is a natural number with the POSIX octal values; the implementation-defined 'other' permission bits are not modelled."
+    },
+    {
+      "label": "fs.enum.perm.opts",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "PermOptions",
+        "PermOptions.doReplace",
+        "PermOptions.doAdd",
+        "PermOptions.doRemove",
+        "PermOptions.noFollow",
+        "PermOptions.applyTo",
+        "applyTo_replace",
+        "applyTo_add",
+        "applyTo_remove",
+        "applyTo_nofollow"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.enum.dir.opts",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "DirectoryOptions",
+        "DirectoryOptions.followDirSymlink",
+        "DirectoryOptions.skipPermissionDenied",
+        "or_none",
+        "and_none"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.class.file.status",
+      "paragraphs": 0,
+      "formalized": 0,
+      "status": "full",
+      "decls": [],
+      "gaps": "Section heading only."
+    },
+    {
+      "label": "fs.class.file.status.general",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "FileStatus",
+        "FileStatus.equals",
+        "equals_iff",
+        "equals_refl",
+        "equals_symm"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.file.status.cons",
+      "paragraphs": 1,
+      "formalized": 1,
+      "status": "full",
+      "decls": [
+        "FileStatus.make",
+        "FileStatus.default",
+        "FileStatus.mk_type",
+        "FileStatus.make_default"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.file.status.obs",
+      "paragraphs": 2,
+      "formalized": 2,
+      "status": "full",
+      "decls": [
+        "FileStatus.type",
+        "FileStatus.permissions",
+        "FileStatus.copy_obs"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.file.status.mods",
+      "paragraphs": 2,
+      "formalized": 2,
+      "status": "full",
+      "decls": [
+        "FileStatus.setType",
+        "FileStatus.setPermissions",
+        "setType_type",
+        "setPermissions_perms",
+        "setType_permissions"
+      ],
+      "gaps": ""
+    }
+  ]
 }

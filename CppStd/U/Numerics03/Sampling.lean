@@ -16,8 +16,9 @@ range, an `initializer_list<double>` or a `UnaryOperation`; only the
 resulting sequence of weights is observable through `probabilities()`, so
 the sequence is the parameter). The requirement that weights are non-NaN and
 non-infinity cannot be expressed in an ordered field and is not modelled;
-`0 ≤ w` and `0 < S` are. The normalization of the piecewise densities
-(integration over the intervals) is not formalized.
+`0 ≤ w` and `0 < S` are. The iterator ranges, the Mandates and the
+normalization of the piecewise densities are in
+`CppStd.U.Numerics03.SamplingIter`.
 -/
 
 set_option linter.unusedSectionVars false

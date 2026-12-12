@@ -6,6 +6,7 @@ import CppStd.U.Diagnostics01.SysErr
 import CppStd.U.Diagnostics01.SysErrFmt
 import CppStd.U.Diagnostics01.Stacktrace
 import CppStd.U.Diagnostics01.BasicStacktrace
+import CppStd.U.Diagnostics01.Supplement
 
 /-!
 # [diagnostics] Diagnostics library (unit `diagnostics-01`)

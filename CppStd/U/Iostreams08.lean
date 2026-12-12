@@ -2,6 +2,8 @@ import CppStd.U.Iostreams08.Allocator
 import CppStd.U.Iostreams08.SyncBuf
 import CppStd.U.Iostreams08.SyncBufOps
 import CppStd.U.Iostreams08.Atomic
+import CppStd.U.Iostreams08.SyncBufAlloc
+import CppStd.U.Iostreams08.SyncBufLock
 import CppStd.U.Iostreams08.OSyncStream
 import CppStd.U.Iostreams08.Filesystem
 
@@ -17,6 +19,8 @@ modules that formalize them:
 | [syncstream.syn], [syncstream.syncbuf.overview], [syncstream.syncbuf.cons] | `CppStd.U.Iostreams08.SyncBuf` |
 | [syncstream.syncbuf.assign], [syncstream.syncbuf.virtuals], [syncstream.syncbuf.special] | `CppStd.U.Iostreams08.SyncBufOps` |
 | [syncstream.syncbuf.members]/1–2 (atomicity of `emit()`) | `CppStd.U.Iostreams08.Atomic` |
+| [syncstream.syncbuf.cons]/4 (allocation of the internal buffers with a copy of the allocator) | `CppStd.U.Iostreams08.SyncBufAlloc` |
+| [syncstream.syncbuf.members]/5 (the lock uniquely associated with the wrapped buffer) | `CppStd.U.Iostreams08.SyncBufLock` |
 | [syncstream.osyncstream.overview], [syncstream.osyncstream.cons], [syncstream.osyncstream.members] | `CppStd.U.Iostreams08.OSyncStream` |
 | [fs.general] … [fs.err.report] | `CppStd.U.Iostreams08.Filesystem` |
 | allocator requirements used by the library ([allocator.requirements.general]) | `CppStd.U.Iostreams08.Allocator` |

@@ -24,7 +24,7 @@
   {
    "label": "thread.condition.general",
    "paragraphs": 6,
-   "formalized": 5,
+   "formalized": 6,
    "decls": [
     "CppStd.Threads06.Waiter",
     "CppStd.Threads06.CondVarState",
@@ -64,7 +64,7 @@
     "CppStd.Threads06.relToAbs_exact",
     "CppStd.Threads06.relToAbs_mono"
    ],
-   "gaps": "Paragraph 5 (constructor/destructor executions need not be synchronized) is only documented in the Step docstring; the unspecified total order is modelled as an AsIfOrder structure with its required properties proved, not derived from a concrete happens-before relation."
+   "gaps": "No remaining gap: paragraph 5 is formalized in `Lifetime` (a condition variable object has a lifetime stage; using a destroyed object is undefined behaviour, constructor and destructor executions need not be synchronized with other member executions: `CvObject.executionBehavior`, `LifetimeRun.notified_waiter_finishes_after_destroy`), and the unspecified total order of paragraph 4 is derived from a concrete happens-before relation on a trace (`TraceHappensBefore`, `TraceLt`, `TotalOrderExtension`, `traceAsIfOrder`)."
   },
   {
    "label": "condition.variable.syn",
@@ -82,7 +82,7 @@
   {
    "label": "thread.condition.nonmember",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Threads06.ThreadExitState",
     "CppStd.Threads06.ExitStep",
@@ -92,12 +92,12 @@
     "CppStd.Threads06.notifyAllAtThreadExit_holdsLock",
     "CppStd.Threads06.notifyAllAtThreadExitSpec"
    ],
-   "gaps": "The example in the last paragraph is not turned into a check; the precondition text of paragraph 2 is captured as the `schedule` step precondition and the sequencing before the exit notification as an ExitRun."
+   "gaps": "No remaining gap: the example usage of the last paragraph (condition satisfied under the lock, `notify_all_at_thread_exit` without unlocking in between, lock held until exit, spurious wakeups) is the checked transition system `ExitExample`/`NotifyExitStep`/`NotifyExitRun` of `NotifyAtExit`, with the predicate loop `waiter_pred_loop`."
   },
   {
    "label": "thread.condition.condvar",
    "paragraphs": 41,
-   "formalized": 36,
+   "formalized": 41,
    "decls": [
     "CppStd.Threads06.ClassLayoutProps",
     "CppStd.Threads06.ClassLayoutProps.isStandardLayout",
@@ -145,7 +145,7 @@
     "CppStd.Threads06.waitForPred",
     "CppStd.Threads06.waitForPred_eq"
    ],
-   "gaps": "Not captured: the notes on spurious wakeups and on the unreliability of the timeout in `wait_for`/`wait_until`, the note that the predicate overload may be called more often than the loop suggests, the implementation freedom in `native_handle_type` (only parameterized), and the untyped (free-function-level) exception guarantees (e.g. which exception propagates from a predicate). The `terminate()` remarks are recorded as `terminatesIfPostconditionFails` but not proved to follow from the model."
+   "gaps": "No remaining gap: `CondVarNotes` formalizes the notes on spurious wakeups (`UnblockReason`, `spurious_wakeup_rewait_run`), on the unreliability of timeouts (`condvar_waitUntil_returns`, `condvar_waitFor_returns`, `TimePoint.reached`), on the predicate being evaluated more often than the loop suggests (`waitPred_rewaits` in `Lifetime`), the implementation freedom in `native_handle_type` (`CondVarNativeChoice`, `condvar_nativeHandle`), the exception guarantees (`waitPredExn`, `waitPredExn_threw`, `condvar_predOverloads_throwPred`) and proves the `terminate()` remarks from the model (`waitExit_terminatesIfPostconditionFails`)."
   },
   {
    "label": "thread.condition.condvarany",
@@ -393,7 +393,7 @@
   {
    "label": "thread.barrier.class",
    "paragraphs": 29,
-   "formalized": 28,
+   "formalized": 29,
    "decls": [
     "CppStd.Threads06.BarrierState",
     "CppStd.Threads06.ArrivalToken",
@@ -417,7 +417,7 @@
     "CppStd.Threads06.barrier_arriveAndDrop",
     "CppStd.Threads06.barrier_arriveAndDrop_isStep"
    ],
-   "gaps": "The undefined behavior when a member other than wait is called during the completion step (paragraph 3) is not modelled, and the implementation-defined choice of whether the completion step runs when no thread calls wait is fixed to 'pending until a step' (completionPending)."
+   "gaps": "No remaining gap: `BarrierPhase` models the phase completion step with a beginning and an end (`PhaseStep.beginCompletion`, `PhaseStep.endCompletion`), the implementation-defined choice whether it runs when no thread calls `wait` (`BarrierImplDef`, `PhaseRun.noCompletionWithoutWait`, `PhaseRun.completionWithoutWait`), the undefined behaviour of members other than `wait` during the step (`BarrierMember.behavior`) and the sequencing of the end of the step before the returns it unblocks (`PhaseRun.returns_after_completion`)."
   }
  ]
 }

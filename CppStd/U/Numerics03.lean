@@ -7,6 +7,7 @@ import CppStd.U.Numerics03.Poisson
 import CppStd.U.Numerics03.Normal
 import CppStd.U.Numerics03.Sampling
 import CppStd.U.Numerics03.SamplingLinear
+import CppStd.U.Numerics03.SamplingIter
 import CppStd.U.Numerics03.MathRand
 
 /-!
@@ -29,5 +30,10 @@ The module is split by subclause group:
 * `CppStd.U.Numerics03.Uniform`, `.Bernoulli`, `.Poisson`, `.Normal`,
   `.Sampling`: the discrete and piecewise-constant sampling distributions.
   `.SamplingLinear`: `piecewise_linear_distribution` ([rand.dist.samp.plinear]).
+  `.SamplingIter`: the Mandates paragraphs (`is_convertible_v`,
+  `is_invocable_r_v`) and the `InputIterator` requirements of the constructors of
+  [rand.dist.samp.discrete], [rand.dist.samp.pconst] and
+  [rand.dist.samp.plinear], the invocation counts of the `UnaryOperation`
+  constructors, and the normalization of the two piecewise densities.
 * `CppStd.U.Numerics03.MathRand`: [c.math.rand].
 -/

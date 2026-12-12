@@ -1,353 +1,423 @@
 {
- "unit": "iostreams-08",
- "module": "CppStd.U.Iostreams08",
- "labels": [
-  {
-   "label": "syncstream",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Iostreams08.Clause",
-    "CppStd.Iostreams08.Clause.header",
-    "CppStd.Iostreams08.Clause.provides",
-    "CppStd.Iostreams08.syncstreamClasses",
-    "CppStd.Iostreams08.syncstreamAliases",
-    "CppStd.Iostreams08.syncBufMemberModel",
-    "CppStd.Iostreams08.oSyncStreamMemberModel"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "syncstream.syn",
-   "paragraphs": 1,
-   "formalized": 1,
-   "decls": [
-    "CppStd.Iostreams08.SyncstreamEntity",
-    "CppStd.Iostreams08.syncstreamIncludes",
-    "CppStd.Iostreams08.syncstreamEntityCharType",
-    "CppStd.Iostreams08.Clause"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "syncstream.syncbuf",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [],
-   "gaps": "Clause heading only; the overview paragraph describing the class is [syncstream.syncbuf.overview]/2."
-  },
-  {
-   "label": "syncstream.syncbuf.overview",
-   "paragraphs": 1,
-   "formalized": 1,
-   "decls": [
-    "CppStd.Iostreams08.SyncBufMember",
-    "CppStd.Iostreams08.syncBufSynopsis",
-    "CppStd.Iostreams08.syncBufMembers",
-    "CppStd.Iostreams08.EmitEvent",
-    "CppStd.Iostreams08.HappensBefore",
-    "CppStd.Iostreams08.Serialization",
-    "CppStd.Iostreams08.syncBufMemberModel"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "syncstream.syncbuf.cons",
-   "paragraphs": 8,
-   "formalized": 7,
-   "decls": [
-    "CppStd.Iostreams08.construct",
-    "CppStd.Iostreams08.construct_eq",
-    "CppStd.Iostreams08.construct_throws",
-    "CppStd.Iostreams08.defaultConstruct",
-    "CppStd.Iostreams08.constructDefaultAlloc",
-    "CppStd.Iostreams08.defaultConstruct_wrapped",
-    "CppStd.Iostreams08.constructDefaultAlloc_wrapped",
-    "CppStd.Iostreams08.moveConstruct",
-    "CppStd.Iostreams08.moveConstruct_wrapped",
-    "CppStd.Iostreams08.moveConstruct_output",
-    "CppStd.Iostreams08.moveConstruct_other_put_empty",
-    "CppStd.Iostreams08.moveConstruct_other_no_output",
-    "CppStd.Iostreams08.destroy",
-    "CppStd.Iostreams08.destroy_total",
-    "CppStd.Iostreams08.destroy_success",
-    "CppStd.Iostreams08.destroy_catches",
-    "CppStd.Iostreams08.destroy_moved_from_no_output",
-    "CppStd.Iostreams08.AllocatorRequirements",
-    "CppStd.Iostreams08.AllocatorTraits"
-   ],
-   "gaps": "/4 (remarks: a copy of the allocator is used to allocate memory for the internal buffers) is only reflected by the stored `alloc` field; the allocation of internal buffers during output is not modeled."
-  },
-  {
-   "label": "syncstream.syncbuf.assign",
-   "paragraphs": 6,
-   "formalized": 6,
-   "decls": [
-    "CppStd.Iostreams08.moveAssign",
-    "CppStd.Iostreams08.moveAssign_of_emit_ok",
-    "CppStd.Iostreams08.moveAssign_emits",
-    "CppStd.Iostreams08.moveAssign_rhs_unwrapped",
-    "CppStd.Iostreams08.moveAssign_this_state",
-    "CppStd.Iostreams08.moveAssign_allocator",
-    "CppStd.Iostreams08.moveAssign_emit_throws",
-    "CppStd.Iostreams08.swapAllowed",
-    "CppStd.Iostreams08.swap",
-    "CppStd.Iostreams08.swap_swap",
-    "CppStd.Iostreams08.swap_wrapped",
-    "CppStd.Iostreams08.ne_iff",
-    "CppStd.Iostreams08.eq_equivalence",
-    "CppStd.Iostreams08.AllocatorTraits"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "syncstream.syncbuf.members",
-   "paragraphs": 8,
-   "formalized": 7,
-   "decls": [
-    "CppStd.Iostreams08.WrappedBuf",
-    "CppStd.Iostreams08.EmitEnv",
-    "CppStd.Iostreams08.World",
-    "CppStd.Iostreams08.set_emit_on_sync_other",
-    "CppStd.Iostreams08.emit",
-    "CppStd.Iostreams08.emit_some",
-    "CppStd.Iostreams08.emit_nullptr",
-    "CppStd.Iostreams08.emit_some_throws",
-    "CppStd.Iostreams08.emit_success_output_empty",
-    "CppStd.Iostreams08.emit_contiguous",
-    "CppStd.Iostreams08.emit_returns_true_iff",
-    "CppStd.Iostreams08.emit_pubsync_iff",
-    "CppStd.Iostreams08.emit_throws_only_wrapped",
-    "CppStd.Iostreams08.Serialization",
-    "CppStd.Iostreams08.synchronizesWith_trans",
-    "CppStd.Iostreams08.synchronizesWith_asymm",
-    "CppStd.Iostreams08.synchronizesWith_of_happensBefore",
-    "CppStd.Iostreams08.walk_pos",
-    "CppStd.Iostreams08.no_cycle",
-    "CppStd.Iostreams08.outputOf",
-    "CppStd.Iostreams08.outputOf_sorted_complete",
-    "CppStd.Iostreams08.outputOf_contiguous",
-    "CppStd.Iostreams08.outputOf_is_concatenation",
-    "CppStd.Iostreams08.syncstream_synchronizes"
-   ],
-   "gaps": "/5 (remarks: may call member functions of the wrapped buffer while holding a lock uniquely associated with it) is modeled only through the nondeterministic `EmitEnv` (mutex construction failure, wrapped member functions throwing); the lock itself is not modeled."
-  },
-  {
-   "label": "syncstream.syncbuf.virtuals",
-   "paragraphs": 2,
-   "formalized": 2,
-   "decls": [
-    "CppStd.Iostreams08.sync",
-    "CppStd.Iostreams08.sync_defers",
-    "CppStd.Iostreams08.sync_of_emit",
-    "CppStd.Iostreams08.sync_returns",
-    "CppStd.Iostreams08.sync_records_flush"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "syncstream.syncbuf.special",
-   "paragraphs": 1,
-   "formalized": 1,
-   "decls": [
-    "CppStd.Iostreams08.swapNonMember",
-    "CppStd.Iostreams08.swapNonMember_eq"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "syncstream.osyncstream",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [],
-   "gaps": "Clause heading only."
-  },
-  {
-   "label": "syncstream.osyncstream.overview",
-   "paragraphs": 3,
-   "formalized": 3,
-   "decls": [
-    "CppStd.Iostreams08.RdbufRef",
-    "CppStd.Iostreams08.OSyncStreamMember",
-    "CppStd.Iostreams08.oSyncStreamSynopsis",
-    "CppStd.Iostreams08.oSyncStreamMembers",
-    "CppStd.Iostreams08.OSyncStream",
-    "CppStd.Iostreams08.putStr",
-    "CppStd.Iostreams08.putEndl",
-    "CppStd.Iostreams08.putEndl_success",
-    "CppStd.Iostreams08.exampleWorld",
-    "CppStd.Iostreams08.boutInit",
-    "CppStd.Iostreams08.oSyncStreamMemberModel"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "syncstream.osyncstream.cons",
-   "paragraphs": 5,
-   "formalized": 5,
-   "decls": [
-    "CppStd.Iostreams08.OStreamBase",
-    "CppStd.Iostreams08.oSyncConstruct",
-    "CppStd.Iostreams08.oSyncConstruct_wrapped",
-    "CppStd.Iostreams08.oSyncConstructDefaultAlloc",
-    "CppStd.Iostreams08.oSyncConstructFromOstream",
-    "CppStd.Iostreams08.oSyncConstructFromOstreamDefaultAlloc",
-    "CppStd.Iostreams08.oSyncMoveConstruct",
-    "CppStd.Iostreams08.oSyncMoveConstruct_base",
-    "CppStd.Iostreams08.oSyncMoveConstruct_wrapped"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "syncstream.osyncstream.members",
-   "paragraphs": 5,
-   "formalized": 5,
-   "decls": [
-    "CppStd.Iostreams08.Iostate",
-    "CppStd.Iostreams08.sentry",
-    "CppStd.Iostreams08.sentry_good",
-    "CppStd.Iostreams08.sentry_not_good",
-    "CppStd.Iostreams08.oSyncEmit",
-    "CppStd.Iostreams08.oSyncEmit_success",
-    "CppStd.Iostreams08.oSyncEmit_failure_sets_badbit",
-    "CppStd.Iostreams08.oSyncEmit_not_good",
-    "CppStd.Iostreams08.runEmit",
-    "CppStd.Iostreams08.exampleWorldThrows"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "filesystems",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Iostreams08.Clause"
-   ],
-   "gaps": "Clause heading only."
-  },
-  {
-   "label": "fs.general",
-   "paragraphs": 5,
-   "formalized": 5,
-   "decls": [
-    "CppStd.Iostreams08.FileType",
-    "CppStd.Iostreams08.File",
-    "CppStd.Iostreams08.FileSystem",
-    "CppStd.Iostreams08.lookupEntry",
-    "CppStd.Iostreams08.lookupEntry_mem",
-    "CppStd.Iostreams08.lookupEntry_eq_none_iff",
-    "CppStd.Iostreams08.Link",
-    "CppStd.Iostreams08.IsSymbolicLink"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.conformance",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [],
-   "gaps": "Clause heading only."
-  },
-  {
-   "label": "fs.conformance.general",
-   "paragraphs": 1,
-   "formalized": 1,
-   "decls": [
-    "CppStd.Iostreams08.fsConformanceIsBehavioral"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.conform.9945",
-   "paragraphs": 3,
-   "formalized": 3,
-   "decls": [
-    "CppStd.Iostreams08.PosixConformance",
-    "CppStd.Iostreams08.PosixConformance_no_silent_failure"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.conform.os",
-   "paragraphs": 2,
-   "formalized": 2,
-   "decls": [
-    "CppStd.Iostreams08.OperatingSystemDependent",
-    "CppStd.Iostreams08.OSChoice"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.race.behavior",
-   "paragraphs": 2,
-   "formalized": 2,
-   "decls": [
-    "CppStd.Iostreams08.Access",
-    "CppStd.Iostreams08.introducesRace",
-    "CppStd.Iostreams08.introducesRace_spec",
-    "CppStd.Iostreams08.fsCallBehavior",
-    "CppStd.Iostreams08.fsCallBehavior_of_race",
-    "CppStd.Iostreams08.fsCallBehavior_no_race",
-    "CppStd.Iostreams08.FsFunctionSpec"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.req",
-   "paragraphs": 5,
-   "formalized": 5,
-   "decls": [
-    "CppStd.Iostreams08.EncodedCharType",
-    "CppStd.Iostreams08.encodedCharType_iff",
-    "CppStd.Iostreams08.signedChar_not_encoded",
-    "CppStd.Iostreams08.EcharTConstraint",
-    "CppStd.Iostreams08.InputIterator",
-    "CppStd.Iostreams08.InputIteratorRequirement",
-    "CppStd.Iostreams08.AllocatorRequirement",
-    "CppStd.Iostreams08.AllocatorRequirements"
-   ],
-   "gaps": ""
-  },
-  {
-   "label": "fs.filesystem.syn",
-   "paragraphs": 1,
-   "formalized": 1,
-   "decls": [
-    "CppStd.Iostreams08.SpaceInfo",
-    "CppStd.Iostreams08.FilesystemEntity",
-    "CppStd.Iostreams08.filesystemSynopsis",
-    "CppStd.Iostreams08.filesystemOperations",
-    "CppStd.Iostreams08.operationNames",
-    "CppStd.Iostreams08.filesystemOperations_error_code_overload",
-    "CppStd.Iostreams08.enableBorrowedRange",
-    "CppStd.Iostreams08.enableView",
-    "CppStd.Iostreams08.uintmax_t",
-    "CppStd.Iostreams08.size_t",
-    "CppStd.Iostreams08.ClockBounds",
-    "CppStd.Iostreams08.FileTimeTypeReflectsOS"
-   ],
-   "gaps": "The synopsis is listed as signatures; the entities themselves (path, filesystem_error, directory iterators, enumerations, operations) are specified in later units. formatter<filesystem::path, charT> and hash<filesystem::path> are only listed."
-  },
-  {
-   "label": "fs.err.report",
-   "paragraphs": 3,
-   "formalized": 3,
-   "decls": [
-    "CppStd.Iostreams08.filesystemOperations_error_code_overload",
-    "CppStd.Iostreams08.ErrorCode",
-    "CppStd.Iostreams08.Path",
-    "CppStd.Iostreams08.FilesystemError",
-    "CppStd.Iostreams08.FsResult",
-    "CppStd.Iostreams08.throwFilesystemError",
-    "CppStd.Iostreams08.reportErrorCode",
-    "CppStd.Iostreams08.reportErrorCode_ok",
-    "CppStd.Iostreams08.reportErrorCode_error",
-    "CppStd.Iostreams08.DestructorIsNothrow",
-    "CppStd.Iostreams08.allocationFailure",
-    "CppStd.Iostreams08.destructor_nothrow",
-    "CppStd.Iostreams08.errorReporting_two_overloads"
-   ],
-   "gaps": ""
-  }
- ]
+  "unit": "iostreams-08",
+  "module": "CppStd.U.Iostreams08",
+  "labels": [
+    {
+      "label": "syncstream",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Iostreams08.Clause",
+        "CppStd.Iostreams08.Clause.header",
+        "CppStd.Iostreams08.Clause.provides",
+        "CppStd.Iostreams08.syncstreamClasses",
+        "CppStd.Iostreams08.syncstreamAliases",
+        "CppStd.Iostreams08.syncBufMemberModel",
+        "CppStd.Iostreams08.oSyncStreamMemberModel"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.syn",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Iostreams08.SyncstreamEntity",
+        "CppStd.Iostreams08.syncstreamIncludes",
+        "CppStd.Iostreams08.syncstreamEntityCharType",
+        "CppStd.Iostreams08.Clause"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.syncbuf",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [],
+      "gaps": "Clause heading only; the overview paragraph describing the class is [syncstream.syncbuf.overview]/2."
+    },
+    {
+      "label": "syncstream.syncbuf.overview",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Iostreams08.SyncBufMember",
+        "CppStd.Iostreams08.syncBufSynopsis",
+        "CppStd.Iostreams08.syncBufMembers",
+        "CppStd.Iostreams08.EmitEvent",
+        "CppStd.Iostreams08.HappensBefore",
+        "CppStd.Iostreams08.Serialization",
+        "CppStd.Iostreams08.syncBufMemberModel"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.syncbuf.cons",
+      "paragraphs": 8,
+      "formalized": 8,
+      "decls": [
+        "CppStd.Iostreams08.construct",
+        "CppStd.Iostreams08.construct_eq",
+        "CppStd.Iostreams08.construct_throws",
+        "CppStd.Iostreams08.defaultConstruct",
+        "CppStd.Iostreams08.constructDefaultAlloc",
+        "CppStd.Iostreams08.defaultConstruct_wrapped",
+        "CppStd.Iostreams08.constructDefaultAlloc_wrapped",
+        "CppStd.Iostreams08.moveConstruct",
+        "CppStd.Iostreams08.moveConstruct_wrapped",
+        "CppStd.Iostreams08.moveConstruct_output",
+        "CppStd.Iostreams08.moveConstruct_other_put_empty",
+        "CppStd.Iostreams08.moveConstruct_other_no_output",
+        "CppStd.Iostreams08.destroy",
+        "CppStd.Iostreams08.destroy_total",
+        "CppStd.Iostreams08.destroy_success",
+        "CppStd.Iostreams08.destroy_catches",
+        "CppStd.Iostreams08.destroy_moved_from_no_output",
+        "CppStd.Iostreams08.AllocatorRequirements",
+        "CppStd.Iostreams08.AllocatorTraits",
+        "CppStd.Iostreams08.InternalBuffer",
+        "CppStd.Iostreams08.InternalBuffer.WF",
+        "CppStd.Iostreams08.InternalBuffers",
+        "CppStd.Iostreams08.InternalBuffer",
+        "CppStd.Iostreams08.InternalBuffers",
+        "CppStd.Iostreams08.InternalBuffers.flatten",
+        "CppStd.Iostreams08.InternalBuffers.freeOf",
+        "CppStd.Iostreams08.InternalBuffers.spare",
+        "CppStd.Iostreams08.InternalBuffers.AllWF",
+        "CppStd.Iostreams08.InternalBuffers.Packed",
+        "CppStd.Iostreams08.InternalBuffers.hold",
+        "CppStd.Iostreams08.InternalBuffers.AllocatedBy",
+        "CppStd.Iostreams08.InternalBuffers.AllAllocatedBy",
+        "CppStd.Iostreams08.InternalBuffers.fill",
+        "CppStd.Iostreams08.InternalBuffers.fill_spec",
+        "CppStd.Iostreams08.InternalBuffers.fill_flatten",
+        "CppStd.Iostreams08.InternalBuffers.fill_wf",
+        "CppStd.Iostreams08.InternalBuffers.fill_freeOf",
+        "CppStd.Iostreams08.InternalBuffers.AllWF.append",
+        "CppStd.Iostreams08.InternalBuffers.AllAllocatedBy.append",
+        "CppStd.Iostreams08.InternalBuffers.append",
+        "CppStd.Iostreams08.InternalBuffers.append_request",
+        "CppStd.Iostreams08.InternalBuffers.append_allocator",
+        "CppStd.Iostreams08.InternalBuffers.append_flatten",
+        "CppStd.Iostreams08.InternalBuffers.append_error_iff",
+        "CppStd.Iostreams08.InternalBuffers.append_allAllocatedBy",
+        "CppStd.Iostreams08.InternalBuffers.drain",
+        "CppStd.Iostreams08.InternalBuffers.drain_flatten",
+        "CppStd.Iostreams08.InternalBuffers.BuffersOf",
+        "CppStd.Iostreams08.InternalBuffers.new",
+        "CppStd.Iostreams08.InternalBuffers.construct_buffers",
+        "CppStd.Iostreams08.InternalBuffers.store",
+        "CppStd.Iostreams08.InternalBuffers.store_buffers",
+        "CppStd.Iostreams08.InternalBuffers.store_error_iff",
+        "CppStd.Iostreams08.InternalBuffers.store_allAllocatedBy",
+        "CppStd.Iostreams08.InternalBuffers.store_wf",
+        "CppStd.Iostreams08.InternalBuffers.emit_buffers",
+        "CppStd.Iostreams08.InternalBuffers.moveConstruct_buffers",
+        "CppStd.Iostreams08.InternalBuffers.countingAlloc",
+        "CppStd.Iostreams08.InternalBuffers.failingAlloc"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.syncbuf.assign",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": [
+        "CppStd.Iostreams08.moveAssign",
+        "CppStd.Iostreams08.moveAssign_of_emit_ok",
+        "CppStd.Iostreams08.moveAssign_emits",
+        "CppStd.Iostreams08.moveAssign_rhs_unwrapped",
+        "CppStd.Iostreams08.moveAssign_this_state",
+        "CppStd.Iostreams08.moveAssign_allocator",
+        "CppStd.Iostreams08.moveAssign_emit_throws",
+        "CppStd.Iostreams08.swapAllowed",
+        "CppStd.Iostreams08.swap",
+        "CppStd.Iostreams08.swap_swap",
+        "CppStd.Iostreams08.swap_wrapped",
+        "CppStd.Iostreams08.ne_iff",
+        "CppStd.Iostreams08.eq_equivalence",
+        "CppStd.Iostreams08.AllocatorTraits"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.syncbuf.members",
+      "paragraphs": 8,
+      "formalized": 8,
+      "decls": [
+        "CppStd.Iostreams08.WrappedBuf",
+        "CppStd.Iostreams08.EmitEnv",
+        "CppStd.Iostreams08.World",
+        "CppStd.Iostreams08.set_emit_on_sync_other",
+        "CppStd.Iostreams08.emit",
+        "CppStd.Iostreams08.emit_some",
+        "CppStd.Iostreams08.emit_nullptr",
+        "CppStd.Iostreams08.emit_some_throws",
+        "CppStd.Iostreams08.emit_success_output_empty",
+        "CppStd.Iostreams08.emit_contiguous",
+        "CppStd.Iostreams08.emit_returns_true_iff",
+        "CppStd.Iostreams08.emit_pubsync_iff",
+        "CppStd.Iostreams08.emit_throws_only_wrapped",
+        "CppStd.Iostreams08.Serialization",
+        "CppStd.Iostreams08.synchronizesWith_trans",
+        "CppStd.Iostreams08.synchronizesWith_asymm",
+        "CppStd.Iostreams08.synchronizesWith_of_happensBefore",
+        "CppStd.Iostreams08.walk_pos",
+        "CppStd.Iostreams08.no_cycle",
+        "CppStd.Iostreams08.outputOf",
+        "CppStd.Iostreams08.outputOf_sorted_complete",
+        "CppStd.Iostreams08.outputOf_contiguous",
+        "CppStd.Iostreams08.outputOf_is_concatenation",
+        "CppStd.Iostreams08.syncstream_synchronizes",
+        "CppStd.Iostreams08.SyncBufMutex",
+        "CppStd.Iostreams08.SyncBufMutex.holds",
+        "CppStd.Iostreams08.SyncBufMutex.holds_unique",
+        "CppStd.Iostreams08.WrappedCall",
+        "CppStd.Iostreams08.EmitStep",
+        "CppStd.Iostreams08.emitTrace",
+        "CppStd.Iostreams08.emitTrace_unlock",
+        "CppStd.Iostreams08.emitTrace_calls_under_lock",
+        "CppStd.Iostreams08.step",
+        "CppStd.Iostreams08.step_call_iff",
+        "CppStd.Iostreams08.step_unlock_iff",
+        "CppStd.Iostreams08.Schedule",
+        "CppStd.Iostreams08.run",
+        "CppStd.Iostreams08.run_append",
+        "CppStd.Iostreams08.run_lock",
+        "CppStd.Iostreams08.call_under_lock",
+        "CppStd.Iostreams08.holder_retained",
+        "CppStd.Iostreams08.lock_exclusion",
+        "CppStd.Iostreams08.posOf",
+        "CppStd.Iostreams08.posOf_getElem?",
+        "CppStd.Iostreams08.posOf_le_of_getElem?",
+        "CppStd.Iostreams08.LockedOrder",
+        "CppStd.Iostreams08.LockedOrder.lockPos",
+        "CppStd.Iostreams08.LockedOrder.unlockPos",
+        "CppStd.Iostreams08.LockedOrder.lock_before_unlock",
+        "CppStd.Iostreams08.LockedOrder.no_overlap",
+        "CppStd.Iostreams08.LockedOrder.synchronizesWith",
+        "CppStd.Iostreams08.LockedOrder.synchronizesWith_of_ne",
+        "CppStd.Iostreams08.LockedOrder.toSerialization",
+        "CppStd.Iostreams08.LockedOrder.synchronizesWith_of_lock"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.syncbuf.virtuals",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Iostreams08.sync",
+        "CppStd.Iostreams08.sync_defers",
+        "CppStd.Iostreams08.sync_of_emit",
+        "CppStd.Iostreams08.sync_returns",
+        "CppStd.Iostreams08.sync_records_flush"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.syncbuf.special",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Iostreams08.swapNonMember",
+        "CppStd.Iostreams08.swapNonMember_eq"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.osyncstream",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [],
+      "gaps": "Clause heading only."
+    },
+    {
+      "label": "syncstream.osyncstream.overview",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Iostreams08.RdbufRef",
+        "CppStd.Iostreams08.OSyncStreamMember",
+        "CppStd.Iostreams08.oSyncStreamSynopsis",
+        "CppStd.Iostreams08.oSyncStreamMembers",
+        "CppStd.Iostreams08.OSyncStream",
+        "CppStd.Iostreams08.putStr",
+        "CppStd.Iostreams08.putEndl",
+        "CppStd.Iostreams08.putEndl_success",
+        "CppStd.Iostreams08.exampleWorld",
+        "CppStd.Iostreams08.boutInit",
+        "CppStd.Iostreams08.oSyncStreamMemberModel"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.osyncstream.cons",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Iostreams08.OStreamBase",
+        "CppStd.Iostreams08.oSyncConstruct",
+        "CppStd.Iostreams08.oSyncConstruct_wrapped",
+        "CppStd.Iostreams08.oSyncConstructDefaultAlloc",
+        "CppStd.Iostreams08.oSyncConstructFromOstream",
+        "CppStd.Iostreams08.oSyncConstructFromOstreamDefaultAlloc",
+        "CppStd.Iostreams08.oSyncMoveConstruct",
+        "CppStd.Iostreams08.oSyncMoveConstruct_base",
+        "CppStd.Iostreams08.oSyncMoveConstruct_wrapped"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "syncstream.osyncstream.members",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Iostreams08.Iostate",
+        "CppStd.Iostreams08.sentry",
+        "CppStd.Iostreams08.sentry_good",
+        "CppStd.Iostreams08.sentry_not_good",
+        "CppStd.Iostreams08.oSyncEmit",
+        "CppStd.Iostreams08.oSyncEmit_success",
+        "CppStd.Iostreams08.oSyncEmit_failure_sets_badbit",
+        "CppStd.Iostreams08.oSyncEmit_not_good",
+        "CppStd.Iostreams08.runEmit",
+        "CppStd.Iostreams08.exampleWorldThrows"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "filesystems",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Iostreams08.Clause"
+      ],
+      "gaps": "Clause heading only."
+    },
+    {
+      "label": "fs.general",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Iostreams08.FileType",
+        "CppStd.Iostreams08.File",
+        "CppStd.Iostreams08.FileSystem",
+        "CppStd.Iostreams08.lookupEntry",
+        "CppStd.Iostreams08.lookupEntry_mem",
+        "CppStd.Iostreams08.lookupEntry_eq_none_iff",
+        "CppStd.Iostreams08.Link",
+        "CppStd.Iostreams08.IsSymbolicLink"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.conformance",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [],
+      "gaps": "Clause heading only."
+    },
+    {
+      "label": "fs.conformance.general",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Iostreams08.fsConformanceIsBehavioral"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.conform.9945",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Iostreams08.PosixConformance",
+        "CppStd.Iostreams08.PosixConformance_no_silent_failure"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.conform.os",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Iostreams08.OperatingSystemDependent",
+        "CppStd.Iostreams08.OSChoice"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.race.behavior",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Iostreams08.Access",
+        "CppStd.Iostreams08.introducesRace",
+        "CppStd.Iostreams08.introducesRace_spec",
+        "CppStd.Iostreams08.fsCallBehavior",
+        "CppStd.Iostreams08.fsCallBehavior_of_race",
+        "CppStd.Iostreams08.fsCallBehavior_no_race",
+        "CppStd.Iostreams08.FsFunctionSpec"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.req",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Iostreams08.EncodedCharType",
+        "CppStd.Iostreams08.encodedCharType_iff",
+        "CppStd.Iostreams08.signedChar_not_encoded",
+        "CppStd.Iostreams08.EcharTConstraint",
+        "CppStd.Iostreams08.InputIterator",
+        "CppStd.Iostreams08.InputIteratorRequirement",
+        "CppStd.Iostreams08.AllocatorRequirement",
+        "CppStd.Iostreams08.AllocatorRequirements"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "fs.filesystem.syn",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Iostreams08.SpaceInfo",
+        "CppStd.Iostreams08.FilesystemEntity",
+        "CppStd.Iostreams08.filesystemSynopsis",
+        "CppStd.Iostreams08.filesystemOperations",
+        "CppStd.Iostreams08.operationNames",
+        "CppStd.Iostreams08.filesystemOperations_error_code_overload",
+        "CppStd.Iostreams08.enableBorrowedRange",
+        "CppStd.Iostreams08.enableView",
+        "CppStd.Iostreams08.uintmax_t",
+        "CppStd.Iostreams08.size_t",
+        "CppStd.Iostreams08.ClockBounds",
+        "CppStd.Iostreams08.FileTimeTypeReflectsOS"
+      ],
+      "gaps": "The synopsis is listed as signatures; the entities themselves (path, filesystem_error, directory iterators, enumerations, operations) are specified in later units. formatter<filesystem::path, charT> and hash<filesystem::path> are only listed."
+    },
+    {
+      "label": "fs.err.report",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Iostreams08.filesystemOperations_error_code_overload",
+        "CppStd.Iostreams08.ErrorCode",
+        "CppStd.Iostreams08.Path",
+        "CppStd.Iostreams08.FilesystemError",
+        "CppStd.Iostreams08.FsResult",
+        "CppStd.Iostreams08.throwFilesystemError",
+        "CppStd.Iostreams08.reportErrorCode",
+        "CppStd.Iostreams08.reportErrorCode_ok",
+        "CppStd.Iostreams08.reportErrorCode_error",
+        "CppStd.Iostreams08.DestructorIsNothrow",
+        "CppStd.Iostreams08.allocationFailure",
+        "CppStd.Iostreams08.destructor_nothrow",
+        "CppStd.Iostreams08.errorReporting_two_overloads"
+      ],
+      "gaps": ""
+    }
+  ]
 }

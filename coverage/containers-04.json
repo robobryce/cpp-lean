@@ -96,7 +96,7 @@
     "CppStd.Containers04.reverseElems_perm",
     "CppStd.Containers04.reverse_reverse"
    ],
-   "gaps": "/3 note on incomplete `T` (allocator completeness requirements) is not modelled: the element type is an arbitrary `Type u` and the allocator is an abstract type."
+   "gaps": ""
   },
   {
    "label": "deque.cons",
@@ -303,7 +303,7 @@
   {
    "label": "forward.list.overview",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Containers04.ForwardListState",
     "CppStd.Containers04.FLPos",
@@ -388,9 +388,33 @@
     "CppStd.Containers04.forwardListEraseValue",
     "CppStd.Containers04.forwardListEraseIf",
     "CppStd.Containers04.forwardListEraseIf_eq_removeIf",
-    "CppStd.Containers04.forwardListEraseValue_eq_eraseIf"
+    "CppStd.Containers04.forwardListEraseValue_eq_eraseIf",
+    "CppStd.Containers04.TraitsMemberType",
+    "CppStd.Containers04.AllocatorCompleteness",
+    "CppStd.Containers04.AllocatorCompleteness.meets",
+    "CppStd.Containers04.defaultAllocatorCompleteness",
+    "CppStd.Containers04.defaultAllocatorCompleteness_meets",
+    "CppStd.Containers04.dependentAllocatorCompleteness",
+    "CppStd.Containers04.dependentAllocatorCompleteness_not_meets",
+    "CppStd.Containers04.AllocatorCompleteness.meets_iff",
+    "CppStd.Containers04.AllocatorCompleteness.meets_of_le",
+    "CppStd.Containers04.ContainerInstantiation",
+    "CppStd.Containers04.forwardListInstantiationRequirement",
+    "CppStd.Containers04.forwardListInstantiation_defaultAllocator",
+    "CppStd.Containers04.forwardListInstantiation_dependentAllocator",
+    "CppStd.Containers04.MemberReference",
+    "CppStd.Containers04.memberReferenceRequirement",
+    "CppStd.Containers04.MemberReference.tComplete_of_holds",
+    "CppStd.Containers04.MemberReference.allocator_meets_of_incomplete",
+    "CppStd.Containers04.memberReference_defaultAllocator",
+    "CppStd.Containers04.memberReference_incomplete_not_holds",
+    "CppStd.Containers04.reinstantiation_after_member_reference",
+    "CppStd.Containers04.ForwardListState.memberReference",
+    "CppStd.Containers04.ForwardListState.memberReference_holds",
+    "CppStd.Containers04.ForwardListState.memberReference_default",
+    "CppStd.Containers04.ForwardListState.memberReference_dependent"
    ],
-   "gaps": "/5 (incomplete `T` with the allocator completeness requirements) is not modelled: `T` is an arbitrary `Type u`."
+   "gaps": ""
   },
   {
    "label": "forward.list.cons",

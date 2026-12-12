@@ -10,8 +10,11 @@ import CppStd.U.Declarations04.Enum.Udecl
 import CppStd.U.Declarations04.Namespace.General
 import CppStd.U.Declarations04.Namespace.Udir
 import CppStd.U.Declarations04.Namespace.Udecl
+import CppStd.U.Declarations04.Namespace.UdirOrder
+import CppStd.U.Declarations04.Namespace.UdeclClass
 import CppStd.U.Declarations04.Asm
 import CppStd.U.Declarations04.Link
+import CppStd.U.Declarations04.Link.FnType
 
 /-!
 # Unit declarations-04: [dcl.fct.def] through [dcl.link]

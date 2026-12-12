@@ -34,10 +34,14 @@ theorem Smart.reset_eq_empty_of_null (s : Smart) {p : Addr} (h : p = 0) : s.rese
 theorem Smart.reset_of_nonnull (s : Smart) {p : Addr} (h : p ≠ 0) : s.reset p = ⟨p, true⟩ := by
   simp [Smart.reset, h]
 
-/-- `s.release()`: relinquishes ownership and returns the stored pointer. -/
-def Smart.release (s : Smart) : Smart × Addr := (⟨s.ptr, false⟩, s.ptr)
+/-- `s.release()`: relinquishes ownership of the stored pointer and returns it;
+afterwards `get() == nullptr` ([unique.ptr.single.mod]/6). -/
+def Smart.release (s : Smart) : Smart × Addr := (⟨0, false⟩, s.ptr)
 
 theorem Smart.release_get (s : Smart) : (s.release).2 = s.ptr := rfl
+
+/-- [unique.ptr.single.mod]/6: after `release()`, `get() == nullptr`. -/
+theorem Smart.release_get_null (s : Smart) : (s.release).1.ptr = 0 := rfl
 
 theorem Smart_release_not_owns (s : Smart) : (s.release).1.owns = false := rfl
 
@@ -138,11 +142,20 @@ theorem inoutPtrWellFormed_shared : ¬ InoutPtrWellFormed true := fun h => h rfl
 theorem inoutPtrWellFormed_unique : InoutPtrWellFormed false := by
   intro h; cases h
 
-/-- The state after the constructor keeps `get()` (release does not change the
-stored pointer). -/
-theorem inoutPtr_init_ptr (s : Smart) (callRelease : Bool) : (inoutPtrInit s callRelease).1.ptr = s.ptr := by
+/-- The state of `s` after the constructor: untouched, or — when the implementation
+called `s.release()` — empty, with `get() == nullptr` ([unique.ptr.single.mod]/6). In
+both cases `p` was initialized from the previous `s.get()` before. -/
+theorem inoutPtr_init_ptr (s : Smart) (callRelease : Bool) :
+    (inoutPtrInit s callRelease).1.ptr = if callRelease then 0 else s.ptr := by
   simp only [inoutPtrInit, Smart.release]
   cases callRelease <;> rfl
+
+/-- After the constructor `s` never owns the old pointer any more when `release()` was
+called in it: the ownership was relinquished there rather than in the destructor. -/
+theorem inoutPtr_init_owns (s : Smart) (callRelease : Bool) :
+    (inoutPtrInit s callRelease).1.owns = (s.owns && !callRelease) := by
+  simp only [inoutPtrInit, Smart.release]
+  cases callRelease <;> simp
 
 /-- The initial storage passed to the function is the previous `s.get()`. -/
 theorem inoutPtr_init_storage (s : Smart) (callRelease : Bool) : (inoutPtrInit s callRelease).2 = ⟨s.ptr⟩ := by
@@ -154,7 +167,7 @@ theorem inoutPtr_init_storage (s : Smart) (callRelease : Bool) : (inoutPtrInit s
 /-- The destructor of `inout_ptr_t` leaves `s` empty when `p` is null
 ([inout.ptr.t]/3): the release-statement has run and nothing is reset. -/
 theorem inoutPtrDestroy_of_null (s : Smart) (st : Storage) (callRelease : Bool) (h : st.p = 0) :
-    inoutPtrDestroy s st callRelease = if callRelease then s else ⟨s.ptr, false⟩ := by
+    inoutPtrDestroy s st callRelease = if callRelease then s else ⟨0, false⟩ := by
   simp only [inoutPtrDestroy, h, Smart.release]
   cases callRelease <;> simp
 
@@ -170,12 +183,15 @@ theorem inoutPtr_of_keep (s : Smart) {f : Storage → Storage} (h : (f ⟨s.ptr�
   simp only [inoutPtr, inoutPtr_init_storage]
   rw [inoutPtrDestroy_of_set _ _ callRelease (by rw [h]; exact hp), h]
 
-/-- If the function sets the pointer to null, `s` is left empty: the previously
-owned object has been deleted by the function (or released). -/
+/-- If the function sets the pointer to null, `s` is left empty whichever strategy
+the implementation follows: the previously owned object has been deleted by the
+function (or released), and `get() == nullptr` afterwards. -/
 theorem inoutPtr_of_null (s : Smart) {f : Storage → Storage} (h : (f ⟨s.ptr⟩).p = 0) (callRelease : Bool) :
-    inoutPtr s f callRelease = if callRelease then (inoutPtrInit s callRelease).1 else ⟨s.ptr, false⟩ := by
+    inoutPtr s f callRelease = ⟨0, false⟩ := by
   simp only [inoutPtr, inoutPtr_init_storage]
-  rw [inoutPtrDestroy_of_null _ _ callRelease h, inoutPtr_init_ptr]
+  rw [inoutPtrDestroy_of_null _ _ callRelease h]
+  simp only [inoutPtrInit, Smart.release]
+  cases callRelease <;> rfl
 
 /-- [out.ptr.t]/2 (example): `std::out_ptr<FILE*>(file_ptr)` for an empty
 `unique_ptr<FILE, fclose_deleter> file_ptr` passed to `fopen_s`: when the
@@ -213,14 +229,11 @@ theorem example_inout_ptr_starfish (old fish : Addr) (f : Storage → Storage) (
   exact this
 
 /-- The failure case of the [inout.ptr.t]/2 example: the function stores null
-after deleting the original value; `peach` is left owning nothing, for either
+after deleting the original value; `peach` is left empty, for either
 implementation strategy. -/
 theorem example_inout_ptr_starfish_fail (old : Addr) (f : Storage → Storage) (hf : f ⟨old⟩ = ⟨0⟩)
-    (callRelease : Bool) : inoutPtr ⟨old, true⟩ f callRelease = ⟨old, false⟩ := by
-  have h : (f ⟨old⟩).p = 0 := by rw [hf]
-  rw [inoutPtr_of_null _ h callRelease]
-  simp only [inoutPtrInit, Smart.release]
-  cases callRelease <;> rfl
+    (callRelease : Bool) : inoutPtr ⟨old, true⟩ f callRelease = ⟨0, false⟩ :=
+  inoutPtr_of_null _ (by rw [hf]) callRelease
 
 end Adapt
 

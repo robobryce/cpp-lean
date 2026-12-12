@@ -40,3 +40,5 @@ One entry per label listed above, in order. Count honestly.
 
 ## Done when
 `lake build CppStd.U.{module}` succeeds, the forbidden-word grep is clean, and the coverage file is written. Then reply with a two-sentence summary.
+
+Prefix every Lean invocation with `timeout 180` (e.g. `timeout 180 lake build ...`); a file that takes longer must be split or its slow proof/`decide` replaced.

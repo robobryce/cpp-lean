@@ -6,6 +6,8 @@ import CppStd.U.Text02.Collate
 import CppStd.U.Text02.Time
 import CppStd.U.Text02.Money
 import CppStd.U.Text02.Messages
+import CppStd.U.Text02.Iostream
+import CppStd.U.Text02.TimeGetRef
 
 /-!
 # [category.numeric], [category.collate], [category.time], [category.monetary],
@@ -14,8 +16,11 @@ import CppStd.U.Text02.Messages
 
 The subclauses are formalized in the helper modules `CppStd.U.Text02.*`:
 `Basic` (shared vocabulary: `Iostate`, `Fmtflags`, `CType`, digit grouping,
-`money_base`), `Numpunct`, `NumGet`, `NumPut`, `Collate`, `Time`, `Money` and
-`Messages`. This module re-exports them; the checks below run the reference
+`money_base`), `Numpunct`, `NumGet`, `NumPut`, `Collate`, `Time`, `Money`,
+`Messages`, `Iostream` (the standard extractors and inserters of
+[category.numeric.general]/3 as delegations to the facets) and `TimeGetRef`
+(executable reference virtuals of `time_get`, [locale.time.get.virtuals]).
+This module re-exports them; the checks below run the reference
 `num_put`/`num_get`, `money_put`/`money_get`, `time_get` and `messages` on the
 examples of the draft.
 -/
@@ -48,6 +53,24 @@ def numRoundTrip (v : Int) : Int :=
 #guard numRoundTrip 0 = 0
 #guard numRoundTrip (-42) = -42
 #guard numRoundTrip 123456789012 = 123456789012
+
+/-- [category.numeric.general]/3: `out << v` followed by `in >> n` round-trips
+a `long long` through the iostream inserters and extractors, which delegate to
+`num_put` and `num_get` of the stream's locale. -/
+def ioRoundTrip (v : Int) : Int :=
+  (extractNum cNumGet cIosBase (istreamOf (insertNum cNumPut cIosBase cOstream ' ' (.longLong v)).1.out)
+    .longLong).1.value
+
+#guard ioRoundTrip 0 = 0
+#guard ioRoundTrip (-42) = -42
+#guard ioRoundTrip 123456789012 = 123456789012
+#guard (insertNum cNumPut cIosBase cOstream ' ' (.longLong (-7))).2.rdstate = Iostate.goodbit
+
+/- [locale.time.get.general]/2: each `get` member parses a format produced by
+the corresponding specifier of `time_put`; reading `"Thu 4 January 2024"` with
+`"%a %d %B %Y"` recovers the fields. -/
+#guard (cTimeGet.get_pattern ctypeChar refSpecs posixMods cIosBase zeroTm "%a %d %B %Y".toList
+    "Thu 4 January 2024".toList).2.1 = { zeroTm with wday := 4, mday := 4, mon := 0, year := 124 }
 
 /-- A `time_put` writing four digits for `%Y` and two for the other fields. -/
 def demoTimePutDigits : TimePut Char :=

@@ -12,13 +12,28 @@
   {
    "label": "strings.general",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Strings01.stringsSummary",
     "CppStd.Strings01.stringsSummary_labels",
-    "CppStd.Strings01.stringsSummary_titles"
+    "CppStd.Strings01.stringsSummary_titles",
+    "CppStd.Strings01.Sequence",
+    "CppStd.Strings01.ClauseComponent",
+    "CppStd.Strings01.ClauseComponent.elem_not_array",
+    "CppStd.Strings01.ClauseComponent.elem_properties",
+    "CppStd.Strings01.stringViewComponent",
+    "CppStd.Strings01.stringViewComponent_charLike",
+    "CppStd.Strings01.stringViewComponent_removePrefix",
+    "CppStd.Strings01.stringViewComponent_denotes_get",
+    "CppStd.Strings01.basicStringComponent",
+    "CppStd.Strings01.stringViewComponent_elem_stringComponent",
+    "CppStd.Strings01.charType",
+    "CppStd.Strings01.char_isArray",
+    "CppStd.Strings01.charComponent",
+    "CppStd.Strings01.charComponent_elem",
+    "CppStd.Strings01.charComponent_charLike"
    ],
-   "gaps": "/1 is the introductory sentence (purpose of the Clause); /2's summary table [strings.summary] is transcribed as data with its three header rows. The header-to-subclause mapping is data, not derived from the synopsis modules."
+   "gaps": "/1 is `CharLike`/`IsCharacter` (the element-type domain) and `ClauseComponent` (a component denotes a sequence of its char-like element type), instantiated for `basic_string_view` and `basic_string`; /2 is the summary table [strings.summary] as data with its header rows."
   },
   {
    "label": "char.traits",
@@ -30,7 +45,7 @@
   {
    "label": "char.traits.general",
    "paragraphs": 3,
-   "formalized": 2,
+   "formalized": 3,
    "decls": [
     "CppStd.Strings01.Lang",
     "CppStd.Strings01.CharLike",
@@ -51,9 +66,31 @@
     "CppStd.Strings01.StringView.Find.Traits.withEq",
     "CppStd.Strings01.StringView.Find.allMatch_congr",
     "CppStd.Strings01.StringView.Find.findLowest_congr",
-    "CppStd.Strings01.StringView.Find.StringView.find_congr_traits"
+    "CppStd.Strings01.StringView.Find.StringView.find_congr_traits",
+    "CppStd.Strings01.TraitsPair",
+    "CppStd.Strings01.TraitsPair.wellFormed",
+    "CppStd.Strings01.TraitsPair.requirement",
+    "CppStd.Strings01.TraitsConsumer",
+    "CppStd.Strings01.TraitsConsumer.all",
+    "CppStd.Strings01.TraitsConsumerTemplate",
+    "CppStd.Strings01.TraitsConsumerTemplate.semanticsComplete",
+    "CppStd.Strings01.TraitsExpr.name",
+    "CppStd.Strings01.traitsExprShapes",
+    "CppStd.Strings01.traitsExprShapes_names",
+    "CppStd.Strings01.TraitsExpr.name_mem",
+    "CppStd.Strings01.traitsMemberFunctions_nodup",
+    "CppStd.Strings01.traitsTypedefNames_disjoint",
+    "CppStd.Strings01.ViewSpecialization.consumer",
+    "CppStd.Strings01.BasicStringSpecialization.consumer",
+    "CppStd.Strings01.TraitsPair.viewSpecialization",
+    "CppStd.Strings01.ViewSpecialization.pair",
+    "CppStd.Strings01.ViewSpecialization.pair_wellFormed",
+    "CppStd.Strings01.ViewSpecialization.pair_viewSpecialization",
+    "CppStd.Strings01.TraitsPair.viewSpecialization_exists",
+    "CppStd.Strings01.BasicStringSpecialization.pair",
+    "CppStd.Strings01.BasicStringSpecialization.viewSpecialization"
    ],
-   "gaps": "/1 is formalized as `specializations_meet_requirements` (each of the five specializations satisfies the traits requirements of Table [char.traits.req]); /2 (the character-comparison semantics used by the searching operations depend only on `traits::eq`) is `StringView.find_congr_traits`, with the member-function and typedef names listed as data; /3 is an explanatory note with no normative content."
+   "gaps": "/1: `char_traits<charT>` is a class template whose five specializations meet the traits requirements (`CharTraitsSpecialization`, `specializations_meet_requirements`). /2: the string, string view and iostream templates take their semantics from the members of `traits` (`TraitsConsumer`, the typedef-name and member-function name lists, `TraitsExpr.name` and the fact that the names are exactly the names of the traits expressions, `TraitsReq` as the semantics). /3: `(C, X)` is passed as `(charT, traits)` (`TraitsPair`); the program is ill-formed if `X::char_type` is not `C` (`TraitsPair.requirement`), and a pair generates a `basic_string_view` specialization iff it is well-formed (`viewSpecialization_exists`). The iostream templates of [input.output] are only named, since they are specified outside this unit."
   },
   {
    "label": "char.traits.require",
@@ -319,7 +356,7 @@
   {
    "label": "string.view.cons",
    "paragraphs": 14,
-   "formalized": 13,
+   "formalized": 14,
    "decls": [
     "CppStd.Strings01.StringView.General.StringView.default",
     "CppStd.Strings01.StringView.General.StringView.default_size",
@@ -347,9 +384,22 @@
     "CppStd.Strings01.StringView.General.StringView.ofIterators_error",
     "CppStd.Strings01.StringView.General.StringView.ofRange_error_data",
     "CppStd.Strings01.StringView.General.StringView.ofRange_error_size",
-    "CppStd.Strings01.StringView.General.StringView.ofRange_effects"
+    "CppStd.Strings01.StringView.General.StringView.ofRange_effects",
+    "CppStd.Strings01.removeCvref",
+    "CppStd.Strings01.removeCvref_reference",
+    "CppStd.Strings01.removeCvref_nonreference",
+    "CppStd.Strings01.RangeSource.d",
+    "CppStd.Strings01.RangeConstraints",
+    "CppStd.Strings01.rangeSourceOf",
+    "CppStd.Strings01.rangeSourceOf_constraints",
+    "CppStd.Strings01.rangeSourceOf_holds",
+    "CppStd.Strings01.rangeSourceOf_effects",
+    "CppStd.Strings01.rangeSourceOf_throws_data",
+    "CppStd.Strings01.rangeSourceOf_throws_size",
+    "CppStd.Strings01.RangeConstraints.noConversionOperator_reference",
+    "CppStd.Strings01.RangeConstraints.notView_reference"
    ],
-   "gaps": "Paragraphs /1-/10 and /12-/14 are formalized: ensures of the default constructor, preconditions (valid ranges, discharged in the address model), effects, throws and complexity of the four constructors plus the deleted `nullptr_t` constructor and copy assignment; the Constraints bullets (contiguous_iterator, sized_sentinel_for, ranges concepts, convertibility) are `Lang`-style predicates in `IteratorPair`/`RangeSource`. /11 ('Let d be an lvalue of type remove_cvref_t<R>') only introduces notation and is not formalized."
+   "gaps": "Paragraphs /1\u2013/14 are formalized: ensures of the default constructor, preconditions (valid ranges, discharged in the address model), effects, throws and complexity of the four constructors plus the deleted `nullptr_t` constructor and copy assignment; the Constraints bullets (contiguous_iterator, sized_sentinel_for, ranges concepts, convertibility) are `Lang`-style predicates in `IteratorPair`/`RangeSource`, and for the `(R&&)` constructor also the evaluated `RangeConstraints` on the C++ types. /11 (`d`, an lvalue of type `remove_cvref_t<R>`) is `RangeSource.d` and `removeCvref`: the constraints of /12 that mention `d` are stated on `remove_cvref_t<R>`."
   },
   {
    "label": "string.view.deduct",

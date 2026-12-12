@@ -79,7 +79,7 @@ def refResult (isConst : Bool) : Option ResultType :=
 `inplace_vector`, `list`, and `vector`. -/
 def frontSpec : Spec (CState T A) T where
   result := refResult
-  hardExpects := fun a => a.elems ≠ []
+  hardExpects := fun a => some (a.elems ≠ [])
   ensures := fun a r => a.deref a.begin = some r
   requiredFor := some [.basicString, .array, .deque, .forwardList, .inplaceVector, .list, .vector]
 
@@ -90,7 +90,7 @@ def frontSpec : Spec (CState T A) T where
 `list`, and `vector`. -/
 def backSpec : Spec (CState T A) T where
   result := refResult
-  hardExpects := fun a => a.elems ≠ []
+  hardExpects := fun a => some (a.elems ≠ [])
   ensures := fun a r => a.revDeref ⟨⟨a.end, false⟩⟩ = some r
   requiredFor := some [.basicString, .array, .deque, .inplaceVector, .list, .vector]
 
@@ -139,7 +139,7 @@ theorem appends_of_insertsBefore {a a' : CState T A} {new : List T} {r : Iter}
 *Remarks*: required for `deque`, `forward_list`, and `list`. -/
 def emplaceFrontSpec (E : Env T A) : Spec (CState T A × E.Args) (RefOut T A) where
   result := fun _ => some .reference
-  expects := fun (_, args) => E.cm.EmplaceConstructible args
+  expects := fun (_, args) => some (E.cm.EmplaceConstructible args)
   ensures := fun (a, args) o =>
     Prepends a [E.cm.constructArgs (E.insAlloc a.alloc) args] o.c ∧
     (frontSpec (T := T) (A := A)).ensures o.c o.ret
@@ -153,8 +153,8 @@ For `vector`, `T` is also *Cpp17MoveInsertable* into `X`.
 *Remarks*: required for `deque`, `inplace_vector`, `list`, and `vector`. -/
 def emplaceBackSpec (E : Env T A) : Spec (CState T A × E.Args) (RefOut T A) where
   result := fun _ => some .reference
-  expects := fun (_, args) => E.cm.EmplaceConstructible args ∧
-    (E.kind = some .vector → E.cm.MoveInsertable)
+  expects := fun (_, args) => some (E.cm.EmplaceConstructible args ∧
+    (E.kind = some .vector → E.cm.MoveInsertable))
   ensures := fun (a, args) o =>
     Appends a [E.cm.constructArgs (E.insAlloc a.alloc) args] o.c ∧
     (backSpec (T := T) (A := A)).ensures o.c o.ret
@@ -182,7 +182,7 @@ def pushExpects (E : Env T A) : ValueOperand T → Prop
 `rv`). *Remarks*: required for `deque`, `forward_list`, and `list`. -/
 def pushFrontSpec (E : Env T A) : Spec (CState T A × ValueOperand T) (CState T A) where
   result := fun _ => some .void
-  expects := fun (_, v) => pushExpects E v
+  expects := fun (_, v) => some (pushExpects E v)
   ensures := fun (a, v) a' => Prepends a [v.construct E a.alloc] a'
   requiredFor := some [.deque, .forwardList, .list]
 
@@ -198,10 +198,10 @@ of elements in `rg` is not reversed.)
 def prependRangeSpec (E : Env T A) (R : RangeType) :
     Spec (CState T A × SrcRange E.Args) (RangeOut T A) where
   result := fun _ => some .void
-  expects := fun (_, src) => R.inputRange = true ∧ src.convertible = true ∧
+  expects := fun (_, src) => some (R.inputRange = true ∧ src.convertible = true ∧
     (∀ x ∈ src.items, E.cm.EmplaceConstructible x) ∧
     (E.kind = some .deque → E.cm.MoveInsertable ∧ E.req.moveConstructible ∧
-      E.req.moveAssignable ∧ E.req.swappable)
+      E.req.moveAssignable ∧ E.req.swappable))
   ensures := fun (a, src) o =>
     Prepends a (built E a.alloc src.items) o.c ∧ DerefOnce src o.derefs
   requiredFor := some [.deque, .forwardList, .list]
@@ -213,7 +213,7 @@ def prependRangeSpec (E : Env T A) (R : RangeType) :
 `list`, and `vector`. -/
 def pushBackSpec (E : Env T A) : Spec (CState T A × ValueOperand T) (CState T A) where
   result := fun _ => some .void
-  expects := fun (_, v) => pushExpects E v
+  expects := fun (_, v) => some (pushExpects E v)
   ensures := fun (a, v) a' => Appends a [v.construct E a.alloc] a'
   requiredFor := some [.basicString, .deque, .inplaceVector, .list, .vector]
 
@@ -227,9 +227,9 @@ in the range `rg` is dereferenced exactly once.
 def appendRangeSpec (E : Env T A) (R : RangeType) :
     Spec (CState T A × SrcRange E.Args) (RangeOut T A) where
   result := fun _ => some .void
-  expects := fun (_, src) => R.inputRange = true ∧ src.convertible = true ∧
+  expects := fun (_, src) => some (R.inputRange = true ∧ src.convertible = true ∧
     (∀ x ∈ src.items, E.cm.EmplaceConstructible x) ∧
-    (E.kind = some .vector → E.cm.MoveInsertable)
+    (E.kind = some .vector → E.cm.MoveInsertable))
   ensures := fun (a, src) o =>
     Appends a (built E a.alloc src.items) o.c ∧ DerefOnce src o.derefs
   requiredFor := some [.deque, .inplaceVector, .list, .vector]
@@ -240,7 +240,7 @@ def appendRangeSpec (E : Env T A) (R : RangeType) :
 *Remarks*: required for `deque`, `forward_list`, and `list`. -/
 def popFrontSpec : Spec (CState T A) (CState T A) where
   result := fun _ => some .void
-  hardExpects := fun a => a.elems ≠ []
+  hardExpects := fun a => some (a.elems ≠ [])
   ensures := fun a a' => a'.vals = a.vals.tail ∧ a'.alloc = a.alloc ∧
     ∀ id, a.ids.head? = some id → id ∉ a'.ids
   requiredFor := some [.deque, .forwardList, .list]
@@ -252,7 +252,7 @@ def popFrontSpec : Spec (CState T A) (CState T A) where
 and `vector`. -/
 def popBackSpec : Spec (CState T A) (CState T A) where
   result := fun _ => some .void
-  hardExpects := fun a => a.elems ≠ []
+  hardExpects := fun a => some (a.elems ≠ [])
   ensures := fun a a' => a'.vals = a.vals.dropLast ∧ a'.alloc = a.alloc ∧
     ∀ id, a.ids.getLast? = some id → id ∉ a'.ids
   requiredFor := some [.basicString, .deque, .inplaceVector, .list, .vector]
@@ -280,7 +280,7 @@ n);`. *Remarks*: required for `basic_string`, `array`, `deque`,
 `inplace_vector`, and `vector`. -/
 def subscriptSpec : Spec (CState T A × Nat) T where
   result := refResult
-  hardExpects := fun (a, n) => n < a.size
+  hardExpects := fun (a, n) => some (n < a.size)
   ensures := fun (a, n) r => a.vals[n]? = some r
   requiredFor := some [.basicString, .array, .deque, .inplaceVector, .vector]
 
@@ -416,7 +416,7 @@ structure MeetsSequenceContainerRequirements (I : Implementation) (E : Env T A) 
   assignIter : (assignIterSpec E P.assignableFromDeref).Meets S.assignIter
   /-- The *Mandates* of `assign_range` must hold for the call to be
   well-formed. -/
-  assignRange : (assignRangeSpec E P.R P.assignableFromModeled P.constantSize P.maxSize).mandates →
+  assignRange : (assignRangeSpec E P.R P.assignableFromModeled P.constantSize P.maxSize).MandatesHold →
     (assignRangeSpec E P.R P.assignableFromModeled P.constantSize P.maxSize).Meets S.assignRange
   assignIl : (assignIlSpec E P.copyArg P.assignableFromDeref).Meets S.assignIl
   assignFill : (assignFillSpec E).Meets S.assignFill

@@ -5,8 +5,8 @@ import CppStd.U.Time04.Ymwd
 import CppStd.U.Time04.YmwdLast
 import CppStd.U.Time04.Operators
 import CppStd.U.Time04.Hms
-import CppStd.U.Time04.Operators
-import CppStd.U.Time04.Hms
+import CppStd.U.Time04.OperatorsIntro
+import CppStd.U.Time04.HmsNonmembers
 
 /-!
 # [time.12] 12/24 hours functions
@@ -156,5 +156,113 @@ theorem make24_make12 (h : Hours) (h0 : 0 ≤ h.count) (h23 : h.count ≤ 23) :
       dsimp only
       congr 1
       omega
+
+/-! ### [time.12]/1: translating between the 12h and the 24h format -/
+
+/-- [time.12]/1: a time of day in 24-hour format: an `hours` value in the
+range `[0h, 23h]`. -/
+structure Hour24 where
+  /-- the hour of the day -/
+  h : Hours
+  deriving Repr, DecidableEq, Inhabited
+
+/-- [time.12]/1: a time of day in 12-hour format: an `hours` value in the
+range `[1h, 12h]` together with the flag telling whether it is an ante
+meridiem (`false`) or a post meridiem (`true`) hour. -/
+structure Hour12 where
+  /-- the hour in the range `[1h, 12h]` -/
+  h : Hours
+  /-- `is_pm` -/
+  pm : Bool
+  deriving Repr, DecidableEq, Inhabited
+
+/-- Well-formedness of a 24-hour time of day: the hour is in `[0h, 23h]`. -/
+def Hour24.ok (t : Hour24) : Prop := 0 ≤ t.h.count ∧ t.h.count ≤ 23
+
+/-- Well-formedness of a 12-hour time of day: the hour is in `[1h, 12h]`
+(the range on which `make24` is specified). -/
+def Hour12.ok (t : Hour12) : Prop := 1 ≤ t.h.count ∧ t.h.count ≤ 12
+
+instance (t : Hour24) : Decidable t.ok := by unfold Hour24.ok; infer_instance
+instance (t : Hour12) : Decidable t.ok := by unfold Hour12.ok; infer_instance
+
+/-- [time.12]/1, /4: the translation from the 12-hour to the 24-hour format,
+`make24(h, is_pm)`. -/
+def Hour12.to24 (t : Hour12) : Hour24 := ⟨make24 t.h t.pm⟩
+
+/-- [time.12]/1, /3: the translation from the 24-hour to the 12-hour format,
+`make12(h)` with `is_pm(h)` as the meridiem flag. -/
+def Hour24.to12 (t : Hour24) : Hour12 := ⟨make12 t.h, isPm t.h⟩
+
+/-- [time.12]/4: the 24-hour equivalent of a well-formed 12-hour time of day
+is well-formed. -/
+theorem Hour12.to24_ok (t : Hour12) (hok : t.ok) : t.to24.ok := by
+  obtain ⟨h, p⟩ := t
+  cases p with
+  | false =>
+      have h := make24_range_am h hok.1 hok.2 false (by decide)
+      exact ⟨by simp only [Hour12.to24, Hour24.ok]; omega, by simp only [Hour12.to24, Hour24.ok]; omega⟩
+  | true =>
+      have h := make24_range_pm h hok.1 hok.2 true (by decide)
+      exact ⟨by simp only [Hour12.to24, Hour24.ok]; omega, by simp only [Hour12.to24, Hour24.ok]; omega⟩
+
+/-- [time.12]/3: the 12-hour equivalent of a well-formed 24-hour time of day
+is well-formed: `make12` lands in `[1h, 12h]`. -/
+theorem Hour24.to12_ok (t : Hour24) (hok : t.ok) : t.to12.ok := by
+  simpa only [Hour24.to12, Hour12.ok] using make12_range t.h hok.1 hok.2
+
+/-- [time.12]/1: translating a 24-hour time of day to the 12-hour format and
+back returns it (`make24(make12(h), is_pm(h))` is `h`). -/
+theorem Hour24.to12_to24 (t : Hour24) (hok : t.ok) : t.to12.to24 = t := by
+  obtain ⟨h⟩ := t
+  exact congrArg Hour24.mk (make24_make12 h hok.1 hok.2)
+
+/-- [time.12]/1: translating a 12-hour time of day to the 24-hour format and
+back returns it. -/
+theorem Hour12.to24_to12 (t : Hour12) (hok : t.ok) : t.to24.to12 = t := by
+  obtain ⟨⟨n⟩, p⟩ := t
+  have h1 : 1 ≤ n := hok.1
+  have h12 : n ≤ 12 := hok.2
+  by_cases hn : n = 12
+  · subst hn
+    cases p <;> decide
+  · have hn12 : n % 12 = n := Int.emod_eq_of_lt (by omega : 0 ≤ n) (by omega : n < 12)
+    cases p
+    · rw [Hour12.to24, Hour24.to12, make24, if_neg (by decide : ¬ (false = true)), hn12]
+      dsimp only
+      have h11 : (Hours.mk n).count ≤ 11 := by
+        show n ≤ 11
+        omega
+      rw [make12_eq (Hours.mk n) h1 h11]
+      have hp : isPm (Hours.mk n) = false := by
+        simp only [isPm]
+        have hle : ¬ (12 ≤ n ∧ n ≤ 23) := by omega
+        rw [decide_eq_false hle]
+      exact congrArg (Hour12.mk (Hours.mk n)) hp
+    · rw [Hour12.to24, Hour24.to12, make24, if_pos rfl, hn12]
+      have hm : (n + 12) % 12 = n := by omega
+      rw [make12]
+      dsimp only
+      rw [if_neg (by rw [hm]; omega), hm]
+      have hp : isPm (Hours.mk (n + 12)) = true := by
+        simp only [isPm, decide_eq_true_eq]
+        omega
+      exact congrArg (Hour12.mk (Hours.mk n)) hp
+
+/-- [time.12]/1: the translation from the 12-hour to the 24-hour format is
+injective on well-formed times of day: distinct 12-hour times of day (hour
+and meridiem) are distinct hours of the day. -/
+theorem Hour12.to24_inj (s t : Hour12) (hs : s.ok) (ht : t.ok) (h : s.to24 = t.to24) : s = t := by
+  rw [← s.to24_to12 hs, ← t.to24_to12 ht, h]
+
+/- [time.12]/1: 0h (midnight) is `12h` ante meridiem, 12h (noon) is `12h`
+post meridiem, 13h is `1h` post meridiem and 23h is `11h` post meridiem. -/
+#guard ({ h := ⟨0⟩ : Hour24 }).to12 = Hour12.mk (⟨12⟩ : Hours) false
+#guard ({ h := ⟨12⟩ : Hour24 }).to12 = Hour12.mk (⟨12⟩ : Hours) true
+#guard ({ h := ⟨13⟩ : Hour24 }).to12 = Hour12.mk (⟨1⟩ : Hours) true
+#guard ({ h := ⟨23⟩ : Hour24 }).to12 = Hour12.mk (⟨11⟩ : Hours) true
+#guard (Hour12.mk (⟨12⟩ : Hours) false).to24 = Hour24.mk ⟨0⟩
+#guard (Hour12.mk (⟨12⟩ : Hours) true).to24 = Hour24.mk ⟨12⟩
+#guard (Hour12.mk (⟨7⟩ : Hours) true).to24 = Hour24.mk ⟨19⟩
 
 end CppStd.Time04

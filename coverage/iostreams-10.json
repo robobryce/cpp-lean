@@ -283,7 +283,7 @@
   {
    "label": "fs.class.directory.iterator.general",
    "paragraphs": 11,
-   "formalized": 9,
+   "formalized": 11,
    "decls": [
     "CppStd.Iostreams10.Ctx",
     "CppStd.Iostreams10.DirectoryEntry.cached",
@@ -401,9 +401,19 @@
     "CppStd.Iostreams10.exampleFs",
     "CppStd.Iostreams10.exampleImpl",
     "CppStd.Iostreams10.instBEqDirectoryOptions",
-    "CppStd.Iostreams10.statusPredicate"
+    "CppStd.Iostreams10.statusPredicate",
+    "CppStd.Iostreams10.DirectoryIterator.yieldedNames_of_forall",
+    "CppStd.Iostreams10.DirectoryIterator.yieldedNames_dots",
+    "CppStd.Iostreams10.FileSystem.readdir_rootWithChildren_ec",
+    "CppStd.Iostreams10.DirectoryIterator.constructEc_yields_root",
+    "CppStd.Iostreams10.DirectoryIterator.order_unspecified",
+    "CppStd.Iostreams10.DirectoryIterator.order_two_ways",
+    "CppStd.Iostreams10.FileSystem.danglingFs",
+    "CppStd.Iostreams10.danglingCtx",
+    "CppStd.Iostreams10.DirectoryIterator.constructEc_yields",
+    "CppStd.Iostreams10.DirectoryIterator.snapshot"
    ],
-   "gaps": "/8 (order of entries is unspecified) is an explicit parameter: the order is whatever the implementation's directory listing (`Ctx.readdir`) yields. /10 and /11 are notes (non-existent paths through symbolic links; files added or removed during iteration) and are not modeled."
+   "gaps": "/8 (order of entries is unspecified): the order is an explicit parameter (whatever the implementation's directory listing `Ctx.readdir` yields); `DirectoryIterator.order_unspecified` shows every permutation of a directory's names is the order of some file system with the same nodes. /9 is the note on the mechanism for cached attributes (non-normative)."
   },
   {
    "label": "fs.dir.itr.members",
@@ -442,14 +452,21 @@
   {
    "label": "fs.dir.itr.nonmembers",
    "paragraphs": 3,
-   "formalized": 2,
+   "formalized": 3,
    "decls": [
     "CppStd.Iostreams10.DirectoryIterator.begin",
     "CppStd.Iostreams10.DirectoryIterator.begin_eq",
     "CppStd.Iostreams10.DirectoryIterator.rangeEnd",
-    "CppStd.Iostreams10.DirectoryIterator.rangeEnd_eq"
+    "CppStd.Iostreams10.DirectoryIterator.rangeEnd_eq",
+    "CppStd.Iostreams10.DirectoryIterator.rangeFrom",
+    "CppStd.Iostreams10.DirectoryIterator.rangeFor",
+    "CppStd.Iostreams10.DirectoryIterator.rangeFor_eq",
+    "CppStd.Iostreams10.DirectoryIterator.rangeFor_step",
+    "CppStd.Iostreams10.DirectoryIterator.rangeFor_begin",
+    "CppStd.Iostreams10.DirectoryIterator.rangeFor_rangeEnd",
+    "CppStd.Iostreams10.DirectoryIterator.rangeFor_yields"
    ],
-   "gaps": "/1 only states that these functions enable range-based for; it has no separate requirement beyond `begin`/`end`."
+   "gaps": ""
   },
   {
    "label": "fs.class.rec.dir.itr",

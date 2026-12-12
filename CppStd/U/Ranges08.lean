@@ -3,3 +3,7 @@ import CppStd.U.Ranges08.Stride
 import CppStd.U.Ranges08.Cartesian
 import CppStd.U.Ranges08.CacheLatest
 import CppStd.U.Ranges08.AsInput
+import CppStd.U.Ranges08.CartesianDigits
+import CppStd.U.Ranges08.CartesianComplexity
+import CppStd.U.Ranges08.CartesianTuple
+import CppStd.U.Ranges08.CartesianPostInc

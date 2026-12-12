@@ -146,14 +146,26 @@
   {
    "label": "move.sentinel",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Iterators04.MoveSentinel",
     "CppStd.Iterators04.MoveSentinel.convCtorRequires",
     "CppStd.Iterators04.MoveSentinel.convAssignRequires",
-    "CppStd.Iterators04.MoveSentinel.sentinel_for"
+    "CppStd.Iterators04.MoveSentinel.sentinel_for",
+    "CppStd.Iterators04.copyIf",
+    "CppStd.Iterators04.copyIfSelected",
+    "CppStd.Iterators04.copyIf_fuel",
+    "CppStd.Iterators04.copyIfSelected_fuel",
+    "CppStd.Iterators04.moveIf",
+    "CppStd.Iterators04.moveIfSelected",
+    "CppStd.Iterators04.moveIfSelected_eq_aux",
+    "CppStd.Iterators04.moveIfSelected_eq",
+    "CppStd.Iterators04.moveIf_eq_aux",
+    "CppStd.Iterators04.moveIf_eq",
+    "CppStd.Iterators04.moveIf_fuel",
+    "CppStd.Iterators04.listWrite"
    ],
-   "gaps": "Paragraph 2 is a non-normative example (a move_if algorithm built on copy_if); copy_if and the predicate machinery belong to [alg.copy] and are not modelled, so no check is given."
+   "gaps": ""
   },
   {
    "label": "move.sent.ops",
@@ -180,7 +192,7 @@
   {
    "label": "common.iterator",
    "paragraphs": 3,
-   "formalized": 1,
+   "formalized": 3,
    "decls": [
     "CppStd.Iterators04.CommonIterator",
     "CppStd.Iterators04.CommonIteratorArgs",
@@ -194,9 +206,20 @@
     "CppStd.Iterators04.CommonIterator.convAssignRequires",
     "CppStd.Iterators04.CommonIterator.postIncForward",
     "CppStd.Iterators04.CommonIterator.common_range",
-    "CppStd.Iterators04.CommonIterator.iterMoveNoexcept"
+    "CppStd.Iterators04.CommonIterator.iterMoveNoexcept",
+    "CppStd.Iterators04.CommonIterator.LegacyAlgorithm",
+    "CppStd.Iterators04.CommonIterator.LegacyAlgorithm.callOn",
+    "CppStd.Iterators04.CommonIterator.legacyDistance",
+    "CppStd.Iterators04.CommonIterator.legacyDistance_denotes",
+    "CppStd.Iterators04.CommonIterator.legacyDistance_callOn",
+    "CppStd.Iterators04.CommonIterator.ExampleCI",
+    "CppStd.Iterators04.CommonIterator.exampleCountedOps",
+    "CppStd.Iterators04.CommonIterator.exampleCross",
+    "CppStd.Iterators04.CommonIterator.exampleEq",
+    "CppStd.Iterators04.CommonIterator.exampleArgs",
+    "CppStd.Iterators04.CommonIterator.example_range"
    ],
-   "gaps": "Paragraph 2 is a note (no declaration needed) and paragraph 3 is an example using std::list and counted_iterator with a legacy algorithm, which the model cannot express as a check; the common-range property itself is proved in common_range under [common.iter.cmp]."
+   "gaps": ""
   },
   {
    "label": "common.iter.types",

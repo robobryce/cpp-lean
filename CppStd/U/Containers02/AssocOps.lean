@@ -217,23 +217,46 @@ theorem AssocContainer.insertNodeHint_spec (a : AssocContainer κ V) (p : Nat) (
 
 /-! ### Hints ([associative.reqmts.general]/21, /18) -/
 
-/-- [associative.reqmts.general]/21: `a.insert(p, t)` inserts `t` at `p` when
-the hint lies in the equivalent range of the key of `t`, and otherwise behaves
-like `insert(t)`. -/
+/-- [associative.reqmts.general]/21: when the hint lies in the equivalent
+range of the key of `t`, `a.insert(p, t)` inserts `t` right before `p` (unless
+an element with an equivalent key exists in a container with unique keys, in
+which case nothing is inserted and the existing element is returned). -/
 theorem AssocContainer.insertHint_spec (a : AssocContainer κ V) (p : Nat) (v : V) :
-    ((a.lower_bound (a.key v) ≤ p ∧ p ≤ a.upper_bound (a.key v)) →
+    ((a.unique = false ∨ a.contains (a.key v) = false) → a.hintInRange p v →
         (a.insertHint p v).1 = p ∧ ((a.insertHint p v).2).elems[p]? = some v) ∧
-    (¬ (a.lower_bound (a.key v) ≤ p ∧ p ≤ a.upper_bound (a.key v)) → (a.insertHint p v) = a.insertEquiv v) := by
+    (a.unique = true → a.contains (a.key v) = true → a.hintInRange p v →
+        (a.insertHint p v).1 = a.find (a.key v) ∧ (a.insertHint p v).2 = a) ∧
+    (¬ a.hintInRange p v → (a.unique = false ∧ (a.insertHint p v) = a.insertEquiv v) ∨
+      (a.unique = true ∧ (a.insertHint p v) = ((a.insertUnique v).1.position, (a.insertUnique v).2))) := by
+  simp only [AssocContainer.hintInRange]
   rw [insertHint]
-  split
-  · next h =>
-      have h' : (decide (a.lower_bound (a.key v) ≤ p)) = true ∧ (decide (p ≤ a.upper_bound (a.key v))) = true := by
-        simpa using h
-      have h1 := of_decide_eq_true h'.1
-      have h2 := of_decide_eq_true h'.2
-      exact ⟨fun _ => ⟨rfl, insertAt.at_pos p v a.elems (Nat.le_trans h2 (firstIdx.le_length _ _))⟩,
-        fun h' => absurd ⟨h1, h2⟩ h'⟩
-  · next h => exact ⟨fun h' => absurd h' (fun hh => h (by simp [hh.1, hh.2])), fun _ => rfl⟩
+  by_cases hr : a.lower_bound (a.key v) ≤ p ∧ p ≤ a.upper_bound (a.key v)
+  · rw [if_pos (by simp [hr])]
+    refine ⟨?_, ?_, fun h => absurd hr h⟩
+    · intro huc _
+      cases hu : a.unique with
+      | false =>
+          rw [if_neg (by simp [hu])]
+          exact ⟨rfl, insertAt.at_pos p v a.elems (Nat.le_trans hr.2 (firstIdx.le_length _ _))⟩
+      | true =>
+          have hc : a.contains (a.key v) = false := by
+            rcases huc with h | h
+            · rw [hu] at h; simp at h
+            · exact h
+          rw [if_pos rfl, if_neg (by rw [hc]; simp)]
+          exact ⟨rfl, insertAt.at_pos p v a.elems (Nat.le_trans hr.2 (firstIdx.le_length _ _))⟩
+    · intro hu hc _
+      rw [if_pos hu, if_pos hc]
+      exact ⟨rfl, rfl⟩
+  · rw [if_neg (by simp [hr])]
+    refine ⟨fun _ h => absurd h hr, fun _ _ h => absurd h hr, fun _ => ?_⟩
+    cases hu : a.unique with
+    | false =>
+        rw [if_neg (by simp)]
+        exact Or.inl ⟨rfl, rfl⟩
+    | true =>
+        rw [if_pos rfl]
+        exact Or.inr ⟨rfl, rfl⟩
 
 /-- [associative.reqmts.general]/18: `emplace_hint(p, args)` is `emplace(args)`
 inserted as close as possible to the position just prior to `p`: the result is

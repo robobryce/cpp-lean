@@ -6,7 +6,9 @@ import CppStd.U.Overloading01.Toy
 import CppStd.U.Overloading01.Call
 import CppStd.U.Overloading01.Oper
 import CppStd.U.Overloading01.Init
+import CppStd.U.Overloading01.DeductType
 import CppStd.U.Overloading01.Deduct
+import CppStd.U.Overloading01.DeductExamples
 import CppStd.U.Overloading01.Examples
 
 /-!
@@ -25,7 +27,9 @@ and its contexts. The module is split by subclause group:
 | `Call`          | [over.match.call.general], [over.call.func], [over.call.object]  |
 | `Oper`          | [over.match.oper], including Table [over.match.oper]              |
 | `Init`          | [over.match.ctor], [over.match.copy], [over.match.conv], [over.match.ref], [over.match.list] |
+| `DeductType`    | template argument deduction from types ([temp.deduct.type]), used by the unit's examples |
 | `Deduct`        | [over.match.class.deduct]                                        |
+| `DeductExamples` | a model of template argument deduction and of the tie-breakers of [over.match.best], with checks of the examples of [over.match.class.deduct]/2 and /10 |
 | `Examples`      | checks of the draft's examples for operators, list-initialization and deduction |
 
 Facts owned by other subclauses (implicit conversion sequences, constraints,

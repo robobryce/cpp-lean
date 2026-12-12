@@ -1,6 +1,7 @@
 import CppStd.U.Ranges05.Model
 import CppStd.U.Ranges05.Concat
 import CppStd.U.Ranges05.ConcatIterator
+import CppStd.U.Ranges05.ConcatIterDetails
 import CppStd.U.Ranges05.Counted
 import CppStd.U.Ranges05.Common
 import CppStd.U.Ranges05.Reverse

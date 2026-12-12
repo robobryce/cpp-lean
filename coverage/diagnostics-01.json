@@ -12,15 +12,23 @@
   {
    "label": "diagnostics.general",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Diagnostics01.Header",
     "CppStd.Diagnostics01.Header.name",
     "CppStd.Diagnostics01.SummaryRow",
     "CppStd.Diagnostics01.summaryTable",
-    "CppStd.Diagnostics01.summaryTable_headers_nodup"
+    "CppStd.Diagnostics01.summaryTable_headers_nodup",
+    "CppStd.Diagnostics01.Purpose",
+    "CppStd.Diagnostics01.Purpose.ofHeader",
+    "CppStd.Diagnostics01.DiagnosticsLibrary.describes",
+    "CppStd.Diagnostics01.DiagnosticsLibrary.describes_iff_hasPurpose",
+    "CppStd.Diagnostics01.Use",
+    "CppStd.Diagnostics01.Use.ofHeader",
+    "CppStd.Diagnostics01.Use.ofHeader_report",
+    "CppStd.Diagnostics01.Purpose.ofHeader_injective"
    ],
-   "gaps": "Paragraph 1 is an introductory description of the clause with no formal content; the summary table of paragraph 2 is transcribed."
+   "gaps": ""
   },
   {
    "label": "std.exceptions",
@@ -328,14 +336,35 @@
   {
    "label": "syserr.general",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Diagnostics01.PreservesErrno",
     "CppStd.Diagnostics01.withErrno",
     "CppStd.Diagnostics01.withErrno_preserves",
-    "CppStd.Diagnostics01.PreservesErrno.bind"
+    "CppStd.Diagnostics01.PreservesErrno.bind",
+    "CppStd.Diagnostics01.ErrorOrigin",
+    "CppStd.Diagnostics01.SysErrUser",
+    "CppStd.Diagnostics01.SysErrComponent",
+    "CppStd.Diagnostics01.ErrorOrigins",
+    "CppStd.Diagnostics01.ErrorOrigins.codeReports",
+    "CppStd.Diagnostics01.ErrorOrigins.originOfCode",
+    "CppStd.Diagnostics01.ErrorOrigins.categoryOf_ne",
+    "CppStd.Diagnostics01.ErrorOrigins.originOfCode_codeReports",
+    "CppStd.Diagnostics01.ErrorOrigins.systemErrorReports",
+    "CppStd.Diagnostics01.ErrorOrigins.systemErrorReports_ofArgs",
+    "CppStd.Diagnostics01.LibraryId",
+    "CppStd.Diagnostics01.OtherLibStates",
+    "CppStd.Diagnostics01.ErrorStates",
+    "CppStd.Diagnostics01.SysErrComputation",
+    "CppStd.Diagnostics01.PreservesErrnoState",
+    "CppStd.Diagnostics01.LeavesOtherStatesUnchanged",
+    "CppStd.Diagnostics01.FollowsRecommendedPractice",
+    "CppStd.Diagnostics01.withErrorStates",
+    "CppStd.Diagnostics01.withErrorStates_followsRecommendedPractice",
+    "CppStd.Diagnostics01.FollowsRecommendedPractice.bind",
+    "CppStd.Diagnostics01.not_followsRecommendedPractice_of_writesOther"
    ],
-   "gaps": "Paragraph 1 is an introductory description. The recommended practice (leave error states of other libraries unchanged) attached to paragraph 2 is not formalized: other libraries' error states are not modeled."
+   "gaps": "The recommended practice (a 'should') is formalized as the property FollowsRecommendedPractice, which state-independent components satisfy; no requirement follows from it."
   },
   {
    "label": "system.error.syn",
@@ -677,7 +706,7 @@
   {
    "label": "stacktrace.general",
    "paragraphs": 3,
-   "formalized": 2,
+   "formalized": 3,
    "decls": [
     "CppStd.Diagnostics01.IsInvocationSequence",
     "CppStd.Diagnostics01.IsInvocationSequence.head_eq",
@@ -685,9 +714,32 @@
     "CppStd.Diagnostics01.StacktraceEntry",
     "CppStd.Diagnostics01.Stacktrace",
     "CppStd.Diagnostics01.Stacktrace.RepresentsExactly",
-    "CppStd.Diagnostics01.Stacktrace.RepresentsExactly.length_eq"
+    "CppStd.Diagnostics01.Stacktrace.RepresentsExactly.length_eq",
+    "CppStd.Diagnostics01.StacktraceUse",
+    "CppStd.Diagnostics01.StacktraceComponent",
+    "CppStd.Diagnostics01.StacktraceComponent.uses",
+    "CppStd.Diagnostics01.ThreadStacktraces",
+    "CppStd.Diagnostics01.CaptureContext.ofThread",
+    "CppStd.Diagnostics01.BasicStacktrace.current_ofThread_stores",
+    "CppStd.Diagnostics01.StacktraceQuery",
+    "CppStd.Diagnostics01.StacktraceQuery.Answer",
+    "CppStd.Diagnostics01.BasicStacktrace.query",
+    "CppStd.Diagnostics01.BasicStacktrace.query_entry",
+    "CppStd.Diagnostics01.Stacktrace.evalsOf",
+    "List.eq_map_some_of_filterMap",
+    "List.filterMap_id_map_some",
+    "CppStd.Diagnostics01.Stacktrace.evalsOf_eq",
+    "CppStd.Diagnostics01.Stacktrace.evalsOf_length_le",
+    "CppStd.Diagnostics01.Stacktrace.RepresentsApproximately",
+    "CppStd.Diagnostics01.Stacktrace.RepresentsExactly.approximately",
+    "CppStd.Diagnostics01.Stacktrace.evalsOf_length_eq",
+    "CppStd.Diagnostics01.Stacktrace.RepresentsApproximately.exactly",
+    "CppStd.Diagnostics01.Stacktrace.evalsOf_lt_of_mem_empty",
+    "CppStd.Diagnostics01.Stacktrace.evalsOf_filterMap",
+    "CppStd.Diagnostics01.Stacktrace.RepresentsApproximately.mem",
+    "CppStd.Diagnostics01.Stacktrace.RepresentsApproximately.length_le"
    ],
-   "gaps": "Paragraph 1 is an introductory description. 'Approximate representation' (paragraph 3) has no formal criterion in the draft; only the exact-representation ideal is defined."
+   "gaps": "The draft gives no criterion for 'approximate representation' (paragraph 3); the weakest reading consistent with the words (the represented evaluations form a subsequence of the invocation sequence, empty entries carry no information) is defined and related to the exact ideal."
   },
   {
    "label": "stacktrace.syn",
@@ -754,7 +806,7 @@
   {
    "label": "stacktrace.entry.query",
    "paragraphs": 7,
-   "formalized": 6,
+   "formalized": 7,
    "decls": [
     "CppStd.Diagnostics01.QueryResult",
     "CppStd.Diagnostics01.SourceInfo",
@@ -766,9 +818,20 @@
     "CppStd.Diagnostics01.StacktraceEntryImpl.sourceLine",
     "CppStd.Diagnostics01.StacktraceEntryImpl.sourceLine_consistent",
     "CppStd.Diagnostics01.StacktraceEntryImpl.empty_source",
-    "CppStd.Diagnostics01.StacktraceEntryImpl.source_no_throw"
+    "CppStd.Diagnostics01.StacktraceEntryImpl.source_no_throw",
+    "CppStd.Diagnostics01.QueryError",
+    "CppStd.Diagnostics01.queryOutcome",
+    "CppStd.Diagnostics01.queryOutcome_throws_iff",
+    "CppStd.Diagnostics01.queryOutcome_other",
+    "CppStd.Diagnostics01.queryOutcome_none",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.sourceFile_eq_queryOutcome",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.sourceLine_eq_queryOutcome",
+    "CppStd.Diagnostics01.QueryResult.noInfoValue",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.descriptionWith",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.descriptionWith_other",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.descriptionWith_throws_iff"
    ],
-   "gaps": "Paragraph 1 is a note; it is reflected only in QueryResult having bad_alloc as the sole failure. The content of description() is unspecified and is an implementation parameter."
+   "gaps": "The note's required shape (other errors -> no-information value, no throw; only bad_alloc thrown) is given by queryOutcome; source_file/source_line are proved to have that shape, description() only through descriptionWith since the implementation's handling of other errors is an unspecified implementation parameter."
   },
   {
    "label": "stacktrace.entry.cmp",
@@ -790,7 +853,7 @@
   {
    "label": "stacktrace.basic.overview",
    "paragraphs": 1,
-   "formalized": 0,
+   "formalized": 1,
    "decls": [
     "CppStd.Diagnostics01.BasicStacktrace",
     "CppStd.Diagnostics01.AllocTraits",
@@ -798,9 +861,19 @@
     "CppStd.Diagnostics01.AllocTraits.moveAssignNoexcept",
     "CppStd.Diagnostics01.AllocTraits.swapNoexcept",
     "CppStd.Diagnostics01.BasicStacktrace.move",
-    "CppStd.Diagnostics01.stacktraceCmp_shorter"
+    "CppStd.Diagnostics01.stacktraceCmp_shorter",
+    "CppStd.Diagnostics01.ContainerOp",
+    "CppStd.Diagnostics01.ContainerOp.isConstQualified",
+    "CppStd.Diagnostics01.ContainerOp.isLifecycle",
+    "CppStd.Diagnostics01.ContainerOp.isMutableSequenceOp",
+    "CppStd.Diagnostics01.ContainerOp.supportedByStacktrace",
+    "CppStd.Diagnostics01.ContainerOp.supportedByStacktrace_iff",
+    "CppStd.Diagnostics01.ContainerOp.not_supported_of_not_const",
+    "CppStd.Diagnostics01.ContainerComparison",
+    "CppStd.Diagnostics01.stacktraceCmp_differs_from_container",
+    "CppStd.Diagnostics01.stacktraceCmp_containerForm"
    ],
-   "gaps": "Paragraph 1 (satisfies the reversible, allocator-aware and sequence container requirements, with exceptions) is not formalized: the container requirement tables live in [container.requirements] and are not available to this unit. Only the synopsis (abstract state, exception specifications) and the fact that comparison differs from container comparison are modeled."
+   "gaps": ""
   },
   {
    "label": "stacktrace.basic.cons",
@@ -830,7 +903,7 @@
   {
    "label": "stacktrace.basic.obs",
    "paragraphs": 14,
-   "formalized": 13,
+   "formalized": 14,
    "decls": [
     "CppStd.Diagnostics01.StIter",
     "CppStd.Diagnostics01.BasicStacktrace.getAllocator",
@@ -853,9 +926,19 @@
     "CppStd.Diagnostics01.BasicStacktrace.at",
     "CppStd.Diagnostics01.AtResult.exceptionClass",
     "CppStd.Diagnostics01.BasicStacktrace.at_throws_iff",
-    "CppStd.Diagnostics01.BasicStacktrace.index_eq_at"
+    "CppStd.Diagnostics01.BasicStacktrace.index_eq_at",
+    "CppStd.Diagnostics01.RandomAccessIterator",
+    "CppStd.Diagnostics01.RandomAccessIterator.derefAt",
+    "CppStd.Diagnostics01.StIterator",
+    "CppStd.Diagnostics01.StIterator.ofStIter",
+    "CppStd.Diagnostics01.StIterator.ofStIter_pos",
+    "CppStd.Diagnostics01.BasicStacktrace.iterator",
+    "CppStd.Diagnostics01.BasicStacktrace.iterator_end",
+    "CppStd.Diagnostics01.BasicStacktrace.iterator_derefAt_begin",
+    "CppStd.Diagnostics01.BasicStacktrace.iterator_distance",
+    "CppStd.Diagnostics01.BasicStacktrace.iterator_lt_end"
    ],
-   "gaps": "Paragraph 1 (const_iterator models random_access_iterator and meets Cpp17RandomAccessIterator) is not formalized: iterators are modeled as positions, and the iterator concepts of [iterator.requirements] are not available to this unit."
+   "gaps": ""
   },
   {
    "label": "stacktrace.basic.cmp",
@@ -891,16 +974,40 @@
   {
    "label": "stacktrace.basic.nonmem",
    "paragraphs": 6,
-   "formalized": 5,
+   "formalized": 6,
    "decls": [
     "CppStd.Diagnostics01.swapStacktraces",
     "CppStd.Diagnostics01.StacktraceText",
     "CppStd.Diagnostics01.BasicStacktrace.toString",
     "CppStd.Diagnostics01.StacktraceEntry.streamInsert",
     "CppStd.Diagnostics01.BasicStacktrace.streamInsert",
-    "CppStd.Diagnostics01.BasicStacktrace.toString_congr"
+    "CppStd.Diagnostics01.BasicStacktrace.toString_congr",
+    "CppStd.Diagnostics01.Mentions",
+    "CppStd.Diagnostics01.RecommendedEntryDescription",
+    "CppStd.Diagnostics01.Mentions.iff_find",
+    "CppStd.Diagnostics01.Mentions.of_prefix",
+    "CppStd.Diagnostics01.Mentions.of_suffix",
+    "CppStd.Diagnostics01.Mentions.of_infix",
+    "CppStd.Diagnostics01.Mentions.of_append",
+    "CppStd.Diagnostics01.Mentions.appendRight",
+    "CppStd.Diagnostics01.Mentions.appendLeft",
+    "CppStd.Diagnostics01.Mentions.refl",
+    "CppStd.Diagnostics01.Mentions.file",
+    "CppStd.Diagnostics01.Mentions.line",
+    "CppStd.Diagnostics01.Mentions.description",
+    "CppStd.Diagnostics01.recommendedText",
+    "CppStd.Diagnostics01.recommendedText_entryToString",
+    "CppStd.Diagnostics01.recommendedText_recommended",
+    "CppStd.Diagnostics01.not_recommended_of_ignoresSource",
+    "CppStd.Diagnostics01.Ostream",
+    "CppStd.Diagnostics01.Ostream.insertString",
+    "CppStd.Diagnostics01.Ostream.insertEntry",
+    "CppStd.Diagnostics01.Ostream.insertStacktrace",
+    "CppStd.Diagnostics01.Ostream.insertEntry_eq_toString",
+    "CppStd.Diagnostics01.Ostream.insertStacktrace_eq_toString",
+    "CppStd.Diagnostics01.Ostream.insertStacktrace_congr"
    ],
-   "gaps": "Paragraph 3 (recommended practice: the description should include source_file() and source_line()) is not formalized; the description text is an unspecified implementation parameter. Stream state is not modeled."
+   "gaps": "The actual text of to_string is unspecified (an implementation parameter); the recommended practice is a predicate on that parameter with a reference instance. Stream state is modeled only as the written characters and the good flag."
   },
   {
    "label": "stacktrace.format",

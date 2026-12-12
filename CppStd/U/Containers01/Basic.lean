@@ -426,15 +426,19 @@ structure Spec (In Out : Type) where
   /-- *Result*: the type of the expression; the argument says whether the
   object expression is of type `const X`. -/
   result : Bool → Option ResultType := fun _ => none
-  /-- *Constraints*: conditions for participation in overload resolution. -/
-  constraints : Prop := True
-  /-- *Mandates*: conditions that, if not met, render the program ill-formed. -/
-  mandates : Prop := True
-  /-- *Preconditions*: violation results in undefined behavior. -/
-  expects : In → Prop := fun _ => True
-  /-- *Hardened preconditions*: violation is a contract violation in a
-  hardened implementation, undefined behavior otherwise. -/
-  hardExpects : In → Prop := fun _ => True
+  /-- *Constraints*: `some c` if the subclause states conditions `c` for
+  participation in overload resolution; `none` if it states none. -/
+  constraints : Option Prop := none
+  /-- *Mandates*: `some m` if the subclause states conditions `m` which,
+  if not met, render the program ill-formed; `none` if it states none. -/
+  mandates : Option Prop := none
+  /-- *Preconditions*: `some p` for the stated preconditions, violation of
+  which results in undefined behavior; `none` if none are stated. -/
+  expects : In → Option Prop := fun _ => none
+  /-- *Hardened preconditions*: `some p` for the stated conditions, violation
+  of which is a contract violation in a hardened implementation and
+  undefined behavior otherwise; `none` if none are stated. -/
+  hardExpects : In → Option Prop := fun _ => none
   /-- *Effects*, *Postconditions*, *Returns*, *Throws*. -/
   ensures : In → Out → Prop
   /-- *Complexity*, where stated. -/
@@ -445,14 +449,45 @@ structure Spec (In Out : Type) where
   operation; `none` for operations all containers provide. -/
   requiredFor : Option (List StdContainer) := none
 
+/-- A stated condition holds, or no condition is stated ([structure.specifications]/3:
+an absent element imposes nothing). -/
+def Spec.Holds (o : Option Prop) : Prop := ∀ p, o = some p → p
+
+/-- The *Constraints* of `S` hold (or none are stated). -/
+def Spec.ConstraintsHold {In Out : Type} (S : Spec In Out) : Prop := Spec.Holds S.constraints
+
+/-- The *Mandates* of `S` hold: the program is not ill-formed on their account. -/
+def Spec.MandatesHold {In Out : Type} (S : Spec In Out) : Prop := Spec.Holds S.mandates
+
+/-- The *Preconditions* of `S` hold for the input `i` (or none are stated). -/
+def Spec.Expects {In Out : Type} (S : Spec In Out) (i : In) : Prop := Spec.Holds (S.expects i)
+
+/-- The *Hardened preconditions* of `S` hold for the input `i` (or none are stated). -/
+def Spec.HardExpects {In Out : Type} (S : Spec In Out) (i : In) : Prop :=
+  Spec.Holds (S.hardExpects i)
+
+/-- [structure.specifications]/3: a stated *Preconditions* element that is
+violated makes the behavior undefined; an absent one imposes nothing. -/
+theorem Spec.Expects_of_some {In Out : Type} (S : Spec In Out) {i : In} {p : Prop}
+    (h : S.expects i = some p) : S.Expects i ↔ p := by
+  simp only [Spec.Expects, Spec.Holds, h, Option.some.injEq]
+  exact ⟨fun hall => hall p rfl, fun hp q hq => hq ▸ hp⟩
+
+/-- [structure.specifications]/3: a stated *Mandates* element that fails makes
+the program ill-formed; an absent one imposes nothing. -/
+theorem Spec.MandatesHold_of_some {In Out : Type} (S : Spec In Out) {m : Prop}
+    (h : S.mandates = some m) : S.MandatesHold ↔ m := by
+  simp only [Spec.MandatesHold, Spec.Holds, h, Option.some.injEq]
+  exact ⟨fun hall => hall m rfl, fun hm q hq => hq ▸ hm⟩
+
 /-- Consequence of the conditions of a `Spec` for a call with input `i`
 ([structure.specifications]/3): ill-formed if the *Mandates* fail,
 undefined behavior if a precondition fails. -/
 def Spec.violation {In Out : Type} (S : Spec In Out) (i : In) :
     Conformance × BehaviorClass → Prop
   | (conf, beh) =>
-      (conf = .illFormed ↔ ¬ S.mandates) ∧
-      (beh = .undefined ↔ ¬ (S.expects i ∧ S.hardExpects i))
+      (conf = .illFormed ↔ ¬ S.MandatesHold) ∧
+      (beh = .undefined ↔ ¬ (S.Expects i ∧ S.HardExpects i))
 
 /-- The observable behavior of an implementation of one operation: which
 outcomes are possible for an input, and with how many element operations
@@ -464,8 +499,8 @@ specified semantics", [container.reqmts]/1): whenever the preconditions
 hold, every outcome satisfies the effects, and the cost is within the
 stated complexity. -/
 structure Spec.Meets {In Out : Type} (S : Spec In Out) (b : Behavior In Out) : Prop where
-  sound : ∀ i o n, S.expects i → S.hardExpects i → b i o n → S.ensures i o
-  cost : ∃ c, ∀ i o n, S.expects i → S.hardExpects i → b i o n →
+  sound : ∀ i o n, S.Expects i → S.HardExpects i → b i o n → S.ensures i o
+  cost : ∃ c, ∀ i o n, S.Expects i → S.HardExpects i → b i o n →
     ∀ k, S.complexity i = some k → k.Bounds c (S.measure i) n
 
 /-- An operation is provided by a given standard container according to the

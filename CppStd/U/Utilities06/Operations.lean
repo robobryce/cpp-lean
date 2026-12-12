@@ -246,8 +246,8 @@ end ComparisonOp
 /-- [defns.order.ptr], [comparisons.general]/2: the implementation-defined
 strict total order over pointers of a type `P`, together with the built-in
 relational operator `<` ([expr.rel]), whose result is unspecified (`none`)
-for some pairs of pointers. The total order is consistent with the partial
-order imposed by the built-in operators. -/
+for some pairs of pointers. The total order is consistent with the ordering
+imposed by the built-in operators. -/
 structure PointerOrder (P : Type) where
   /-- `a` precedes `b` in the implementation-defined strict total order -/
   lt : P → P → Bool

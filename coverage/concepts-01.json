@@ -33,12 +33,23 @@
   {
    "label": "concepts.general",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Concepts01.SummaryRow",
-    "CppStd.Concepts01.conceptsSummary"
+    "CppStd.Concepts01.conceptsSummary",
+    "CppStd.Concepts01.ConceptUse",
+    "CppStd.Concepts01.ConstrainedOverload",
+    "CppStd.Concepts01.viable",
+    "CppStd.Concepts01.selected",
+    "CppStd.Concepts01.complementaryOverloads",
+    "CppStd.Concepts01.complementaryOverloads_dispatch",
+    "CppStd.Concepts01.complementaryOverloads_selected",
+    "CppStd.Concepts01.constraintConformance",
+    "CppStd.Concepts01.EquationalStatement",
+    "CppStd.Concepts01.equalInputs_equalOutputs",
+    "CppStd.Concepts01.conversionsReflectEquality_equational"
    ],
-   "gaps": "/1 (purpose of the Clause: compile-time validation of template arguments and dispatch on type properties) is introductory prose with no content to state; /2 (summary table) is data."
+   "gaps": ""
   },
   {
    "label": "concepts.equality",
@@ -112,11 +123,13 @@
   {
    "label": "concepts.lang.general",
    "paragraphs": 1,
-   "formalized": 0,
+   "formalized": 1,
    "decls": [
-    "CppStd.Concepts01.ConceptGroup"
+    "CppStd.Concepts01.ConceptGroup",
+    "CppStd.Concepts01.LangFeature",
+    "CppStd.Concepts01.langFeature"
    ],
-   "gaps": "/1 is a one-sentence description of the subclause; only reflected by the `ConceptGroup` classification of synopsis entries, not counted as formalized."
+   "gaps": ""
   },
   {
    "label": "concept.same",
@@ -163,28 +176,41 @@
   {
    "label": "concept.commonref",
    "paragraphs": 3,
-   "formalized": 2,
+   "formalized": 3,
    "decls": [
     "CppStd.Concepts01.CommonReferenceWithModels",
     "CppStd.Concepts01.ConversionsReflectEquality",
     "CppStd.Concepts01.ShareCommonReference",
     "CppStd.Concepts01.commonReferenceWith",
     "CppStd.Concepts01.commonReferenceWith_comm",
-    "CppStd.Concepts01.commonReferenceWith_spec"
+    "CppStd.Concepts01.commonReferenceWith_spec",
+    "CppStd.Concepts01.BasicCommonReference",
+    "CppStd.Concepts01.Lang.commonReferenceOf",
+    "CppStd.Concepts01.Lang.withBasicCommonReference",
+    "CppStd.Concepts01.commonReferenceWith_congr",
+    "CppStd.Concepts01.commonReferenceOf_userSpec",
+    "CppStd.Concepts01.commonReferenceOf_noUserSpec",
+    "CppStd.Concepts01.ci"
    ],
-   "gaps": "/3 (note: users can customize common_reference_t via basic_common_reference) not formalized; common_reference_t itself is an oracle ([meta.trans.other])."
+   "gaps": "`common_reference_t` itself is an oracle ([meta.trans.other]); the /3 note is captured by the `BasicCommonReference` structure the oracle is built from, congruence of the concept in the oracle, and a check that a user specialization changes satisfaction."
   },
   {
    "label": "concept.common",
    "paragraphs": 3,
-   "formalized": 2,
+   "formalized": 3,
    "decls": [
     "CppStd.Concepts01.CommonWithModels",
     "CppStd.Concepts01.ShareCommonType",
     "CppStd.Concepts01.commonWith",
-    "CppStd.Concepts01.commonWith_shareCommonType"
+    "CppStd.Concepts01.commonWith_shareCommonType",
+    "CppStd.Concepts01.CommonTypeSpecialization",
+    "CppStd.Concepts01.Lang.commonTypeOf",
+    "CppStd.Concepts01.Lang.withCommonType",
+    "CppStd.Concepts01.commonWith_congr",
+    "CppStd.Concepts01.commonTypeOf_userSpec",
+    "CppStd.Concepts01.commonTypeOf_noUserSpec"
    ],
-   "gaps": "/3 (note: users can customize common_type_t via common_type specializations) not formalized; common_type_t itself is an oracle."
+   "gaps": "`common_type_t` itself is an oracle ([meta.trans.other]); the /3 note is captured by the `CommonTypeSpecialization` structure the oracle is built from, congruence of the concept in its oracles, and a check that a user specialization changes satisfaction."
   },
   {
    "label": "concepts.arithmetic",
@@ -205,7 +231,7 @@
   {
    "label": "concept.assignable",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Concepts01.AssignSem",
     "CppStd.Concepts01.AssignTarget",
@@ -215,9 +241,18 @@
     "CppStd.Concepts01.constLRefOfRemoveRef",
     "CppStd.Concepts01.rhsKind",
     "CppStd.Concepts01.scalarAssign",
-    "CppStd.Concepts01.scalarAssign_models"
+    "CppStd.Concepts01.scalarAssign_models",
+    "CppStd.Concepts01.AssignSem.TotalDomain",
+    "CppStd.Concepts01.restrictedScalarAssign",
+    "CppStd.Concepts01.restrictedScalarAssign_models",
+    "CppStd.Concepts01.restrictedScalarAssign_notTotal",
+    "CppStd.Concepts01.AssignSem.ModifiesRight",
+    "CppStd.Concepts01.modifiesRight_outsideDomain",
+    "CppStd.Concepts01.flagAssignWith",
+    "CppStd.Concepts01.flagAssignWith_models_iff",
+    "CppStd.Concepts01.selfMoveAssignWith"
    ],
-   "gaps": "/2 (note: assignment need not be a total function; consequences for self-move-assignment) not formalized beyond the domain mechanism of `Evaluation`."
+   "gaps": ""
   },
   {
    "label": "concept.swappable",
@@ -232,7 +267,6 @@
     "CppStd.Concepts01.SwapForm",
     "CppStd.Concepts01.SwapState",
     "CppStd.Concepts01.exchangesValuesSame_iff",
-    "CppStd.Concepts01.lv",
     "CppStd.Concepts01.rangesSwap",
     "CppStd.Concepts01.rangesSwapConformance",
     "CppStd.Concepts01.swapLvalues",
@@ -313,13 +347,17 @@
   {
    "label": "concepts.compare.general",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Concepts01.ConvertToLvalueForm",
     "CppStd.Concepts01.convertToLvalue",
-    "CppStd.Concepts01.convertToLvalue_asConst_iff"
+    "CppStd.Concepts01.convertToLvalue_asConst_iff",
+    "CppStd.Concepts01.ComparisonPurpose",
+    "CppStd.Concepts01.ComparisonShape",
+    "CppStd.Concepts01.comparisonConcepts",
+    "CppStd.Concepts01.unary_of_binary_same"
    ],
-   "gaps": "/1 is a one-sentence description of the subclause, not formalized; /2 (CONVERT_TO_LVALUE) is."
+   "gaps": ""
   },
   {
    "label": "concept.booleantestable",
@@ -415,11 +453,16 @@
   {
    "label": "concepts.callable.general",
    "paragraphs": 1,
-   "formalized": 0,
+   "formalized": 1,
    "decls": [
-    "CppStd.Concepts01.ConceptGroup"
+    "CppStd.Concepts01.ConceptGroup",
+    "CppStd.Concepts01.isCallableType",
+    "CppStd.Concepts01.CallableArgs",
+    "CppStd.Concepts01.CallableRequirement",
+    "CppStd.Concepts01.callableConcepts",
+    "CppStd.Concepts01.CallableSatisfied"
    ],
-   "gaps": "/1 is a one-sentence description of the subclause; only reflected by `ConceptGroup`, not counted as formalized."
+   "gaps": ""
   },
   {
    "label": "concept.invocable",
@@ -450,7 +493,6 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Concepts01.cmpInt",
     "CppStd.Concepts01.predicate",
     "CppStd.Concepts01.predicate_invocable"
    ],

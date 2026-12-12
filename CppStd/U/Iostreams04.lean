@@ -5,5 +5,6 @@ import CppStd.U.Iostreams04.Directives
 import CppStd.U.Iostreams04.Extractors
 import CppStd.U.Iostreams04.Loops
 import CppStd.U.Iostreams04.Unformatted
+import CppStd.U.Iostreams04.GetlineExample
 import CppStd.U.Iostreams04.Manip
 import CppStd.U.Iostreams04.Iostream

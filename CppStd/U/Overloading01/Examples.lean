@@ -105,8 +105,8 @@ private def A : ClassTemplate where
   name := "A"
   templateParams := [{ name := "T" }]
   constructors :=
-    [ { params := [.mk {} (.reference .lvalue (intT.addCV CV.c))], explicit := true, variadic := true },  -- #1
-      { params := [.mk {} (.reference .rvalue intT)], variadic := true } ]                      -- #2
+    [ { params := [.type (.mk {} (.reference .lvalue (intT.addCV CV.c)))], explicit := true, variadic := true },  -- #1
+      { params := [.type (.mk {} (.reference .rvalue intT))], variadic := true } ]              -- #2
   hasDefaultConstructor := false
 
 /- Deduction of `T` from the guide parameters: here every guide deduces
@@ -146,7 +146,8 @@ private def Empty : ClassTemplate where
 #guard Empty.constructorGuides.isEmpty
 #guard (Empty.defaultGuide?).map (·.origin) == some .defaultConstructor
 #guard (Empty.copyGuide?).map (·.origin) == some .copyDeduction
-#guard (Empty.copyGuide?).map (·.params) == some [classTemplateType Empty.selfId]
+#guard (Empty.copyGuide?).map (·.params) == some [.templateId "E" [.param "T"]]
+#guard (Empty.copyGuide?).map (·.params.map TemplateArgument.toQualType) == some [classTemplateType Empty.selfId]
 #guard (Empty.guides []).map (·.origin) == [.defaultConstructor, .copyDeduction]
 
 /- [over.match.class.deduct]/2: guides formed from constructors carry the
@@ -158,7 +159,7 @@ private def Pair : ClassTemplate where
   isAggregate := true
 
 #guard Pair.constructorGuides.map (·.result) == [Pair.selfId, Pair.selfId]
-#guard Pair.constructorGuides.map (·.params) == [[intT, doubleT], [intT]]
+#guard Pair.constructorGuides.map (·.params) == [[.type intT, .type doubleT], [.type intT]]
 #guard (Pair.defaultGuide?).isNone
 #guard Pair.copyGuide?.isSome
 /-- [over.match.class.deduct]/5: the aggregate deduction candidate is formed

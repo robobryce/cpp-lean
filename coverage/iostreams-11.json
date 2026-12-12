@@ -25,7 +25,7 @@
   {
    "label": "fs.op.absolute",
    "paragraphs": 7,
-   "formalized": 6,
+   "formalized": 7,
    "decls": [
     "CppStd.Iostreams11.absoluteCore",
     "CppStd.Iostreams11.absoluteEc",
@@ -36,9 +36,28 @@
     "CppStd.Iostreams11.absoluteEc_never_errors",
     "CppStd.Iostreams11.absolute_never_errors",
     "CppStd.Iostreams11.absoluteCore_noStorage",
-    "CppStd.Iostreams11.absoluteCore_posix_relative"
+    "CppStd.Iostreams11.absoluteCore_posix_relative",
+    "CppStd.Iostreams11.Location.toPath_getLast",
+    "CppStd.Iostreams11.canonicalCore_resolves_last",
+    "CppStd.Iostreams11.absoluteCore_keeps_last",
+    "CppStd.Iostreams11.absoluteCore_lnk",
+    "CppStd.Iostreams11.canonicalCore_lnk_a",
+    "CppStd.Iostreams11.canonicalCore_lnk_b",
+    "CppStd.Iostreams11.canonical_queries_storage",
+    "CppStd.Iostreams11.canonicalCore_lnk_normal",
+    "CppStd.Iostreams11.absoluteCore_lnk_b",
+    "CppStd.Iostreams11.absoluteCore_depends_only_on_cwd",
+    "CppStd.Iostreams11.append_root_entries",
+    "CppStd.Iostreams11.append_root_relPath",
+    "CppStd.Iostreams11.relPath",
+    "CppStd.Iostreams11.absPath",
+    "CppStd.Iostreams11.symlinkFs",
+    "CppStd.Iostreams11.symlinkFs_startLocation",
+    "CppStd.Iostreams11.symlinkFs_resolve_lnk_a",
+    "CppStd.Iostreams11.symlinkFs_resolve_lnk_b",
+    "CppStd.Iostreams11.symlinkFs_resolveNoFollow_lnk"
    ],
-   "gaps": "/5 (note pointing to canonical) is a cross-reference without formal content."
+   "gaps": ""
   },
   {
    "label": "fs.op.canonical",
@@ -58,7 +77,7 @@
   {
    "label": "fs.op.copy",
    "paragraphs": 7,
-   "formalized": 6,
+   "formalized": 7,
    "decls": [
     "CppStd.Iostreams11.copyCore",
     "CppStd.Iostreams11.copyOptionsEc",
@@ -72,14 +91,39 @@
     "CppStd.Iostreams11.copyCore_directories_only",
     "CppStd.Iostreams11.CopyOptions.countInGroup",
     "CppStd.Iostreams11.CopyOptions.hasExistingGroup",
-    "CppStd.Iostreams11.copy_throws_iff"
+    "CppStd.Iostreams11.copy_throws_iff",
+    "CppStd.Iostreams11.CallForm",
+    "CppStd.Iostreams11.copyCalledFunctions",
+    "CppStd.Iostreams11.CallForm.isErrorCode",
+    "CppStd.Iostreams11.errorReportingFunctions",
+    "CppStd.Iostreams11.CalledWithErrorCode",
+    "CppStd.Iostreams11.calledWithErrorCode_iff",
+    "CppStd.Iostreams11.errorReportingFunctions_calledWithErrorCode",
+    "CppStd.Iostreams11.copyCalledFunctions_consistent",
+    "CppStd.Iostreams11.copyOptionsEc_reports_core",
+    "CppStd.Iostreams11.copyOptionsEc_clears",
+    "CppStd.Iostreams11.copyOptionsEc_reports_status_error",
+    "CppStd.Iostreams11.copyOptionsEc_reports_equivalent",
+    "CppStd.Iostreams11.copyRaceFs",
+    "CppStd.Iostreams11.copyRaceFs_root",
+    "CppStd.Iostreams11.copyRaceFs_files",
+    "CppStd.Iostreams11.copyRaceFs_cwd",
+    "CppStd.Iostreams11.copyRaceFs_os",
+    "CppStd.Iostreams11.copyRaceFs_resolve_s",
+    "CppStd.Iostreams11.copyRaceFs_resolve_d",
+    "CppStd.Iostreams11.copyRaceFs_resolveNoFollow_d",
+    "CppStd.Iostreams11.copyRaceFs_resolve_sx",
+    "CppStd.Iostreams11.copyRaceFs_parentLocation_d",
+    "CppStd.Iostreams11.copyRaceFs_parentLocation_dx",
+    "CppStd.Iostreams11.copyRaceFs_equivalent",
+    "CppStd.Iostreams11.copyOptionsEc_reports_inner_copy"
    ],
-   "gaps": "/7 (remarks: library functions called with an error_code if applicable) is an implementation constraint without an observable model counterpart."
+   "gaps": ""
   },
   {
    "label": "fs.op.copy.file",
    "paragraphs": 7,
-   "formalized": 6,
+   "formalized": 7,
    "decls": [
     "CppStd.Iostreams11.copyFileCore",
     "CppStd.Iostreams11.copyFileOptionsEc",
@@ -93,9 +137,13 @@
     "CppStd.Iostreams11.copyFileCore_update_existing_newer",
     "CppStd.Iostreams11.copyFileCore_to_dir",
     "CppStd.Iostreams11.copyFileCore_from_dir",
-    "CppStd.Iostreams11.copyFileCore_new_file"
+    "CppStd.Iostreams11.copyFileCore_new_file",
+    "CppStd.Iostreams11.copyFileCoreTraced",
+    "CppStd.Iostreams11.copyFileCoreTraced_count",
+    "CppStd.Iostreams11.copyFileCoreTraced_agrees",
+    "CppStd.Iostreams11.copyFileCore_status_to_count"
    ],
-   "gaps": "/7 (complexity: at most one status(to)) is a complexity bound; the model resolves `to` once but the bound is not stated as a theorem."
+   "gaps": ""
   },
   {
    "label": "fs.op.copy.symlink",
@@ -189,7 +237,7 @@
   {
    "label": "fs.op.current.path",
    "paragraphs": 8,
-   "formalized": 6,
+   "formalized": 8,
    "decls": [
     "CppStd.Iostreams11.currentPathEc",
     "CppStd.Iostreams11.currentPath",
@@ -199,9 +247,21 @@
     "CppStd.Iostreams11.CurrentPathEnsures",
     "CppStd.Iostreams11.currentPathSet_ensures",
     "CppStd.Iostreams11.currentPath_ok",
-    "CppStd.Iostreams11.currentPathSet_throws_iff"
+    "CppStd.Iostreams11.currentPathSet_throws_iff",
+    "CppStd.Iostreams11.FS.foreignChdir",
+    "CppStd.Iostreams11.FS.foreignChdir_cwd",
+    "CppStd.Iostreams11.currentPath_foreignChdir",
+    "CppStd.Iostreams11.absoluteCore_foreignChdir",
+    "CppStd.Iostreams11.currentPathSet_ensures_not_stable",
+    "CppStd.Iostreams11.chdirPrim_abs_dir",
+    "CppStd.Iostreams11.twoDirFs",
+    "CppStd.Iostreams11.twoDirFs_resolve_a",
+    "CppStd.Iostreams11.twoDirFs_resolve_b",
+    "CppStd.Iostreams11.absPath_isAbsolute",
+    "CppStd.Iostreams11.twoDirFs_resolve_after",
+    "CppStd.Iostreams11.currentPathSet_race"
    ],
-   "gaps": "/8 (note: the current path is dangerous global state) has no formal counterpart beyond the FS.cwd field."
+   "gaps": ""
   },
   {
    "label": "fs.op.equivalent",

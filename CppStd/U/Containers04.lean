@@ -15,6 +15,9 @@ Formalization of unit containers-04 ([deque], [forward.list], [hive] and the
   iterators, element access, modifiers, operations, erasure).
 * `Hive.lean`: [hive] (synopsis, overview, constructors, capacity, modifiers,
   operations, erasure).
+* `Completeness.lean`: the allocator completeness requirements
+  ([allocator.requirements.completeness]) and the rule that `forward_list<T>`
+  may be instantiated with an incomplete `T` ([forward.list.overview]/5).
 
 This module adds [list.syn], the header `<list>` synopsis, whose class
 template `list` is specified in [list] (outside this unit): only the
@@ -25,6 +28,7 @@ import CppStd.U.Containers04.Constructors
 import CppStd.U.Containers04.Deque
 import CppStd.U.Containers04.ForwardList
 import CppStd.U.Containers04.Hive
+import CppStd.U.Containers04.Completeness
 
 namespace CppStd.Containers04
 

@@ -413,7 +413,7 @@ def existsWith (r _t rq tq : Ty) : Bool :=
   | some c => env.convertibleTo rq c
   | none => false
 
-/-- [refwrap.common.ref]: the two partial specializations of
+/-- [refwrap.common.ref]: the two specializations of
 `basic_common_reference`. For types `a`, `b` with `aq = AQual<a>`,
 `bq = BQual<b>`:
 

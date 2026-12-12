@@ -9,6 +9,11 @@ import CppStd.U.Exec02.Adapt
 import CppStd.U.Exec02.ScheduleOn
 import CppStd.U.Exec02.ThenLet
 import CppStd.U.Exec02.BulkWhenAll
+import CppStd.U.Exec02.SndConceptsRemarks
+import CppStd.U.Exec02.AdaptGeneral
+import CppStd.U.Exec02.ContinuesOnState
+import CppStd.U.Exec02.LetReceiver
+import CppStd.U.Exec02.BulkPolicy
 
 /-!
 # Execution library, unit exec-02 ([exec.snd.concepts] … [exec.when.all])
@@ -33,4 +38,14 @@ the `CppStd.Exec02` namespace.
   [exec.on].
 - ThenLet.lean: [exec.then], [exec.let].
 - BulkWhenAll.lean: [exec.bulk], [exec.when.all].
+- SndConceptsRemarks.lean: the remarks of [exec.snd.concepts]/4 on
+  `enable_sender` specializations, and the /1 note on dependent senders.
+- AdaptGeneral.lean: [exec.adapt.general]/1 (the set of sender adaptors) and
+  the common completion domain/scheduler queries of /3.
+- ContinuesOnState.lean: the `state-type` class of [exec.continues.on] and its
+  structured binding (/7) and exception specifications (/5, /9).
+- LetReceiver.lean: `receiver2` and `let-state` of [exec.let]/10 and the
+  exception specification of the nested `connect`.
+- BulkPolicy.lean: execution policies and their permissions
+  ([algorithms.parallel.exec]) over the invocations of [exec.bulk]/7.
 -/

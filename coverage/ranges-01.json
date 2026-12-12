@@ -114,49 +114,66 @@
   {
    "label": "range.access.end",
    "paragraphs": 4,
-   "formalized": 3,
+   "formalized": 4,
    "decls": [
     "CppStd.Ranges01.endCore",
     "CppStd.Ranges01.end_",
     "CppStd.Ranges01.end_lvalue",
     "CppStd.Ranges01.CPO.resolve",
-    "CppStd.Ranges01.Outcome.substitutionFailure_iff"
+    "CppStd.Ranges01.Outcome.substitutionFailure_iff",
+    "CppStd.Ranges01.endCore_nonarray",
+    "CppStd.Ranges01.beginCore_array_ok",
+    "CppStd.Ranges01.end_sentinelFor_begin",
+    "CppStd.Ranges01.end_lvalueOf",
+    "CppStd.Ranges01.end_sentinelFor_begin'"
    ],
-   "gaps": "/4 (note: the types of ranges::end(E) and ranges::begin(E) model sentinel_for) is not proved: for the array bullets it needs sentinel_for facts about pointers that are not among the Env.Lawful assumptions."
+   "gaps": ""
   },
   {
    "label": "range.access.cbegin",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Ranges01.possiblyConstRange",
     "CppStd.Ranges01.constIteratorType",
     "CppStd.Ranges01.viaPossiblyConst",
-    "CppStd.Ranges01.cbegin"
+    "CppStd.Ranges01.cbegin",
+    "CppStd.Ranges01.viaPossiblyConst_type",
+    "CppStd.Ranges01.possiblyConstRange_some",
+    "CppStd.Ranges01.constIteratorType_spec",
+    "CppStd.Ranges01.cbegin_type_spec"
    ],
-   "gaps": "/2 (note: the type models input_or_output_iterator and constant-iterator) is not proved."
+   "gaps": ""
   },
   {
    "label": "range.access.cend",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Ranges01.constSentinelType",
-    "CppStd.Ranges01.cend"
+    "CppStd.Ranges01.cend",
+    "CppStd.Ranges01.constSentinelType_eq",
+    "CppStd.Ranges01.constSentinelType_input_const",
+    "CppStd.Ranges01.const_pair_sentinel",
+    "CppStd.Ranges01.cend_sentinelFor_cbegin"
    ],
-   "gaps": "/2 (note: the types of cend/cbegin model sentinel_for) is not proved."
+   "gaps": ""
   },
   {
    "label": "range.access.rbegin",
    "paragraphs": 4,
-   "formalized": 3,
+   "formalized": 4,
    "decls": [
     "CppStd.Ranges01.commonBidirectional",
     "CppStd.Ranges01.rbeginCore",
     "CppStd.Ranges01.rbegin",
-    "CppStd.Ranges01.Outcome.substitutionFailure_iff"
+    "CppStd.Ranges01.Outcome.substitutionFailure_iff",
+    "CppStd.Ranges01.commonBidirectional_bidir",
+    "CppStd.Ranges01.inputOrOutput_of_bidirectional",
+    "CppStd.Ranges01.rbegin_type_spec",
+    "CppStd.Ranges01.rbegin_lvalue"
    ],
-   "gaps": "/4 (note: the type models input_or_output_iterator) is not proved."
+   "gaps": ""
   },
   {
    "label": "range.access.rend",
@@ -165,27 +182,35 @@
    "decls": [
     "CppStd.Ranges01.rendCore",
     "CppStd.Ranges01.rend",
-    "CppStd.Ranges01.Outcome.substitutionFailure_iff"
+    "CppStd.Ranges01.Outcome.substitutionFailure_iff",
+    "CppStd.Ranges01.rbeginCore_none_common",
+    "CppStd.Ranges01.rend_lvalue",
+    "CppStd.Ranges01.rend_sentinelFor_rbegin",
+    "CppStd.Ranges01.RbeginNoCandidate",
+    "CppStd.Ranges01.rbeginCore_of_noCandidate",
+    "CppStd.Ranges01.rend_sentinelFor_rbegin_of_noCandidate"
    ],
-   "gaps": "/4 (note: sentinel_for relation between rend and rbegin types) is not proved."
+   "gaps": "/4 (note) is proved by rend_sentinelFor_rbegin for every resolution of ranges::rend by a member or ADL candidate (filtered by sentinel_for<S, decltype(ranges::rbegin(E))>) and for the case where ranges::rbegin(E) is make_reverse_iterator(ranges::end(E)); the one case the draft's bullets leave uncovered, ranges::rbegin(E) found by a member or ADL candidate while ranges::rend(E) falls back to make_reverse_iterator(ranges::begin(E)), is closed only under the hypothesis RbeginNoCandidate (rend_sentinelFor_rbegin_of_noCandidate), since nothing in the bullets relates the two types otherwise."
   },
   {
    "label": "range.access.crbegin",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
-    "CppStd.Ranges01.crbegin"
+    "CppStd.Ranges01.crbegin",
+    "CppStd.Ranges01.crbegin_type_spec"
    ],
-   "gaps": "/2 (note: the type models input_or_output_iterator and constant-iterator) is not proved."
+   "gaps": ""
   },
   {
    "label": "range.access.crend",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
-    "CppStd.Ranges01.crend"
+    "CppStd.Ranges01.crend",
+    "CppStd.Ranges01.crend_sentinelFor_crbegin"
    ],
-   "gaps": "/2 (note: sentinel_for relation between crend and crbegin types) is not proved."
+   "gaps": ""
   },
   {
    "label": "range.prim.size",
@@ -270,7 +295,7 @@
   {
    "label": "range.req.general",
    "paragraphs": 3,
-   "formalized": 2,
+   "formalized": 3,
    "decls": [
     "CppStd.Ranges01.begin_models_iterator",
     "CppStd.Ranges01.range",
@@ -280,14 +305,25 @@
     "CppStd.Ranges01.randomAccessRange",
     "CppStd.Ranges01.viewableRange",
     "CppStd.Ranges01.refinement_chain",
-    "CppStd.Ranges01.refines_range"
+    "CppStd.Ranges01.refines_range",
+    "CppStd.Ranges01.range_access_types",
+    "CppStd.Ranges01.OverviewKind",
+    "CppStd.Ranges01.rangeReqOverview",
+    "CppStd.Ranges01.overview_range",
+    "CppStd.Ranges01.overview_sized",
+    "CppStd.Ranges01.overview_view",
+    "CppStd.Ranges01.overviewIteratorConceptNames",
+    "CppStd.Ranges01.overviewIteratorConcepts",
+    "CppStd.Ranges01.inputRange_range",
+    "CppStd.Ranges01.overview_iteratorConcept",
+    "CppStd.Ranges01.rangeReqOverview_iteratorConcepts"
    ],
-   "gaps": "/1: that the type of ranges::end models sentinel_for<S, I> is built into endCore for classes but not proved as a theorem for arrays; the sentence about the library's purpose has no formal content. /2 and /3 are overviews realized by the concept definitions."
+   "gaps": "The /1 sentence on the purpose of the library has no formal content."
   },
   {
    "label": "range.range",
    "paragraphs": 7,
-   "formalized": 6,
+   "formalized": 7,
    "decls": [
     "CppStd.Ranges01.rangeObj",
     "CppStd.Ranges01.range",
@@ -302,9 +338,19 @@
     "CppStd.Ranges01.borrowedRange_lvalueRef",
     "CppStd.Ranges01.TraitSpecialization",
     "CppStd.Ranges01.TraitSpecialization.permitted",
-    "CppStd.Ranges01.TraitSpecialization.behavior"
+    "CppStd.Ranges01.TraitSpecialization.behavior",
+    "CppStd.Ranges01.Subrange",
+    "CppStd.Ranges01.Subrange.begin",
+    "CppStd.Ranges01.Subrange.end",
+    "CppStd.Ranges01.Subrange.ofSource",
+    "CppStd.Ranges01.Subrange.begin_ofSource",
+    "CppStd.Ranges01.Subrange.obtainedFrom",
+    "CppStd.Ranges01.Subrange.modelsBorrowed_iff",
+    "CppStd.Ranges01.subrange_enableBorrowedRange",
+    "CppStd.Ranges01.subrange_borrowedRange",
+    "CppStd.Ranges01.subrange_no_dangling"
    ],
-   "gaps": "/7 (example: every subrange specialization models borrowed_range) is not expressed; subrange belongs to [range.subrange] in another unit (only its enable_borrowed_range specialization is recorded in borrowedSpecializations). Iterator validity after end of lifetime in /4 is an abstract predicate parameter."
+   "gaps": "Iterator validity after end of lifetime in /4 is an abstract predicate parameter; the /7 example is formalized with an abstract subrange object storing its iterator and sentinel by value, together with the synopsis's enable_borrowed_range specialization."
   },
   {
    "label": "range.approximately.sized",
@@ -337,7 +383,7 @@
   {
    "label": "range.view",
    "paragraphs": 7,
-   "formalized": 6,
+   "formalized": 7,
    "decls": [
     "CppStd.Ranges01.view",
     "CppStd.Ranges01.ViewCosts",
@@ -349,9 +395,17 @@
     "CppStd.Ranges01.isDerivedFromViewInterface_single",
     "CppStd.Ranges01.isDerivedFromViewInterface_none",
     "CppStd.Ranges01.enableView",
-    "CppStd.Ranges01.TraitSpecialization.permittedEnableView"
+    "CppStd.Ranges01.TraitSpecialization.permittedEnableView",
+    "CppStd.Ranges01.ViewCostsMovedFrom",
+    "CppStd.Ranges01.movedFrom_destruction_constant",
+    "CppStd.Ranges01.sharedOwnershipCosts",
+    "CppStd.Ranges01.sharedOwnershipCostsMovedFrom",
+    "CppStd.Ranges01.generatorCosts",
+    "CppStd.Ranges01.generatorCostsMovedFrom",
+    "CppStd.Ranges01.iteratorPairCostsMovedFrom",
+    "CppStd.Ranges01.quadraticDestructionCosts"
    ],
-   "gaps": "/3 (note: a moved-from object has O(1) destruction) is not derived; the cost model does not track moved-from states. Of the /4 examples, the iterator-pair view and the container counterexample are checked; the shared_ptr and generator examples are not."
+   "gaps": "The /3 note is derived (movedFrom_destruction_constant) under the explicit state assumption ViewCostsMovedFrom.movedFromStateCopied: objects moved from a moved-from object of an object that contained M elements cost at least destroyMovedFrom M each to destroy; without such an assumption the cost model does not track moved-from states (quadraticDestructionCosts shows 2.3 alone is the operative bound). The shared_ptr and generator examples of /4 are checked as cost models, not as class definitions."
   },
   {
    "label": "range.refinements",

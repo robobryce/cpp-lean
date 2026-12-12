@@ -4,5 +4,8 @@ import CppStd.U.Text06.RegIter
 import CppStd.U.Text06.TokIter
 import CppStd.U.Text06.Replace
 import CppStd.U.Text06.Grammar
+import CppStd.U.Text06.Posix
 import CppStd.U.Text06.CLib
 import CppStd.U.Text06.Overloads
+import CppStd.U.Text06.IterConcept
+import CppStd.U.Text06.AltMatcher

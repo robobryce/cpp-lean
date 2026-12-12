@@ -12,13 +12,30 @@
   {
    "label": "saferecl.general",
    "paragraphs": 1,
-   "formalized": 0,
+   "formalized": 1,
    "decls": [
     "CppStd.Threads08.SafereclExecution",
     "CppStd.Threads08.Execution",
-    "CppStd.Threads08.saferecl_general_relations"
+    "CppStd.Threads08.saferecl_general_relations",
+    "CppStd.Threads08.ReclamationTechnique",
+    "CppStd.Threads08.ReclamationTechnique.header",
+    "CppStd.Threads08.ReclamationTechnique.subclause",
+    "CppStd.Threads08.safereclContents",
+    "CppStd.Threads08.mem_safereclContents",
+    "CppStd.Threads08.safereclContents_nodup",
+    "CppStd.Threads08.rcu_hazardPointers_headers",
+    "CppStd.Threads08.saferecl_contents",
+    "CppStd.Threads08.AccessTo",
+    "CppStd.Threads08.DeletionOf",
+    "CppStd.Threads08.AccessDeletionRace",
+    "CppStd.Threads08.not_accessDeletionRace_of_hb",
+    "CppStd.Threads08.not_accessDeletionRace_of_hb'",
+    "CppStd.Threads08.access_in_open_region_happensBefore",
+    "CppStd.Threads08.open_region_resolves_access_deletion_race",
+    "CppStd.Threads08.SafeReclamation.open_region_resolves",
+    "CppStd.Threads08.SafeReclamation.protected_no_access_deletion_race"
    ],
-   "gaps": "Paragraph 1 is a descriptive scope statement ('contains safe-reclamation techniques ... to resolve access-deletion races') with no normative content; only its vocabulary (happens before, strongly happens before, data race) is formalized by the execution model."
+   "gaps": "'Most frequently used' is a usage remark, not a requirement: it is captured by the theorems showing the straightforward resolution of an access-deletion race by each technique (an access inside an open region of RCU protection happens before the scheduled deletion; an object protected by an ongoing hazard-pointer epoch is never reclaimed), not by any frequency statement."
   },
   {
    "label": "saferecl.rcu",
@@ -30,7 +47,7 @@
   {
    "label": "saferecl.rcu.general",
    "paragraphs": 6,
-   "formalized": 5,
+   "formalized": 6,
    "decls": [
     "CppStd.Threads08.isRcuProtectable",
     "CppStd.Threads08.ObjectProtectable",
@@ -47,9 +64,25 @@
     "CppStd.Threads08.protection_of_open_region",
     "CppStd.Threads08.ScheduledPotentiallyConcurrent",
     "CppStd.Threads08.RcuExecution.scheduled_atMostOnce",
-    "CppStd.Threads08.SafeReclamation.open_region_protects"
+    "CppStd.Threads08.SafeReclamation.open_region_protects",
+    "CppStd.Threads08.ProvidesMutualExclusion",
+    "CppStd.Threads08.OverlappingRegions",
+    "CppStd.Threads08.OverlappingRegions.mk",
+    "CppStd.Threads08.providesMutualExclusion_iff",
+    "CppStd.Threads08.ScheduledLater",
+    "CppStd.Threads08.ScheduledLater.ne",
+    "CppStd.Threads08.RcuExample.execution",
+    "CppStd.Threads08.RcuExample.rcuExecution",
+    "CppStd.Threads08.RcuExample.protection",
+    "CppStd.Threads08.RcuExample.scheduledPotentiallyConcurrent",
+    "CppStd.Threads08.RcuExample.regions_overlap",
+    "CppStd.Threads08.RcuExample.rcu_does_not_exclude",
+    "CppStd.Threads08.RcuExample.synchronizes",
+    "CppStd.Threads08.RcuExample.scheduled_later",
+    "CppStd.Threads08.RcuExample.scheduledLater",
+    "CppStd.Threads08.RcuExample.regions_open"
    ],
-   "gaps": "Paragraph 1 (descriptive: RCU is a synchronization mechanism for read-mostly linked data structures) has no normative content. Paragraph 5 is stated for regions of the trace model with the protection guarantee as a hypothesis (RcuProtection) of the execution, not derived from an implementation."
+   "gaps": "Paragraph 1: 'linked data structures that are frequently read, but seldom updated' is applicability advice with no content a definition or theorem could state beyond the model itself; what the paragraph states about RCU is formalized (a synchronization mechanism: the end of a region happens before the evaluations scheduled while it is open, established by the unlock synchronizing, not by sequencing; no mutual exclusion: a concrete execution satisfying RcuProtection has overlapping regions on one domain; actions such as deletion are scheduled at a later time: ScheduledLater). Paragraph 5 is stated for regions of the trace model with the protection guarantee as a hypothesis (RcuProtection) of the execution, not derived from an implementation of rcu_domain; the example execution RcuExample.rcuExecution satisfies it."
   },
   {
    "label": "rcu.syn",
@@ -269,7 +302,7 @@
   {
    "label": "saferecl.hp.holder.ctor",
    "paragraphs": 6,
-   "formalized": 5,
+   "formalized": 6,
    "decls": [
     "CppStd.Threads08.defaultCtor_ensures",
     "CppStd.Threads08.MoveCtorEnsures",
@@ -280,9 +313,27 @@
     "CppStd.Threads08.MoveAssignEffect",
     "CppStd.Threads08.MoveAssignEnsures",
     "CppStd.Threads08.moveAssign_other_empty_ensures",
-    "CppStd.Threads08.moveAssign_owns"
+    "CppStd.Threads08.moveAssign_owns",
+    "CppStd.Threads08.ObjectId",
+    "CppStd.Threads08.HolderStore",
+    "CppStd.Threads08.HpRef",
+    "CppStd.Threads08.HpRef.denoteId",
+    "CppStd.Threads08.HpRef.sameObject",
+    "CppStd.Threads08.HpRef.sameObject_refl",
+    "CppStd.Threads08.HpRef.sameObject_denotes",
+    "CppStd.Threads08.HolderStore.denotes",
+    "CppStd.Threads08.thisRef",
+    "CppStd.Threads08.MoveAssignResult",
+    "CppStd.Threads08.moveAssign",
+    "CppStd.Threads08.moveAssign_returns_this",
+    "CppStd.Threads08.moveAssign_returns_denotes_this",
+    "CppStd.Threads08.moveAssign_ensures",
+    "CppStd.Threads08.moveAssign_effect",
+    "CppStd.Threads08.moveAssign_ends_epoch",
+    "CppStd.Threads08.moveAssign_chain",
+    "CppStd.Threads08.holder_moveAssign_returns_this"
    ],
-   "gaps": "Paragraph 6 ('Returns *this') is not formalized: there is no model of reference identity for the returned object."
+   "gaps": ""
   },
   {
    "label": "saferecl.hp.holder.mem",

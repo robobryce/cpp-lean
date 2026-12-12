@@ -14,6 +14,8 @@ import CppStd.U.Threads01.Threads.Id
 import CppStd.U.Threads01.Threads.Thread
 import CppStd.U.Threads01.Threads.JThread
 import CppStd.U.Threads01.Threads.ThisThread
+import CppStd.U.Threads01.Threads.Components
+import CppStd.U.Threads01.Threads.IdAlloc
 /-!
 # Threads (threads-01)
 
@@ -34,5 +36,10 @@ The unit is organized into helper modules:
 - `Threads01.Threads.General`, `.Attributes`, `.Id`, `.Thread`, `.JThread`,
   `.ThisThread`: threads ([thread.threads]) and `this_thread`
   ([thread.thread.this]).
+- `Threads01.Threads.Components`: the components of [thread.threads.general]/1
+  (creating and managing threads, one-to-one mapping to OS threads).
+- `Threads01.Threads.IdAlloc`: reuse of the ids of terminated threads
+  ([thread.thread.id]/3) and use of ids as keys in associative containers
+  ([thread.thread.id]/4).
 -/
 

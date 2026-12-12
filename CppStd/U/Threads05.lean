@@ -5,6 +5,10 @@ import CppStd.U.Threads05.TimedMutex
 import CppStd.U.Threads05.SharedMutex
 import CppStd.U.Threads05.Locks
 import CppStd.U.Threads05.Once
+import CppStd.U.Threads05.MutexSync
+import CppStd.U.Threads05.LockMembers
+import CppStd.U.Threads05.LockAlgorithm
+import CppStd.U.Threads05.OnceSync
 
 /-!
 # [thread.mutex]: Mutual exclusion (unit threads-05)
@@ -31,6 +35,16 @@ locking algorithms ([thread.lock.algorithm]) and call once ([thread.once]).
 - `CppStd.U.Threads05.Locks` — tag types, `lock_guard`, `scoped_lock`,
   `unique_lock` and the generic `lock`/`try_lock` algorithms.
 - `CppStd.U.Threads05.Once` — `once_flag` and `call_once`.
+- `CppStd.U.Threads05.MutexSync` — the `MutexType` requirements
+  (DefaultConstructible/Destructible), the total order on modifications and
+  the synchronization clauses of [thread.mutex.requirements.mutex.general].
+- `CppStd.U.Threads05.LockMembers` — the member functions of `unique_lock`
+  and `shared_lock` as specified: precondition violations, timed members,
+  move construction/assignment.
+- `CppStd.U.Threads05.LockAlgorithm` — the deadlock-avoidance and
+  try-and-back-off call sequences of [thread.lock.algorithm].
+- `CppStd.U.Threads05.OnceSync` — the synchronization clause of `call_once`
+  ([thread.once.callonce]).
 
 This module adds the header synopses ([mutex.syn], [shared.mutex.syn]),
 `shared_lock` ([thread.lock.shared]), the free `swap` functions and the
@@ -64,6 +78,16 @@ locking algorithms ([thread.lock.algorithm]) and call once ([thread.once]).
 - `CppStd.U.Threads05.Locks` — tag types, `lock_guard`, `scoped_lock`,
   `unique_lock` and the generic `lock`/`try_lock` algorithms.
 - `CppStd.U.Threads05.Once` — `once_flag` and `call_once`.
+- `CppStd.U.Threads05.MutexSync` — the `MutexType` requirements
+  (DefaultConstructible/Destructible), the total order on modifications and
+  the synchronization clauses of [thread.mutex.requirements.mutex.general].
+- `CppStd.U.Threads05.LockMembers` — the member functions of `unique_lock`
+  and `shared_lock` as specified: precondition violations, timed members,
+  move construction/assignment.
+- `CppStd.U.Threads05.LockAlgorithm` — the deadlock-avoidance and
+  try-and-back-off call sequences of [thread.lock.algorithm].
+- `CppStd.U.Threads05.OnceSync` — the synchronization clause of `call_once`
+  ([thread.once.callonce]).
 
 This module adds the header synopses ([mutex.syn], [shared.mutex.syn]),
 `shared_lock` ([thread.lock.shared]), the free `swap` functions and the

@@ -5,6 +5,7 @@ import CppStd.U.Algorithms03.Scan2
 import CppStd.U.Algorithms03.Find
 import CppStd.U.Algorithms03.Search
 import CppStd.U.Algorithms03.Foreach
+import CppStd.U.Algorithms03.ForeachParallel
 import CppStd.U.Algorithms03.Fold
 
 /-!
@@ -21,6 +22,7 @@ follows:
 | `CppStd.U.Algorithms03.Scan2` | [alg.find.last], [alg.find.end], [alg.find.first.of], [alg.adjacent.find] |
 | `CppStd.U.Algorithms03.Find` | [alg.count], [alg.mismatch], [alg.equal], [alg.is.permutation], [alg.search], [alg.starts.with], [alg.ends.with] |
 | `CppStd.U.Algorithms03.Foreach` | [alg.foreach] |
+| `CppStd.U.Algorithms03.ForeachParallel` | [alg.foreach] (execution-policy overloads, element copies, state accumulation) |
 | `CppStd.U.Algorithms03.Fold` | [alg.fold] |
 
 The algorithm specifications live in `CppStd.U.Algorithms03.Find`

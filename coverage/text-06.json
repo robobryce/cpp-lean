@@ -35,7 +35,7 @@
   {
    "label": "re.alg.match",
    "paragraphs": 8,
-   "formalized": 7,
+   "formalized": 8,
    "decls": [
     "CppStd.Text06.SubMatch",
     "CppStd.Text06.MatchResults",
@@ -70,14 +70,53 @@
     "CppStd.Text06.regexMatchNoM",
     "CppStd.Text06.regexMatchNoM_true",
     "CppStd.Text06.regexMatchNoM_false",
-    "CppStd.Text06.regexMatchNoM_error"
+    "CppStd.Text06.regexMatchNoM_error",
+    "CppStd.Text06.IteratorTag",
+    "CppStd.Text06.IteratorTag.derivesFrom",
+    "CppStd.Text06.IteratorTag.derivesFrom_refl",
+    "CppStd.Text06.IteratorTag.derivesFrom_trans",
+    "CppStd.Text06.IterOps",
+    "CppStd.Text06.IteratorDecrementable",
+    "CppStd.Text06.ModelsBidirectionalIterator",
+    "CppStd.Text06.ModelsBidirectionalIterator.multipass",
+    "CppStd.Text06.ModelsBidirectionalIterator.inc_decrementable",
+    "CppStd.Text06.ModelsBidirectionalIterator.dec_inc_deref",
+    "CppStd.Text06.ModelsBidirectionalIterator.dec_inc_inc",
+    "CppStd.Text06.bidirectionalIteratorRequirement",
+    "CppStd.Text06.bidirectionalIteratorRequirement_holds",
+    "CppStd.Text06.positionOps",
+    "CppStd.Text06.positionDeref",
+    "CppStd.Text06.positionOps_models",
+    "CppStd.Text06.toSeqF",
+    "CppStd.Text06.toSeqF_step",
+    "CppStd.Text06.toSeqF_at_end",
+    "CppStd.Text06.toSeqF_position",
+    "CppStd.Text06.toSeqF_position_whole",
+    "CppStd.Text06.toSeq",
+    "CppStd.Text06.toSeq_position",
+    "CppStd.Text06.toSeq_position_slice",
+    "CppStd.Text06.toSeqF_dec_inc",
+    "CppStd.Text06.AlgParams",
+    "CppStd.Text06.regexMatchIter",
+    "CppStd.Text06.positionParams",
+    "CppStd.Text06.regexMatchIter_position",
+    "CppStd.Text06.Outcome.decEq",
+    "CppStd.Text06.AltRegex",
+    "CppStd.Text06.matchesAt",
+    "CppStd.Text06.firstAlt",
+    "CppStd.Text06.firstAlt_mem",
+    "CppStd.Text06.matchesAt_length",
+    "CppStd.Text06.altMatcher",
+    "CppStd.Text06.altMatcher_matchAt",
+    "CppStd.Text06.altMatcher_matchWhole",
+    "CppStd.Text06.altMatcher_markCount"
    ],
-   "gaps": "Paragraph 1 (the BidirectionalIterator concept expectation) is not modelled as a concept constraint: the character sequence is abstracted to a list and the match engine is the `Matcher` oracle. The table of /4 is `MatchEffects`; the unspecified effect on `m` when returning false (/3) is only constrained by ready/size/empty as the draft states."
+   "gaps": "Paragraph 1 is modelled as a concept requirement (`IterOps` syntactic requirements, `ModelsBidirectionalIterator` semantic requirements, `bidirectionalIteratorRequirement` as an ill-formed-if-unmet requirement); the character sequence `[first, last)` is the list read by repeated `++` (`toSeq`), which for the position iterators into a list is the list itself, so the iterator form equals the list form. The `Allocator` template argument does not affect matching and is not modelled; the finite state machine remains the `Matcher` oracle, but it now has a concrete instance `altMatcher` with which the example of /3 is checked. The unspecified effect on `m` when returning false (/3) is only constrained by ready/size/empty as the draft states."
   },
   {
    "label": "re.alg.search",
    "paragraphs": 8,
-   "formalized": 7,
+   "formalized": 8,
    "decls": [
     "CppStd.Text06.acceptable",
     "CppStd.Text06.acceptable_of_not_null",
@@ -117,9 +156,20 @@
     "CppStd.Text06.regexSearchNoM",
     "CppStd.Text06.regexSearchNoM_true",
     "CppStd.Text06.regexSearchNoM_false",
-    "CppStd.Text06.regexSearchNoM_error"
+    "CppStd.Text06.regexSearchNoM_error",
+    "CppStd.Text06.IterOps",
+    "CppStd.Text06.ModelsBidirectionalIterator",
+    "CppStd.Text06.bidirectionalIteratorRequirement",
+    "CppStd.Text06.positionOps",
+    "CppStd.Text06.toSeqF",
+    "CppStd.Text06.toSeq",
+    "CppStd.Text06.AlgParams",
+    "CppStd.Text06.regexSearchIter",
+    "CppStd.Text06.positionParams",
+    "CppStd.Text06.regexSearchIter_position",
+    "CppStd.Text06.altMatcher"
    ],
-   "gaps": "Paragraph 1 (the BidirectionalIterator concept expectation) is not modelled as a concept constraint; the sequence is a list and the engine is the `Matcher` oracle."
+   "gaps": "Paragraph 1 is modelled as a concept requirement (`IterOps` + `ModelsBidirectionalIterator`, with the position iterators into a list as the instance); the sequence is `toSeq first last` and the engine is the `Matcher` oracle (instantiable, e.g. `altMatcher`)."
   },
   {
    "label": "re.alg.replace",
@@ -273,7 +323,7 @@
   {
    "label": "re.tokiter.general",
    "paragraphs": 9,
-   "formalized": 8,
+   "formalized": 9,
    "decls": [
     "CppStd.Text06.TokIter.valueType",
     "CppStd.Text06.TokIter.iteratorCategory",
@@ -295,9 +345,17 @@
     "CppStd.Text06.TokIter.eq_suffix_suffix",
     "CppStd.Text06.TokIter.eq_end_ne",
     "CppStd.Text06.TokIter.eq_suffix_ne",
-    "CppStd.Text06.TokIter.eq_active_active"
+    "CppStd.Text06.TokIter.eq_active_active",
+    "CppStd.Text06.TokIter.tokens",
+    "CppStd.Text06.TokIter.tokens_suffix",
+    "CppStd.Text06.TokIter.tokens_construct_interleave",
+    "CppStd.Text06.altMatcher",
+    "CppStd.Text06.AltRegex",
+    "CppStd.Text06.suffixIterator_of_incr",
+    "CppStd.Text06.deref_arrow_of_not_end",
+    "CppStd.Text06.eq_construct_same_args"
    ],
-   "gaps": "The notes and examples of /1–/9 (the end-of-sequence and suffix iterator examples) are not turned into executable checks: the match engine is an oracle, so no concrete example can be evaluated."
+   "gaps": "The notes and remarks of /2, /4, /5, /6 and /8 are stated as theorems (`suffixIterator_of_incr`, `deref_arrow_of_not_end`, `eq_construct_same_args`) and, with the concrete engine `altMatcher` (alternation of literals), checked as `#guard`s: field splitting of \"aXbXc\" by \"X\" with index -1, enumeration of `match[0]` with index 0, the interleaving with {-1, 0}, and the absence of a suffix iterator when the final sequence is empty."
   },
   {
    "label": "re.tokiter.cnstr",
@@ -388,7 +446,7 @@
   {
    "label": "re.grammar",
    "paragraphs": 14,
-   "formalized": 13,
+   "formalized": 14,
    "decls": [
     "CppStd.Text06.ClassName",
     "CppStd.Text06.ClassNameCharacter",
@@ -440,9 +498,31 @@
     "CppStd.Text06.checkClassAtom_equivalence_ok",
     "CppStd.Text06.GrammarErrorAllowed",
     "CppStd.Text06.GrammarWellThrown",
-    "CppStd.Text06.checkClassAtom_wellThrown"
+    "CppStd.Text06.checkClassAtom_wellThrown",
+    "CppStd.Text06.PosixFeature",
+    "CppStd.Text06.PosixFeature.open",
+    "CppStd.Text06.PosixFeature.close",
+    "CppStd.Text06.PosixFeature.spell",
+    "CppStd.Text06.ClassName.toString",
+    "CppStd.Text06.ClassAtom.className",
+    "CppStd.Text06.ClassAtom.posixFeature",
+    "CppStd.Text06.ClassAtom.text",
+    "CppStd.Text06.ClassAtom.text_eq_posix",
+    "CppStd.Text06.ClassAtom.text_exClass",
+    "CppStd.Text06.ClassAtom.text_collatingElement",
+    "CppStd.Text06.ClassAtom.text_equivalence",
+    "CppStd.Text06.AddedProduction.posixFeature",
+    "CppStd.Text06.ClassAtom.posixFeature_eq_addedProduction",
+    "CppStd.Text06.AddedProduction.posixFeature_injective",
+    "CppStd.Text06.AddedProduction.posixFeature_surjective",
+    "CppStd.Text06.ClassAtom.posixFeature_surjective",
+    "CppStd.Text06.PosixSemantics",
+    "CppStd.Text06.FunctionallyEquivalent",
+    "CppStd.Text06.GrammarTraits.toPosix",
+    "CppStd.Text06.functionallyEquivalent_toPosix",
+    "CppStd.Text06.valid_iff_posix"
    ],
-   "gaps": "Paragraph 6 (POSIX equivalence remark) has no formal content. The ECMA-262 base grammar itself is not formalized (only the modifications); the error code thrown for invalid names is not specified by the draft and is modeled as `error_ctype`/`error_collate`; the largest code unit value of a `UnicodeEscapeSequence` is modeled as 0x10FFFF for `charT = char32_t`."
+   "gaps": "Paragraph 5 (POSIX equivalence remark) is formalized as the data it states: the three POSIX bracket-expression features, their one-to-one correspondence with the three added `ClassAtom` productions, the identity of their spellings (`[:name:]`, `[.name.]`, `[=name=]`), and `FunctionallyEquivalent`, the condition on a traits instance and a POSIX implementation under which the functionality agrees. The ECMA-262 base grammar itself is not formalized (only the modifications); the error code thrown for invalid names is not specified by the draft and is modeled as `error_ctype`/`error_collate`; the largest code unit value of a `UnicodeEscapeSequence` is modeled as 0x10FFFF for `charT = char32_t`."
   },
   {
    "label": "text.c.strings",

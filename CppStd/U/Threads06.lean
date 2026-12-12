@@ -6,6 +6,10 @@ import CppStd.U.Threads06.ConditionVariable
 import CppStd.U.Threads06.CondVarAny
 import CppStd.U.Threads06.Semaphore
 import CppStd.U.Threads06.Coordination
+import CppStd.U.Threads06.Lifetime
+import CppStd.U.Threads06.CondVarNotes
+import CppStd.U.Threads06.NotifyAtExit
+import CppStd.U.Threads06.BarrierPhase
 
 /-!
 # [thread.condition], [thread.sema], [thread.coord]: the condition variables, semaphores,
@@ -17,11 +21,17 @@ This module assembles the formalization of lines 9739–11395 of
 * [thread.condition.general], [condition.variable.syn]: `Prelude`, `Chrono` (the
   `rel-to-abs` exposition-only function) and `ConditionGeneral` (the three atomic
   parts of a wait, the as-if total order).
-* [thread.condition.condvar], [thread.condition.nonmember]: `ConditionVariable`.
+* [thread.condition.condvar], [thread.condition.nonmember]: `ConditionVariable`; the lifetime
+  of a condition variable object and the concrete as-if order of paragraph [thread.condition.general]/4–5:
+  `Lifetime`; the notes of [thread.condition.condvar] (spurious wakeups, timeouts, exceptions,
+  `terminate`, `native_handle`): `CondVarNotes`; the usage of `notify_all_at_thread_exit`:
+  `NotifyAtExit`.
 * [thread.condition.condvarany.*]: `CondVarAny`; the "equivalent to" loops of both
   classes are the executable models of `WaitAlgo`.
 * [thread.sema.*]: `Semaphore`.
-* [thread.coord.*], [thread.latch.*], [thread.barrier.*]: `Coordination`.
+* [thread.coord.*], [thread.latch.*], [thread.barrier.*]: `Coordination`; the phase completion step
+  of [thread.barrier.class] (implementation-defined choice, undefined behaviour during the step):
+  `BarrierPhase`.
 -/
 
 namespace CppStd.Threads06

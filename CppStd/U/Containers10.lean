@@ -20,6 +20,15 @@ Modules:
 - `Containers10.LayoutLeftRight`: `layout_left::mapping` and
   `layout_right::mapping` ([mdspan.layout.left], [mdspan.layout.right]).
 - `Containers10.Mdspan`: `dextents`, `dims` and the policy requirement proofs.
+- `Containers10.SpanCons`: the `constexpr`/`noexcept`/`explicit` properties of the
+  span constructors ([span.cons]).
+- `Containers10.SpanIter`: a concrete `span::iterator` ([span.iterators]).
+- `Containers10.LayoutReqmts`: copy/move/swap/equality operations, the
+  `< numeric_limits<index_type>::max()` bound and the affine form of strided
+  mappings ([mdspan.layout.reqmts]).
+- `Containers10.LayoutCons`: the `layout_stride` and padded-mapping constructors of
+  `layout_left::mapping` and `layout_right::mapping` ([mdspan.layout.left.cons],
+  [mdspan.layout.right.cons]).
 -/
 import CppStd.U.Containers10.Basic
 import CppStd.U.Containers10.Span
@@ -27,3 +36,7 @@ import CppStd.U.Containers10.Extents
 import CppStd.U.Containers10.LayoutGeneral
 import CppStd.U.Containers10.LayoutLeftRight
 import CppStd.U.Containers10.Mdspan
+import CppStd.U.Containers10.SpanCons
+import CppStd.U.Containers10.SpanIter
+import CppStd.U.Containers10.LayoutReqmts
+import CppStd.U.Containers10.LayoutCons

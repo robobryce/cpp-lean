@@ -5,6 +5,9 @@ import CppStd.U.Containers02.ListLemmas
 import CppStd.U.Containers02.NodeHandle
 import CppStd.U.Containers02.Assoc
 import CppStd.U.Containers02.AssocOps
+import CppStd.U.Containers02.AssocCost
+import CppStd.U.Containers02.AssocRangeCost
+import CppStd.U.Containers02.AssocOrder
 
 /-!
 # Containers — node handles, insert return type and associative containers
@@ -23,6 +26,14 @@ Umbrella module for unit `containers-02`: [container.node], [container.insert.re
   return type ([container.insert.return]).
 - `CppStd.U.Containers02.Assoc`: the associative container model and the
   operations of the summary table ([associative.reqmts.general]/9–/50).
+- `CppStd.U.Containers02.AssocOps`: specifications of those operations
+  (ordering, equivalence, hint correctness, node-handle and range forms).
+- `CppStd.U.Containers02.AssocCost`: the complexity column of the summary
+  table as measured comparison/ destruction counts, with proofs.
+- `CppStd.U.Containers02.AssocRangeCost`: the `N log(size + N)` bounds of
+  `insert(i, j)` and `merge` as total comparison counts.
+- `CppStd.U.Containers02.AssocOrder`: preservation of the key order and of the
+  container invariant by `erase`, `extract` and `merge`.
 
 This module adds the general provisions of [associative.reqmts.general]/1–/8
 and /51–/57 and the exception safety guarantees
@@ -348,11 +359,11 @@ theorem AssocContainer.valueComp_true_of_unique {κ V : Type} (a : AssocContaine
   | true => rfl
   | false => exact absurd ⟨hb, h1⟩ h2
 
-/-- The partition point of `!c(k, x)` is `lower_bound(k)`: every element before
+/-- The partition point of `c(x, k)` is `lower_bound(k)`: every element before
 it has a key less than `k` and the element at it (if any) does not. -/
 theorem AssocContainer.partition_point_lower {κ V : Type} (a : AssocContainer κ V) (k : κ) :
-    (∀ j x, j < a.lower_bound k → a.elems[j]? = some x → a.comp k (a.key x) = true) ∧
-      ∀ x, a.elems[a.lower_bound k]? = some x → a.comp k (a.key x) = false :=
+    (∀ j x, j < a.lower_bound k → a.elems[j]? = some x → a.comp (a.key x) k = true) ∧
+      ∀ x, a.elems[a.lower_bound k]? = some x → a.comp (a.key x) k = false :=
   ⟨fun j x hj hx => a.lower_bound_before k j x hj hx, fun x hx => a.lower_bound_found k x hx⟩
 
 /-! ### Comparison objects and transparent comparators ([associative.reqmts.general]/51–/53) -/

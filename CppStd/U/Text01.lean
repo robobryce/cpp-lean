@@ -6,6 +6,8 @@ import CppStd.U.Text01.Locale.CtypeChar
 import CppStd.U.Text01.Locale.Codecvt
 import CppStd.U.Text01.Locale.Categories
 import CppStd.U.Text01.Locale.Locale
+import CppStd.U.Text01.Locale.General
+import CppStd.U.Text01.Locale.Operators
 
 /-!
 # Text processing library (unit text-01)
@@ -34,6 +36,12 @@ The unit is split into helper modules, one per group of subclauses:
   [locale.facet], [locale.id], [locale.cons], [locale.members],
   [locale.operators], [locale.statics], [locale.global.templates],
   [locale.convenience] ([classification], [conversions.character]).
+- `CppStd.U.Text01.Locale.General`: the `operator<<` example of
+  [locale.general]/3, the footnote of [locale.facet]/1 (deleted copy
+  operations of `locale::facet` and `locale::id`) and the initialization
+  note of [locale.id]/2.
+- `CppStd.U.Text01.Locale.Operators`: the comparator requirements of
+  [locale.operators]/4 and the `std::sort` example of [locale.operators]/5.
 
 Everything is declared in the namespace `CppStd.Text01`.
 -/

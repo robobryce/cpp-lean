@@ -6,6 +6,9 @@ import CppStd.U.Basic04.ExtendedFP
 import CppStd.U.Basic04.Compound
 import CppStd.U.Basic04.TypeQualifier
 import CppStd.U.Basic04.ConvRank
+import CppStd.U.Basic04.TypesGeneralNotes
+import CppStd.U.Basic04.FundamentalPadding
+import CppStd.U.Basic04.ExtendedFPNotes
 
 /-!
 # [basic.types] Types
@@ -15,7 +18,9 @@ cv-qualified types, object types, scalar/trivially-copyable/standard-layout
 types, layout compatibility), [basic.types.trivial], [basic.fundamental],
 [basic.extended.fp], [basic.compound], [basic.type.qualifier] and [conv.rank].
 The helper modules hold the formalization; this module ties them together
-into one implementation model.
+into one implementation model. `TypesGeneralNotes`, `FundamentalPadding` and
+`ExtendedFPNotes` hold the scope notes, the padding-bit and ISO C
+constraints, and the notes and recommendation of [basic.extended.fp].
 -/
 
 namespace CppStd.Basic04
@@ -112,6 +117,52 @@ cv-qualified by their component types, and cv-qualifiers applied to an array
 attach to its element type. -/
 theorem applyCV_array' (c : CV) (el : QualType) (n : Option Nat) :
     applyCV c (.mk {} (CppType.array el n)) = .mk {} (CppType.array (applyCV c el) n) := rfl
+
+/-- [basic.types.general]/1 (note): [basic.types] imposes requirements on
+implementations regarding the representation of types; in every model the
+size, value-bit and constancy requirements hold, and every type is either a
+fundamental or a compound type that describes objects, references or
+functions. -/
+theorem TypeModel.representationRequirements (m : TypeModel) : constancyRequirement m.programLayout :=
+  programLayout_constancy m.programLayout
+
+/-- The layout of a model satisfies the size and value-bit requirements of
+[basic.types.general]/2–4 in the context of any program layout over it. -/
+theorem TypeModel.sizeAndValueBitsRequirements (m : TypeModel) (ctx : TypeContext)
+    (L : ContextLayout ctx) (h : L.toTypeLayout = m.typeLayout) :
+    sizeRequirement ctx m.programLayout ∧ valueBitsRequirement m.programLayout := by
+  refine contextLayout_satisfies ctx L m.programLayout ?_
+  rw [h]
+  rfl
+
+/-- Every type in a model is fundamental or compound, and describes objects,
+references or functions (or is `cv void`). -/
+theorem TypeModel.describes (m : TypeModel) (t : CppType) :
+    describes t = .object ∨ describes t = .reference ∨ describes t = .function ∨ t.isVoid = true :=
+  describes_total t
+
+/-- [basic.fundamental]/4 (note): the signed and unsigned integer types of a
+model satisfy the constraints of ISO C 5.3.5.3.2. -/
+theorem TypeModel.isoCIntegerConstraints (m : TypeModel) :
+    IsoCIntegerConstraints m.impl m.typeLayout := m.layout.toIsoCConstraints
+
+/-- [basic.fundamental]/4: when the value representation of each integer type
+of the model comprises `N` bits (`R`), no padding bits of an integer object
+cause traps, and the padding bits of an object are alternative representations
+of the value. -/
+theorem TypeModel.padding_is_alternative (m : TypeModel) (R : IntegerValueRepr m.typeLayout m.impl)
+    {t : Fundamental} (hi : t.isSignedInteger = true ∨ t.isUnsignedInteger = true)
+    (bits bits' : ObjectBits)
+    (h : ∀ i, m.typeLayout.isValueBit (.fundamental t) (objectBitPos m.typeLayout i) = true → bits i = bits' i) :
+    IntegerValueRepr.unsignedValue m.typeLayout t bits = IntegerValueRepr.unsignedValue m.typeLayout t bits' :=
+  IntegerValueRepr.padding_alternative m.typeLayout t bits bits' h
+
+/-- [basic.extended.fp]/7: using the ISO C interchange names as the additional
+names in a model increases interoperability with `_Float16`, `_Float32`,
+`_Float64` and `_Float128`. -/
+theorem TypeModel.isoCNames_increase_interoperability (m : TypeModel) :
+    NamesIncreaseInteroperability m.extFP (m.extFP.additional NamedFormat.isoCName) :=
+  additional_isoCNames_increase m.extFP
 
 /-- A type `T` that is too large for `size_t` cannot be constructed in a
 model whose `size_t` maximum is `sizeTMax`. -/

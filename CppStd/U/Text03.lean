@@ -8,6 +8,8 @@ import CppStd.U.Text03.Format.Spec
 import CppStd.U.Text03.Format.Formatter
 import CppStd.U.Text03.Format.Format
 import CppStd.U.Text03.Format.Syn
+import CppStd.U.Text03.Format.FloatType
+import CppStd.U.Text03.Format.OutputIter
 
 /-!
 # Unit text-03: [c.locales], [text.encoding], [format.string], [format.functions]

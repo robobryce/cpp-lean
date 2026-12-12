@@ -64,6 +64,19 @@ def RequiresClause.introduces (cs : ConstraintLogicalOr) : ConstraintExpression 
 
 /-! ## `initializer-clause` ([dcl.init.general]) -/
 
+/-- An expression that an `initializer-clause` may denote, kept as abstract as
+the examples of [dcl.fct.default] need: an integer literal, a named object, or
+a function call. Evaluation of expressions is owned by [expr]; this is the
+fragment needed to state the value of a default argument. -/
+inductive InitExpr where
+  /-- Integer literal. -/
+  | intLit (v : Int)
+  /-- Id-expression naming an object. -/
+  | id (name : String)
+  /-- Call expression whose arguments are all id-expressions. -/
+  | call (fn : String) (args : List String)
+  deriving Repr, DecidableEq, Inhabited
+
 /-- Summary of an `initializer-clause` ([dcl.init.general]/1), used as a
 default argument ([dcl.fct.default]). The clause itself is owned by
 [dcl.init]; what [dcl.decl] and [dcl.fct.default] constrain about it is which
@@ -81,6 +94,9 @@ structure InitializerClause where
   bareNonStaticMembers : List String
   /-- Immediate invocations ([expr.const.imm]) that are potentially evaluated. -/
   immediateInvocations : List String
+  /-- The expression the clause denotes, when an example fixes it (`= 3`,
+  `= f(a)`). -/
+  value : Option InitExpr := none
   deriving Repr, DecidableEq, Inhabited
 
 namespace InitializerClause

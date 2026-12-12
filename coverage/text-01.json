@@ -143,29 +143,71 @@
   {
    "label": "locale.general",
    "paragraphs": 9,
-   "formalized": 8,
+   "formalized": 9,
    "decls": [
     "CppStd.Text01.Locale",
     "CppStd.Text01.FacetPayload",
-    "CppStd.Text01.lookupFacet",
-    "CppStd.Text01.facet?",
-    "CppStd.Text01.hasFacet",
-    "CppStd.Text01.useFacet",
-    "CppStd.Text01.useFacet_throws_iff",
-    "CppStd.Text01.useFacet_ok_of_hasFacet",
-    "CppStd.Text01.facet?_eq_of_mem",
-    "CppStd.Text01.facet?_ctype_eq",
-    "CppStd.Text01.withFacet_user",
-    "CppStd.Text01.facet?_withFacet_ne",
-    "CppStd.Text01.classify_congr",
-    "CppStd.Text01.equal_of_unnamed",
-    "CppStd.Text01.equal_of_named",
-    "CppStd.Text01.nameString",
-    "CppStd.Text01.nameString_unnamed",
-    "CppStd.Text01.GlobalLocaleScope",
-    "CppStd.Text01.GlobalLocaleScope.raceAvoidanceRequired"
+    "CppStd.Text01.Locale.lookupFacet",
+    "CppStd.Text01.Locale.facet?",
+    "CppStd.Text01.Locale.hasFacet",
+    "CppStd.Text01.Locale.useFacet",
+    "CppStd.Text01.Locale.useFacet_throws_iff",
+    "CppStd.Text01.Locale.useFacet_ok_of_hasFacet",
+    "CppStd.Text01.Locale.facet?_eq_of_mem",
+    "CppStd.Text01.Locale.facet?_ctype_eq",
+    "CppStd.Text01.Locale.withFacet_user",
+    "CppStd.Text01.Locale.facet?_withFacet_ne",
+    "CppStd.Text01.Locale.classify_congr",
+    "CppStd.Text01.Locale.equal_of_unnamed",
+    "CppStd.Text01.Locale.equal_of_named",
+    "CppStd.Text01.Locale.nameString",
+    "CppStd.Text01.Locale.nameString_unnamed",
+    "CppStd.Text01.Locale.GlobalLocaleScope",
+    "CppStd.Text01.Locale.GlobalLocaleScope.raceAvoidanceRequired",
+    "CppStd.Text01.Rdstate",
+    "CppStd.Text01.Rdstate.good",
+    "CppStd.Text01.Rdstate.badbit",
+    "CppStd.Text01.Rdstate.or",
+    "CppStd.Text01.Rdstate.overlaps",
+    "CppStd.Text01.Rdstate.or_good_left",
+    "CppStd.Text01.Rdstate.or_self",
+    "CppStd.Text01.Stream",
+    "CppStd.Text01.Stream.good",
+    "CppStd.Text01.Stream.sentryOK",
+    "CppStd.Text01.Stream.setstate",
+    "CppStd.Text01.Stream.throwsFailure",
+    "CppStd.Text01.Stream.setBadBit",
+    "CppStd.Text01.Stream.bad_setBadBit",
+    "CppStd.Text01.Rdstate.or_badbit_keeps",
+    "CppStd.Text01.Rdstate.overlaps_or_badbit",
+    "CppStd.Text01.Rdstate.overlaps_good_left",
+    "CppStd.Text01.Stream.setBadBit_throws_eq",
+    "CppStd.Text01.Stream.setBadBit_throws_iff",
+    "CppStd.Text01.Stream.setBadBit_keeps",
+    "CppStd.Text01.OstreamBufIterator",
+    "CppStd.Text01.OstreamBufIterator.failed",
+    "CppStd.Text01.Stream.toIter",
+    "CppStd.Text01.Stream.toIter_buffer",
+    "CppStd.Text01.Stream.toIter_not_failed",
+    "CppStd.Text01.StreamArg",
+    "CppStd.Text01.Date",
+    "CppStd.Text01.Date.extract",
+    "CppStd.Text01.TimePutFacet",
+    "CppStd.Text01.Locale.timePut?",
+    "CppStd.Text01.Locale.timePut?_eq_some",
+    "CppStd.Text01.Locale.facet?_timePut_eq",
+    "CppStd.Text01.Locale.timePut?_eq_of_hasFacet",
+    "CppStd.Text01.insertDate",
+    "CppStd.Text01.insertDate_noSentry",
+    "CppStd.Text01.insertDate_ok_of_hasFacet",
+    "CppStd.Text01.insertDate_put_args",
+    "CppStd.Text01.insertDate_failed",
+    "CppStd.Text01.insertDate_missingFacet",
+    "CppStd.Text01.insertDate_failed_throws_iff",
+    "CppStd.Text01.toyTimePut",
+    "CppStd.Text01.toyDate"
    ],
-   "gaps": "/3 is an example (iostream operator<< using use_facet<time_put>) with no normative content; the footnote on the deleted copy/assignment of facets is not modelled."
+   "gaps": "/3 (the iostream `operator<<` example) is modelled as insertDate: sentry, `use_facet<time_put<charT>>(s.getloc())`, `put(s, s, s.fill(), &tmbuf, 'x')` with the stream implicitly converted to an `ostreambuf_iterator` (footnote), and `setstate(badbit)` with its `ios_base::failure` condition; the `ostreamtype&` argument of `put` is reduced to the stream's fill character and locale name, and `Date::extract` to the `tm` it produces."
   },
   {
    "label": "locale.types",
@@ -213,35 +255,72 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Text01.Facet",
-    "CppStd.Text01.Facet.lifetime",
-    "CppStd.Text01.FacetLifetime",
-    "CppStd.Text01.facetArgumentConformance",
-    "CppStd.Text01.facetArgument_const",
-    "CppStd.Text01.facetArgument_volatile",
-    "CppStd.Text01.facetArgument_notFacet",
-    "CppStd.Text01.FacetCtor",
-    "CppStd.Text01.BynameCtors"
+    "CppStd.Text01.Locale.Facet",
+    "CppStd.Text01.Locale.Facet.lifetime",
+    "CppStd.Text01.Locale.FacetLifetime",
+    "CppStd.Text01.Locale.facetArgumentConformance",
+    "CppStd.Text01.Locale.facetArgument_const",
+    "CppStd.Text01.Locale.facetArgument_volatile",
+    "CppStd.Text01.Locale.facetArgument_notFacet",
+    "CppStd.Text01.Locale.FacetCtor",
+    "CppStd.Text01.Locale.BynameCtors",
+    "CppStd.Text01.MemberStatus",
+    "CppStd.Text01.SpecialMembers",
+    "CppStd.Text01.FacetBase",
+    "CppStd.Text01.FacetClassDescription",
+    "CppStd.Text01.isFacet",
+    "CppStd.Text01.isFacet_unrelated",
+    "CppStd.Text01.isFacet_otherFacet",
+    "CppStd.Text01.isFacet_congr",
+    "CppStd.Text01.noSpecialMembers",
+    "CppStd.Text01.isFacet_minimal",
+    "CppStd.Text01.allSpecialMembers",
+    "CppStd.Text01.isFacet_allMembers",
+    "CppStd.Text01.useConformance",
+    "CppStd.Text01.useConformance_deleted",
+    "CppStd.Text01.useConformance_of_ne",
+    "CppStd.Text01.LocaleFacetMembers",
+    "CppStd.Text01.facet_copy_illFormed",
+    "CppStd.Text01.facet_assign_illFormed"
    ],
-   "gaps": "The deleted copy constructor and copy assignment of locale::facet and its protected constructor are represented by the FacetCtor/BynameCtors specification of constructor arguments only."
+   "gaps": "The protected `facet(size_t refs = 0)` constructor is represented by the FacetCtor specification of its argument; the deleted copy constructor and copy assignment (LocaleFacetMembers) are ill-formed to use, and the /1 footnote (complete list of requirements) is isFacet_congr."
   },
   {
    "label": "locale.id",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
-    "CppStd.Text01.FacetId",
-    "CppStd.Text01.Facet.id",
-    "CppStd.Text01.lookupFacet"
+    "CppStd.Text01.Locale.FacetId",
+    "CppStd.Text01.Locale.Facet.id",
+    "CppStd.Text01.Locale.lookupFacet",
+    "CppStd.Text01.LocaleIdMembers",
+    "CppStd.Text01.id_copy_illFormed",
+    "CppStd.Text01.id_assign_illFormed",
+    "CppStd.Text01.id_default_wellFormed",
+    "CppStd.Text01.id_copy_deleted_not_absent",
+    "CppStd.Text01.IdCell",
+    "CppStd.Text01.IdCell.zero",
+    "CppStd.Text01.IdRegistry",
+    "CppStd.Text01.IdRegistry.zero",
+    "CppStd.Text01.initializeId",
+    "CppStd.Text01.initializeId_zero",
+    "CppStd.Text01.initializeId_stable",
+    "CppStd.Text01.initializeId_distinct",
+    "CppStd.Text01.Locale.installId",
+    "CppStd.Text01.Locale.installId_facet?",
+    "CppStd.Text01.Locale.installId_first",
+    "CppStd.Text01.Locale.installId_again",
+    "CppStd.Text01.Locale.installId_sameId",
+    "CppStd.Text01.Locale.installId_distinct"
    ],
-   "gaps": "/2 is a note on an initialization strategy (ids initialized on first installation, relying on zero-initialized static storage); it has no normative content. The deleted copy/assignment of locale::id is not modelled."
+   "gaps": "The /2 note is modelled as the strategy initializeId/installId over zero-initialized id cells (fresh `Nat` ids assigned on first installation, stable afterwards); the facet's static `id` member is identified with its facet type in the rest of the model (FacetId = FacetType)."
   },
   {
    "label": "locale.cons",
    "paragraphs": 17,
    "formalized": 17,
    "decls": [
-    "CppStd.Text01.GlobalLocale",
+    "CppStd.Text01.Locale.GlobalLocale",
     "CppStd.Text01.Locale.default",
     "CppStd.Text01.Locale.initialGlobal",
     "CppStd.Text01.Locale.initialGlobal_default",
@@ -272,9 +351,9 @@
     "CppStd.Text01.Locale.combineCategories_unnamed",
     "CppStd.Text01.Locale.combineCategories_none_eq",
     "CppStd.Text01.Locale.destroy",
-    "CppStd.Text01.mem_destroy_iff",
+    "CppStd.Text01.Locale.mem_destroy_iff",
     "CppStd.Text01.Locale.assign",
-    "CppStd.Text01.assign_self"
+    "CppStd.Text01.Locale.assign_self"
    ],
    "gaps": "The const string& constructors (/5, /10) coincide with the const char* constructors in the model since both take a String; 'a copy of other' (copy constructor) is structure equality of the record; noexcept is not modelled."
   },
@@ -284,12 +363,12 @@
    "formalized": 7,
    "decls": [
     "CppStd.Text01.Locale.combine",
-    "CppStd.Text01.combine_throws_iff",
-    "CppStd.Text01.combine_name",
+    "CppStd.Text01.Locale.combine_throws_iff",
+    "CppStd.Text01.Locale.combine_name",
     "CppStd.Text01.Locale.nameString",
-    "CppStd.Text01.nameString_unnamed",
-    "CppStd.Text01.nameString_named",
-    "CppStd.Text01.encodingMandate",
+    "CppStd.Text01.Locale.nameString_unnamed",
+    "CppStd.Text01.Locale.nameString_named",
+    "CppStd.Text01.Locale.encodingMandate",
     "CppStd.Text01.Locale.encodingOf"
    ],
    "gaps": "The text_encoding object returned by encoding() is an opaque result type β supplied as a parameter (the encoding scheme is implementation-defined)."
@@ -297,19 +376,55 @@
   {
    "label": "locale.operators",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Text01.Locale.equal",
-    "CppStd.Text01.equal_refl",
-    "CppStd.Text01.equal_symm",
-    "CppStd.Text01.equal_trans",
+    "CppStd.Text01.Locale.equal_refl",
+    "CppStd.Text01.Locale.equal_symm",
+    "CppStd.Text01.Locale.equal_trans",
     "CppStd.Text01.Locale.less",
-    "CppStd.Text01.less_eq_compare",
-    "CppStd.Text01.CollateOrder",
-    "CppStd.Text01.less_irrefl",
-    "CppStd.Text01.less_trans"
+    "CppStd.Text01.Locale.less_eq_compare",
+    "CppStd.Text01.Locale.CollateOrder",
+    "CppStd.Text01.Locale.less_irrefl",
+    "CppStd.Text01.Locale.less_trans",
+    "CppStd.Text01.ComparatorPredicate",
+    "CppStd.Text01.ComparatorPredicate.asym",
+    "CppStd.Text01.ComparatorPredicate.lt_or_lt",
+    "CppStd.Text01.IsSorted",
+    "CppStd.Text01.isSorted_nil",
+    "CppStd.Text01.isSorted_singleton",
+    "CppStd.Text01.IsSorted.head",
+    "CppStd.Text01.insertBy",
+    "CppStd.Text01.insertionSortBy",
+    "CppStd.Text01.mem_insertBy",
+    "CppStd.Text01.length_insertBy",
+    "CppStd.Text01.insertBy_sorted",
+    "CppStd.Text01.insertionSortBy_sorted",
+    "CppStd.Text01.mem_insertionSortBy",
+    "CppStd.Text01.length_insertionSortBy",
+    "CppStd.Text01.insertionSortBy_congr",
+    "CppStd.Text01.Locale.comparator",
+    "CppStd.Text01.Locale.comparator_eq_compare",
+    "CppStd.Text01.CollateTotalOrder",
+    "CppStd.Text01.CollateTotalOrder.incomp_iff_eq",
+    "CppStd.Text01.Locale.comparatorPredicate",
+    "CppStd.Text01.Locale.sortWithLocale",
+    "CppStd.Text01.Locale.sortWithLocale_eq",
+    "CppStd.Text01.Locale.sortWithLocale_sorted",
+    "CppStd.Text01.Locale.sortWithLocale_mem",
+    "CppStd.Text01.Locale.sortWithLocale_length",
+    "CppStd.Text01.Locale.sortWithLocale_missing",
+    "CppStd.Text01.natCompare",
+    "CppStd.Text01.natCompare_refl",
+    "CppStd.Text01.natCompare_eq_symm",
+    "CppStd.Text01.natCompare_gt_symm",
+    "CppStd.Text01.natCompare_lt_trans",
+    "CppStd.Text01.natCompare_eq_trans",
+    "CppStd.Text01.lengthCompare",
+    "CppStd.Text01.keyCompare_totalOrder",
+    "CppStd.Text01.exampleLocale"
    ],
-   "gaps": "/5 is an example (std::sort with a locale as comparator). 'Meets the requirements for a comparator predicate' (/4) is proved for collate facets whose compare is a strict weak order (CollateOrder)."
+   "gaps": "`std::sort` is modelled as insertion sort (sortedness, membership and size are proved); that `compare` is a total order (CollateTotalOrder, required of collate facets by [facet.collate.members], outside this unit) is a hypothesis of the comparator-predicate theorem."
   },
   {
    "label": "locale.statics",
@@ -317,14 +432,14 @@
    "formalized": 6,
    "decls": [
     "CppStd.Text01.Locale.setGlobal",
-    "CppStd.Text01.global_default",
-    "CppStd.Text01.global_returns",
+    "CppStd.Text01.Locale.global_default",
+    "CppStd.Text01.Locale.global_returns",
     "CppStd.Text01.Locale.globalCEvent",
-    "CppStd.Text01.global_only",
+    "CppStd.Text01.Locale.global_only",
     "CppStd.Text01.Locale.classic",
-    "CppStd.Text01.classic_eq_named",
-    "CppStd.Text01.classic_name",
-    "CppStd.Text01.classic_has_table_facets"
+    "CppStd.Text01.Locale.classic_eq_named",
+    "CppStd.Text01.Locale.classic_name",
+    "CppStd.Text01.Locale.classic_has_table_facets"
    ],
    "gaps": "The call setlocale(LC_ALL, name) and the data-race note are recorded as the implementation-defined C-locale effect (globalCEvent), not executed."
   },
@@ -334,11 +449,11 @@
    "formalized": 5,
    "decls": [
     "CppStd.Text01.Locale.useFacet",
-    "CppStd.Text01.useFacet_throws_iff",
-    "CppStd.Text01.useFacet_ok_of_hasFacet",
-    "CppStd.Text01.useFacet_ok_of_mem",
+    "CppStd.Text01.Locale.useFacet_throws_iff",
+    "CppStd.Text01.Locale.useFacet_ok_of_hasFacet",
+    "CppStd.Text01.Locale.useFacet_ok_of_mem",
     "CppStd.Text01.Locale.hasFacet",
-    "CppStd.Text01.facet?_withFacet_ne"
+    "CppStd.Text01.Locale.facet?_withFacet_ne"
    ],
    "gaps": ""
   },
@@ -355,7 +470,7 @@
    "formalized": 1,
    "decls": [
     "CppStd.Text01.Locale.classify",
-    "CppStd.Text01.classify_eq"
+    "CppStd.Text01.Locale.classify_eq"
    ],
    "gaps": ""
   },
@@ -366,7 +481,7 @@
    "decls": [
     "CppStd.Text01.Locale.toUpper",
     "CppStd.Text01.Locale.toLower",
-    "CppStd.Text01.toUpper_toLower_eq"
+    "CppStd.Text01.Locale.toUpper_toLower_eq"
    ],
    "gaps": ""
   },
@@ -461,7 +576,7 @@
     "CppStd.Text01.Ctype.widenRange",
     "CppStd.Text01.Ctype.narrow",
     "CppStd.Text01.Ctype.narrowRange",
-    "CppStd.Text01.members_forward"
+    "CppStd.Text01.Codecvt.members_forward"
    ],
    "gaps": "Members forward to the virtual functions (members_forward); the 'low'/'high' pointer-form is modelled on lists."
   },
@@ -473,7 +588,7 @@
     "CppStd.Text01.Ctype.Conforms",
     "CppStd.Text01.Ctype.Tables",
     "CppStd.Text01.Ctype.ofTables",
-    "CppStd.Text01.ofTables_conforms",
+    "CppStd.Text01.Ctype.ofTables_conforms",
     "CppStd.Text01.codecvtCharChar"
    ],
    "gaps": "The implementation-defined classic tables are parameters (Tables); the /14 remark that the C locale is the classic table is captured by CtypeChar.classicTable."
@@ -483,8 +598,8 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Text01.ctypeByName",
-    "CppStd.Text01.ctypeByName_conforms"
+    "CppStd.Text01.Ctype.ctypeByName",
+    "CppStd.Text01.Ctype.ctypeByName_conforms"
    ],
    "gaps": "Heading plus a synopsis with no numbered paragraphs: the byname class is modelled as a conforming ctype parameterized by the named locale's semantics."
   },
@@ -604,7 +719,7 @@
     "CppStd.Text01.Codecvt.alwaysNoconv",
     "CppStd.Text01.Codecvt.length",
     "CppStd.Text01.Codecvt.doMaxLength",
-    "CppStd.Text01.members_forward"
+    "CppStd.Text01.Codecvt.members_forward"
    ],
    "gaps": ""
   },

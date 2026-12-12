@@ -234,9 +234,14 @@ inductive Operator where
   | eqEq | notEq | less | greater | lessEq | greaterEq | spaceship
   | shl | shr | shlAssign | shrAssign
   | incr | decr
+  /-- Comma. -/
+  | comma
   /-- Function call `()` ([expr.call]) and subscripting `[]` ([expr.sub]),
   formed from more than one token ([over.oper.general]/2). -/
   | call | subscript
+  /-- Class member access `->` ([over.ref]) and the pointer-to-member access
+  `->*` ([over.built]/9). -/
+  | arrow | arrowStar
   deriving DecidableEq, Inhabited, Repr
 
 /-- The spelling of an operator (the grammar `operator` of [over.oper.general]). -/
@@ -251,7 +256,9 @@ def Operator.spelling : Operator → String
   | spaceship => "<=>"
   | shl => "<<" | shr => ">>" | shlAssign => "<<=" | shrAssign => ">>="
   | incr => "++" | decr => "--"
+  | comma => ","
   | call => "()" | subscript => "[]"
+  | arrow => "->" | arrowStar => "->*"
 
 /-- The grammar `operator-function-id` of [over.oper.general]/1:
 `operator` followed by an `operator`. -/
@@ -352,7 +359,8 @@ def OperatorFunction.arityOK (f : OperatorFunction) : Bool :=
   | Operator.compl | Operator.not => n == 1
   | Operator.plus | Operator.minus | Operator.star | Operator.amp => n == 1 || n == 2
   | Operator.call => 1 ≤ n
-  | Operator.subscript => n == 2
+  | Operator.subscript | Operator.arrowStar => n == 2
+  | Operator.arrow => n == 1
   | Operator.incr | Operator.decr => n == 1 || n == 2
   | _ => n == 2
 
@@ -360,7 +368,7 @@ def OperatorFunction.arityOK (f : OperatorFunction) : Bool :=
 every type, which can be changed for specific class types by operator
 functions ([over.oper.general]/7). -/
 def Operator.predefinedForAllTypes : Operator → Bool
-  | assign | amp => true
+  | assign | amp | comma => true
   | _ => false
 
 -- `complex z = a.operator+(b);` names a binary `operator+`.

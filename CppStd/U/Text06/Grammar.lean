@@ -8,22 +8,22 @@ namespace CppStd.Text06
 
 open SyntaxOptionType
 
-/-! ## [re.grammar]/1–5: the modified grammar -/
+/-! ## [re.grammar]/1–4: the modified grammar -/
 
-/-- [re.grammar]/5: a `ClassName` is a non-empty sequence of
+/-- [re.grammar]/4: a `ClassName` is a non-empty sequence of
 `ClassNameCharacter`s. -/
 structure ClassName where
   /-- The characters of the name. -/
   chars : List Char
-  /-- [re.grammar]/5: at least one `ClassNameCharacter`. -/
+  /-- [re.grammar]/4: at least one `ClassNameCharacter`. -/
   nonEmpty : chars ≠ []
   deriving Repr, DecidableEq
 
-/-- [re.grammar]/5: `ClassNameCharacter` is any `SourceCharacter` but not
+/-- [re.grammar]/4: `ClassNameCharacter` is any `SourceCharacter` but not
 one of `.`, `=` or `:`. -/
 def ClassNameCharacter (c : Char) : Prop := c ≠ '.' ∧ c ≠ '=' ∧ c ≠ ':'
 
-/-- [re.grammar]/5: every character of the name is a `ClassNameCharacter`. -/
+/-- [re.grammar]/4: every character of the name is a `ClassNameCharacter`. -/
 def ClassName.WellFormed (n : ClassName) : Prop := ∀ c ∈ n.chars, ClassNameCharacter c
 
 instance (c : Char) : Decidable (ClassNameCharacter c) := by
@@ -69,7 +69,7 @@ def ClassAtom.addedProduction : ClassAtom → Option AddedProduction
   | collatingElement _ => some AddedProduction.collatingElement
   | equivalence _ => some AddedProduction.equivalence
 
-/-- [re.grammar]/4–5: every added production is reachable through exactly one
+/-- [re.grammar]/4: every added production is reachable through exactly one
 `ClassAtom` alternative. -/
 theorem addedProduction_surjective (p : AddedProduction) (h : p ≠ .className ∧ p ≠ .classNameCharacter) :
     ∃ a : ClassAtom, a.addedProduction = some p := by
@@ -213,22 +213,22 @@ theorem checkEquivalence_error (T : GrammarTraits charT) (n : ClassName)
       refine Classical.byContradiction (fun hn => h ⟨h1, hn⟩)
     rw [if_neg h1, if_pos h2]
 
-/-- [re.grammar]/13: the largest code unit value of the character container. -/
+/-- [re.grammar]/12: the largest code unit value of the character container. -/
 def UnicodeEscapeSequence.toChar (cu : Nat) : Outcome Char :=
   if cu > 0x10FFFF then .error { code := .error_escape } else .ok (Char.ofNat cu)
 
-/-- [re.grammar]/13: if the CV of a `UnicodeEscapeSequence` is greater than
+/-- [re.grammar]/12: if the CV of a `UnicodeEscapeSequence` is greater than
 the largest code unit value, `regex_error` is thrown. -/
 theorem unicodeEscape_tooLarge (cu : Nat) (h : cu > 0x10FFFF) :
     UnicodeEscapeSequence.toChar cu = .error { code := .error_escape } := by
   simp only [UnicodeEscapeSequence.toChar, if_pos h]
 
-/-- [re.grammar]/13: a `UnicodeEscapeSequence` within range yields the code unit. -/
+/-- [re.grammar]/12: a `UnicodeEscapeSequence` within range yields the code unit. -/
 theorem unicodeEscape_inRange (cu : Nat) (h : cu ≤ 0x10FFFF) :
     UnicodeEscapeSequence.toChar cu = .ok (Char.ofNat cu) := by
   simp only [UnicodeEscapeSequence.toChar, if_neg (Nat.not_lt_of_le h)]
 
-/-! ## [re.grammar]/13–16: character comparison during matching -/
+/-! ## [re.grammar]/14: character comparison during matching -/
 
 variable [DecidableEq charT] [Ord charT]
 
@@ -239,7 +239,7 @@ def keyLe (a b : List charT) : Bool :=
   | .eq => true
   | .gt => false
 
-/-- [re.grammar]/13: two characters `c` and `d` are equal under the flags:
+/-- [re.grammar]/14: two characters `c` and `d` are equal under the flags:
 with `icase`, if `translate_nocase(c) == translate_nocase(d)`; otherwise with
 `collate`, if `translate(c) == translate(d)`; otherwise if `c == d`. -/
 def charEqual (T : GrammarTraits charT) (flags : SyntaxOptionType) (c d : charT) : Bool :=
@@ -262,7 +262,7 @@ theorem charEqual_plain (T : GrammarTraits charT) {flags : SyntaxOptionType}
     charEqual T flags c d = decide (c = d) := by
   simp only [charEqual, has_icase, hi, if_false, has_collate, hc, Bool.false_eq_true, if_false]
 
-/-- [re.grammar]/13: `charEqual` is reflexive and symmetric. -/
+/-- [re.grammar]/14: `charEqual` is reflexive and symmetric. -/
 theorem charEqual_refl (T : GrammarTraits charT) (flags : SyntaxOptionType) (c : charT) :
     charEqual T flags c c = true := by
   cases hi : flags.icase <;> cases hc : flags.collate <;>
@@ -294,7 +294,7 @@ theorem inRange_noCollate (T : GrammarTraits charT) {flags : SyntaxOptionType}
     inRange T flags c1 c2 c = ((compare c1 c ≠ .gt) && (compare c c2 ≠ .gt)) := by
   simp only [inRange, has_collate, hc, Bool.false_eq_true, Bool.not_false, if_true]
 
-/-- [re.grammar]/15: a collating element `elem` is a member of the primary
+/-- [re.grammar]/14: a collating element `elem` is a member of the primary
 equivalence class of `cls` iff their primary sort keys are equal. -/
 def inEquivClass (T : GrammarTraits charT) (elem cls : List charT) : Bool :=
   decide (T.transform_primary elem = T.transform_primary cls)
@@ -311,7 +311,7 @@ theorem inEquivClass_trans (T : GrammarTraits charT) {x y z : List charT}
   simp only [inEquivClass, decide_eq_true_eq] at hxy hyz ⊢
   rw [hxy, hyz]
 
-/-- [re.grammar]/16: `c` is a member of the character class designated by the
+/-- [re.grammar]/14: `c` is a member of the character class designated by the
 name `n` iff `traits_inst.isctype(c, lookup_classname(n, icase))`. -/
 def inClassName (T : GrammarTraits charT) (flags : SyntaxOptionType) (c : charT)
     (n : ClassName) : Bool :=

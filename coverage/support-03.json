@@ -582,7 +582,7 @@
   {
    "label": "coroutine.handle.resumption",
    "paragraphs": 5,
-   "formalized": 4,
+   "formalized": 5,
    "decls": [
     "CppStd.Support03.CoroutineHandle.resume",
     "CppStd.Support03.CoroutineHandle.resume_of_suspended",
@@ -598,9 +598,41 @@
     "CppStd.Support03.CoroutineHandle.resume_preserves_address",
     "CppStd.Support03.CoroutineHandle.resume_preserves_address'",
     "CppStd.Support03.CoroutineHandle.destroy_preserves_address",
-    "CppStd.Support03.CoroutineHandle.done_of_nonFinal"
+    "CppStd.Support03.CoroutineHandle.done_of_nonFinal",
+    "CppStd.Support03.ResumptionPrecondition",
+    "CppStd.Support03.DestructionPrecondition",
+    "CppStd.Support03.resumptionPrecondition_final",
+    "CppStd.Support03.resumptionPrecondition_done",
+    "CppStd.Support03.resumptionPrecondition_destroyed",
+    "CppStd.Support03.destructionPrecondition_of_resumption",
+    "CppStd.Support03.resumable",
+    "CppStd.Support03.resumeBehavior",
+    "CppStd.Support03.resumeBehavior_of_precondition",
+    "CppStd.Support03.resumeBehavior_of_violation",
+    "CppStd.Support03.resumeBehavior_default",
+    "CppStd.Support03.resumeBehavior_of_final",
+    "CppStd.Support03.resumeBehavior_of_done",
+    "CppStd.Support03.resumeBehavior_of_destroyed",
+    "CppStd.Support03.suspendable",
+    "CppStd.Support03.destroyBehavior",
+    "CppStd.Support03.destroyBehavior_iff",
+    "CppStd.Support03.destroyBehavior_of_suspended",
+    "CppStd.Support03.destroyBehavior_of_done",
+    "CppStd.Support03.destroyBehavior_of_destroyed",
+    "CppStd.Support03.CoroutineHandle.resumeN",
+    "CppStd.Support03.CoroutineHandle.resumeN_address",
+    "CppStd.Support03.Coroutine.step_resumeN",
+    "CppStd.Support03.ResumableTrace",
+    "CppStd.Support03.resumableTrace_succ",
+    "CppStd.Support03.countingStep",
+    "CppStd.Support03.countingBody",
+    "CppStd.Support03.resume_countingBody",
+    "CppStd.Support03.resumeN_countingBody",
+    "CppStd.Support03.resumableTrace_countingBody",
+    "CppStd.Support03.resumeBehavior_countingBody",
+    "CppStd.Support03.resumeBehavior_countingBody_done"
    ],
-   "gaps": "Undefined behavior when resuming a coroutine that is not suspended at a non-final suspend point, and the full multi-step execution of the body, are not modeled."
+   "gaps": ""
   },
   {
    "label": "coroutine.handle.promise",
@@ -709,13 +741,23 @@
   {
    "label": "coroutine.handle.noop.address",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Support03.noopCoroutineEquality",
     "CppStd.Support03.noopCoroutine_invocations_equal",
-    "CppStd.Support03.noopCoroutine_address_ne_none"
+    "CppStd.Support03.noopCoroutine_address_ne_none",
+    "CppStd.Support03.NoopOp",
+    "CppStd.Support03.NoopOp.apply",
+    "CppStd.Support03.runNoopOps",
+    "CppStd.Support03.runNoopOps_cons",
+    "CppStd.Support03.runNoopOps_address",
+    "CppStd.Support03.noopCoroutine_address_run",
+    "CppStd.Support03.noopCoroutine_address_ne_none_run",
+    "CppStd.Support03.noopCoroutine_toBool_run",
+    "CppStd.Support03.noopCoroutine_toVoid_address_run",
+    "CppStd.Support03.noopCoroutine_beq_run"
    ],
-   "gaps": "The remark that the address remains valid for the duration of the program is not modeled."
+   "gaps": ""
   },
   {
    "label": "coroutine.noop.coroutine",

@@ -10,3 +10,6 @@ import CppStd.U.Meta04.Result
 import CppStd.U.Meta04.Traits
 import CppStd.U.Meta04.DefineAggregate
 import CppStd.U.Meta04.Ratio
+import CppStd.U.Meta04.TraitCategories
+import CppStd.U.Meta04.TraitTransform
+import CppStd.U.Meta04.TraitProperties

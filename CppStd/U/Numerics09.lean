@@ -9,3 +9,4 @@ import CppStd.U.Numerics09.Bit
 import CppStd.U.Numerics09.BitGeneric
 import CppStd.U.Numerics09.Math
 import CppStd.U.Numerics09.ComplexMath
+import CppStd.U.Numerics09.MathEffects

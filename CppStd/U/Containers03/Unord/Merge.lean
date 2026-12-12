@@ -94,13 +94,16 @@ theorem insertHint_keepsReferences (s : UState A K V) (unique : Bool) (p : Iter)
 /-- `a.merge(a2)`: for unique-key containers, each element of `a2` whose key
 is not equivalent to any key in `a` is moved into `a`; for equivalent-key
 containers all elements are moved. The moved elements keep their identity
-(references to them remain valid, now referring to elements of `a`). -/
+(references to them remain valid, now referring to elements of `a`).
+All iterators to `a` and the iterators to the transferred elements are
+invalidated; iterators to the elements remaining in `a2` stay valid
+([unord.req.general] `a.merge(a2)` Ensures). -/
 def merge (s s2 : UState A K V) (unique : Bool) : UState A K V × UState A K V :=
   let stays (e : Elem V) : Bool := unique && s.contains (s2.keyOf e.value)
   let moved := s2.elems.filter (fun e => !stays e)
-  ({ s with groups := s.groups ++ moved.map (fun e : Elem V => KeyGroup.mk (s2.keyOf e.value) [e]), nextId := max s.nextId s2.nextId },
-    { s2 with groups := (s2.groups.map (fun g => KeyGroup.mk g.key (g.elems.filter stays)))
-        |>.filter (fun g => !g.elems.isEmpty) })
+  let groups2 := (s2.groups.map (fun g => KeyGroup.mk g.key (g.elems.filter stays))) |>.filter (fun g => !g.elems.isEmpty)
+  ({ s with groups := s.groups ++ moved.map (fun e : Elem V => KeyGroup.mk (s2.keyOf e.value) [e]), nextId := max s.nextId s2.nextId, iters := [] },
+    { s2 with groups := groups2, iters := s2.iters.filter (fun it => it.all (fun id => id ∈ (groups2.flatMap (·.elems)).map Elem.id)) })
 
 theorem flatMap_singletons {V K : Type u} (k : Elem V → K) (l : List (Elem V)) :
     (l.map (fun e : Elem V => KeyGroup.mk (k e) [e])).flatMap (·.elems) = l := by

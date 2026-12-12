@@ -473,10 +473,69 @@ theorem lockAllFrom_throws {σ : Type} (L : Lockable σ) (m : σ) (e : Exception
     lockAllFrom L (m :: ms) acc = .throws e (acc.reverse.map L.unlockState ++ (m' :: ms)) := by
   rw [lockAllFrom, h]
 
+/-- `lockAllSeq` does not depend on the `try_lock()` operation of the
+lockable: its sequence of calls uses only `lock()` and `unlock()`
+([thread.lock.algorithm]/5: Effects: "a sequence of calls to lock(),
+try_lock(), or unlock()"). -/
+theorem lockAllFrom_independent_of_tryLock (L : Lockable σ) (tryLock' : σ → Outcome Bool σ) :
+    ∀ (ms : List σ) (acc : List σ),
+      lockAllFrom ⟨L.lock, tryLock', L.unlock⟩ ms acc = lockAllFrom L ms acc := by
+  intro ms
+  induction ms with
+  | nil => intro acc; rfl
+  | cons m ms ih =>
+    intro acc
+    rw [lockAllFrom, lockAllFrom]
+    have hl : (⟨L.lock, tryLock', L.unlock⟩ : Lockable σ).lock m = L.lock m := rfl
+    have hu : (⟨L.lock, tryLock', L.unlock⟩ : Lockable σ).unlockState = L.unlockState := rfl
+    rw [hl]
+    cases h : L.lock m with
+    | returns _ m' => exact ih (m' :: acc)
+    | throws e m' => rw [hu]
+    | blocks => rfl
+
 /-- The sequence of calls performed by `lockAllSeq` uses only `lock()` and
-`unlock()`: no `try_lock()` is involved (Remarks of [thread.lock.algorithm]/5
-allow any such sequence). -/
-theorem lockAllSeq_calls_only_lock_unlock : True := trivial
+`unlock()`: no `try_lock()` is involved. -/
+theorem lockAllSeq_calls_only_lock_unlock (L : Lockable σ) (tryLock' : σ → Outcome Bool σ)
+    (ms : List σ) : lockAllSeq ⟨L.lock, tryLock', L.unlock⟩ ms = lockAllSeq L ms :=
+  lockAllFrom_independent_of_tryLock L tryLock' ms []
+
+/-- Dually, `tryLockAll` uses only `try_lock()` and `unlock()`: its result
+does not depend on the `lock()` operation of the lockable
+([thread.lock.algorithm]/2: Effects). -/
+theorem tryLockFrom_independent_of_lock (L : Lockable σ) (lock' : σ → Outcome Unit σ) :
+    ∀ (i : Nat) (ms : List σ) (acc : List σ),
+      tryLockFrom ⟨lock', L.tryLock, L.unlock⟩ i ms acc = tryLockFrom L i ms acc := by
+  intro i ms
+  induction ms generalizing i with
+  | nil => intro acc; rfl
+  | cons m ms ih =>
+    intro acc
+    rw [tryLockFrom, tryLockFrom]
+    have ht : (⟨lock', L.tryLock, L.unlock⟩ : Lockable σ).tryLock m = L.tryLock m := rfl
+    have hu : (⟨lock', L.tryLock, L.unlock⟩ : Lockable σ).unlockState = L.unlockState := rfl
+    rw [ht]
+    cases h : L.tryLock m with
+    | returns r m' =>
+      cases r with
+      | true => exact ih (i + 1) (m' :: acc)
+      | false => rw [hu]
+    | throws e m' => rw [hu]
+    | blocks => rw [hu]
+
+/-- `tryLockAll` uses only `try_lock()` and `unlock()`. -/
+theorem tryLockAll_calls_only_try_lock_unlock (L : Lockable σ) (lock' : σ → Outcome Unit σ)
+    (ms : List σ) : tryLockAll ⟨lock', L.tryLock, L.unlock⟩ ms = tryLockAll L ms :=
+  tryLockFrom_independent_of_lock L lock' 0 ms []
+
+/-- When the `lock()` of some argument throws, every argument locked before
+it is `unlock()`ed: the call sequence is `lock()` for each argument before
+the throwing one, then `unlock()` for each of them in reverse order of
+locking ([thread.lock.algorithm]/5). -/
+theorem lockAllSeq_throws_unlocks_all (L : Lockable σ) (e : Exception) (m m' : σ) (ms : List σ)
+    (h : L.lock m = .throws e m') (acc : List σ) :
+    lockAllFrom L (m :: ms) acc = .throws e (acc.reverse.map L.unlockState ++ (m' :: ms)) :=
+  lockAllFrom_throws L m e m' ms acc h
 
 /-! ## `scoped_lock` ([thread.lock.scoped]) -/
 

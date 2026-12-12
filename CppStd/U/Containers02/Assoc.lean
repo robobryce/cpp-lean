@@ -102,7 +102,7 @@ def AssocContainer.contains (a : AssocContainer κ V) (k : κ) : Bool :=
 /-- `b.lower_bound(k)` ([associative.reqmts.general]/46): the first element
 whose key is not less than `k`. -/
 def AssocContainer.lower_bound (a : AssocContainer κ V) (k : κ) : Nat :=
-  firstIdx (fun v => !a.comp k (a.key v)) a.elems
+  firstIdx (fun v => !a.comp (a.key v) k) a.elems
 
 /-- `b.upper_bound(k)` ([associative.reqmts.general]/48): the first element
 whose key is greater than `k`. -/
@@ -170,9 +170,9 @@ theorem AssocContainer.bounds_le_length (a : AssocContainer κ V) (k : κ) :
 
 /-- The element at `lower_bound(k)`, when any, has a key not less than `k`. -/
 theorem AssocContainer.lower_bound_found (a : AssocContainer κ V) (k : κ) (v : V)
-    (h : a.elems[a.lower_bound k]? = some v) : a.comp k (a.key v) = false := by
+    (h : a.elems[a.lower_bound k]? = some v) : a.comp (a.key v) k = false := by
   simp only [lower_bound] at h
-  simpa using firstIdx.found (fun v => !a.comp k (a.key v)) _ _ h
+  simpa using firstIdx.found (fun v => !a.comp (a.key v) k) _ _ h
 
 /-- The element at `upper_bound(k)`, when any, has a key greater than `k`. -/
 theorem AssocContainer.upper_bound_found (a : AssocContainer κ V) (k : κ) (v : V)
@@ -182,10 +182,10 @@ theorem AssocContainer.upper_bound_found (a : AssocContainer κ V) (k : κ) (v :
 
 /-- Elements before `lower_bound(k)` have keys less than `k`. -/
 theorem AssocContainer.lower_bound_before (a : AssocContainer κ V) (k : κ) (j : Nat) (v : V)
-    (h : j < a.lower_bound k) (hv : a.elems[j]? = some v) : a.comp k (a.key v) = true := by
+    (h : j < a.lower_bound k) (hv : a.elems[j]? = some v) : a.comp (a.key v) k = true := by
   simp only [lower_bound] at h
-  have := firstIdx.before (fun v => !a.comp k (a.key v)) _ _ _ h hv
-  cases hb : a.comp k (a.key v) with
+  have := firstIdx.before (fun v => !a.comp (a.key v) k) _ _ _ h hv
+  cases hb : a.comp (a.key v) k with
   | true => rfl
   | false => rw [hb] at this; simp at this
 
@@ -286,12 +286,23 @@ def AssocContainer.insertUnique (a : AssocContainer κ V) (v : V) :
     let r := a.insertEquiv v
     (⟨r.1, true, NodeHandle.empty⟩, r.2)
 
-/-- `a.insert(p, t)` ([associative.reqmts.general]/21): the hint `p` is
-used when it lies in the equivalent range of the key, otherwise the element is
-inserted as without a hint. -/
+/-- The hint `p` lies in the equivalent range of the key of `v`: the element
+is inserted as close as possible to the position just prior to `p`. -/
+def AssocContainer.hintInRange (a : AssocContainer κ V) (p : Nat) (v : V) : Prop :=
+  a.lower_bound (a.key v) ≤ p ∧ p ≤ a.upper_bound (a.key v)
+
+/-- `a.insert(p, t)` ([associative.reqmts.general]/21): inserts `t` if and only
+if no element with an equivalent key exists (unique keys), as close as possible
+to the position just prior to `p` when the hint lies in the equivalent range;
+otherwise as `insert(t)`. The returned iterator points to the element with
+key equivalent to the key of `t`. -/
 def AssocContainer.insertHint (a : AssocContainer κ V) (p : Nat) (v : V) : Nat × AssocContainer κ V :=
   if a.lower_bound (a.key v) ≤ p && p ≤ a.upper_bound (a.key v) then
-    (p, { a with elems := insertAt p v a.elems })
+    if a.unique = true then
+      if a.contains (a.key v) then (a.find (a.key v), a)
+      else (p, { a with elems := insertAt p v a.elems })
+    else (p, { a with elems := insertAt p v a.elems })
+  else if a.unique = true then ((a.insertUnique v).1.position, (a.insertUnique v).2)
   else a.insertEquiv v
 
 /-- `a_uniq.emplace(args)`, `a_eq.emplace(args)` ([associative.reqmts.general]/16, /17):

@@ -188,7 +188,7 @@ def PolymorphicAllocator.allocateBytesDefault (a : PolymorphicAllocator T) (nbyt
     (w : W) : Throws (Block × W) :=
   PolymorphicAllocator.allocateBytes ops a nbytes L.maxAlign w
 
-/-- [mem.poly.allocator.mem]/7-8: `deallocate_bytes(p, nbytes, alignment)` is
+/-- [mem.poly.allocator.mem]/7: `deallocate_bytes(p, nbytes, alignment)` is
 equivalent to `memory_rsrc->deallocate(p, nbytes, alignment)`. -/
 def PolymorphicAllocator.deallocateBytes (a : PolymorphicAllocator T) (p nbytes alignment : Nat)
     (w : W) : W :=
@@ -199,7 +199,7 @@ def PolymorphicAllocator.deallocateBytesDefault (a : PolymorphicAllocator T) (p 
     (w : W) : W :=
   PolymorphicAllocator.deallocateBytes ops a p nbytes L.maxAlign w
 
-/-- [mem.poly.allocator.mem]/9-10: `allocate_object<T>(n)` allocates memory
+/-- [mem.poly.allocator.mem]/8: `allocate_object<T>(n)` allocates memory
 suitable for holding an array of `n` objects of type `T`: throws
 `bad_array_new_length` on overflow, otherwise `static_cast<T*>(allocate_bytes(n
 * sizeof(T), alignof(T)))`. -/
@@ -210,7 +210,7 @@ def PolymorphicAllocator.allocateObject (T : CppType) (a : PolymorphicAllocator 
   else
     PolymorphicAllocator.allocateBytes ops a (n * L.sizeof T) (L.alignof T) w
 
-/-- [mem.poly.allocator.mem]/11-12: `deallocate_object<T>(p, n)` is
+/-- [mem.poly.allocator.mem]/10: `deallocate_object<T>(p, n)` is
 equivalent to `deallocate_bytes(p, n * sizeof(T), alignof(T))`. -/
 def PolymorphicAllocator.deallocateObject (T : CppType) (a : PolymorphicAllocator U) (p n : Nat)
     (w : W) : W :=
@@ -221,13 +221,13 @@ def PolymorphicAllocator.deallocateObject (T : CppType) (a : PolymorphicAllocato
 structure ObjectOperations (W : Type) where
   /-- Uses-allocator construction ([allocator.uses.construction]) of a `T`
   object in the storage at `p` with allocator `a` and constructor arguments
-  `args` ([mem.poly.allocator.mem]/11). -/
+  `args` ([mem.poly.allocator.mem]/15). -/
   construct : (T : CppType) → (a : PolymorphicAllocator T) → (p : Nat) → (args : List Nat) →
       W → Throws W
-  /-- `p->~T()` ([mem.poly.allocator.mem]/13). -/
+  /-- `p->~T()` ([mem.poly.allocator.mem]/17). -/
   destroy : (T : CppType) → (p : Nat) → W → W
 
-/-- [mem.poly.allocator.mem]/10, /12: `construct(p, args)`. *Mandates*:
+/-- [mem.poly.allocator.mem]/14-16: `construct(p, args)`. *Mandates*:
 uses-allocator construction of `T` with allocator `*this` and constructor
 arguments `std::forward<Args>(args)...` is well-formed (`U.wellFormed`).
 *Effects*: constructs a `T` object in the storage whose address is
@@ -237,11 +237,11 @@ def PolymorphicAllocator.construct (U : ObjectOperations W) (T : CppType)
     (a : PolymorphicAllocator T) (p : Nat) (args : List Nat) (w : W) : Throws W :=
   U.construct T a p args w
 
-/-- [mem.poly.allocator.mem]/13: `destroy(p)` is equivalent to `p->~T()`. -/
+/-- [mem.poly.allocator.mem]/17: `destroy(p)` is equivalent to `p->~T()`. -/
 def PolymorphicAllocator.destroy (U : ObjectOperations W) (T : CppType) (p : Nat) (w : W) : W :=
   U.destroy T p w
 
-/-- [mem.poly.allocator.mem]/14-16: `new_object<T>(ctor_args...)` allocates and
+/-- [mem.poly.allocator.mem]/11: `new_object<T>(ctor_args...)` allocates and
 constructs an object of type `T`: equivalent to
 ```
 T* p = allocate_object<T>();
@@ -259,14 +259,14 @@ def PolymorphicAllocator.newObjectAux (U : ObjectOperations W) (T : CppType)
     | Except.error e =>
       (Except.error e, PolymorphicAllocator.deallocateObject ops L T a blk.addr 1 w1)
 
-/-- [mem.poly.allocator.mem]/14-16: the result of `new_object`. -/
+/-- [mem.poly.allocator.mem]/11: the result of `new_object`. -/
 def PolymorphicAllocator.newObject (U : ObjectOperations W) (T : CppType)
     (a : PolymorphicAllocator T) (args : List Nat) (w : W) : Throws (Nat × W) :=
   match PolymorphicAllocator.newObjectAux ops L U T a args w with
   | (Except.ok p, w') => Except.ok (p, w')
   | (Except.error e, _) => Except.error e
 
-/-- [mem.poly.allocator.mem]/14-16: if the constructor throws, the storage is
+/-- [mem.poly.allocator.mem]/11: if the constructor throws, the storage is
 released with `deallocate_object(p)` before the exception is rethrown. -/
 theorem PolymorphicAllocator.newObject_ctorThrows {U : ObjectOperations W} {T : CppType}
     {a : PolymorphicAllocator T} {args : List Nat} {w w1 : W} {blk : Block} {e : Exception}
@@ -276,13 +276,13 @@ theorem PolymorphicAllocator.newObject_ctorThrows {U : ObjectOperations W} {T : 
       (Except.error e, PolymorphicAllocator.deallocateObject ops L T a blk.addr 1 w1) := by
   simp only [PolymorphicAllocator.newObjectAux, ha, hc]
 
-/-- [mem.poly.allocator.mem]/17-18: `delete_object<T>(p)` is equivalent to
+/-- [mem.poly.allocator.mem]/13: `delete_object<T>(p)` is equivalent to
 `destroy(p); deallocate_object(p);`. -/
 def PolymorphicAllocator.deleteObject (U : ObjectOperations W) (T : CppType)
     (a : PolymorphicAllocator T) (p : Nat) (w : W) : W :=
   PolymorphicAllocator.deallocateObject ops L T a p 1 (U.destroy T p w)
 
-/-- [mem.poly.allocator.mem]/14-16: the object is constructed in the storage
+/-- [mem.poly.allocator.mem]/11: the object is constructed in the storage
 returned by `allocate_object<T>()` and `p` is that storage's address. -/
 theorem PolymorphicAllocator.newObject_returns_storage {U : ObjectOperations W} {T : CppType}
     {a : PolymorphicAllocator T} {args : List Nat} {w w1 w2 : W} {blk : Block}
@@ -291,13 +291,13 @@ theorem PolymorphicAllocator.newObject_returns_storage {U : ObjectOperations W} 
     PolymorphicAllocator.newObject ops L U T a args w = Except.ok (blk.addr, w2) := by
   simp only [PolymorphicAllocator.newObject, PolymorphicAllocator.newObjectAux, ha, hc]
 
-/-- [mem.poly.allocator.mem]/19-20: `select_on_container_copy_construction()`
+/-- [mem.poly.allocator.mem]/18-19: `select_on_container_copy_construction()`
 returns `polymorphic_allocator()`; the memory resource is not propagated. -/
 def PolymorphicAllocator.selectOnContainerCopyConstruction (T : CppType)
     (_a : PolymorphicAllocator T) (w : W) : PolymorphicAllocator T :=
   PolymorphicAllocator.mkDefault ops T w
 
-/-- [mem.poly.allocator.mem]/21-22: `resource()` returns `memory_rsrc`. -/
+/-- [mem.poly.allocator.mem]/20: `resource()` returns `memory_rsrc`. -/
 def PolymorphicAllocator.resource (T : CppType) (a : PolymorphicAllocator T) : Nat :=
   a.memory_rsrc
 

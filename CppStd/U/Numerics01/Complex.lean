@@ -48,8 +48,9 @@ type, the behavior is undefined." -/
 def resultBehavior (mathematicallyDefined representable : Bool) : BehaviorClass :=
   if mathematicallyDefined && representable then .defined else .undefined
 
-/-- [complex.numbers.general]/3: a function of this subclause, as a partial
-mathematical function with a representability test: its behavior on an
+/-- [complex.numbers.general]/3: a function of this subclause, as a
+mathematical function that may be undefined on some arguments (modelled with
+`Option`) with a representability test: its behavior on an
 argument. -/
 def functionBehavior {α β : Type} (mathResult : α → Option β) (representable : β → Bool)
     (x : α) : BehaviorClass :=

@@ -232,7 +232,7 @@ theorem nodup_filter {α : Type u} (p : α → Bool) {l : List α} (hl : l.Nodup
         ih (List.nodup_cons.mp hl).2⟩
     · exact ih (List.nodup_cons.mp hl).2
 
-/-- Nodup is preserved by injective partial maps. -/
+/-- Nodup is preserved by injective maps on a sublist. -/
 theorem nodup_pmap_of_inj {α : Type u} {β : Type v} {P : α → Prop} (f : ∀ a, P a → β) :
     ∀ (l : List α) (H : ∀ a ∈ l, P a), l.Nodup →
       (∀ x (hx : x ∈ l) y (hy : y ∈ l), f x (H x hx) = f y (H y hy) → x = y) →

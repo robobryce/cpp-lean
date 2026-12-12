@@ -1,5 +1,6 @@
 import CppStd.U.Containers06.SetState
 import CppStd.U.Containers06.Semantics
+import CppStd.U.Containers06.Overview
 
 /-!
 # Containers 06: associative containers ([associative])
@@ -326,8 +327,11 @@ def multimapMembers : List String :=
    "clear", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert",
    "insert_range", "insert_range", "emplace", "emplace_hint", "emplace", "emplace_hint",
    "erase", "erase", "erase", "swap", "merge", "merge", "extract", "extract", "insert",
-   "key_comp", "value_comp", "find", "find", "find", "count", "count", "count",
-   "contains", "contains", "contains", "equal_range", "equal_range", "equal_range"]
+   "key_comp", "value_comp",
+   "find", "find", "find", "find", "count", "count", "contains", "contains",
+   "lower_bound", "lower_bound", "lower_bound", "lower_bound",
+   "upper_bound", "upper_bound", "upper_bound", "upper_bound",
+   "equal_range", "equal_range", "equal_range", "equal_range"]
 
 /-- [multimap.cons]/1–/6: constructors of `multimap`: the state is built by
 inserting each element in range order into an empty container. -/
@@ -480,8 +484,11 @@ def multisetMembers : List String :=
    "clear", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert",
    "insert_range", "insert_range", "emplace", "emplace_hint", "emplace", "emplace_hint",
    "erase", "erase", "erase", "swap", "merge", "merge", "extract", "extract", "insert",
-   "key_comp", "value_comp", "find", "find", "find", "count", "count", "count", "contains", "contains",
-   "contains", "equal_range", "equal_range", "equal_range"]
+   "key_comp", "value_comp",
+   "find", "find", "find", "find", "count", "count", "contains", "contains",
+   "lower_bound", "lower_bound", "lower_bound", "lower_bound",
+   "upper_bound", "upper_bound", "upper_bound", "upper_bound",
+   "equal_range", "equal_range", "equal_range", "equal_range"]
 
 /-- [multiset.cons]/1–/6: constructors of `multiset`. -/
 theorem MultisetCons.ofRange_wf (c : Compare Key) (xs : List Key) :
@@ -523,6 +530,167 @@ each class ([associative.map.syn], [associative.set.syn]). -/
 theorem header_ops_present :
     "operator==" ∈ mapSynopsis.map (·.name) ∧ "operator<=>" ∈ mapSynopsis.map (·.name) ∧
     "swap" ∈ setSynopsis.map (·.name) ∧ "erase_if" ∈ setSynopsis.map (·.name) := by
+  decide
+
+/-! ### Paragraphs 2 and 3 of each overview ([map.overview], [multimap.overview],
+[set.overview], [multiset.overview]) -/
+
+/-- The member functions listed in the synopsis of each class
+([map.overview]/3, [multimap.overview]/3, [set.overview]/3,
+[multiset.overview]/3). -/
+def Header.membersOf : Header → List String
+  | .map => mapMembers
+  | .multimap => multimapMembers
+  | .set => setMembers
+  | .multiset => multisetMembers
+
+/-- [map.overview]/2, [multimap.overview]/2, [set.overview]/2,
+[multiset.overview]/2: descriptions are provided in the class subclauses only
+for members that the requirement tables do not describe, or that have
+additional semantic information there; so every member of a synopsis is either
+described by the tables or in the class subclause. -/
+theorem Header.synopsis_partition (h : Header) :
+    ∀ n ∈ h.membersOf, n ∈ tableMembers ∨ n ∈ h.describedHere := by
+  cases h <;> decide
+
+/-- Every member described in a class subclause is a member of the class. -/
+theorem Header.describedHere_sub (h : Header) : ∀ n ∈ h.describedHere, n ∈ h.membersOf := by
+  cases h <;> decide
+
+/-- The member functions the tables describe are all members of each class's
+synopsis (the destructor belongs to the class itself); the remaining rows are
+the nested types the synopsis declares. -/
+theorem tableMembers_in_synopsis (h : Header) :
+    ∀ n ∈ tableMembers,
+      n ∈ ["key_type", "mapped_type", "value_type", "key_compare", "value_compare", "node_type"] ∨
+        n ∈ h.membersOf ∨ n = "~map" ∨ n = "~multimap" ∨ n = "~set" ∨ n = "~multiset" := by
+  cases h <;> decide
+
+/-- [map.overview]/1: fast retrieval: `find(k) != end()` iff some element has
+a key equivalent to `k`. -/
+theorem MapOverview.fastRetrieval_wf (k : Key) (s : MapState Key T) (h : s.Wf) :
+    MapOverview.fastRetrieval k s := by
+  unfold MapOverview.fastRetrieval
+  rw [MapState.find, MapState.end, Probe.find_lt_length_iff_equiv h.nondec]
+  constructor
+  · rintro ⟨e, he, hless, hgreater⟩
+    exact ⟨e, he, hless, hgreater⟩
+  · rintro ⟨e, he, ⟨hless, hgreater⟩⟩
+    exact ⟨e, he, hless, hgreater⟩
+
+/-- [set.overview]/1, [multiset.overview]/1: fast retrieval of the keys
+themselves: `find(k) != end()` iff some element is equivalent to `k`. -/
+theorem SetOverview.fastRetrieval (k : Key) (s : SetState Key) (h : s.WfMulti) :
+    s.find k < s.end ↔ ∃ e ∈ s.elems, s.comp.Equiv e k := by
+  rw [SetState.find, SetState.end, Probe.find_lt_length_iff_equiv h]
+  constructor
+  · rintro ⟨e, he, hless, hgreater⟩
+    exact ⟨e, he, hless, hgreater⟩
+  · rintro ⟨e, he, ⟨hless, hgreater⟩⟩
+    exact ⟨e, he, hless, hgreater⟩
+
+
+/-- [map.overview]/2: a `map` meets the container, reversible-container,
+allocator-aware-container and associative-container requirements; it supports
+the `a_uniq` operations and not the `a_eq` operations, with the unique-key
+`insert` semantics in the model; its `key_type` is `Key` and its `value_type`
+is `pair<const Key, T>`. -/
+theorem MapOverview.paragraph2 (comp : Compare Key) (T : Type) :
+    MeetsRequirements comp T ∧
+      (∀ op ∈ assocTableOps, Header.provides .map op = true ↔ op.subject ≠ Subject.a_eq) ∧
+      (∀ (x : Key × T) (s : MapState Key T), s.Wf →
+        ((s.insert x).2.inserted = true ↔ ∀ e ∈ s.elems, ¬ s.comp.Equiv e.1 x.1)) ∧
+      (Header.keyType .map Key T = Key ∧ Header.valueType .map Key T = (Key × T)) :=
+  ⟨map_meetsRequirements comp T, fun op _ => Header.provides_map op,
+    fun _ s h => MapState.a_uniq_insert h, map_keyType_valueType⟩
+
+/-- [multimap.overview]/2: a `multimap` meets the four requirement sets; it
+supports the `a_eq` operations and not the `a_uniq` operations, with the
+equivalent-key `insert` semantics in the model; its `key_type` is `Key` and
+its `value_type` is `pair<const Key, T>`. -/
+theorem MultiMapOverview.paragraph2 (comp : Compare Key) (T : Type) :
+    (∀ s : MapState Key T, s.WfMulti → NonDec (s.comp.induced T) s.elems ∧
+        ∀ k i e, s.elems[i]? = some e → i = s.find k → s.comp.Equiv e.1 k) ∧
+      (∀ op ∈ assocTableOps, Header.provides .multimap op = true ↔ op.subject ≠ Subject.a_uniq) ∧
+      (∀ (x : Key × T) (s : MapState Key T), s.WfMulti →
+        ((MultiMapState.insert x s).1.WfMulti ∧ (MultiMapState.insert x s).1.size = s.size + 1)) ∧
+      (Header.keyType .multimap Key T = Key ∧ Header.valueType .multimap Key T = (Key × T)) :=
+  ⟨multimap_meetsRequirements comp T, fun op _ => Header.provides_multimap op,
+    fun _ s h => ⟨(MultiMapState.a_eq_insert h).1, (MultiMapState.a_eq_insert h).2.1⟩,
+    multimap_keyType_valueType⟩
+
+/-- [set.overview]/2: a `set` meets the four requirement sets; it supports the
+`a_uniq` operations and not the `a_eq` operations, with the unique-key
+`insert` semantics in the model; both its `key_type` and `value_type` are
+`Key`. -/
+theorem SetOverview.paragraph2 (comp : Compare Key) (T : Type) :
+    MeetsSetRequirements comp ∧
+      (∀ op ∈ assocTableOps, Header.provides .set op = true ↔ op.subject ≠ Subject.a_eq) ∧
+      (∀ (x : Key) (s : SetState Key), s.Wf →
+        ((s.insert x).2.inserted = true ↔ ∀ e ∈ s.elems, ¬ s.comp.Equiv e x)) ∧
+      (Header.keyType .set Key T = Key ∧ Header.valueType .set Key T = Key) := by
+  refine ⟨set_meetsRequirements comp, fun op _ => Header.provides_set op,
+    fun _ s h => SetState.a_uniq_insert h, ?_⟩
+  exact ⟨rfl, rfl⟩
+
+
+/-- [multiset.overview]/2: a `multiset` meets the four requirement sets; it
+supports the `a_eq` operations and not the `a_uniq` operations, with the
+equivalent-key `insert` semantics in the model; both its `key_type` and
+`value_type` are `Key`. -/
+theorem MultisetOverview.paragraph2 (comp : Compare Key) (T : Type) :
+    (∀ s : SetState Key, s.WfMulti → NonDec s.comp s.elems ∧
+        ∀ k i e, s.elems[i]? = some e → i = s.find k → s.comp.Equiv e k) ∧
+      (∀ op ∈ assocTableOps, Header.provides .multiset op = true ↔ op.subject ≠ Subject.a_uniq) ∧
+      (∀ (x : Key) (s : SetState Key), s.WfMulti →
+        ((s.insertMulti x).1.WfMulti ∧ (s.insertMulti x).1.size = s.size + 1)) ∧
+      (Header.keyType .multiset Key T = Key ∧ Header.valueType .multiset Key T = Key) := by
+  refine ⟨multiset_meetsRequirements Key comp, fun op _ => Header.provides_multiset op,
+    fun _ s h => ⟨(SetState.a_eq_insert h).1, (SetState.a_eq_insert h).2.1⟩, ?_⟩
+  exact ⟨rfl, rfl⟩
+
+
+/-- [map.overview]/3: `iterator` and `const_iterator` meet the constexpr
+iterator requirements; `const_iterator` is a constant iterator, `iterator`
+is not (it gives access to `mapped_type`). -/
+theorem MapOverview.paragraph3 (l : List (Key × T)) :
+    MeetsConstexprIteratorRequirements (Header.iterators (T := T) .map l).1 ∧
+      MeetsConstexprIteratorRequirements (Header.iterators (T := T) .map l).2 ∧
+      (Header.iterators (T := T) .map l).2.constant = true ∧
+      (Header.iterators (T := T) .map l).1.constant = false :=
+  ⟨(Header.iterators_meet_constexpr .map l).1, (Header.iterators_meet_constexpr .map l).2, rfl, rfl⟩
+
+/-- [multimap.overview]/3: the same for `multimap`. -/
+theorem MultiMapOverview.paragraph3 (l : List (Key × T)) :
+    MeetsConstexprIteratorRequirements (Header.iterators (T := T) .multimap l).1 ∧
+      MeetsConstexprIteratorRequirements (Header.iterators (T := T) .multimap l).2 ∧
+      (Header.iterators (T := T) .multimap l).2.constant = true ∧
+      (Header.iterators (T := T) .multimap l).1.constant = false :=
+  ⟨(Header.iterators_meet_constexpr .multimap l).1, (Header.iterators_meet_constexpr .multimap l).2, rfl, rfl⟩
+
+/-- [set.overview]/3: `iterator` and `const_iterator` meet the constexpr
+iterator requirements; as the value type is the key type, both are constant
+iterators. -/
+theorem SetOverview.paragraph3 (l : List Key) :
+    MeetsConstexprIteratorRequirements (Header.iterators (T := T) .set l).1 ∧
+      MeetsConstexprIteratorRequirements (Header.iterators (T := T) .set l).2 ∧
+      (Header.iterators (T := T) .set l).1.constant = true ∧
+      (Header.iterators (T := T) .set l).2.constant = true :=
+  ⟨(Header.iterators_meet_constexpr .set l).1, (Header.iterators_meet_constexpr .set l).2, rfl, rfl⟩
+
+/-- [multiset.overview]/3: the same for `multiset`. -/
+theorem MultisetOverview.paragraph3 (l : List Key) :
+    MeetsConstexprIteratorRequirements (Header.iterators (T := T) .multiset l).1 ∧
+      MeetsConstexprIteratorRequirements (Header.iterators (T := T) .multiset l).2 ∧
+      (Header.iterators (T := T) .multiset l).1.constant = true ∧
+      (Header.iterators (T := T) .multiset l).2.constant = true :=
+  ⟨(Header.iterators_meet_constexpr .multiset l).1, (Header.iterators_meet_constexpr .multiset l).2, rfl, rfl⟩
+
+/-- [map.overview]/3: the members described by the synopsis that the tables do
+not describe all have descriptions in [map.access] and [map.modifiers]: each
+one is a member of the `map` synopsis. -/
+theorem MapOverview.paragraph3_described :
+    ∀ n ∈ Header.describedHere .map, n ∈ mapMembers := by
   decide
 
 end CppStd.Containers06

@@ -6,4 +6,6 @@ import CppStd.U.Memory03.WeakPtr
 import CppStd.U.Memory03.Creation
 import CppStd.U.Memory03.Enab
 import CppStd.U.Memory03.Adapt
+import CppStd.U.Memory03.ConstAlloc
+import CppStd.U.Memory03.AdaptSpec
 import CppStd.U.Memory03.General

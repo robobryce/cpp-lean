@@ -4,6 +4,7 @@ import CppStd.U.Numerics04.Members
 import CppStd.U.Numerics04.Store
 import CppStd.U.Numerics04.RefArrays
 import CppStd.U.Numerics04.Extra
+import CppStd.U.Numerics04.Iterators
 
 /-!
 # [numarray] Numeric arrays (numerics.tex lines 6973-9203)
@@ -16,4 +17,6 @@ import CppStd.U.Numerics04.Extra
 * `Store`: array objects, element references, addresses, iterators.
 * `RefArrays`: subset operations and the four reference templates.
 * `Extra`: conversions, complexity requirements and worked examples.
+* `Iterators`: [valarray.range]/1 — the Cpp17RandomAccessIterator and `contiguous_iterator`
+  requirements as laws on positions (traits, operations, `to_address`, `iter_swap`).
 -/

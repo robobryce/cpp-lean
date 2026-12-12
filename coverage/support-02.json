@@ -215,7 +215,7 @@
   {
    "label": "ptr.launder",
    "paragraphs": 6,
-   "formalized": 5,
+   "formalized": 6,
    "decls": [
     "CppStd.Support02.inductive",
     "CppStd.Support02.structure",
@@ -233,9 +233,18 @@
     "CppStd.Support02.inductive",
     "CppStd.Support02.def",
     "CppStd.Support02.def",
-    "CppStd.Support02.structure"
+    "CppStd.Support02.structure",
+    "CppStd.Support02.SameTypeReplacement",
+    "CppStd.Support02.Replacement.noteUsable",
+    "CppStd.Support02.Replacement.pointerUsable_implies_noteUsable",
+    "CppStd.Support02.Replacement.not_usable_in_unless_cases",
+    "CppStd.Support02.SameTypeReplacement.launder_preconditions",
+    "CppStd.Support02.SameTypeReplacement.launder_points_to_new",
+    "CppStd.Support02.readThroughLaundered_usable",
+    "CppStd.Support02.launder_usable_when_original_not",
+    "CppStd.Support02.exampleReplacement"
    ],
-   "gaps": "Paragraph 5 (note) is not formalized beyond the Replacement model of [basic.life]/8 used for the example; type similarity and reachability are parameters (TypeSimilarity, Reachability)."
+   "gaps": ""
   },
   {
    "label": "hardware.interference",
@@ -508,7 +517,7 @@
   {
    "label": "exception",
    "paragraphs": 6,
-   "formalized": 5,
+   "formalized": 6,
    "decls": [
     "CppStd.Support02.structure",
     "CppStd.Support02.def",
@@ -530,9 +539,28 @@
     "CppStd.Support02.theorem",
     "CppStd.Support02.def",
     "CppStd.Support02.def",
-    "CppStd.Support02.theorem"
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.ExceptionLifetime",
+    "CppStd.Support02.ExceptionInstance",
+    "CppStd.Support02.ExceptionInstance.isAlive",
+    "CppStd.Support02.ExceptionInstance.mkDefault",
+    "CppStd.Support02.ExceptionInstance.destroy",
+    "CppStd.Support02.ExceptionInstance.destroy_lifetime",
+    "CppStd.Support02.ExceptionInstance.destroy_not_alive",
+    "CppStd.Support02.ExceptionInstance.destroy_idempotent",
+    "CppStd.Support02.ExceptionInstance.destroy_preserves_obj",
+    "CppStd.Support02.ExceptionInstance.destroyViaBase",
+    "CppStd.Support02.ExceptionInstance.destroyViaBase_destroys",
+    "CppStd.Support02.destroyViaBase_covers_standard_classes",
+    "CppStd.Support02.ExceptionInstance.whatValid",
+    "CppStd.Support02.ExceptionInstance.whatValid_of_alive",
+    "CppStd.Support02.ExceptionInstance.whatInvalid_after_destroy",
+    "CppStd.Support02.ExceptionInstance.whatInvalid_after_nonConstCall",
+    "CppStd.Support02.ExceptionInstance.what",
+    "CppStd.Support02.ExceptionInstance.what_of_alive",
+    "CppStd.Support02.ExceptionInstance.what_after_destroy"
    ],
-   "gaps": "Paragraph 5 (the destructor destroys an object of class exception) has no formal content beyond the class model."
+   "gaps": ""
   },
   {
    "label": "bad.exception",
@@ -612,7 +640,7 @@
   {
    "label": "propagation",
    "paragraphs": 14,
-   "formalized": 12,
+   "formalized": 14,
    "decls": [
     "CppStd.Support02.abbrev",
     "CppStd.Support02.structure",
@@ -648,9 +676,57 @@
     "CppStd.Support02.def",
     "CppStd.Support02.def",
     "CppStd.Support02.theorem",
-    "CppStd.Support02.theorem"
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.conversionForbidden",
+    "CppStd.Support02.conversionForbidden_iff",
+    "CppStd.Support02.conversionForbidden_of_isClass",
+    "CppStd.Support02.classStandardConversion",
+    "CppStd.Support02.classStandardConversion_not_forbidden",
+    "CppStd.Support02.ImplicitConversion",
+    "CppStd.Support02.noImplicitForbiddenConversion",
+    "CppStd.Support02.isArithmetic_iff_integral_or_floating",
+    "CppStd.Support02.noImplicitForbiddenConversion_iff",
+    "CppStd.Support02.noImplicitForbiddenConversion_iff'",
+    "CppStd.Support02.exceptionPtrTypeImplementation",
+    "CppStd.Support02.classImplicitConversion",
+    "CppStd.Support02.noImplicitForbiddenConversion_of_class",
+    "CppStd.Support02.no_nonexplicit_conversion_to_arithmetic",
+    "CppStd.Support02.conversion_to_bool_is_explicit",
+    "CppStd.Support02.RefCountedStore",
+    "CppStd.Support02.ControlBlockOf",
+    "CppStd.Support02.exceptionLocation",
+    "CppStd.Support02.RefCountedStore.inc",
+    "CppStd.Support02.RefCountedStore.dec",
+    "CppStd.Support02.RefCountedStore.inc_count",
+    "CppStd.Support02.RefCountedStore.dec_count",
+    "CppStd.Support02.RefCountedStore.inc_other",
+    "CppStd.Support02.RefCountedStore.dec_other",
+    "CppStd.Support02.RefCountedStore.dec_inc",
+    "CppStd.Support02.RefCountedPtr",
+    "CppStd.Support02.RefCountedPtr.copy",
+    "CppStd.Support02.RefCountedPtr.destroy",
+    "CppStd.Support02.RefCountedPtr.copy_count_positive",
+    "CppStd.Support02.RefCountedPtr.copy_null",
+    "CppStd.Support02.RefCountedPtr.destroy_null",
+    "CppStd.Support02.RefCountedPtr.eq",
+    "CppStd.Support02.RefCountedPtr.eq_as_ExceptionPtr",
+    "CppStd.Support02.RefCountedPtr.eq_refl",
+    "CppStd.Support02.RefCountedPtr.eq_symm",
+    "CppStd.Support02.RefCountedPtr.eq_trans",
+    "CppStd.Support02.RefCountedPtr.eq_iff_same_exception",
+    "CppStd.Support02.RefCountedPtr.copy_same_exception",
+    "CppStd.Support02.rcAccessed",
+    "CppStd.Support02.rcModified",
+    "CppStd.Support02.controlBlocksApart",
+    "CppStd.Support02.rcCountChange",
+    "CppStd.Support02.rcModified_count_change",
+    "CppStd.Support02.rcModified_subset_rcAccessed",
+    "CppStd.Support02.rcModified_rethrow_cast",
+    "CppStd.Support02.no_race_count_change_with_read",
+    "CppStd.Support02.controlBlocksApart_example",
+    "CppStd.Support02.not_controlBlocksApart_self"
    ],
-   "gaps": "Paragraph 5 (no implicit conversion to arithmetic, enumeration or pointer types) cannot be expressed beyond exception_ptr being a distinct structure without coercions; paragraph 6 is a note."
+   "gaps": ""
   },
   {
    "label": "except.nested",

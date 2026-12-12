@@ -150,7 +150,7 @@ def RangeType.needsMoveInsertable (R : RangeType) : Bool :=
 *Effects*: constructs a sequence container with `n` copies of `t`.
 *Postconditions*: `distance(u.begin(), u.end()) == n`. -/
 def fillCtorSpec (E : Env T A) : Spec (Nat × T × A) (CState T A) where
-  expects := fun _ => E.cm.CopyInsertable
+  expects := fun _ => some (E.cm.CopyInsertable)
   ensures := fun (n, t, m) u => u.alloc = m ∧
     u.vals = List.replicate n (E.cm.constructCopy (E.insAlloc m) t).1 ∧ u.size = n
 
@@ -168,9 +168,9 @@ requirements, `T` is also *Cpp17MoveInsertable* into `X`.
 Each iterator in the range is dereferenced exactly once.
 *Postconditions*: `distance(u.begin(), u.end()) == distance(i, j)`. -/
 def rangeCtorSpec (E : Env T A) : Spec (SrcRange E.Args × A) (RangeOut T A) where
-  expects := fun (src, _) => src.Admissible ∧
+  expects := fun (src, _) => some (src.Admissible ∧
     (∀ x ∈ src.items, E.cm.EmplaceConstructible x) ∧
-    (E.kind = some .vector → src.forward = false → E.cm.MoveInsertable)
+    (E.kind = some .vector → src.forward = false → E.cm.MoveInsertable))
   ensures := fun (src, m) o => o.c.alloc = m ∧ o.c.vals = built E m src.items ∧
     DerefOnce src o.derefs ∧ o.c.size = src.items.length
 
@@ -189,9 +189,9 @@ iterator in the range `rg` is dereferenced exactly once.
 *Postconditions*: `distance(begin(), end()) == ranges::distance(rg)`. -/
 def fromRangeCtorSpec (E : Env T A) (R : RangeType) :
     Spec (SrcRange E.Args × A) (RangeOut T A) where
-  expects := fun (src, _) => R.inputRange = true ∧ src.convertible = true ∧
+  expects := fun (src, _) => some (R.inputRange = true ∧ src.convertible = true ∧
     (∀ x ∈ src.items, E.cm.EmplaceConstructible x) ∧
-    (E.kind = some .vector → R.needsMoveInsertable = true → E.cm.MoveInsertable)
+    (E.kind = some .vector → R.needsMoveInsertable = true → E.cm.MoveInsertable))
   ensures := fun (src, m) o => o.c.alloc = m ∧ o.c.vals = built E m src.items ∧
     DerefOnce src o.derefs ∧ o.c.size = src.items.length
 
@@ -226,7 +226,7 @@ elements of `a` are either assigned to or destroyed.
 *Returns*: `*this` (the outcome `t'` is `a` itself). -/
 def ilAssignSpec (E : Env T A) : Spec (CState T A × List T) (MoveAssignOut T A) where
   result := fun _ => some .xRef
-  expects := fun _ => E.cm.CopyInsertable ∧ E.req.copyAssignable
+  expects := fun _ => some (E.cm.CopyInsertable ∧ E.req.copyAssignable)
   ensures := fun (a, il) o => o.t'.vals.length = il.length ∧
     (∀ (k : Nat) x y, il[k]? = some x → o.t'.vals[k]? = some y → E.cm.equiv x y) ∧
     AllAssignedOrDestroyed a o ∧ o.t'.alloc = a.alloc
@@ -269,8 +269,8 @@ constant iterator to `a`, /2.)
 *Returns*: an iterator that points to the new element. -/
 def emplaceSpec (E : Env T A) : Spec (CState T A × Pos × E.Args) (CState T A × Iter) where
   result := fun _ => some .iterator
-  expects := fun (a, p, args) => a.Valid p ∧ E.cm.EmplaceConstructible args ∧
-    (E.isContiguousOrDeque → E.cm.MoveInsertable ∧ E.req.moveAssignable)
+  expects := fun (a, p, args) => some (a.Valid p ∧ E.cm.EmplaceConstructible args ∧
+    (E.isContiguousOrDeque → E.cm.MoveInsertable ∧ E.req.moveAssignable))
   ensures := fun (a, p, args) (a', r) =>
     InsertsBefore a p [E.cm.constructArgs (E.insAlloc a.alloc) args] a' r
 
@@ -283,10 +283,10 @@ for `rv`) into `X`. For `vector`, `inplace_vector`, and `deque`, `T` is also
 *Returns*: an iterator that points to the copy inserted into `a`. -/
 def insertSpec (E : Env T A) : Spec (CState T A × Pos × ValueOperand T) (CState T A × Iter) where
   result := fun _ => some .iterator
-  expects := fun (a, p, v) => a.Valid p ∧
+  expects := fun (a, p, v) => some (a.Valid p ∧
     match v with
     | .t _ => E.cm.CopyInsertable ∧ (E.isContiguousOrDeque → E.req.copyAssignable)
-    | .rv _ => E.cm.MoveInsertable ∧ (E.isContiguousOrDeque → E.req.moveAssignable)
+    | .rv _ => E.cm.MoveInsertable ∧ (E.isContiguousOrDeque → E.req.moveAssignable))
   ensures := fun (a, p, v) (a', r) => InsertsBefore a p [v.construct E a.alloc] a' r
 
 /-- [sequence.reqmts]/32–35: `a.insert(p, n, t)`; input `(a, p, n, t)`.
@@ -298,7 +298,7 @@ def insertSpec (E : Env T A) : Spec (CState T A × Pos × ValueOperand T) (CStat
 into `a`, or `p` if `n == 0`. -/
 def insertFillSpec (E : Env T A) : Spec (CState T A × Pos × Nat × T) (CState T A × Iter) where
   result := fun _ => some .iterator
-  expects := fun (a, p, _, _) => a.Valid p ∧ E.cm.CopyInsertable ∧ E.req.copyAssignable
+  expects := fun (a, p, _, _) => some (a.Valid p ∧ E.cm.CopyInsertable ∧ E.req.copyAssignable)
   ensures := fun (a, p, n, t) (a', r) =>
     InsertsBefore a p (List.replicate n (E.cm.constructCopy (E.insAlloc a.alloc) t).1) a' r
 
@@ -321,11 +321,11 @@ into `a`, or `p` if `i == j`. -/
 def insertIterSpec (E : Env T A) :
     Spec (CState T A × Pos × SrcRange E.Args) (InsertRangeOut T A) where
   result := fun _ => some .iterator
-  expects := fun (a, p, src) => a.Valid p ∧ src.Admissible ∧
+  expects := fun (a, p, src) => some (a.Valid p ∧ src.Admissible ∧
     (∀ x ∈ src.items, E.cm.EmplaceConstructible x) ∧
     (E.isContiguousOrDeque → E.cm.MoveInsertable ∧ E.req.moveConstructible ∧
       E.req.moveAssignable ∧ E.req.swappable) ∧
-    src.intoTarget = false
+    src.intoTarget = false)
   ensures := fun (a, p, src) o =>
     InsertsBefore a p (built E a.alloc src.items) o.c o.ret ∧ DerefOnce src o.derefs
 
@@ -342,11 +342,11 @@ into `a`, or `p` if `rg` is empty. -/
 def insertRangeSpec (E : Env T A) (R : RangeType) :
     Spec (CState T A × Pos × SrcRange E.Args) (InsertRangeOut T A) where
   result := fun _ => some .iterator
-  expects := fun (a, p, src) => a.Valid p ∧ R.inputRange = true ∧ src.convertible = true ∧
+  expects := fun (a, p, src) => some (a.Valid p ∧ R.inputRange = true ∧ src.convertible = true ∧
     (∀ x ∈ src.items, E.cm.EmplaceConstructible x) ∧
     (E.isContiguousOrDeque → E.cm.MoveInsertable ∧ E.req.moveConstructible ∧
       E.req.moveAssignable ∧ E.req.swappable) ∧
-    src.intoTarget = false
+    src.intoTarget = false)
   ensures := (insertIterSpec E).ensures
 
 /-- [sequence.reqmts]/44: `a.insert(p, il)`. *Effects*: equivalent to
@@ -396,7 +396,7 @@ prior to the element being erased. If no such element exists, `a.end()` is
 returned. -/
 def eraseSpec (E : Env T A) : Spec (CState T A × Pos) (CState T A × Iter) where
   result := fun _ => some .iterator
-  expects := fun (a, q) => a.Dereferenceable q ∧ (E.isContiguousOrDeque → E.req.moveAssignable)
+  expects := fun (a, q) => some (a.Dereferenceable q ∧ (E.isContiguousOrDeque → E.req.moveAssignable))
   ensures := fun (a, q) (a', r) => ∃ k, a.index q = some k ∧ ErasesRange a k (k + 1) a' r
 
 /-- [sequence.reqmts]/49–52: `a.erase(q1, q2)`; input `(a, q1, q2)`.
@@ -410,9 +410,9 @@ to any elements being erased. If no such element exists, `a.end()` is
 returned. -/
 def eraseRangeSpec (E : Env T A) : Spec (CState T A × Pos × Pos) (CState T A × Iter) where
   result := fun _ => some .iterator
-  expects := fun (a, q1, q2) =>
+  expects := fun (a, q1, q2) => some (
     (∃ k1 k2, a.index q1 = some k1 ∧ a.index q2 = some k2 ∧ k1 ≤ k2) ∧
-    (E.isContiguousOrDeque → E.req.moveAssignable)
+    (E.isContiguousOrDeque → E.req.moveAssignable))
   ensures := fun (a, q1, q2) (a', r) =>
     ∃ k1 k2, a.index q1 = some k1 ∧ a.index q2 = some k2 ∧ ErasesRange a k1 k2 a' r
 
@@ -469,10 +469,10 @@ iterator in the range `[i, j)` is dereferenced exactly once. -/
 def assignIterSpec (E : Env T A) (assignableFromDeref : Prop) :
     Spec (CState T A × SrcRange E.Args) (RangeOut T A) where
   result := fun _ => some .void
-  expects := fun (_, src) => src.Admissible ∧
+  expects := fun (_, src) => some (src.Admissible ∧
     (∀ x ∈ src.items, E.cm.EmplaceConstructible x) ∧ assignableFromDeref ∧
     (E.kind = some .vector → src.forward = false → E.cm.MoveInsertable) ∧
-    src.intoTarget = false
+    src.intoTarget = false)
   ensures := fun (a, src) o => o.c.vals = built E a.alloc src.items ∧ o.c.alloc = a.alloc ∧
     InvalidatesAllElements a o.c ∧ InvalidatesEndFor E a o.c ∧ DerefOnce src o.derefs
 
@@ -499,11 +499,11 @@ def assignRangeSpec (E : Env T A) (R : RangeType) (assignableFromModeled : Prop)
     (constantSize : Option Nat) (maxSize : Nat) :
     Spec (CState T A × SrcRange E.Args) (RangeOut T A) where
   result := fun _ => some .void
-  mandates := assignableFromModeled ∧ assignRangeSizeMandate E constantSize maxSize
-  expects := fun (_, src) => R.inputRange = true ∧ src.convertible = true ∧
+  mandates := some (assignableFromModeled ∧ assignRangeSizeMandate E constantSize maxSize)
+  expects := fun (_, src) => some (R.inputRange = true ∧ src.convertible = true ∧
     (∀ x ∈ src.items, E.cm.EmplaceConstructible x) ∧
     (E.kind = some .vector → R.needsMoveInsertable = true → E.cm.MoveInsertable) ∧
-    src.intoTarget = false
+    src.intoTarget = false)
   ensures := (assignIterSpec E True).ensures
 
 /-- [sequence.reqmts]/61: an `inplace_vector` of capacity 4 cannot be
@@ -529,8 +529,8 @@ references, pointers and iterators referring to the elements of `a`. For
 `vector` and `deque`, also invalidates the past-the-end iterator. -/
 def assignFillSpec (E : Env T A) : Spec (CState T A × Nat × T × Bool) (CState T A) where
   result := fun _ => some .void
-  expects := fun (_, _, _, refIntoA) =>
-    E.cm.CopyInsertable ∧ E.req.copyAssignable ∧ refIntoA = false
+  expects := fun (_, _, _, refIntoA) => some (
+    E.cm.CopyInsertable ∧ E.req.copyAssignable ∧ refIntoA = false)
   ensures := fun (a, n, t, _) a' =>
     a'.vals = List.replicate n (E.cm.constructCopy (E.insAlloc a.alloc) t).1 ∧
     a'.alloc = a.alloc ∧ InvalidatesAllElements a a' ∧ InvalidatesEndFor E a a'

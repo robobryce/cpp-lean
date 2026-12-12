@@ -11,6 +11,10 @@ import CppStd.U.Algorithms05.HeapCorrect3
 import CppStd.U.Algorithms05.HeapCorrect4
 import CppStd.U.Algorithms05.HeapComplexity
 import CppStd.U.Algorithms05.SortComplexity
+import CppStd.U.Algorithms05.Delegation
+import CppStd.U.Algorithms05.MakeHeapComplexity
+import CppStd.U.Algorithms05.HeapGeneral
+import CppStd.U.Algorithms05.Notes
 
 /-!
 # [alg.sort], [alg.nth.element], [alg.binary.search], [alg.partitions],

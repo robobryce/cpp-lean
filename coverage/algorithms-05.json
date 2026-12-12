@@ -142,7 +142,7 @@
     {
       "label": "partial.sort",
       "paragraphs": 7,
-      "formalized": 5,
+      "formalized": 7,
       "decls": [
         "CppStd.Algorithms05.IsStrictWeakOrder",
         "CppStd.Algorithms05.Equivalent",
@@ -192,14 +192,41 @@
         "CppStd.Algorithms05.partialSortCopy_spec",
         "CppStd.Algorithms05.partialSortCopyOverloads",
         "CppStd.Algorithms05.partialSortCopyComplexity",
-        "CppStd.Algorithms05.PartialSortEffects"
+        "CppStd.Algorithms05.PartialSortEffects",
+        "CppStd.Algorithms05.ForwardsParams",
+        "CppStd.Algorithms05.beginOf",
+        "CppStd.Algorithms05.beginOf_eq",
+        "CppStd.Algorithms05.begin_add_distance",
+        "CppStd.Algorithms05.distanceOf",
+        "CppStd.Algorithms05.endOf",
+        "CppStd.Algorithms05.end_sub_begin",
+        "CppStd.Algorithms05.iteratorForm",
+        "CppStd.Algorithms05.iteratorForm_byRange",
+        "CppStd.Algorithms05.iteratorForm_forwards",
+        "CppStd.Algorithms05.le_endOf_of_le_length",
+        "CppStd.Algorithms05.offset_sub_begin_add",
+        "CppStd.Algorithms05.partialSortApproxCount",
+        "CppStd.Algorithms05.partialSortApproxCount_le",
+        "CppStd.Algorithms05.partialSortComplexity_projections_twice",
+        "CppStd.Algorithms05.partialSortDelegated",
+        "CppStd.Algorithms05.partialSortDelegated_complexity",
+        "CppStd.Algorithms05.partialSortDelegated_effects",
+        "CppStd.Algorithms05.partialSortDelegated_eq",
+        "CppStd.Algorithms05.partialSortDelegated_returns",
+        "CppStd.Algorithms05.partialSortRange_delegates",
+        "CppStd.Algorithms05.sliceOf",
+        "CppStd.Algorithms05.sliceOf_begin_end",
+        "CppStd.Algorithms05.sliceOf_left",
+        "CppStd.Algorithms05.sliceOf_length",
+        "CppStd.Algorithms05.sliceOf_right",
+        "CppStd.Algorithms05.sliceOf_split"
       ],
-      "gaps": "Not formalized: /6 and /7, the `R&&` and execution-policy overloads whose Effects are 'Equivalent to' a call of the iterator-pair overload with begin(r), middle, end(r); the model has one function per algorithm so this delegation is definitional (partialSort lt k r with k = middle - begin(r)) and is not given a separate declaration. The complexity of /5 is stated as 'approximately', not as a bound."
+      "gaps": ""
     },
     {
       "label": "partial.sort.copy",
       "paragraphs": 7,
-      "formalized": 6,
+      "formalized": 7,
       "decls": [
         "CppStd.Algorithms05.BigO",
         "CppStd.Algorithms05.Complexity",
@@ -287,14 +314,17 @@
         "CppStd.Algorithms05.stable_refl",
         "CppStd.Algorithms05.stdExpects",
         "CppStd.Algorithms05.sublist_pair_of_mem",
-        "CppStd.Algorithms05.writable_of_copy"
+        "CppStd.Algorithms05.writable_of_copy",
+        "CppStd.Algorithms05.partialSortCopyApproxCount",
+        "CppStd.Algorithms05.partialSortCopyApproxCount_le",
+        "CppStd.Algorithms05.partialSortCopyComplexity_projections_twice"
       ],
-      "gaps": "Formalized: /1 (N), /2 Mandates (Writable: input values are writable to the output range), /3 Expects (PartialSortCopyExpects), /4 (CopyPreservesOrder), /5 Effects, /6 Returns. Not formalized: /7 Complexity, stated as 'approximately (last - first) log N', not as a bound (the model sorts the whole input)."
+      "gaps": ""
     },
     {
       "label": "is.sorted",
       "paragraphs": 9,
-      "formalized": 7,
+      "formalized": 9,
       "decls": [
         "CppStd.Algorithms05.IsStrictWeakOrder",
         "CppStd.Algorithms05.Equivalent",
@@ -341,14 +371,26 @@
         "CppStd.Algorithms05.isSorted",
         "CppStd.Algorithms05.isSorted_iff",
         "CppStd.Algorithms05.isSortedOverloads",
-        "CppStd.Algorithms05.isSortedComplexity"
+        "CppStd.Algorithms05.isSortedComplexity",
+        "CppStd.Algorithms05.isSortedDelegatingOverloads",
+        "CppStd.Algorithms05.isSortedOverload",
+        "CppStd.Algorithms05.isSortedOverload_defaults",
+        "CppStd.Algorithms05.isSortedOverload_delegates",
+        "CppStd.Algorithms05.isSortedOverload_eq",
+        "CppStd.Algorithms05.isSortedOverload_iff",
+        "CppStd.Algorithms05.isSortedOverload_policy_irrel",
+        "CppStd.Algorithms05.isSortedOverload_range",
+        "CppStd.Algorithms05.isSortedUntilCount",
+        "CppStd.Algorithms05.isSortedUntilCount_le_until",
+        "CppStd.Algorithms05.isSortedUntilCount_linear",
+        "CppStd.Algorithms05.isSortedUntil_le_count_add_one"
       ],
-      "gaps": "The note recommending the use of is_sorted before sorting and the implementation note about the cache-friendly algorithm are non-normative."
+      "gaps": ""
     },
     {
       "label": "alg.nth.element",
       "paragraphs": 7,
-      "formalized": 5,
+      "formalized": 7,
       "decls": [
         "CppStd.Algorithms05.IsStrictWeakOrder",
         "CppStd.Algorithms05.Equivalent",
@@ -392,9 +434,33 @@
         "CppStd.Algorithms05.nthElement_effects",
         "CppStd.Algorithms05.nthElementOverloads",
         "CppStd.Algorithms05.nthElementComplexity",
-        "CppStd.Algorithms05.nthElementAlgorithm"
+        "CppStd.Algorithms05.nthElementAlgorithm",
+        "CppStd.Algorithms05.ForwardsParams",
+        "CppStd.Algorithms05.beginOf",
+        "CppStd.Algorithms05.beginOf_eq",
+        "CppStd.Algorithms05.begin_add_distance",
+        "CppStd.Algorithms05.distanceOf",
+        "CppStd.Algorithms05.endOf",
+        "CppStd.Algorithms05.end_sub_begin",
+        "CppStd.Algorithms05.iteratorForm",
+        "CppStd.Algorithms05.iteratorForm_byRange",
+        "CppStd.Algorithms05.iteratorForm_forwards",
+        "CppStd.Algorithms05.le_endOf_of_le_length",
+        "CppStd.Algorithms05.nthElementDelegated",
+        "CppStd.Algorithms05.nthElementDelegated_complexity",
+        "CppStd.Algorithms05.nthElementDelegated_effects",
+        "CppStd.Algorithms05.nthElementDelegated_eq",
+        "CppStd.Algorithms05.nthElementDelegated_returns",
+        "CppStd.Algorithms05.nthElementRange_delegates",
+        "CppStd.Algorithms05.offset_sub_begin_add",
+        "CppStd.Algorithms05.sliceOf",
+        "CppStd.Algorithms05.sliceOf_begin_end",
+        "CppStd.Algorithms05.sliceOf_left",
+        "CppStd.Algorithms05.sliceOf_length",
+        "CppStd.Algorithms05.sliceOf_right",
+        "CppStd.Algorithms05.sliceOf_split"
       ],
-      "gaps": "Formalized: /1, /2, /3 Effects (NthElementEffects), /4 Returns, /5 Complexity as bounds of the draft's shape (linear comparisons; O(N log N) swaps for the parallel overloads; 'on average' is not a worst-case notion and is not interpreted). Not formalized: /6 and /7, the `R&&` and execution-policy overloads specified as 'Equivalent to' the iterator-pair overload (definitional in the model, one function per algorithm), and the note on median selection."
+      "gaps": ""
     },
     {
       "label": "alg.binary.search",
@@ -686,7 +752,7 @@
     {
       "label": "alg.partitions",
       "paragraphs": 26,
-      "formalized": 24,
+      "formalized": 26,
       "decls": [
         "CppStd.Algorithms05.IsStrictWeakOrder",
         "CppStd.Algorithms05.Equivalent",
@@ -778,14 +844,31 @@
         "CppStd.Algorithms05.partitionPointOverloads",
         "CppStd.Algorithms05.partitionPointAlgorithm",
         "CppStd.Algorithms05.PartitionPointExpects",
-        "CppStd.Algorithms05.BoolQueryAlgorithm"
+        "CppStd.Algorithms05.BoolQueryAlgorithm",
+        "CppStd.Algorithms05.ExtraMemory",
+        "CppStd.Algorithms05.ParallelCopyCost",
+        "CppStd.Algorithms05.parallelCopyCost",
+        "CppStd.Algorithms05.parallelCopyCost_copyConstructible",
+        "CppStd.Algorithms05.parallelCopyCost_partitionCopyOverloads",
+        "CppStd.Algorithms05.parallelCopyCost_sequential",
+        "CppStd.Algorithms05.partitionCopyCost",
+        "CppStd.Algorithms05.partitionCopyCost_no_extra",
+        "CppStd.Algorithms05.partitionCopyCost_parallel_not_copyable",
+        "CppStd.Algorithms05.partitionPoint_partition",
+        "CppStd.Algorithms05.stablePartitionSwapBound",
+        "CppStd.Algorithms05.stablePartitionSwapBound_BigO",
+        "CppStd.Algorithms05.stablePartitionSwapBound_enoughMemory",
+        "CppStd.Algorithms05.stablePartitionSwapBound_le_general",
+        "CppStd.Algorithms05.stablePartition_preserves_order",
+        "CppStd.Algorithms05.takeWhile_filter_neg",
+        "CppStd.Algorithms05.takeWhile_filter_self"
       ],
-      "gaps": "The notes (relative order stability of stable_partition, partition point usage, examples) are non-normative; the complexity constants are proved as bounds of the same shape."
+      "gaps": ""
     },
     {
       "label": "alg.merge",
       "paragraphs": 14,
-      "formalized": 12,
+      "formalized": 14,
       "decls": [
         "CppStd.Algorithms05.IsStrictWeakOrder",
         "CppStd.Algorithms05.Equivalent",
@@ -868,9 +951,33 @@
         "CppStd.Algorithms05.sublist_merge_right",
         "CppStd.Algorithms05.sublist_pair_iff",
         "CppStd.Algorithms05.singleton_sublist_of_mem",
-        "CppStd.Algorithms05.takeWhile_expr_nil"
+        "CppStd.Algorithms05.takeWhile_expr_nil",
+        "CppStd.Algorithms05.ForwardsParams",
+        "CppStd.Algorithms05.beginOf",
+        "CppStd.Algorithms05.beginOf_eq",
+        "CppStd.Algorithms05.begin_add_distance",
+        "CppStd.Algorithms05.distanceOf",
+        "CppStd.Algorithms05.endOf",
+        "CppStd.Algorithms05.end_sub_begin",
+        "CppStd.Algorithms05.inplaceMergeDelegated",
+        "CppStd.Algorithms05.inplaceMergeDelegated_effects",
+        "CppStd.Algorithms05.inplaceMergeDelegated_eq",
+        "CppStd.Algorithms05.inplaceMergeDelegated_ranges",
+        "CppStd.Algorithms05.inplaceMergeDelegated_returns",
+        "CppStd.Algorithms05.inplaceMergeRange_delegates",
+        "CppStd.Algorithms05.iteratorForm",
+        "CppStd.Algorithms05.iteratorForm_byRange",
+        "CppStd.Algorithms05.iteratorForm_forwards",
+        "CppStd.Algorithms05.le_endOf_of_le_length",
+        "CppStd.Algorithms05.offset_sub_begin_add",
+        "CppStd.Algorithms05.sliceOf",
+        "CppStd.Algorithms05.sliceOf_begin_end",
+        "CppStd.Algorithms05.sliceOf_left",
+        "CppStd.Algorithms05.sliceOf_length",
+        "CppStd.Algorithms05.sliceOf_right",
+        "CppStd.Algorithms05.sliceOf_split"
       ],
-      "gaps": "Not formalized: the two 'Equivalent to' Effects paragraphs of the `R&& r1, R&& r2` overloads (with and without execution policy); the model has one function per algorithm so this delegation is definitional. Both Remarks (Stable) are proved (merge_stable, inplaceMerge_stable); the comparison bound is proved as a bound of the same shape."
+      "gaps": ""
     },
     {
       "label": "alg.set.operations",
@@ -1339,7 +1446,7 @@
     {
       "label": "alg.heap.operations.general",
       "paragraphs": 3,
-      "formalized": 2,
+      "formalized": 3,
       "decls": [
         "CppStd.Algorithms05.IsStrictWeakOrder",
         "CppStd.Algorithms05.Equivalent",
@@ -1389,9 +1496,27 @@
         "CppStd.Algorithms05.heapOK",
         "CppStd.Algorithms05.heapOK_eq_false_iff",
         "CppStd.Algorithms05.heapOK_eq_true_iff",
-        "CppStd.Algorithms05.Heap.heapOK"
+        "CppStd.Algorithms05.Heap.heapOK",
+        "CppStd.Algorithms05.PriorityQueue",
+        "CppStd.Algorithms05.drop_last_eq",
+        "CppStd.Algorithms05.heapPriorityQueue",
+        "CppStd.Algorithms05.heapPriorityQueue_pop_count",
+        "CppStd.Algorithms05.heapPriorityQueue_pop_heap",
+        "CppStd.Algorithms05.heapPriorityQueue_pop_length",
+        "CppStd.Algorithms05.heapPriorityQueue_pop_singleton",
+        "CppStd.Algorithms05.heapPriorityQueue_pop_tail",
+        "CppStd.Algorithms05.heapPriorityQueue_push_count",
+        "CppStd.Algorithms05.heapPriorityQueue_push_heap",
+        "CppStd.Algorithms05.heapPriorityQueue_push_length",
+        "CppStd.Algorithms05.heapPriorityQueue_serve",
+        "CppStd.Algorithms05.heapPriorityQueue_top",
+        "CppStd.Algorithms05.heapPriorityQueue_top_max",
+        "CppStd.Algorithms05.heapTop",
+        "CppStd.Algorithms05.makeHeap_converts",
+        "CppStd.Algorithms05.sortHeap_makeHeap_sorts",
+        "CppStd.Algorithms05.sortHeap_sorts"
       ],
-      "gaps": "The note describing implementation techniques (pointer-based or node-based heaps, empty heaps) is non-normative and not formalized."
+      "gaps": ""
     },
     {
       "label": "push.heap",
@@ -1585,7 +1710,7 @@
     {
       "label": "make.heap",
       "paragraphs": 5,
-      "formalized": 4,
+      "formalized": 5,
       "decls": [
         "CppStd.Algorithms05.BigO",
         "CppStd.Algorithms05.Complexity",
@@ -1637,9 +1762,18 @@
         "CppStd.Algorithms05.stable_refl",
         "makeHeapAux_heap",
         "makeHeap_heap",
-        "two_pow_ge"
+        "two_pow_ge",
+        "CppStd.Algorithms05.log2_bounds",
+        "CppStd.Algorithms05.log2_one",
+        "CppStd.Algorithms05.logSum",
+        "CppStd.Algorithms05.logSum_closed_form",
+        "CppStd.Algorithms05.makeHeapAlgorithm_complexity_linear",
+        "CppStd.Algorithms05.makeHeapAlgorithm_count",
+        "CppStd.Algorithms05.makeHeapAlgorithm_meets_complexity",
+        "CppStd.Algorithms05.makeHeapCount_linear",
+        "CppStd.Algorithms05.makeHeap_linear_arithmetic"
       ],
-      "gaps": "The postcondition that the result is a heap is proved (makeHeap_heap), with permutation, length and returns. Not formalized: the exact complexity constant 3N of /5; the bound proved for the model is (N/2 + 1) * 2N (makeHeapAlgorithm_count_le), of the same linear shape."
+      "gaps": ""
     },
     {
       "label": "sort.heap",
@@ -1716,7 +1850,7 @@
     {
       "label": "is.heap",
       "paragraphs": 9,
-      "formalized": 8,
+      "formalized": 9,
       "decls": [
         "CppStd.Algorithms05.IsStrictWeakOrder",
         "CppStd.Algorithms05.Equivalent",
@@ -1778,10 +1912,17 @@
         "CppStd.Algorithms05.isHeapAlgorithm_iff",
         "CppStd.Algorithms05.isHeapAlgorithm_complexity",
         "CppStd.Algorithms05.IsHeapAlgorithm",
-        "CppStd.Algorithms05.heapTestOverloads"
+        "CppStd.Algorithms05.heapTestOverloads",
+        "CppStd.Algorithms05.isHeapOverload",
+        "CppStd.Algorithms05.isHeapOverload_defaults",
+        "CppStd.Algorithms05.isHeapOverload_delegates",
+        "CppStd.Algorithms05.isHeapOverload_eq",
+        "CppStd.Algorithms05.isHeapOverload_iff",
+        "CppStd.Algorithms05.isHeapOverload_policy_irrel",
+        "CppStd.Algorithms05.isHeapOverload_range"
       ],
-      "gaps": "The note recommending make_heap for arbitrary ranges is non-normative."
+      "gaps": ""
     }
   ],
-  "formalized": 145
+  "formalized": 159
 }

@@ -1,538 +1,685 @@
 {
- "unit": "threads-05",
- "module": "CppStd.U.Threads05",
- "labels": [
-  {
-   "label": "thread.mutex",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.MutexKind.mutexTypes"
-   ],
-   "gaps": "Section heading; its content is the subclauses below."
-  },
-  {
-   "label": "thread.mutex.general",
-   "paragraphs": 1,
-   "formalized": 1,
-   "decls": [
-    "CppStd.Threads05.MutexKind.mutexTypes",
-    "CppStd.Threads05.Lockable",
-    "CppStd.Threads05.uniqueLockOps",
-    "CppStd.Threads05.callOnce"
-   ],
-   "gaps": "Mechanisms (mutexes, locks, call once) are each formalized in the subclauses; the paragraph itself has no rule."
-  },
-  {
-   "label": "mutex.syn",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.mutexHeader",
-    "CppStd.Threads05.mutexHeader_nodup",
-    "CppStd.Threads05.tags_in_mutexHeader",
-    "CppStd.Threads05.locks_in_mutexHeader",
-    "CppStd.Threads05.MutexKind.spelling"
-   ],
-   "gaps": "Header synopsis captured as the list of declared names."
-  },
-  {
-   "label": "shared.mutex.syn",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.sharedMutexHeader",
-    "CppStd.Threads05.sharedMutexHeader_nodup",
-    "CppStd.Threads05.shared_lock_in_sharedMutexHeader"
-   ],
-   "gaps": "Header synopsis captured as the list of declared names."
-  },
-  {
-   "label": "thread.mutex.requirements",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.MutexImpl",
-    "CppStd.Threads05.MutexState.WF"
-   ],
-   "gaps": "Heading; content is in the subclauses below."
-  },
-  {
-   "label": "thread.mutex.requirements.general",
-   "paragraphs": 1,
-   "formalized": 1,
-   "decls": [
-    "CppStd.Threads05.MutexState.ownsExclusive",
-    "CppStd.Threads05.LockOK",
-    "CppStd.Threads05.UnlockOK",
-    "CppStd.Threads05.owns_from_lock_to_unlock"
-   ],
-   "gaps": "Ownership of a mutex is modelled as the abstract state MutexState."
-  },
-  {
-   "label": "thread.mutex.requirements.mutex",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.MutexKind.mutexTypes"
-   ],
-   "gaps": "Heading only."
-  },
-  {
-   "label": "thread.mutex.requirements.mutex.general",
-   "paragraphs": 25,
-   "formalized": 23,
-   "decls": [
-    "CppStd.Threads05.MutexImpl",
-    "CppStd.Threads05.MutexImpl.default",
-    "CppStd.Threads05.LockPre",
-    "CppStd.Threads05.MutexState.canAcquireExclusive",
-    "CppStd.Threads05.LockOK",
-    "CppStd.Threads05.TryLockOK",
-    "CppStd.Threads05.UnlockOK",
-    "CppStd.Threads05.MutexOps",
-    "CppStd.Threads05.MeetsMutexRequirements",
-    "CppStd.Threads05.LockOK.returns_owns",
-    "CppStd.Threads05.LockOK_blocks_of_other_owner",
-    "CppStd.Threads05.LockOK_recursive_two_levels",
-    "CppStd.Threads05.TryLockOK_spurious",
-    "CppStd.Threads05.TryLockOK_true_of_canAcquire",
-    "CppStd.Threads05.UnlockOK_releases",
-    "CppStd.Threads05.UnlockOK_then_canAcquire",
-    "CppStd.Threads05.NotConsistentlyFalse",
-    "CppStd.Threads05.TryLockFair",
-    "CppStd.Threads05.tryLockFair_of_returns_true",
-    "CppStd.Threads05.refOps",
-    "CppStd.Threads05.refOps_meets",
-    "CppStd.Threads05.ErrorCause",
-    "CppStd.Threads05.mutexErrorConditions",
-    "CppStd.Threads05.lockErrorConditions",
-    "CppStd.Threads05.LockOK_throws_cond",
-    "CppStd.Threads05.TypeProps",
-    "CppStd.Threads05.mutexTypeProps",
-    "CppStd.Threads05.InitOutcome",
-    "CppStd.Threads05.InitOK",
-    "CppStd.Threads05.mutexTypeProps_not_copyable",
-    "CppStd.Threads05.MutexState.cannotAcquire_other",
-    "CppStd.Threads05.MutexState.cannotAcquire_self_nonrecursive",
-    "CppStd.Threads05.MutexState.cannotAcquire_maxLevel",
-    "CppStd.Threads05.MutexState.canAcquireExclusive_after_releaseAll",
-    "CppStd.Threads05.MutexState.canAcquireExclusive_init",
-    "CppStd.Threads05.MutexState.cannotAcquireShared_of_owner"
-   ],
-   "gaps": "Synchronization clauses (the unlock call that precedes the lock call synchronizes with the lock) are formalized in the trace model (CppStd.U.Threads05.MutexTrace), not as part of the per-expression predicate; DefaultConstructible/Destructible are modelled by TypeProps/InitOK rather than by a C++ type system."
-  },
-  {
-   "label": "thread.mutex.class",
-   "paragraphs": 5,
-   "formalized": 5,
-   "decls": [
-    "CppStd.Threads05.mutexSynopsis",
-    "CppStd.Threads05.mutexSynopsis_core",
-    "CppStd.Threads05.mutexSynopsis_constexpr",
-    "CppStd.Threads05.UbEvent",
-    "CppStd.Threads05.UbEvent.behavior",
-    "CppStd.Threads05.ubEvents",
-    "CppStd.Threads05.ubEvents_undefined",
-    "CppStd.Threads05.ubEvents_core",
-    "CppStd.Threads05.ubEvents_relock_iff"
-   ],
-   "gaps": "Synchronization and throws clauses are consequences of the mutex requirements (MeetsMutexRequirements); the deadlock note is illustrated by an example on the reference implementation."
-  },
-  {
-   "label": "thread.mutex.recursive",
-   "paragraphs": 4,
-   "formalized": 4,
-   "decls": [
-    "CppStd.Threads05.MutexKind.isRecursive",
-    "CppStd.Threads05.mutexSynopsis_try_lock_noexcept",
-    "CppStd.Threads05.LockOK_recursive_two_levels",
-    "CppStd.Threads05.canAcquire_recursive_owner"
-   ],
-   "gaps": "Levels of recursion are modelled by the level count of the owner (MutexState.levels); the maximum level is implementation-defined (MutexImpl.maxLevel)."
-  },
-  {
-   "label": "thread.timedmutex.requirements",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.TimedLockPre"
-   ],
-   "gaps": "Heading only."
-  },
-  {
-   "label": "thread.timedmutex.requirements.general",
-   "paragraphs": 15,
-   "formalized": 15,
-   "decls": [
-    "CppStd.Threads05.TimedLockPre",
-    "CppStd.Threads05.TryLockForOK",
-    "CppStd.Threads05.TryLockUntilOK",
-    "CppStd.Threads05.TimedMutexOps",
-    "CppStd.Threads05.MeetsTimedMutexRequirements",
-    "CppStd.Threads05.TryLockForOK_returns_true_owns",
-    "CppStd.Threads05.TryLockUntilOK_returns_true_owns",
-    "CppStd.Threads05.TryLockForOK_nonpos",
-    "CppStd.Threads05.TryLockUntilOK_passed",
-    "CppStd.Threads05.TryLockForOK_false_after_timeout",
-    "CppStd.Threads05.TryLockUntilOK_false_after_deadline",
-    "CppStd.Threads05.TryLockForOK_nonpos_tryLockOK",
-    "CppStd.Threads05.TryLockUntilOK_passed_tryLockOK",
-    "CppStd.Threads05.refTimedOps",
-    "CppStd.Threads05.refTimedOps_meets"
-   ],
-   "gaps": "Duration and time_point are abstract Duration/TimePoint values; clock requirements and the resolution of timeouts are parameters, 'returns within the timeout only if ownership obtained' is formalized for positive timeouts."
-  },
-  {
-   "label": "thread.timedmutex.class",
-   "paragraphs": 3,
-   "formalized": 3,
-   "decls": [
-    "CppStd.Threads05.mutexSynopsis_timed_iff",
-    "CppStd.Threads05.ubEvents_relock_iff"
-   ],
-   "gaps": "Undefined behavior of relocking an owned timed_mutex is captured as an UbEvent."
-  },
-  {
-   "label": "thread.timedmutex.recursive",
-   "paragraphs": 4,
-   "formalized": 4,
-   "decls": [
-    "CppStd.Threads05.MutexKind.recursiveTimedMutex",
-    "CppStd.Threads05.mutexSynopsis_timed_iff"
-   ],
-   "gaps": "Content is the synopsis; recursion via the level count."
-  },
-  {
-   "label": "thread.sharedmutex.requirements",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.SharedLockPre"
-   ],
-   "gaps": "Heading only."
-  },
-  {
-   "label": "thread.sharedmutex.requirements.general",
-   "paragraphs": 23,
-   "formalized": 23,
-   "decls": [
-    "CppStd.Threads05.SharedLockPre",
-    "CppStd.Threads05.LockSharedOK",
-    "CppStd.Threads05.TryLockSharedOK",
-    "CppStd.Threads05.UnlockSharedOK",
-    "CppStd.Threads05.SharedMutexOps",
-    "CppStd.Threads05.MeetsSharedMutexRequirements",
-    "CppStd.Threads05.LockSharedOK_owns",
-    "CppStd.Threads05.LockSharedOK_blocks",
-    "CppStd.Threads05.TryLockSharedOK_returns",
-    "CppStd.Threads05.TryLockSharedOK_true_owns",
-    "CppStd.Threads05.UnlockSharedOK_not_owns",
-    "CppStd.Threads05.UnlockSharedOK_then_canAcquire",
-    "CppStd.Threads05.refSharedOps",
-    "CppStd.Threads05.refSharedOps_meets",
-    "CppStd.Threads05.refSharedOps_wf",
-    "CppStd.Threads05.refSharedOps_unlockShared_wf",
-    "CppStd.Threads05.MutexState.wf_acquireShared"
-   ],
-   "gaps": "The maximum number of shared owners is implementation-defined (MutexImpl.maxShared, at least 10000)."
-  },
-  {
-   "label": "thread.sharedmutex.class",
-   "paragraphs": 4,
-   "formalized": 4,
-   "decls": [
-    "CppStd.Threads05.mutexSynopsis_shared_iff",
-    "CppStd.Threads05.ubEvents_recursive_shared_iff"
-   ],
-   "gaps": "Recursive ownership of a shared mutex is undefined behavior (UbEvent)."
-  },
-  {
-   "label": "thread.sharedtimedmutex.requirements",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.TryLockSharedForOK",
-    "CppStd.Threads05.TryLockSharedUntilOK"
-   ],
-   "gaps": "Heading only."
-  },
-  {
-   "label": "thread.sharedtimedmutex.requirements.general",
-   "paragraphs": 15,
-   "formalized": 15,
-   "decls": [
-    "CppStd.Threads05.TryLockSharedForOK",
-    "CppStd.Threads05.TryLockSharedUntilOK",
-    "CppStd.Threads05.MeetsSharedTimedMutexRequirements",
-    "CppStd.Threads05.refSharedOps_meets_sharedTimed"
-   ],
-   "gaps": "Same abstraction of time as for the timed mutex requirements."
-  },
-  {
-   "label": "thread.sharedtimedmutex.class",
-   "paragraphs": 3,
-   "formalized": 3,
-   "decls": [
-    "CppStd.Threads05.mutexSynopsis_shared_iff",
-    "CppStd.Threads05.mutexSynopsis_timed_iff"
-   ],
-   "gaps": "Synopsis facts only."
-  },
-  {
-   "label": "thread.lock",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.LockObj",
-    "CppStd.Threads05.Lockable",
-    "CppStd.Threads05.TimedLockable",
-    "CppStd.Threads05.SharedLockable"
-   ],
-   "gaps": "Heading; content is in the subclauses below."
-  },
-  {
-   "label": "thread.lock.general",
-   "paragraphs": 2,
-   "formalized": 2,
-   "decls": [
-    "CppStd.Threads05.LockTag",
-    "CppStd.Threads05.defer_lock",
-    "CppStd.Threads05.try_to_lock",
-    "CppStd.Threads05.adopt_lock",
-    "CppStd.Threads05.LockStrategy",
-    "CppStd.Threads05.LockStrategy.ofTag"
-   ],
-   "gaps": "Tag types modelled as an enumeration; the requirement that mutex types meet BasicLockable/Lockable is captured by Lockable/TimedLockable."
-  },
-  {
-   "label": "thread.lock.guard",
-   "paragraphs": 6,
-   "formalized": 6,
-   "decls": [
-    "CppStd.Threads05.LockGuardOps",
-    "CppStd.Threads05.lockGuardOps",
-    "CppStd.Threads05.lockGuardOps_owns",
-    "CppStd.Threads05.lockGuardOps_not_copyable"
-   ],
-   "gaps": "The precondition of the adopting constructor is not mechanically checked (it is a property of the calling thread)."
-  },
-  {
-   "label": "thread.lock.scoped",
-   "paragraphs": 6,
-   "formalized": 6,
-   "decls": [
-    "CppStd.Threads05.ScopedLockOps",
-    "CppStd.Threads05.scopedLockOps",
-    "CppStd.Threads05.scopedLockOps_adopt",
-    "CppStd.Threads05.scopedLockOps_dtor",
-    "CppStd.Threads05.scopedLockOps_not_copyable",
-    "CppStd.Threads05.lockAllSeq",
-    "CppStd.Threads05.lockAllSeq_all_return"
-   ],
-   "gaps": "Locking several mutexes uses the sequential model of the generic lock algorithm; the variadic pack is a homogeneous list."
-  },
-  {
-   "label": "thread.lock.unique",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.UniqueLockOps"
-   ],
-   "gaps": "Heading only."
-  },
-  {
-   "label": "thread.lock.unique.general",
-   "paragraphs": 2,
-   "formalized": 2,
-   "decls": [
-    "CppStd.Threads05.LockObj",
-    "CppStd.Threads05.UniqueLockOps"
-   ],
-   "gaps": "The member typedef and the private members are represented by the LockObj state."
-  },
-  {
-   "label": "thread.lock.unique.cons",
-   "paragraphs": 20,
-   "formalized": 18,
-   "decls": [
-    "CppStd.Threads05.uniqueLockOps",
-    "CppStd.Threads05.timedCtor",
-    "CppStd.Threads05.uniqueLockOps_ctor_lock",
-    "CppStd.Threads05.uniqueLockOps_ctor_lock_throws",
-    "CppStd.Threads05.uniqueLockOps_ctor_defer",
-    "CppStd.Threads05.uniqueLockOps_ctor_adopt",
-    "CppStd.Threads05.uniqueLockOps_ctor_timed_none",
-    "CppStd.Threads05.uniqueLockOps_dtor_owns",
-    "CppStd.Threads05.uniqueLockOps_dtor_not_owns",
-    "CppStd.Threads05.Outcome.mapState"
-   ],
-   "gaps": "Move construction/assignment are represented by release (disassociation) and by the state of the new object; timed constructors need a TimedLockable."
-  },
-  {
-   "label": "thread.lock.unique.locking",
-   "paragraphs": 26,
-   "formalized": 22,
-   "decls": [
-    "CppStd.Threads05.uniqueLockOps_lock_returns",
-    "CppStd.Threads05.uniqueLockOps_lock_throws",
-    "CppStd.Threads05.uniqueLockOps_lock_blocks",
-    "CppStd.Threads05.uniqueLockOps_tryLock",
-    "CppStd.Threads05.uniqueLockOps_unlock",
-    "CppStd.Threads05.uniqueLockOps_pre_violation"
-   ],
-   "gaps": "Precondition violations yield 'no requirements' (none); try_lock_for/until of unique_lock delegate to TimedLockable (timedCtor models the same semantics)."
-  },
-  {
-   "label": "thread.lock.unique.mod",
-   "paragraphs": 4,
-   "formalized": 4,
-   "decls": [
-    "CppStd.Threads05.swapLocks",
-    "CppStd.Threads05.swapLocks_symmetric",
-    "CppStd.Threads05.swapLocks_involutive",
-    "CppStd.Threads05.swapLocks_owns",
-    "CppStd.Threads05.uniqueLockOps_release"
-   ],
-   "gaps": "swap is modelled as exchanging the LockObj states; the requirement that Mutex meets Swappable is outside the model."
-  },
-  {
-   "label": "thread.lock.unique.obs",
-   "paragraphs": 3,
-   "formalized": 3,
-   "decls": [
-    "CppStd.Threads05.uniqueLockOps_owns_lock",
-    "CppStd.Threads05.uniqueLockOps_mutex"
-   ],
-   "gaps": "Observers are projections."
-  },
-  {
-   "label": "thread.lock.shared",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.SharedLockable",
-    "CppStd.Threads05.sharedLockOps"
-   ],
-   "gaps": "Heading only."
-  },
-  {
-   "label": "thread.lock.shared.general",
-   "paragraphs": 2,
-   "formalized": 2,
-   "decls": [
-    "CppStd.Threads05.SharedLockable",
-    "CppStd.Threads05.sharedMutexLockable"
-   ],
-   "gaps": "Modelled over a SharedLockable."
-  },
-  {
-   "label": "thread.lock.shared.cons",
-   "paragraphs": 18,
-   "formalized": 16,
-   "decls": [
-    "CppStd.Threads05.sharedLockOps",
-    "CppStd.Threads05.uniqueLockOps_ctor_lock",
-    "CppStd.Threads05.uniqueLockOps_ctor_adopt",
-    "CppStd.Threads05.uniqueLockOps_dtor_owns"
-   ],
-   "gaps": "Same construction model as unique_lock with the shared operations."
-  },
-  {
-   "label": "thread.lock.shared.locking",
-   "paragraphs": 25,
-   "formalized": 21,
-   "decls": [
-    "CppStd.Threads05.sharedLockOps_lock_returns",
-    "CppStd.Threads05.sharedLockOps_tryLock",
-    "CppStd.Threads05.sharedLockOps_unlock",
-    "CppStd.Threads05.uniqueLockOps_pre_violation"
-   ],
-   "gaps": "Same model as unique_lock; the timed shared locking operations of shared_lock are covered by TryLockSharedForOK/TryLockSharedUntilOK on the mutex side."
-  },
-  {
-   "label": "thread.lock.shared.mod",
-   "paragraphs": 4,
-   "formalized": 4,
-   "decls": [
-    "CppStd.Threads05.swapLocks",
-    "CppStd.Threads05.uniqueLockOps_release"
-   ],
-   "gaps": "Same as unique_lock."
-  },
-  {
-   "label": "thread.lock.shared.obs",
-   "paragraphs": 3,
-   "formalized": 3,
-   "decls": [
-    "CppStd.Threads05.uniqueLockOps_owns_lock",
-    "CppStd.Threads05.uniqueLockOps_mutex"
-   ],
-   "gaps": "Observers are projections."
-  },
-  {
-   "label": "thread.lock.algorithm",
-   "paragraphs": 5,
-   "formalized": 4,
-   "decls": [
-    "CppStd.Threads05.tryLockFrom",
-    "CppStd.Threads05.tryLockAll",
-    "CppStd.Threads05.tryLockAll_all_true",
-    "CppStd.Threads05.tryLockAll_index",
-    "CppStd.Threads05.tryLockAll_length",
-    "CppStd.Threads05.lockAllFrom",
-    "CppStd.Threads05.lockAllSeq",
-    "CppStd.Threads05.lockAllSeq_all_return",
-    "CppStd.Threads05.lockAllFrom_throws",
-    "CppStd.Threads05.lockAllSeq_calls_only_lock_unlock"
-   ],
-   "gaps": "The deadlock-avoiding sequence of lock/try_lock/unlock calls is modelled by one reference sequence (lockAllSeq); the existence of a non-deadlocking sequence is not proved for arbitrary interleavings. The arguments are a homogeneous list of Lockable objects."
-  },
-  {
-   "label": "thread.once",
-   "paragraphs": 0,
-   "formalized": 0,
-   "decls": [
-    "CppStd.Threads05.OnceFlag",
-    "CppStd.Threads05.callOnce"
-   ],
-   "gaps": "Heading only."
-  },
-  {
-   "label": "thread.once.onceflag",
-   "paragraphs": 3,
-   "formalized": 3,
-   "decls": [
-    "CppStd.Threads05.OnceState",
-    "CppStd.Threads05.OnceFlag",
-    "CppStd.Threads05.once_flag",
-    "CppStd.Threads05.once_flag_notCalled",
-    "CppStd.Threads05.onceFlagCopyable"
-   ],
-   "gaps": "'Construction is not synchronized' is captured by OnceFlag being a plain structure without atomic operations."
-  },
-  {
-   "label": "thread.once.callonce",
-   "paragraphs": 5,
-   "formalized": 4,
-   "decls": [
-    "CppStd.Threads05.CallResult",
-    "CppStd.Threads05.Execution",
-    "CppStd.Threads05.callOnce",
-    "CppStd.Threads05.callOnce_passive",
-    "CppStd.Threads05.callOnce_notCalled_active",
-    "CppStd.Threads05.callOnce_returning_last_active",
-    "CppStd.Threads05.callOnce_exceptional_state",
-    "CppStd.Threads05.callOnce_exceptional_then_active",
-    "CppStd.Threads05.callOnce_inProgress_owner",
-    "CppStd.Threads05.callOnce_inProgress_other",
-    "CppStd.Threads05.runOnce",
-    "CppStd.Threads05.runOnce_called",
-    "CppStd.Threads05.runOnce_after_returning",
-    "CppStd.Threads05.runOnce_at_most_one_returning",
-    "CppStd.Threads05.runOnce_first_notCalled_active"
-   ],
-   "gaps": "The synchronization clause (total order of active executions, synchronizes-with) is represented by the sequential list runOnce; happens-before itself is not derived from a memory model here. The example is not checked."
-  }
- ]
+  "unit": "threads-05",
+  "module": "CppStd.U.Threads05",
+  "labels": [
+    {
+      "label": "thread.mutex",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.MutexKind.mutexTypes"
+      ],
+      "gaps": "Section heading; its content is the subclauses below."
+    },
+    {
+      "label": "thread.mutex.general",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Threads05.MutexKind.mutexTypes",
+        "CppStd.Threads05.Lockable",
+        "CppStd.Threads05.uniqueLockOps",
+        "CppStd.Threads05.callOnce"
+      ],
+      "gaps": "Mechanisms (mutexes, locks, call once) are each formalized in the subclauses; the paragraph itself has no rule."
+    },
+    {
+      "label": "mutex.syn",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.mutexHeader",
+        "CppStd.Threads05.mutexHeader_nodup",
+        "CppStd.Threads05.tags_in_mutexHeader",
+        "CppStd.Threads05.locks_in_mutexHeader",
+        "CppStd.Threads05.MutexKind.spelling"
+      ],
+      "gaps": "Header synopsis captured as the list of declared names."
+    },
+    {
+      "label": "shared.mutex.syn",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.sharedMutexHeader",
+        "CppStd.Threads05.sharedMutexHeader_nodup",
+        "CppStd.Threads05.shared_lock_in_sharedMutexHeader"
+      ],
+      "gaps": "Header synopsis captured as the list of declared names."
+    },
+    {
+      "label": "thread.mutex.requirements",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.MutexImpl",
+        "CppStd.Threads05.MutexState.WF"
+      ],
+      "gaps": "Heading; content is in the subclauses below."
+    },
+    {
+      "label": "thread.mutex.requirements.general",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Threads05.MutexState.ownsExclusive",
+        "CppStd.Threads05.LockOK",
+        "CppStd.Threads05.UnlockOK",
+        "CppStd.Threads05.owns_from_lock_to_unlock"
+      ],
+      "gaps": "Ownership of a mutex is modelled as the abstract state MutexState."
+    },
+    {
+      "label": "thread.mutex.requirements.mutex",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.MutexKind.mutexTypes"
+      ],
+      "gaps": "Heading only."
+    },
+    {
+      "label": "thread.mutex.requirements.mutex.general",
+      "paragraphs": 25,
+      "formalized": 25,
+      "decls": [
+        "CppStd.Threads05.MutexImpl",
+        "CppStd.Threads05.MutexImpl.default",
+        "CppStd.Threads05.LockPre",
+        "CppStd.Threads05.MutexState.canAcquireExclusive",
+        "CppStd.Threads05.LockOK",
+        "CppStd.Threads05.TryLockOK",
+        "CppStd.Threads05.UnlockOK",
+        "CppStd.Threads05.MutexOps",
+        "CppStd.Threads05.MeetsMutexRequirements",
+        "CppStd.Threads05.LockOK.returns_owns",
+        "CppStd.Threads05.LockOK_blocks_of_other_owner",
+        "CppStd.Threads05.LockOK_recursive_two_levels",
+        "CppStd.Threads05.TryLockOK_spurious",
+        "CppStd.Threads05.TryLockOK_true_of_canAcquire",
+        "CppStd.Threads05.UnlockOK_releases",
+        "CppStd.Threads05.UnlockOK_then_canAcquire",
+        "CppStd.Threads05.NotConsistentlyFalse",
+        "CppStd.Threads05.TryLockFair",
+        "CppStd.Threads05.tryLockFair_of_returns_true",
+        "CppStd.Threads05.refOps",
+        "CppStd.Threads05.refOps_meets",
+        "CppStd.Threads05.ErrorCause",
+        "CppStd.Threads05.mutexErrorConditions",
+        "CppStd.Threads05.lockErrorConditions",
+        "CppStd.Threads05.LockOK_throws_cond",
+        "CppStd.Threads05.TypeProps",
+        "CppStd.Threads05.mutexTypeProps",
+        "CppStd.Threads05.InitOutcome",
+        "CppStd.Threads05.InitOK",
+        "CppStd.Threads05.mutexTypeProps_not_copyable",
+        "CppStd.Threads05.MutexState.cannotAcquire_other",
+        "CppStd.Threads05.MutexState.cannotAcquire_self_nonrecursive",
+        "CppStd.Threads05.MutexState.cannotAcquire_maxLevel",
+        "CppStd.Threads05.MutexState.canAcquireExclusive_after_releaseAll",
+        "CppStd.Threads05.MutexState.canAcquireExclusive_init",
+        "CppStd.Threads05.MutexState.cannotAcquireShared_of_owner",
+        "CppStd.Threads05.MutexType",
+        "CppStd.Threads05.mutexTypeProps_constructible",
+        "CppStd.Threads05.MutexType.init_state",
+        "CppStd.Threads05.MutexType.destroy_ok",
+        "CppStd.Threads05.refMutexType",
+        "CppStd.Threads05.run_append",
+        "CppStd.Threads05.modificationOrder",
+        "CppStd.Threads05.modificationOrder_total",
+        "CppStd.Threads05.SynchronizesWithAny",
+        "CppStd.Threads05.SynchronizesWithAny.of_synchronizesWith",
+        "CppStd.Threads05.sync_all_prior_unlocks",
+        "CppStd.Threads05.sync_all_prior_unlockShared",
+        "CppStd.Threads05.precedes_of_decomposition_tail",
+        "CppStd.Threads05.Precedes.of_mem_prefix",
+        "CppStd.Threads05.NoUnlockBy",
+        "CppStd.Threads05.exists_unlock_of_not",
+        "CppStd.Threads05.ownsExclusive_owner",
+        "CppStd.Threads05.step_owner_of_not_unlock",
+        "CppStd.Threads05.run_stays_owned",
+        "CppStd.Threads05.step_lock_none_of_owner",
+        "CppStd.Threads05.obtaining_lock_has_prior_unlock",
+        "CppStd.Threads05.obtaining_lock_synchronizes_with_prior_unlock"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "thread.mutex.class",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Threads05.mutexSynopsis",
+        "CppStd.Threads05.mutexSynopsis_core",
+        "CppStd.Threads05.mutexSynopsis_constexpr",
+        "CppStd.Threads05.UbEvent",
+        "CppStd.Threads05.UbEvent.behavior",
+        "CppStd.Threads05.ubEvents",
+        "CppStd.Threads05.ubEvents_undefined",
+        "CppStd.Threads05.ubEvents_core",
+        "CppStd.Threads05.ubEvents_relock_iff"
+      ],
+      "gaps": "Synchronization and throws clauses are consequences of the mutex requirements (MeetsMutexRequirements); the deadlock note is illustrated by an example on the reference implementation."
+    },
+    {
+      "label": "thread.mutex.recursive",
+      "paragraphs": 4,
+      "formalized": 4,
+      "decls": [
+        "CppStd.Threads05.MutexKind.isRecursive",
+        "CppStd.Threads05.mutexSynopsis_try_lock_noexcept",
+        "CppStd.Threads05.LockOK_recursive_two_levels",
+        "CppStd.Threads05.canAcquire_recursive_owner"
+      ],
+      "gaps": "Levels of recursion are modelled by the level count of the owner (MutexState.levels); the maximum level is implementation-defined (MutexImpl.maxLevel)."
+    },
+    {
+      "label": "thread.timedmutex.requirements",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.TimedLockPre"
+      ],
+      "gaps": "Heading only."
+    },
+    {
+      "label": "thread.timedmutex.requirements.general",
+      "paragraphs": 15,
+      "formalized": 15,
+      "decls": [
+        "CppStd.Threads05.TimedLockPre",
+        "CppStd.Threads05.TryLockForOK",
+        "CppStd.Threads05.TryLockUntilOK",
+        "CppStd.Threads05.TimedMutexOps",
+        "CppStd.Threads05.MeetsTimedMutexRequirements",
+        "CppStd.Threads05.TryLockForOK_returns_true_owns",
+        "CppStd.Threads05.TryLockUntilOK_returns_true_owns",
+        "CppStd.Threads05.TryLockForOK_nonpos",
+        "CppStd.Threads05.TryLockUntilOK_passed",
+        "CppStd.Threads05.TryLockForOK_false_after_timeout",
+        "CppStd.Threads05.TryLockUntilOK_false_after_deadline",
+        "CppStd.Threads05.TryLockForOK_nonpos_tryLockOK",
+        "CppStd.Threads05.TryLockUntilOK_passed_tryLockOK",
+        "CppStd.Threads05.refTimedOps",
+        "CppStd.Threads05.refTimedOps_meets"
+      ],
+      "gaps": "Duration and time_point are abstract Duration/TimePoint values; clock requirements and the resolution of timeouts are parameters, 'returns within the timeout only if ownership obtained' is formalized for positive timeouts."
+    },
+    {
+      "label": "thread.timedmutex.class",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Threads05.mutexSynopsis_timed_iff",
+        "CppStd.Threads05.ubEvents_relock_iff"
+      ],
+      "gaps": "Undefined behavior of relocking an owned timed_mutex is captured as an UbEvent."
+    },
+    {
+      "label": "thread.timedmutex.recursive",
+      "paragraphs": 4,
+      "formalized": 4,
+      "decls": [
+        "CppStd.Threads05.MutexKind.recursiveTimedMutex",
+        "CppStd.Threads05.mutexSynopsis_timed_iff"
+      ],
+      "gaps": "Content is the synopsis; recursion via the level count."
+    },
+    {
+      "label": "thread.sharedmutex.requirements",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.SharedLockPre"
+      ],
+      "gaps": "Heading only."
+    },
+    {
+      "label": "thread.sharedmutex.requirements.general",
+      "paragraphs": 23,
+      "formalized": 23,
+      "decls": [
+        "CppStd.Threads05.SharedLockPre",
+        "CppStd.Threads05.LockSharedOK",
+        "CppStd.Threads05.TryLockSharedOK",
+        "CppStd.Threads05.UnlockSharedOK",
+        "CppStd.Threads05.SharedMutexOps",
+        "CppStd.Threads05.MeetsSharedMutexRequirements",
+        "CppStd.Threads05.LockSharedOK_owns",
+        "CppStd.Threads05.LockSharedOK_blocks",
+        "CppStd.Threads05.TryLockSharedOK_returns",
+        "CppStd.Threads05.TryLockSharedOK_true_owns",
+        "CppStd.Threads05.UnlockSharedOK_not_owns",
+        "CppStd.Threads05.UnlockSharedOK_then_canAcquire",
+        "CppStd.Threads05.refSharedOps",
+        "CppStd.Threads05.refSharedOps_meets",
+        "CppStd.Threads05.refSharedOps_wf",
+        "CppStd.Threads05.refSharedOps_unlockShared_wf",
+        "CppStd.Threads05.MutexState.wf_acquireShared"
+      ],
+      "gaps": "The maximum number of shared owners is implementation-defined (MutexImpl.maxShared, at least 10000)."
+    },
+    {
+      "label": "thread.sharedmutex.class",
+      "paragraphs": 4,
+      "formalized": 4,
+      "decls": [
+        "CppStd.Threads05.mutexSynopsis_shared_iff",
+        "CppStd.Threads05.ubEvents_recursive_shared_iff"
+      ],
+      "gaps": "Recursive ownership of a shared mutex is undefined behavior (UbEvent)."
+    },
+    {
+      "label": "thread.sharedtimedmutex.requirements",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.TryLockSharedForOK",
+        "CppStd.Threads05.TryLockSharedUntilOK"
+      ],
+      "gaps": "Heading only."
+    },
+    {
+      "label": "thread.sharedtimedmutex.requirements.general",
+      "paragraphs": 15,
+      "formalized": 15,
+      "decls": [
+        "CppStd.Threads05.TryLockSharedForOK",
+        "CppStd.Threads05.TryLockSharedUntilOK",
+        "CppStd.Threads05.MeetsSharedTimedMutexRequirements",
+        "CppStd.Threads05.refSharedOps_meets_sharedTimed"
+      ],
+      "gaps": "Same abstraction of time as for the timed mutex requirements."
+    },
+    {
+      "label": "thread.sharedtimedmutex.class",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Threads05.mutexSynopsis_shared_iff",
+        "CppStd.Threads05.mutexSynopsis_timed_iff"
+      ],
+      "gaps": "Synopsis facts only."
+    },
+    {
+      "label": "thread.lock",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.LockObj",
+        "CppStd.Threads05.Lockable",
+        "CppStd.Threads05.TimedLockable",
+        "CppStd.Threads05.SharedLockable"
+      ],
+      "gaps": "Heading; content is in the subclauses below."
+    },
+    {
+      "label": "thread.lock.general",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Threads05.LockTag",
+        "CppStd.Threads05.defer_lock",
+        "CppStd.Threads05.try_to_lock",
+        "CppStd.Threads05.adopt_lock",
+        "CppStd.Threads05.LockStrategy",
+        "CppStd.Threads05.LockStrategy.ofTag"
+      ],
+      "gaps": "Tag types modelled as an enumeration; the requirement that mutex types meet BasicLockable/Lockable is captured by Lockable/TimedLockable."
+    },
+    {
+      "label": "thread.lock.guard",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": [
+        "CppStd.Threads05.LockGuardOps",
+        "CppStd.Threads05.lockGuardOps",
+        "CppStd.Threads05.lockGuardOps_owns",
+        "CppStd.Threads05.lockGuardOps_not_copyable"
+      ],
+      "gaps": "The precondition of the adopting constructor is not mechanically checked (it is a property of the calling thread)."
+    },
+    {
+      "label": "thread.lock.scoped",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": [
+        "CppStd.Threads05.ScopedLockOps",
+        "CppStd.Threads05.scopedLockOps",
+        "CppStd.Threads05.scopedLockOps_adopt",
+        "CppStd.Threads05.scopedLockOps_dtor",
+        "CppStd.Threads05.scopedLockOps_not_copyable",
+        "CppStd.Threads05.lockAllSeq",
+        "CppStd.Threads05.lockAllSeq_all_return"
+      ],
+      "gaps": "Locking several mutexes uses the sequential model of the generic lock algorithm; the variadic pack is a homogeneous list."
+    },
+    {
+      "label": "thread.lock.unique",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.UniqueLockOps"
+      ],
+      "gaps": "Heading only."
+    },
+    {
+      "label": "thread.lock.unique.general",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Threads05.LockObj",
+        "CppStd.Threads05.UniqueLockOps"
+      ],
+      "gaps": "The member typedef and the private members are represented by the LockObj state."
+    },
+    {
+      "label": "thread.lock.unique.cons",
+      "paragraphs": 20,
+      "formalized": 20,
+      "decls": [
+        "CppStd.Threads05.uniqueLockOps",
+        "CppStd.Threads05.timedCtor",
+        "CppStd.Threads05.uniqueLockOps_ctor_lock",
+        "CppStd.Threads05.uniqueLockOps_ctor_lock_throws",
+        "CppStd.Threads05.uniqueLockOps_ctor_defer",
+        "CppStd.Threads05.uniqueLockOps_ctor_adopt",
+        "CppStd.Threads05.uniqueLockOps_ctor_timed_none",
+        "CppStd.Threads05.uniqueLockOps_dtor_owns",
+        "CppStd.Threads05.uniqueLockOps_dtor_not_owns",
+        "CppStd.Threads05.Outcome.mapState",
+        "CppStd.Threads05.LockObj.moveFrom",
+        "CppStd.Threads05.LockObj.moveFrom_new",
+        "CppStd.Threads05.LockObj.moveFrom_source",
+        "CppStd.Threads05.LockObj.destroy",
+        "CppStd.Threads05.swapLockObjs",
+        "CppStd.Threads05.LockObj.moveAssign",
+        "CppStd.Threads05.LockObj.moveAssign_notOwns",
+        "CppStd.Threads05.LockObj.moveAssign_unlocks",
+        "CppStd.Threads05.LockObj.moveAssign_throws",
+        "CppStd.Threads05.LockObj.moveAssign_target",
+        "CppStd.Threads05.timedCtor_until",
+        "CppStd.Threads05.timedCtor_for",
+        "CppStd.Threads05.timedCtor_throws",
+        "CppStd.Threads05.uniqueLockOps_ctor_tryLock",
+        "CppStd.Threads05.uniqueLockOps_ctor_adopt_nothrow"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "thread.lock.unique.locking",
+      "paragraphs": 26,
+      "formalized": 26,
+      "decls": [
+        "CppStd.Threads05.uniqueLockOps_lock_returns",
+        "CppStd.Threads05.uniqueLockOps_lock_throws",
+        "CppStd.Threads05.uniqueLockOps_lock_blocks",
+        "CppStd.Threads05.uniqueLockOps_tryLock",
+        "CppStd.Threads05.uniqueLockOps_unlock",
+        "CppStd.Threads05.uniqueLockOps_pre_violation",
+        "CppStd.Threads05.LockError",
+        "CppStd.Threads05.lockMemberErrors",
+        "CppStd.Threads05.lockMemberErrors_ownsOnEntry",
+        "CppStd.Threads05.lockMemberErrors_pmIsNull",
+        "CppStd.Threads05.LockError.exception",
+        "CppStd.Threads05.LockObj.member",
+        "CppStd.Threads05.MemberOK",
+        "CppStd.Threads05.LockObj.member_ok",
+        "CppStd.Threads05.MemberOK.of_pm_null",
+        "CppStd.Threads05.MemberOK.of_violation",
+        "CppStd.Threads05.MemberOK.returns",
+        "CppStd.Threads05.MemberOK.blocks",
+        "CppStd.Threads05.MemberOK.throws",
+        "CppStd.Threads05.UniqueLockMembers",
+        "CppStd.Threads05.MeetsUniqueLockRequirements",
+        "CppStd.Threads05.refUniqueLockMembers",
+        "CppStd.Threads05.refUniqueLockMembers_meets",
+        "CppStd.Threads05.MemberOK.delegate",
+        "CppStd.Threads05.MeetsUniqueLockRequirements.lock_returns",
+        "CppStd.Threads05.MeetsUniqueLockRequirements.try_lock_returns",
+        "CppStd.Threads05.MeetsUniqueLockRequirements.try_lock_for_returns",
+        "CppStd.Threads05.MeetsUniqueLockRequirements.try_lock_until_returns",
+        "CppStd.Threads05.MeetsUniqueLockRequirements.unlock_returns",
+        "CppStd.Threads05.MeetsUniqueLockRequirements.lock_ownsOnEntry",
+        "CppStd.Threads05.MeetsUniqueLockRequirements.unlock_notOwnsOnEntry",
+        "CppStd.Threads05.MeetsUniqueLockRequirements.pm_null",
+        "CppStd.Threads05.uniqueLockOps_agrees_member",
+        "CppStd.Threads05.SharedLockMembers",
+        "CppStd.Threads05.MeetsSharedLockRequirements",
+        "CppStd.Threads05.refSharedLockMembers",
+        "CppStd.Threads05.refSharedLockMembers_meets",
+        "CppStd.Threads05.MeetsSharedLockRequirements.lock_returns"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "thread.lock.unique.mod",
+      "paragraphs": 4,
+      "formalized": 4,
+      "decls": [
+        "CppStd.Threads05.swapLocks",
+        "CppStd.Threads05.swapLocks_symmetric",
+        "CppStd.Threads05.swapLocks_involutive",
+        "CppStd.Threads05.swapLocks_owns",
+        "CppStd.Threads05.uniqueLockOps_release"
+      ],
+      "gaps": "swap is modelled as exchanging the LockObj states; the requirement that Mutex meets Swappable is outside the model."
+    },
+    {
+      "label": "thread.lock.unique.obs",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Threads05.uniqueLockOps_owns_lock",
+        "CppStd.Threads05.uniqueLockOps_mutex"
+      ],
+      "gaps": "Observers are projections."
+    },
+    {
+      "label": "thread.lock.shared",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.SharedLockable",
+        "CppStd.Threads05.sharedLockOps"
+      ],
+      "gaps": "Heading only."
+    },
+    {
+      "label": "thread.lock.shared.general",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Threads05.SharedLockable",
+        "CppStd.Threads05.sharedMutexLockable"
+      ],
+      "gaps": "Modelled over a SharedLockable."
+    },
+    {
+      "label": "thread.lock.shared.cons",
+      "paragraphs": 18,
+      "formalized": 18,
+      "decls": [
+        "CppStd.Threads05.sharedLockOps",
+        "CppStd.Threads05.uniqueLockOps_ctor_lock",
+        "CppStd.Threads05.uniqueLockOps_ctor_adopt",
+        "CppStd.Threads05.uniqueLockOps_dtor_owns",
+        "CppStd.Threads05.MeetsSharedLockRequirements.lock_returns",
+        "CppStd.Threads05.MeetsSharedLockRequirements.try_lock_returns",
+        "CppStd.Threads05.MeetsSharedLockRequirements.try_lock_for_returns",
+        "CppStd.Threads05.MeetsSharedLockRequirements.try_lock_until_returns",
+        "CppStd.Threads05.MeetsSharedLockRequirements.unlock_returns",
+        "CppStd.Threads05.LockObj.moveFrom",
+        "CppStd.Threads05.LockObj.moveFrom_new",
+        "CppStd.Threads05.LockObj.moveFrom_source",
+        "CppStd.Threads05.LockObj.destroy",
+        "CppStd.Threads05.swapLockObjs",
+        "CppStd.Threads05.LockObj.moveAssign",
+        "CppStd.Threads05.LockObj.moveAssign_notOwns",
+        "CppStd.Threads05.LockObj.moveAssign_unlocks",
+        "CppStd.Threads05.LockObj.moveAssign_throws",
+        "CppStd.Threads05.LockObj.moveAssign_target"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "thread.lock.shared.locking",
+      "paragraphs": 25,
+      "formalized": 25,
+      "decls": [
+        "CppStd.Threads05.sharedLockOps_lock_returns",
+        "CppStd.Threads05.sharedLockOps_tryLock",
+        "CppStd.Threads05.sharedLockOps_unlock",
+        "CppStd.Threads05.uniqueLockOps_pre_violation",
+        "CppStd.Threads05.SharedTimedLockable",
+        "CppStd.Threads05.SharedTimedLockable.toLockable",
+        "CppStd.Threads05.sharedTimedMutexLockable",
+        "CppStd.Threads05.MeetsSharedLockRequirements.try_lock_returns",
+        "CppStd.Threads05.MeetsSharedLockRequirements.try_lock_for_returns",
+        "CppStd.Threads05.MeetsSharedLockRequirements.try_lock_until_returns",
+        "CppStd.Threads05.MeetsSharedLockRequirements.unlock_returns",
+        "CppStd.Threads05.LockError.errCond"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "thread.lock.shared.mod",
+      "paragraphs": 4,
+      "formalized": 4,
+      "decls": [
+        "CppStd.Threads05.swapLocks",
+        "CppStd.Threads05.uniqueLockOps_release"
+      ],
+      "gaps": "Same as unique_lock."
+    },
+    {
+      "label": "thread.lock.shared.obs",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Threads05.uniqueLockOps_owns_lock",
+        "CppStd.Threads05.uniqueLockOps_mutex"
+      ],
+      "gaps": "Observers are projections."
+    },
+    {
+      "label": "thread.lock.algorithm",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Threads05.tryLockFrom",
+        "CppStd.Threads05.tryLockAll",
+        "CppStd.Threads05.tryLockAll_all_true",
+        "CppStd.Threads05.tryLockAll_index",
+        "CppStd.Threads05.tryLockAll_length",
+        "CppStd.Threads05.lockAllFrom",
+        "CppStd.Threads05.lockAllSeq",
+        "CppStd.Threads05.lockAllSeq_all_return",
+        "CppStd.Threads05.lockAllFrom_throws",
+        "CppStd.Threads05.lockAllSeq_calls_only_lock_unlock",
+        "CppStd.Threads05.LockCall",
+        "CppStd.Threads05.LockCall.index",
+        "CppStd.Threads05.LockCall.isLock",
+        "CppStd.Threads05.LockCall.isTryLock",
+        "CppStd.Threads05.LockCall.isUnlock",
+        "CppStd.Threads05.LockCall.isLockOrTryOrUnlock",
+        "CppStd.Threads05.LockCall.heldAfter",
+        "CppStd.Threads05.heldThrough",
+        "CppStd.Threads05.heldThrough_append",
+        "CppStd.Threads05.heldThrough_single",
+        "CppStd.Threads05.NoBlockingWhileHolding",
+        "CppStd.Threads05.tryCallsFrom",
+        "CppStd.Threads05.unlockCallsFrom",
+        "CppStd.Threads05.heldAfter_tryLock",
+        "CppStd.Threads05.heldAfter_unlock",
+        "CppStd.Threads05.mem_tryCallsFrom",
+        "CppStd.Threads05.tryCallsFrom_range",
+        "CppStd.Threads05.mem_unlockCallsFrom",
+        "CppStd.Threads05.mem_heldThrough_tryCallsFrom",
+        "CppStd.Threads05.heldThrough_unlockCallsFrom",
+        "CppStd.Threads05.heldThrough_tryCallsFrom_all_true",
+        "CppStd.Threads05.backoffRound",
+        "CppStd.Threads05.backoffRound_all_true",
+        "CppStd.Threads05.backoffRound_some_false",
+        "CppStd.Threads05.backoffRound_calls",
+        "CppStd.Threads05.NoBlockingWhileHolding.of_noLock",
+        "CppStd.Threads05.backoffRound_noBlockingWhileHolding",
+        "CppStd.Threads05.backoffRoundThrow",
+        "CppStd.Threads05.backoffRoundThrow_holds_none",
+        "CppStd.Threads05.backoffRoundThrow_calls",
+        "CppStd.Threads05.lockAllFrom_independent_of_tryLock",
+        "CppStd.Threads05.tryLockFrom_independent_of_lock",
+        "CppStd.Threads05.tryLockAll_calls_only_try_lock_unlock",
+        "CppStd.Threads05.lockAllSeq_throws_unlocks_all"
+      ],
+      "gaps": "The algorithms are modelled on a homogeneous list of Lockable objects; the deadlock-avoidance argument (an order among the lock objects, no lock while holding a lower-ranked one) is expressed by NoBlockingWhileHolding over the call sequence, not over arbitrary interleavings."
+    },
+    {
+      "label": "thread.once",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Threads05.OnceFlag",
+        "CppStd.Threads05.callOnce"
+      ],
+      "gaps": "Heading only."
+    },
+    {
+      "label": "thread.once.onceflag",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Threads05.OnceState",
+        "CppStd.Threads05.OnceFlag",
+        "CppStd.Threads05.once_flag",
+        "CppStd.Threads05.once_flag_notCalled",
+        "CppStd.Threads05.onceFlagCopyable"
+      ],
+      "gaps": "'Construction is not synchronized' is captured by OnceFlag being a plain structure without atomic operations."
+    },
+    {
+      "label": "thread.once.callonce",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Threads05.CallResult",
+        "CppStd.Threads05.Execution",
+        "CppStd.Threads05.callOnce",
+        "CppStd.Threads05.callOnce_passive",
+        "CppStd.Threads05.callOnce_notCalled_active",
+        "CppStd.Threads05.callOnce_returning_last_active",
+        "CppStd.Threads05.callOnce_exceptional_state",
+        "CppStd.Threads05.callOnce_exceptional_then_active",
+        "CppStd.Threads05.callOnce_inProgress_owner",
+        "CppStd.Threads05.callOnce_inProgress_other",
+        "CppStd.Threads05.runOnce",
+        "CppStd.Threads05.runOnce_called",
+        "CppStd.Threads05.runOnce_after_returning",
+        "CppStd.Threads05.runOnce_at_most_one_returning",
+        "CppStd.Threads05.runOnce_first_notCalled_active",
+        "CppStd.Threads05.OnceEvent",
+        "CppStd.Threads05.onceEventsOf",
+        "CppStd.Threads05.onceEvents",
+        "CppStd.Threads05.OccursBefore",
+        "CppStd.Threads05.OccursBefore.append_right",
+        "CppStd.Threads05.OccursBefore.append_left",
+        "CppStd.Threads05.OccursBefore.cons_left",
+        "CppStd.Threads05.OccursBefore.total",
+        "CppStd.Threads05.mem_onceEvents_called",
+        "CppStd.Threads05.onceEvents_called",
+        "CppStd.Threads05.IsActive",
+        "CppStd.Threads05.callOnce_notCalled_isActive",
+        "CppStd.Threads05.onceEvents_returning",
+        "CppStd.Threads05.returning_before_passive",
+        "CppStd.Threads05.onceEvents_returning_before_passive",
+        "CppStd.Threads05.OnceSyncPair",
+        "CppStd.Threads05.OnceSynchronizesWith",
+        "CppStd.Threads05.once_returning_syncs_with_passive",
+        "CppStd.Threads05.once_exceptional_syncs_with_next",
+        "CppStd.Threads05.callOnce_example",
+        "CppStd.Threads05.callOnce_example_active_once"
+      ],
+      "gaps": ""
+    }
+  ]
 }

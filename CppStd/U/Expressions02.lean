@@ -1,4 +1,7 @@
 import CppStd.U.Expressions02.Compound
+import CppStd.U.Expressions02.IdUnqualExample
+import CppStd.U.Expressions02.IdQualType
+import CppStd.U.Expressions02.ReqGeneralExample
 
 /-!
 # Unit `expressions-02`: [expr.prim] primary expressions and the [expr.compound] heading
@@ -17,6 +20,11 @@ Formalization of lines 1293–3771 of `expressions.tex`: subclauses [expr.prim],
 - `Prim`: [expr.prim.grammar], [expr.prim.literal], [expr.prim.this], [expr.prim.paren].
 - `Id`, `IdUnqual`, `IdQual`: [expr.prim.id], [expr.prim.id.general], [expr.prim.id.unqual],
   [expr.prim.id.qual], [expr.prim.pack.index], [expr.prim.id.dtor].
+- `IdUnqualExample`: the case analysis of the type rule [expr.prim.id.unqual]/4–/10 (paragraph
+  /10 as a theorem) and a transcription of the example of [expr.prim.id.unqual]/4.
+- `IdQualType`: the type rules [expr.prim.id.qual]/7–/8 and the example of [expr.prim.id.qual]/2.
+- `ReqGeneralExample`: how requirements are checked ([expr.prim.req.general]/1) and a
+  transcription of the example of [expr.prim.req.general]/3 (concept `R`, requires-clause).
 - `LambdaGeneral`, `LambdaClosure`, `LambdaCapture`: [expr.prim.lambda] and its subclauses.
 - `Fold`: [expr.prim.fold]. `Req`: [expr.prim.req] and its subclauses.
 - `Splice`: [expr.prim.splice]. `Compound`: the [expr.compound] heading.

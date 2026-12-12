@@ -246,14 +246,15 @@
     "CppStd.Utilities06.transformBinary",
     "CppStd.Utilities06.transformUnary",
     "CppStd.Utilities06.refCallConformance",
-    "CppStd.Utilities06.CallTyping"
+    "CppStd.Utilities06.CallTyping",
+    "CppStd.Utilities06.funcBindFrontBackLabel"
    ],
    "gaps": ""
   },
   {
    "label": "func.def",
    "paragraphs": 8,
-   "formalized": 7,
+   "formalized": 8,
    "decls": [
     "CppStd.Utilities06.CallSignature",
     "CppStd.Utilities06.CallSignature.toType",
@@ -267,9 +268,27 @@
     "CppStd.Utilities06.StateEntity",
     "CppStd.Utilities06.CallWrapper",
     "CppStd.Utilities06.CallWrapper.stateEntities",
-    "CppStd.Utilities06.CallWrapper.stateEntities_length"
+    "CppStd.Utilities06.CallWrapper.stateEntities_length",
+    "CppStd.Utilities06.FuncDefTerm",
+    "CppStd.Utilities06.funcDefTermParagraph",
+    "CppStd.Utilities06.funcDefIntroParagraph",
+    "CppStd.Utilities06.funcDefTerms",
+    "CppStd.Utilities06.funcDefTerms_complete",
+    "CppStd.Utilities06.funcDefTerms_nodup",
+    "CppStd.Utilities06.functionObjectsSubclauses",
+    "CppStd.Utilities06.funcDefAppliesTo",
+    "CppStd.Utilities06.funcDefAppliesTo_self",
+    "CppStd.Utilities06.funcDefAppliesTo_synopsis_refs",
+    "CppStd.Utilities06.funcDefTermUsedIn",
+    "CppStd.Utilities06.funcDefTermUsedIn_applies",
+    "CppStd.Utilities06.funcDefTerms_used",
+    "CppStd.Utilities06.funcDefTermModel",
+    "CppStd.Utilities06.funcDefTermModel_ne_nil",
+    "CppStd.Utilities06.TargetObject.callSignatureOf",
+    "CppStd.Utilities06.TargetObject.callSignatureOf_functionPointer",
+    "CppStd.Utilities06.TargetObject.callSignatureOf_class"
    ],
-   "gaps": "Paragraph 1 ('The following definitions apply to this Clause') only introduces the definitions and has no content of its own to formalize."
+   "gaps": ""
   },
   {
    "label": "func.require",

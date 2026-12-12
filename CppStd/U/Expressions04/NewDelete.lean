@@ -163,7 +163,7 @@ def AllocFunctionName.ofAllocatedType (q : QualType) : AllocFunctionName :=
 theorem ofAllocatedType_array (e : QualType) (n : Option Nat) :
     AllocFunctionName.ofAllocatedType (.mk {} (.array e n)) = .array := rfl
 
-/-- Where a name is looked up ([expr.new]/12, /25; [expr.delete]/8). -/
+/-- Where a name is looked up ([expr.new]/12, /27; [expr.delete]/8). -/
 inductive LookupScope where
   /-- The scope of a class. -/
   | classScope (c : EntityId)
@@ -272,7 +272,7 @@ def AllocationCall.retryArguments (P : ExprParams) (_size : Nat) (allocated : Qu
   (if P.hasExtendedAlignment allocated then [] else [.unqual (.fundamental .metaInfo)]) ++
   placement.map (·.ty)
 
-/-- [expr.new]/20: if the allocation function is a non-allocating form that
+/-- [expr.new]/21: if the allocation function is a non-allocating form that
 returns null, the behavior is undefined; otherwise, if the allocation
 function returns null, initialization shall not be done, the deallocation
 function shall not be called, and the value of the new-expression shall be
@@ -292,7 +292,7 @@ def AllocationResult.initDone (r : AllocationResult) : Bool :=
   | .storage _ => true
   | .null => false
 
-/-- [expr.new]/21: initialization kind of the allocated object: a new-expression
+/-- [expr.new]/23: initialization kind of the allocated object: a new-expression
 that creates an object of type `T` initializes that object by
 default-initialization if the new-initializer is omitted, and otherwise by
 direct-initialization according to the new-initializer. -/
@@ -306,21 +306,21 @@ inductive NewInitialization where
 def NewExpr.initialization (e : NewExpr) : NewInitialization :=
   if e.initializer then .directInitialized else .defaultInitialized
 
-/-- [expr.new]/22: the invocation of the allocation function is sequenced
+/-- [expr.new]/24: the invocation of the allocation function is sequenced
 before the evaluations of expressions in the new-initializer; initialization
 of the allocated object is sequenced before the value computation of the
 new-expression. -/
 def NewExpr.sequencing (alloc initializer valueComputation : Nat) : Prop :=
   alloc < initializer ∧ initializer < valueComputation
 
-/-- [expr.new]/23: if the new-expression creates an array of objects of class
+/-- [expr.new]/25: if the new-expression creates an array of objects of class
 type, the destructor is potentially invoked. -/
 def NewExpr.dtorPotentiallyInvoked (e : NewExpr) : Bool :=
   match e.allocated.ty with
   | .array (.mk _ (.class_ _)) _ => true
   | _ => false
 
-/-- [expr.new]/24: if any part of the object initialization terminates by
+/-- [expr.new]/26: if any part of the object initialization terminates by
 throwing an exception and a suitable deallocation function can be found, the
 deallocation function is called to free the memory, after which the exception
 continues to propagate; if no unambiguous matching deallocation function can
@@ -332,14 +332,14 @@ inductive InitExceptionOutcome where
   | propagatesWithoutFree
   deriving DecidableEq, Repr
 
-/-- [expr.new]/25: if the new-expression does not begin with a unary `::` and
+/-- [expr.new]/27: if the new-expression does not begin with a unary `::` and
 the allocated type is a class type `T` or array thereof, a search is performed
 for the deallocation function's name in the scope of `T`; otherwise, or if
 nothing is found, in the global scope. -/
 def NewExpr.deallocationLookupScope (e : NewExpr) : LookupScope :=
   e.allocationLookupScope
 
-/-- A deallocation function candidate ([expr.new]/26–27). -/
+/-- A deallocation function candidate ([expr.new]/28–29). -/
 structure DeallocationFunction where
   /-- Parameter-type-list (ignoring the first parameter). -/
   params : List QualType
@@ -352,12 +352,12 @@ structure DeallocationFunction where
   /-- Whether it is a usual deallocation function. -/
   usual : Bool
 
-/-- [expr.new]/26: the matching deallocation function (if any) shall be
+/-- [expr.new]/28: the matching deallocation function (if any) shall be
 non-deleted and accessible from the point where the new-expression appears. -/
 def MatchingDeallocation (_e : NewExpr) (selected : DeallocationFunction → Bool) : Prop :=
   ∀ f, selected f → !f.deleted ∧ f.accessible
 
-/-- [expr.new]/27: for a placement allocation function, the matching
+/-- [expr.new]/29: for a placement allocation function, the matching
 deallocation function is selected as follows: template candidates are replaced
 by their specializations; candidates whose parameter-type-list is not identical
 to that of the allocation function (ignoring the first parameters) are removed;
@@ -372,7 +372,7 @@ def PlacementDeallocation.select (sameParams : List QualType → List QualType �
   | [f] => some f
   | _ => none
 
-/-- [expr.new]/27: if a usual deallocation function is selected by the
+/-- [expr.new]/29: if a usual deallocation function is selected by the
 placement process, the program is ill-formed. -/
 def PlacementDeallocation.selectionWellFormed
     (sameParams : List QualType → List QualType → Bool)
@@ -399,7 +399,7 @@ theorem selectionWellFormed_of_no_usual (sameParams : List QualType → List Qua
   exact h f hmem
 
 
-/-- [expr.new]/28: if a new-expression calls a deallocation function, it
+/-- [expr.new]/31: if a new-expression calls a deallocation function, it
 passes the value returned from the allocation function call as the first
 argument (of type `void*`); a placement deallocation function is passed the
 same additional arguments as were passed to the placement allocation

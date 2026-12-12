@@ -63,7 +63,7 @@
   {
    "label": "string.capacity",
    "paragraphs": 20,
-   "formalized": 19,
+   "formalized": 20,
    "decls": [
     "CppStd.Strings02.Exn",
     "CppStd.Strings02.Outcome.Conforms",
@@ -91,9 +91,30 @@
     "CppStd.Strings02.shrinkToFit_noop",
     "CppStd.Strings02.shrinkToFit_exact",
     "CppStd.Strings02.clear",
-    "CppStd.Strings02.empty"
+    "CppStd.Strings02.empty",
+    "CppStd.Strings02.Storage",
+    "CppStd.Strings02.Layout",
+    "CppStd.Strings02.Layout.size_le_cap",
+    "CppStd.Strings02.Layout.exists",
+    "CppStd.Strings02.IntoStorage",
+    "CppStd.Strings02.take_append_of_length_eq",
+    "CppStd.Strings02.drop_append_of_length_eq",
+    "CppStd.Strings02.restore",
+    "CppStd.Strings02.copyBuffer",
+    "CppStd.Strings02.copyBuffer_rawBuffer",
+    "CppStd.Strings02.intoStorage_rawBuffer",
+    "CppStd.Strings02.intoStorage_capacity",
+    "CppStd.Strings02.intoStorage_old_too_small",
+    "CppStd.Strings02.intoStorage_grows",
+    "CppStd.Strings02.Outcome.snd",
+    "CppStd.Strings02.inPlace",
+    "CppStd.Strings02.inPlace_value",
+    "CppStd.Strings02.determinate_map",
+    "CppStd.Strings02.inPlace_ok",
+    "CppStd.Strings02.inPlace_post_valid",
+    "CppStd.Strings02.noRestore_breaks_layout"
    ],
-   "gaps": "Paragraph 11 (Recommended practice for resize_and_overwrite: avoid unnecessary copies/allocations, restore *(p + r) to charT()) is not formalized: it constrains implementation strategy, which the abstract value model cannot express."
+   "gaps": "All 20 paragraphs have content. Paragraph 11 (recommended practice) is formalized in CppStd/U/Strings02/Overwrite.lean on a model of the object's physical storage (Layout): 'p into internal storage' (IntoStorage) is shown feasible and to meet the /7 requirements on p, the in-place strategy (inPlace) is shown to yield exactly the abstract resize_and_overwrite value, to keep the capacity/storage (no allocation) when n <= capacity(), to need a larger storage otherwise, and restoring *(p + r) to charT() is shown necessary for the data()[size()] == charT() invariant. Copy counts are expressed only through p being the storage prefix (no byte-level cost model)."
   },
   {
    "label": "string.access",

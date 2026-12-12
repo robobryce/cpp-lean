@@ -24,14 +24,25 @@
   {
    "label": "time.point.cons",
    "paragraphs": 4,
-   "formalized": 3,
+   "formalized": 4,
    "decls": [
     "CppStd.Time02.TimePoint.epoch",
     "CppStd.Time02.TimePoint.ofDur",
     "CppStd.Time02.TimePoint.convertConstraint",
-    "CppStd.Time02.TimePoint.convert"
+    "CppStd.Time02.TimePoint.convert",
+    "CppStd.Time02.TimePoint.ofDur_eq_epoch_add",
+    "CppStd.Time02.TimePoint.epoch_add",
+    "CppStd.Time02.TimePoint.convertRequirement",
+    "CppStd.Time02.TimePoint.convertConstraint_iff",
+    "CppStd.Time02.TimePoint.convertConstraint_self",
+    "CppStd.Time02.TimePoint.convertConstraint_days_seconds",
+    "CppStd.Time02.TimePoint.convertConstraint_seconds_days",
+    "CppStd.Time02.TimePoint.convert_clock",
+    "CppStd.Time02.TimePoint.convert_eq_epoch_add",
+    "CppStd.Time02.TimePoint.convert_count_exact",
+    "CppStd.Time02.TimePoint.convert_days_to_seconds"
    ],
-   "gaps": "/1 (ill-formed unless Duration2 is a duration) is a static type constraint; a TimePoint carries its Dur directly, so no ill-formed case is modelled."
+   "gaps": ""
   },
   {
    "label": "time.point.observer",
@@ -194,15 +205,27 @@
   {
    "label": "time.clock.system.nonmembers",
    "paragraphs": 7,
-   "formalized": 5,
+   "formalized": 7,
    "decls": [
     "CppStd.Time02.streamOutSys",
     "CppStd.Time02.fromStreamSys",
     "CppStd.Time02.formatSysDateTime",
     "CppStd.Time02.formatDate",
-    "CppStd.Time02.formatTime"
+    "CppStd.Time02.formatTime",
+    "CppStd.Time02.streamOutConstraint",
+    "CppStd.Time02.streamOutRequirement",
+    "CppStd.Time02.streamOutConstraint_seconds",
+    "CppStd.Time02.streamOutConstraint_days",
+    "CppStd.Time02.streamOutConstraint_weeks",
+    "CppStd.Time02.sysFormatter",
+    "CppStd.Time02.streamOut_sysFormatter",
+    "CppStd.Time02.streamOutSysDays",
+    "CppStd.Time02.streamOutSysDays_output",
+    "CppStd.Time02.fromStreamWithOffset",
+    "CppStd.Time02.fromStreamWithOffset_sub",
+    "CppStd.Time02.fromStreamWithOffset_fail"
    ],
-   "gaps": "/1 (treat_as_floating_point_v<rep> is false) and the /3 example are not modelled."
+   "gaps": ""
   },
   {
    "label": "time.clock.utc",
@@ -248,7 +271,7 @@
   {
    "label": "time.clock.utc.nonmembers",
    "paragraphs": 6,
-   "formalized": 5,
+   "formalized": 6,
    "decls": [
     "CppStd.Time02.streamOutUtc",
     "CppStd.Time02.fromStreamUtc",
@@ -257,9 +280,25 @@
     "CppStd.Time02.getLeapSecondInfo'_fromSys",
     "CppStd.Time02.getLeapSecondInfo",
     "CppStd.Time02.getLeapSecondInfo_fromSys",
-    "CppStd.Time02.getLeapSecondInfo_gap"
+    "CppStd.Time02.getLeapSecondInfo_gap",
+    "CppStd.Time02.leapInstantsMs",
+    "CppStd.Time02.fromSysAt",
+    "CppStd.Time02.inGapAt",
+    "CppStd.Time02.formatTimeMs",
+    "CppStd.Time02.formatUtcAt",
+    "CppStd.Time02.utcExampleSys",
+    "CppStd.Time02.utcExampleStart",
+    "CppStd.Time02.utcExample",
+    "CppStd.Time02.utcExampleLine",
+    "CppStd.Time02.utcExample_output",
+    "CppStd.Time02.utcExample_not_gap_zero",
+    "CppStd.Time02.utcExample_gap_two",
+    "CppStd.Time02.utcExample_gap_five",
+    "CppStd.Time02.utcExample_six_not_gap",
+    "CppStd.Time02.utcExample_two_sys",
+    "CppStd.Time02.utcExampleStart_eq"
    ],
-   "gaps": "/2 (the operator<< example printing a leap second) is illustrated by a #guard on the model's table only."
+   "gaps": ""
   },
   {
    "label": "time.clock.tai",
@@ -271,15 +310,27 @@
   {
    "label": "time.clock.tai.overview",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Time02.taiToUtc",
     "CppStd.Time02.utcToTai",
     "CppStd.Time02.utcToTai_taiToUtc",
     "CppStd.Time02.taiToUtc_utcToTai",
-    "CppStd.Time02.taiToUtc_utcToTai'"
+    "CppStd.Time02.taiToUtc_utcToTai'",
+    "CppStd.Time02.OffsetClock",
+    "CppStd.Time02.offsetFromUtc",
+    "CppStd.Time02.OffsetClock.clock",
+    "CppStd.Time02.OffsetClock.nowNoexcept",
+    "CppStd.Time02.OffsetClock.meetsTrivialClock_iff",
+    "CppStd.Time02.OffsetClock.notTrivialClock",
+    "CppStd.Time02.OffsetClock.note",
+    "CppStd.Time02.TaiClock",
+    "CppStd.Time02.TaiClock.toOffset",
+    "CppStd.Time02.TaiClock.clock",
+    "CppStd.Time02.TaiClock.meetsTrivialClock_iff",
+    "CppStd.Time02.TaiClock.now_eq"
    ],
-   "gaps": "/2 (tai_clock is not a TrivialClock unless now() is noexcept) has no separate tai_clock record; tai_clock::now is derived from the UtcClock model, which does not throw."
+   "gaps": ""
   },
   {
    "label": "time.clock.tai.members",
@@ -298,12 +349,19 @@
   {
    "label": "time.clock.tai.nonmembers",
    "paragraphs": 4,
-   "formalized": 3,
+   "formalized": 4,
    "decls": [
     "CppStd.Time02.streamOutTai",
-    "CppStd.Time02.fromStreamTai"
+    "CppStd.Time02.fromStreamTai",
+    "CppStd.Time02.formatTai",
+    "CppStd.Time02.formatStamped",
+    "CppStd.Time02.exampleUtc",
+    "CppStd.Time02.exampleSysDays",
+    "CppStd.Time02.taiExample",
+    "CppStd.Time02.formatZoneEq",
+    "CppStd.Time02.formatTai_epoch"
    ],
-   "gaps": "/2 (example) is not modelled."
+   "gaps": ""
   },
   {
    "label": "time.clock.gps",
@@ -315,13 +373,19 @@
   {
    "label": "time.clock.gps.overview",
    "paragraphs": 2,
-   "formalized": 1,
+   "formalized": 2,
    "decls": [
     "CppStd.Time02.gpsToUtc",
     "CppStd.Time02.utcToGps",
-    "CppStd.Time02.utcToGps_gpsToUtc"
+    "CppStd.Time02.utcToGps_gpsToUtc",
+    "CppStd.Time02.GpsClock",
+    "CppStd.Time02.GpsClock.toOffset",
+    "CppStd.Time02.GpsClock.clock",
+    "CppStd.Time02.GpsClock.meetsTrivialClock_iff",
+    "CppStd.Time02.GpsClock.now_eq",
+    "CppStd.Time02.ctcGpsFromUtc"
    ],
-   "gaps": "/2 (gps_clock is not a TrivialClock unless now() is noexcept) has no separate gps_clock record."
+   "gaps": ""
   },
   {
    "label": "time.clock.gps.members",
@@ -338,12 +402,15 @@
   {
    "label": "time.clock.gps.nonmembers",
    "paragraphs": 4,
-   "formalized": 3,
+   "formalized": 4,
    "decls": [
     "CppStd.Time02.streamOutGps",
-    "CppStd.Time02.fromStreamGps"
+    "CppStd.Time02.fromStreamGps",
+    "CppStd.Time02.formatGps",
+    "CppStd.Time02.gpsExample",
+    "CppStd.Time02.formatGps_epoch"
    ],
-   "gaps": "/2 (example) is not modelled."
+   "gaps": ""
   },
   {
    "label": "time.clock.file",
@@ -410,14 +477,22 @@
   {
    "label": "time.clock.local",
    "paragraphs": 6,
-   "formalized": 2,
+   "formalized": 6,
    "decls": [
     "CppStd.Time02.localSeconds",
     "CppStd.Time02.localDays",
     "CppStd.Time02.localTime",
-    "CppStd.Time02.localTime_clock"
+    "CppStd.Time02.localTime_clock",
+    "CppStd.Time02.streamOutLocal",
+    "CppStd.Time02.streamOutLocal_constraint_eq",
+    "CppStd.Time02.streamOutLocal_output",
+    "CppStd.Time02.streamOutLocal_eq_sys",
+    "CppStd.Time02.fromStreamLocal",
+    "CppStd.Time02.fromStreamLocal_noOffset",
+    "CppStd.Time02.fromStreamLocal_offset",
+    "CppStd.Time02.fromStreamLocal_fail"
    ],
-   "gaps": "/2-/6 (operator<< with the sys_time constraint, and from_stream with the time-zone abbreviation argument) use the generic Parse streamOut/fromStream without a local_time-specific wrapper."
+   "gaps": ""
   },
   {
    "label": "time.clock.cast",

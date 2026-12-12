@@ -318,23 +318,56 @@ theorem getStreambuf_obtains (impl : Impl) (ob : Streambuf C T E) (delim : C) (s
 
 /-! ### `getline(char_type* s, streamsize n, char_type delim)` -/
 
-/-- The body of `getline(s, n, delim)`: as `get(s, n, delim)`, except that if
-the function stopped because the next character is `delim`, that character is
-extracted (and discarded). `failbit` is set if no characters were extracted
-(this includes `n` being less than one). ([istream.unformatted]/18-21). -/
+/-- The bits the body of `getline` reports when it stops without having
+extracted anything: `failbit` ([istream.unformatted]/20). -/
+def getlineNone (err : Iostate) (l : List C) : Iostate :=
+  if l.length = 0 then err.or Iostate.failbit else err
+
+/-- What `getline(s, n, delim)` does once its extraction loop stopped with
+`r = (stream, stored characters, cause, exception)`: an exception from the
+loop is reported; otherwise end-of-file sets `eofbit`; otherwise the stored
+characters being fewer than `n - 1` means the loop stopped at the delimiter,
+which is extracted; otherwise (`n - 1` characters stored) the next character
+is tested in the draft's order: end-of-file sets `eofbit`, the delimiter is
+extracted (no `failbit`, /19), anything else sets `failbit`. `failbit` is
+added whenever no character was extracted. Returns the stream, the bits
+set in the local error state, the `eof` flag, the number of extracted
+characters and the exception thrown, if any. ([istream.unformatted]/18-20). -/
+def getlineAfter (delim : C) (n : Nat) (r : Istream C T E B × List C × StopCause × Option E) :
+    Istream C T E B × Iostate × Bool × Nat × Option E :=
+  match r.2.2.2 with
+  | some e => (r.1, getlineNone Iostate.goodbit r.2.1, false, r.2.1.length, some e)
+  | none =>
+    match r.2.2.1 with
+    | .eof => (r.1, getlineNone Iostate.goodbit r.2.1, true, r.2.1.length, none)
+    | .decided =>
+      if r.2.1.length < n - 1 then
+        match Istream.sbumpc r.1 with
+        | .error e => (r.1, getlineNone Iostate.goodbit r.2.1, false, r.2.1.length, some e)
+        | .ok (_, is'') => (is'', Iostate.goodbit, false, r.2.1.length + 1, none)
+      else
+        match Istream.sgetc r.1 with
+        | .error e => (r.1, getlineNone Iostate.goodbit r.2.1, false, r.2.1.length, some e)
+        | .ok c =>
+          if isEof T c then (r.1, getlineNone Iostate.goodbit r.2.1, true, r.2.1.length, none)
+          else if T.eq (T.to_char c) delim then
+            match Istream.sbumpc r.1 with
+            | .error e => (r.1, getlineNone Iostate.goodbit r.2.1, false, r.2.1.length, some e)
+            | .ok (_, is'') => (is'', Iostate.goodbit, false, r.2.1.length + 1, none)
+          else (r.1, getlineNone Iostate.failbit r.2.1, false, r.2.1.length, none)
+
+/-- The body of `getline(s, n, delim)`: characters are extracted and stored
+(as by `get(s, n, delim)`) until end-of-file, the delimiter (which is
+extracted but not stored) or `n - 1` characters are stored, with the
+conditions tested in that order ([istream.unformatted]/18-19), then the bits
+are set as `getlineAfter` describes. `n` less than one stores nothing and
+sets `failbit`. ([istream.unformatted]/18-21). -/
 def getlineBody (delim : C) (n : Nat) (is : Istream C T E B) : Body C T E B (List C) :=
   if n = 0 then ⟨is.rdbuf, is.width, Iostate.failbit, false, 0, none, []⟩
   else
     let r := extractWhile (n - 1) (fun c => !T.eq c delim) is
-    if r.2.2.1 = StopCause.decided ∧ r.2.2.2.isNone ∧ r.2.1.length < n - 1 then
-      match Istream.sbumpc r.1 with
-      | .error e => ⟨r.1.rdbuf, r.1.width, if r.2.1.length = 0 then Iostate.failbit else Iostate.goodbit,
-          false, r.2.1.length, some e, r.2.1⟩
-      | .ok (_, is'') => ⟨is''.rdbuf, r.1.width, if r.2.1.length = 0 then Iostate.failbit else Iostate.goodbit,
-          false, r.2.1.length + 1, none, r.2.1⟩
-    else
-      ⟨r.1.rdbuf, r.1.width, if r.2.1.length = 0 then Iostate.failbit else Iostate.goodbit,
-        r.2.2.1 = StopCause.eof, r.2.1.length, r.2.2.2, r.2.1⟩
+    let a := getlineAfter delim n r
+    ⟨a.1.rdbuf, a.1.width, a.2.1, a.2.2.1, a.2.2.2.1, a.2.2.2.2, r.2.1⟩
 
 /-- [istream.unformatted]/18-22: `basic_istream& getline(char_type* s, streamsize n, char_type delim)`. -/
 def getline (impl : Impl) (delim : C) (n : Nat) (is : Istream C T E B) :
@@ -350,26 +383,6 @@ theorem getline_unformatted (impl : Impl) (delim : C) (n : Nat) :
     UnformattedInputFunction (C := C) (T := T) (E := E) (B := B) (α := List C) impl (getline impl delim n) :=
   ⟨getlineBody delim n, [], rfl⟩
 
-/-- [istream.general]/3: `getline` obtains its input through the stream buffer. -/
-theorem getline_obtains (impl : Impl) (delim : C) (n : Nat) :
-    @ObtainsInputViaBuffer C T E B (List C) (getline impl delim n) := by
-  refine inputFunction_obtains_via_buffer impl _ (getlineBody delim n) [] ?_
-  intro is
-  simp only [getlineBody]
-  split
-  · exact Streambuf.Reach.refl _
-  · split
-    · rename_i hd ht
-      have ht2 : (extractWhile (n - 1) (fun c => !T.eq c delim) is).2.2.2 = none := by
-        cases hx : (extractWhile (n - 1) (fun c => !T.eq c delim) is).2.2.2 with
-        | none => rfl
-        | some e => rw [hx] at ht; simp at ht
-      obtain ⟨c, hs, he, hk⟩ := extractWhile_decided_lt _ _ _ ht.1 ht2 ht.2.2
-      obtain ⟨is'', hb⟩ := Istream.sbumpc_eq_sgetc hs he
-      simp only [hb]
-      exact Streambuf.Reach.trans (extractWhile_reach _ _ _)
-        (Streambuf.stepOpt_reach (Istream.sbumpc_step_of_sgetc hs he hb))
-    · exact extractWhile_reach _ _ _
 /-- [istream.unformatted]/18: at most `n - 1` characters are stored. -/
 theorem getline_length (impl : Impl) (delim : C) (n : Nat) (is : Istream C T E B) :
     (getline impl delim n is).2.2.length ≤ n - 1 := by
@@ -388,11 +401,77 @@ theorem getline_length (impl : Impl) (delim : C) (n : Nat) (is : Istream C T E B
       simp only [getlineBody]
       split
       · simp
-      · split
-        · split
-          · exact extractWhile_length _ _ _
-          · exact extractWhile_length _ _ _
-        · exact extractWhile_length _ _ _
+      · exact extractWhile_length _ _ _
+
+/-- Where the body of `getline` leaves the buffer: either at the state the
+extraction loop reached, or one `sbumpc()` (the delimiter) further, in which
+case `sgetc()` showed a non-eof character before that `sbumpc()`. -/
+theorem getlineBody_rdbuf (delim : C) {n : Nat} (hn : n ≠ 0) (S : Istream C T E B) :
+    (getlineBody delim n S).rdbuf = (extractWhile (n - 1) (fun c => !T.eq c delim) S).1.rdbuf ∨
+      ∃ (c c' : T.int_type) (is'' : Istream C T E B), Istream.sgetc (extractWhile (n - 1) (fun c => !T.eq c delim) S).1 = .ok c ∧
+        isEof T c = false ∧ Istream.sbumpc (extractWhile (n - 1) (fun c => !T.eq c delim) S).1 = .ok (c', is'') ∧
+        (getlineBody delim n S).rdbuf = is''.rdbuf := by
+  simp only [getlineBody, if_neg hn, getlineAfter]
+  generalize hW : extractWhile (n - 1) (fun c => !T.eq c delim) S = w at ⊢
+  cases ht : w.2.2.2 with
+  | some e => exact Or.inl rfl
+  | none =>
+    simp only [ht, Option.isNone_none] at ⊢
+    cases hd : w.2.2.1 with
+    | eof => exact Or.inl rfl
+    | decided =>
+      simp only [hd] at ⊢
+      by_cases hl : w.2.1.length < n - 1
+      · rw [if_pos hl] at ⊢
+        cases hb : Istream.sbumpc w.1 with
+        | error e => exact Or.inl rfl
+        | ok p =>
+          obtain ⟨c', is''⟩ := p
+          simp only [hb] at ⊢
+          rw [← hW] at hd ht hl
+          obtain ⟨c, hs, he, _⟩ := extractWhile_decided_lt (n - 1) (fun c => !T.eq c delim) S hd ht hl
+          rw [hW] at hs
+          exact Or.inr ⟨c, c', is'', hs, he, rfl, rfl⟩
+      · rw [if_neg hl] at ⊢
+        cases hg : Istream.sgetc w.1 with
+        | error e => exact Or.inl rfl
+        | ok c =>
+          simp only [hg] at ⊢
+          by_cases he : isEof T c
+          · rw [if_pos he] at ⊢
+            exact Or.inl rfl
+          · rw [if_neg he] at ⊢
+            by_cases hq : T.eq (T.to_char c) delim = true
+            · rw [if_pos hq] at ⊢
+              cases hb : Istream.sbumpc w.1 with
+              | error e => exact Or.inl rfl
+              | ok p =>
+                obtain ⟨c', is''⟩ := p
+                simp only [hb] at ⊢
+                exact Or.inr ⟨c, c', is'', rfl, Bool.not_eq_true _ |>.mp he, rfl, rfl⟩
+            · rw [if_neg hq] at ⊢
+              exact Or.inl rfl
+
+/-- [istream.general]/3: the body of `getline` only moves the stream buffer forward. -/
+theorem getlineBody_reach (delim : C) {n : Nat} (hn : n ≠ 0) (S : Istream C T E B) :
+    B.Reach S.rdbuf (getlineBody delim n S).rdbuf := by
+  have hb := extractWhile_reach (n - 1) (fun c => !T.eq c delim) S
+  rcases getlineBody_rdbuf delim hn S with h | ⟨c, c', is'', hs, he, hp, h⟩
+  · rw [h]
+    exact hb
+  · rw [h]
+    refine Streambuf.Reach.trans hb (Streambuf.stepOpt_reach ?_)
+    exact Istream.sbumpc_step_of_sgetc hs he hp
+
+/-- [istream.general]/3: `getline` obtains its input through the stream buffer. -/
+theorem getline_obtains (impl : Impl) (delim : C) (n : Nat) :
+    @ObtainsInputViaBuffer C T E B (List C) (getline impl delim n) := by
+  refine inputFunction_obtains_via_buffer impl _ (getlineBody delim n) [] ?_
+  intro S
+  by_cases hn : n = 0
+  · simp only [getlineBody, hn, if_pos rfl]
+    exact Streambuf.Reach.refl _
+  · exact getlineBody_reach _ hn _
 
 /-! ### `ignore(streamsize n, int_type delim)` -/
 
@@ -1064,22 +1143,281 @@ theorem getStreambuf_none_failbit (impl : Impl) (ob : Streambuf C T E) (delim : 
   simp only [hb']
   exact fail_of_or_failbit _
 
-/-- [istream.unformatted]/20: when the sentry object converts to `true`, the
-function extracts no characters and nothing is thrown, `getline(s, n, delim)`
-sets `failbit` (the delimiter, if any, is extracted but not counted here). -/
+/-- [istream.unformatted]/20: with no character stored, the bits of a body
+that otherwise sets none are `failbit`. -/
+theorem getlineNone_goodbit_nil (l : List C) (h : l.length = 0) : getlineNone Iostate.goodbit l = Iostate.failbit := by
+  simp only [getlineNone, h, if_pos rfl]
+  rfl
+
+/-- [istream.unformatted]/20: a body that sets `failbit` reports `failbit` whatever was stored. -/
+theorem getlineNone_failbit (l : List C) : getlineNone Iostate.failbit l = Iostate.failbit := by
+  simp only [getlineNone]
+  split
+  · rfl
+  · rfl
+
+/-- [input.streams]: `goodbit` is also a left unit of `|`. -/
+theorem Iostate.goodbit_or (a : Iostate) : Iostate.goodbit.or a = a := by
+  cases a with
+  | mk e f b => rfl
+
+/-- [istream.unformatted]/20: the body of `getline` reports `failbit` exactly
+when it extracted no character at all (an empty line is not that case, since
+its delimiter is extracted). -/
+theorem getlineBody_none_failbit (delim : C) (n : Nat) (S : Istream C T E B)
+    (hc : (getlineBody delim n S).count = 0) :
+    (getlineBody delim n S).err = Iostate.failbit := by
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · simp only [getlineBody, hn, if_pos rfl]
+    rfl
+  · simp only [getlineBody, if_neg (Nat.pos_iff_ne_zero.mp hn)] at hc ⊢
+    generalize hW : extractWhile (n - 1) (fun c => !T.eq c delim) S = w at hc ⊢
+    have hz : w.2.1.length = 0 := by
+      simp only [getlineAfter] at hc
+      cases ht : w.2.2.2 with
+      | some e => simp only [ht] at hc; omega
+      | none =>
+        simp only [ht, Option.isNone_none] at hc
+        cases hd : w.2.2.1 with
+        | eof => simp only [hd] at hc; omega
+        | decided =>
+          simp only [hd] at hc
+          by_cases hl : w.2.1.length < n - 1
+          · cases hb : Istream.sbumpc w.1 with
+            | error e => rw [if_pos hl] at hc; simp only [hb] at hc; omega
+            | ok p => rw [if_pos hl] at hc; simp only [hb] at hc; omega
+          · rw [if_neg hl] at hc
+            cases hg : Istream.sgetc w.1 with
+            | error e => simp only [hg] at hc; omega
+            | ok c =>
+              simp only [hg] at hc
+              by_cases he : isEof T c
+              · rw [if_pos he] at hc; omega
+              · rw [if_neg he] at hc
+                by_cases hq : T.eq (T.to_char c) delim = true
+                · cases hb : Istream.sbumpc w.1 with
+                  | error e => rw [if_pos hq] at hc; simp only [hb] at hc; omega
+                  | ok p => rw [if_pos hq] at hc; simp only [hb] at hc; omega
+                · rw [if_neg hq] at hc
+                  exact hc
+    simp only [getlineAfter] at ⊢
+    cases ht : w.2.2.2 with
+    | some e => simp only [ht, hz]; exact getlineNone_goodbit_nil _ hz
+    | none =>
+      simp only [ht, Option.isNone_none]
+      cases hd : w.2.2.1 with
+      | eof => simp only [hd, hz]; exact getlineNone_goodbit_nil _ hz
+      | decided =>
+        simp only [hd]
+        by_cases hl : w.2.1.length < n - 1
+        · cases hb : Istream.sbumpc w.1 with
+          | error e => rw [if_pos hl]; simp only [hb, hz]; exact getlineNone_goodbit_nil _ hz
+          | ok p =>
+            rw [if_pos hl]
+            simp only [getlineAfter, ht, Option.isNone_none, hd, if_pos hl, hb] at hc
+            omega
+        · rw [if_neg hl]
+          cases hg : Istream.sgetc w.1 with
+          | error e => simp only [hg, hz]; exact getlineNone_goodbit_nil _ hz
+          | ok c =>
+            simp only [hg]
+            by_cases he : isEof T c
+            · rw [if_pos he]; simp only [hz]; exact getlineNone_goodbit_nil _ hz
+            · rw [if_neg he]
+              by_cases hq : T.eq (T.to_char c) delim = true
+              · cases hb : Istream.sbumpc w.1 with
+                | error e => rw [if_pos hq]; simp only [hb, hz]; exact getlineNone_goodbit_nil _ hz
+                | ok p =>
+                  rw [if_pos hq]
+                  simp only [getlineAfter, ht, Option.isNone_none, hd, if_neg hl, hg, if_neg he, if_pos hq, hb] at hc
+                  omega
+              · rw [if_neg hq]
+                exact getlineNone_failbit _
+
+/-- [istream.unformatted]/1: when the sentry object of an unformatted input
+function converts to `true`, the stream it left has error state `goodbit`. -/
+theorem unformattedSentry_stream_good (impl : Impl) (is : Istream C T E B)
+    (he : (unformattedSentry impl is).exn = none) (hk : (unformattedSentry impl is).ok = true) :
+    (unformattedSentry impl is).stream.rdstate = Iostate.goodbit :=
+  Istream.good_iff _ |>.mp ((sentry_ok_iff_good impl _ unformattedOpts.noskipws he).symm.trans hk)
+
+/-- [istream.unformatted]/1, /18: when the sentry object converts to `true`
+and the body of `getline` throws no exception, the stream after the call
+carries exactly the body's buffer, local error state, character count and
+stored characters (the sentry's stream has error state `goodbit`). -/
+theorem getline_of_ok (impl : Impl) (delim : C) (n : Nat) (is : Istream C T E B)
+    (he : (unformattedSentry impl is).exn = none) (hk : (unformattedSentry impl is).ok = true)
+    (ht : (getlineBody delim n (unformattedSentry impl is).stream).threw = none) :
+    (getline impl delim n is).1.rdstate = localError (getlineBody delim n (unformattedSentry impl is).stream) ∧
+      (getline impl delim n is).1.gcount = (getlineBody delim n (unformattedSentry impl is).stream).count ∧
+      (getline impl delim n is).1.rdbuf = (getlineBody delim n (unformattedSentry impl is).stream).rdbuf ∧
+      (getline impl delim n is).2.2 = (getlineBody delim n (unformattedSentry impl is).stream).ret := by
+  simp only [unformattedSentry] at ht ⊢
+  simp only [getline]
+  have hg := unformattedSentry_stream_good impl is he hk
+  simp only [unformattedSentry] at hg
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [inputFunction_rdstate_of_ok impl unformattedOpts _ [] is he hk ht, hg]
+    exact Iostate.goodbit_or _
+  · exact inputFunction_gcount_of_ok impl unformattedOpts _ [] is he hk ht (by simp [unformattedOpts])
+  · exact inputFunction_rdbuf_of_ok impl unformattedOpts _ [] is he hk
+  · exact inputFunction_ret_of_ok impl unformattedOpts _ [] is he hk
+
+/-- [istream.unformatted]/1: when the sentry object converts to `true`, the
+`failbit` of the stream after the call is the `failbit` of the body's local
+error state, whether or not the body threw. -/
+theorem inputFunction_fail_of_threw (impl : Impl) (o : InputFnOpts)
+    (body : Istream C T E B → Body C T E B α) (abortRet : α) (is : Istream C T E B) {e : E}
+    (he : (sentry impl (InputFnOpts.start o is) o.noskipws).exn = none)
+    (hk : (sentry impl (InputFnOpts.start o is) o.noskipws).ok = true)
+    (ht : (body (sentry impl (InputFnOpts.start o is) o.noskipws).stream).threw = some e) :
+    (inputFunction impl o body abortRet is).1.rdstate.fail =
+      (localError (body (sentry impl (InputFnOpts.start o is) o.noskipws).stream)).fail := by
+  rw [inputFunction_ok impl o body abortRet is he hk]
+  simp only [finishInput, ht]
+  by_cases hb : ((sentry impl (o.start is) o.noskipws).stream.exceptions.and Iostate.badbit).nonzero = true
+  · rw [if_pos hb]
+    simp only [Iostate.or_fail, Iostate.badbit, Bool.or_false]
+  · rw [if_neg hb]
+    simp only [Istream.setstate, Istream.clear, Iostate.or_fail, Iostate.badbit]
+    cases (localError (body (sentry impl (o.start is) o.noskipws).stream)).fail with
+    | false => simp
+    | true => simp
+
+/-- [istream.unformatted]/1: if the body of an input function throws, `badbit`
+is set, so `fail()` holds afterwards. -/
+theorem inputFunction_badbit_of_threw (impl : Impl) (o : InputFnOpts)
+    (body : Istream C T E B → Body C T E B α) (abortRet : α) (is : Istream C T E B) {e : E}
+    (he : (sentry impl (InputFnOpts.start o is) o.noskipws).exn = none)
+    (hk : (sentry impl (InputFnOpts.start o is) o.noskipws).ok = true)
+    (ht : (body (sentry impl (InputFnOpts.start o is) o.noskipws).stream).threw = some e) :
+    (inputFunction impl o body abortRet is).1.rdstate.bad = true := by
+  rw [inputFunction_ok impl o body abortRet is he hk]
+  simp only [finishInput, ht]
+  split
+  · simp only [Iostate.or_bad, Iostate.badbit, Bool.or_true]
+  · simp only [Istream.setstate, Istream.clear, Iostate.or_bad, Iostate.badbit, Bool.or_true, Bool.true_or]
+
+/-- [istream.unformatted]/20: when the sentry object converts to `true`,
+`getline(s, n, delim)` sets `failbit` iff it extracted no character at all
+(the delimiter of an empty line *is* extracted, so an empty line does not set
+`failbit`). -/
 theorem getline_none_failbit (impl : Impl) (delim : C) (n : Nat) (is : Istream C T E B)
     (he : (unformattedSentry impl is).exn = none) (hk : (unformattedSentry impl is).ok = true)
-    (h0 : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1.length = 0)
-    (ht : (getlineBody delim n (unformattedSentry impl is).stream).threw = none) :
+    (hc : (getlineBody delim n (unformattedSentry impl is).stream).count = 0) :
     (getline impl delim n is).1.rdstate.fail = true := by
-  simp only [unformattedSentry] at h0 ht
+  have herr := getlineBody_none_failbit delim n _ hc
+  simp only [unformattedSentry] at herr
   simp only [getline]
-  rw [inputFunction_rdstate_of_ok impl unformattedOpts _ [] is he hk ht]
-  simp only [getlineBody, h0]
-  repeat' split
-  all_goals first
-    | (rename_i h; exact absurd trivial h)
-    | (refine fail_of_localError _ _ ?_; first | rfl | simp)
+  cases ht : (getlineBody delim n (unformattedSentry impl is).stream).threw with
+  | none =>
+    rw [inputFunction_rdstate_of_ok impl unformattedOpts _ [] is he hk (by simp only [unformattedSentry] at ht; exact ht)]
+    exact fail_of_localError _ _ herr
+  | some e =>
+    simp only [unformattedSentry] at ht
+    rw [inputFunction_fail_of_threw impl unformattedOpts _ [] is he hk ht]
+    simp only [localError, herr, Iostate.or_fail, Iostate.failbit]
+    split
+    · rfl
+    · rfl
+
+/-- [istream.unformatted]/19 (footnote): an input line that exactly fills the
+array (`n - 1` characters) followed by the delimiter does not set `failbit`:
+the delimiter is extracted (counted, not stored) and the error state stays
+`goodbit`. -/
+theorem getline_fullLine (impl : Impl) (delim : C) {n : Nat} (is : Istream C T E B)
+    {c c' : T.int_type} {is'' : Istream C T E B} (hn : n ≠ 0)
+    (he : (unformattedSentry impl is).exn = none) (hk : (unformattedSentry impl is).ok = true)
+    (hd : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.2.1 = StopCause.decided)
+    (ht : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.2.2 = none)
+    (hl : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1.length = n - 1)
+    (hg : Istream.sgetc (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).1 = .ok c)
+    (he2 : isEof T c = false)
+    (hq : T.eq (T.to_char c) delim = true)
+    (hb : Istream.sbumpc (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).1 = .ok (c', is'')) :
+    (getline impl delim n is).1.rdstate = Iostate.goodbit ∧ (getline impl delim n is).1.gcount = n ∧
+      (getline impl delim n is).1.rdbuf = is''.rdbuf ∧
+      (getline impl delim n is).2.2 = (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1 := by
+  have hnl : ¬(extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1.length < n - 1 := by
+    rw [hl]
+    exact Nat.lt_irrefl _
+  have hb' : getlineBody delim n (unformattedSentry impl is).stream =
+      ⟨is''.rdbuf, is''.width,
+        Iostate.goodbit, false, (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1.length + 1,
+        none, (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1⟩ := by
+    simp only [getlineBody, if_neg hn, getlineAfter, hd, ht, if_neg hnl, hg,
+      if_neg ((Bool.not_eq_true _).mpr he2), if_pos hq, hb]
+  obtain ⟨h1, h2, h3, h4⟩ := getline_of_ok impl delim n is he hk (by simp only [hb'])
+  simp only [hb', localError, eof_if_false, Iostate.or_goodbit] at h1 h2 h3 h4
+  exact ⟨h1, by rw [h2, hl]; omega, h3, h4⟩
+
+/-- [istream.unformatted]/19: when `n - 1` characters are stored and the next
+available character is neither end-of-file nor the delimiter, the function
+sets `failbit` and extracts nothing more. -/
+theorem getline_fullLine_failbit (impl : Impl) (delim : C) {n : Nat} (is : Istream C T E B)
+    {c : T.int_type} (hn : n ≠ 0)
+    (he : (unformattedSentry impl is).exn = none) (hk : (unformattedSentry impl is).ok = true)
+    (hd : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.2.1 = StopCause.decided)
+    (ht : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.2.2 = none)
+    (hl : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1.length = n - 1)
+    (hg : Istream.sgetc (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).1 = .ok c)
+    (he2 : isEof T c = false)
+    (hq : T.eq (T.to_char c) delim = false) :
+    (getline impl delim n is).1.rdstate = Iostate.failbit ∧
+      (getline impl delim n is).1.gcount = n - 1 ∧
+      (getline impl delim n is).1.rdbuf = (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).1.rdbuf ∧
+      (getline impl delim n is).2.2 = (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1 := by
+  have hnl : ¬(extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1.length < n - 1 := by
+    rw [hl]
+    exact Nat.lt_irrefl _
+  have hb' : getlineBody delim n (unformattedSentry impl is).stream =
+      ⟨(extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).1.rdbuf,
+        (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).1.width,
+        Iostate.failbit, false, (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1.length,
+        none, (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1⟩ := by
+    simp only [getlineBody, if_neg hn, getlineAfter, hd, ht, Option.isNone_none, if_neg hnl, hg,
+      if_neg ((Bool.not_eq_true _).mpr he2), if_neg ((Bool.not_eq_true _).mpr hq), getlineNone_failbit]
+  obtain ⟨h1, h2, h3, h4⟩ := getline_of_ok impl delim n is he hk (by simp only [hb'])
+  simp only [hb', localError, eof_if_false, Iostate.or_goodbit] at h1 h2 h3 h4
+  exact ⟨h1, by rw [h2, hl], h3, h4⟩
+
+/-- [istream.unformatted]/20 (footnote): an empty input line does not cause
+`failbit` to be set: when nothing was stored, the loop stopped (without an
+exception) before the delimiter and the delimiter is extracted, the body
+reports `goodbit`, a count of 1 and the buffer `sbumpc()` returned. -/
+theorem getlineBody_emptyLine (delim : C) {n : Nat} (S : Istream C T E B) {c' : T.int_type} {is'' : Istream C T E B}
+    (hn : n ≠ 0)
+    (h0 : (extractWhile (n - 1) (fun c => !T.eq c delim) S).2.1.length = 0)
+    (hd : (extractWhile (n - 1) (fun c => !T.eq c delim) S).2.2.1 = StopCause.decided)
+    (ht : (extractWhile (n - 1) (fun c => !T.eq c delim) S).2.2.2 = none)
+    (hl : 0 < n - 1)
+    (hb : Istream.sbumpc (extractWhile (n - 1) (fun c => !T.eq c delim) S).1 = .ok (c', is'')) :
+    getlineBody delim n S =
+      ⟨is''.rdbuf, is''.width,
+        Iostate.goodbit, false, 1, none, (extractWhile (n - 1) (fun c => !T.eq c delim) S).2.1⟩ := by
+  simp only [getlineBody, if_neg hn, getlineAfter, hd, ht, h0, hl, hb, ite_true]
+
+/-- [istream.unformatted]/20 (footnote): an empty input line does not cause
+`failbit` to be set: when nothing was stored, the loop stopped (without an
+exception) before the delimiter and the delimiter is extracted, `gcount()`
+is 1, `rdstate()` is `goodbit` and the buffer is the one `sbumpc()` returned. -/
+theorem getline_emptyLine (impl : Impl) (delim : C) {n : Nat} (is : Istream C T E B) {c c' : T.int_type} {is'' : Istream C T E B}
+    (hn : n ≠ 0)
+    (he : (unformattedSentry impl is).exn = none) (hk : (unformattedSentry impl is).ok = true)
+    (h0 : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1.length = 0)
+    (hd : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.2.1 = StopCause.decided)
+    (ht : (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.2.2 = none)
+    (hl : 0 < n - 1)
+    (hb : Istream.sbumpc (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).1 = .ok (c', is'')) :
+    (getline impl delim n is).1.rdstate = Iostate.goodbit ∧ (getline impl delim n is).1.gcount = 1 ∧
+      (getline impl delim n is).1.rdbuf = is''.rdbuf := by
+  have hb' : getlineBody delim n (unformattedSentry impl is).stream =
+      ⟨is''.rdbuf, is''.width,
+        Iostate.goodbit, false, 1, none, (extractWhile (n - 1) (fun c => !T.eq c delim) (unformattedSentry impl is).stream).2.1⟩ :=
+    getlineBody_emptyLine delim _ hn h0 hd ht hl hb
+  obtain ⟨h1, h2, h3, _⟩ := getline_of_ok impl delim n is he hk (by simp only [hb'])
+  simp only [hb', localError, eof_if_false, Iostate.or_goodbit] at h1 h2 h3
+  exact ⟨h1, h2, h3⟩
 
 /-- [istream.unformatted]/27-28: `basic_istream& ignore(streamsize n, char_type delim)`,
 available only when `char_type` is `char`; equivalent to

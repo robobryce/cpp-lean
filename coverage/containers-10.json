@@ -1,251 +1,752 @@
 {
-  "unit": "containers-10",
-  "module": "CppStd.U.Containers10",
-  "labels": [
-    {
-      "label": "views.contiguous",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.Span", "CppStd.Containers10.SpanRep", "CppStd.Containers10.Span.ValidIn"],
-      "gaps": "Section heading only (no numbered paragraphs); the contiguous-access vocabulary it introduces is modeled by the span abstraction state."
-    },
-    {
-      "label": "span.syn",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.Span", "CppStd.Containers10.Span.deductIteratorSentinel", "CppStd.Containers10.Span.deductArray", "CppStd.Containers10.Span.deductConstArray", "CppStd.Containers10.Span.deductRange", "CppStd.Containers10.Span.begin", "CppStd.Containers10.Span.end", "CppStd.Containers10.Span.rbegin", "CppStd.Containers10.Span.rend", "CppStd.Containers10.Span.size", "CppStd.Containers10.Span.sizeBytes", "CppStd.Containers10.Span.empty", "CppStd.Containers10.Span.data", "CppStd.Containers10.Span.first", "CppStd.Containers10.Span.last", "CppStd.Containers10.Span.subspan", "CppStd.Containers10.Span.get", "CppStd.Containers10.Span.at", "CppStd.Containers10.Span.front", "CppStd.Containers10.Span.back", "CppStd.Containers10.Span.asBytes", "CppStd.Containers10.Span.asWritableBytes"],
-      "gaps": "Header synopsis (no numbered paragraphs): every entity declared in it is given a signature in Span.lean."
-    },
-    {
-      "label": "views.span",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.Span", "CppStd.Containers10.Span.ElementType", "CppStd.Containers10.Span.ValueType", "CppStd.Containers10.Span.Extent", "CppStd.Containers10.Span.IteratorReq", "CppStd.Containers10.Span.Pointer", "CppStd.Containers10.Span.Reference", "CppStd.Containers10.Span.ReverseIterator", "CppStd.Containers10.Span.cbegin", "CppStd.Containers10.Span.cend", "CppStd.Containers10.Span.crbegin", "CppStd.Containers10.Span.crend"],
-      "gaps": "Class synopsis and member-type table (no numbered paragraphs); the implementation-defined `span::iterator` is a parameter of the model (recorded as an oracle field)."
-    },
-    {
-      "label": "span.overview",
-      "paragraphs": 6,
-      "formalized": 6,
-      "decls": ["CppStd.Containers10.Span", "CppStd.Containers10.Span.make", "CppStd.Containers10.Span.mkDyn", "CppStd.Containers10.Span.TAEq", "CppStd.Containers10.Span.ElementTypeOk", "CppStd.Containers10.Span.InvalidatedBy", "CppStd.Containers10.Span.invalidated_not_valid", "CppStd.Containers10.Span.copy_TAEq", "CppStd.Containers10.Span.ConstTime"],
-      "gaps": ""
-    },
-    {
-      "label": "span.cons",
-      "paragraphs": 27,
-      "formalized": 25,
-      "decls": ["CppStd.Containers10.Span.default", "CppStd.Containers10.Span.consIteratorConstraints", "CppStd.Containers10.Span.consItCount", "CppStd.Containers10.Span.consItEnd", "CppStd.Containers10.Span.consItEndThrows", "CppStd.Containers10.Span.consArrayConstraints", "CppStd.Containers10.Span.consArray", "CppStd.Containers10.Span.consRangeConstraints", "CppStd.Containers10.Span.consRange", "CppStd.Containers10.Span.consRangeThrows", "CppStd.Containers10.Span.copy", "CppStd.Containers10.Span.consOtherConstraints", "CppStd.Containers10.Span.consOtherExplicit", "CppStd.Containers10.Span.consOther", "CppStd.Containers10.Span.assign", "CppStd.Containers10.Span.explicit", "CppStd.Containers10.Span.ValidIn"],
-      "gaps": "The `constexpr` and `noexcept` of every constructor is modeled only by the absence of exceptions (no `Throws` component) and the `Lang` oracle supplies `contiguous_iterator`/`sized_sentinel_for`/borrowed-range facts; the `explicit` see-below of the converting constructor is a Boolean over those oracle facts rather than a derived property of the C++ concepts."
-    },
-    {
-      "label": "span.deduct",
-      "paragraphs": 2,
-      "formalized": 2,
-      "decls": ["CppStd.Containers10.Span.deductIteratorSentinel", "CppStd.Containers10.Span.deductArray", "CppStd.Containers10.Span.deductConstArray", "CppStd.Containers10.Span.deductRange"],
-      "gaps": ""
-    },
-    {
-      "label": "span.sub",
-      "paragraphs": 16,
-      "formalized": 16,
-      "decls": ["CppStd.Containers10.Span.firstStatic", "CppStd.Containers10.Span.lastStatic", "CppStd.Containers10.Span.subspanExtent", "CppStd.Containers10.Span.subspanMandates", "CppStd.Containers10.Span.subspanExtent_fixed", "CppStd.Containers10.Span.subspanExtent_dyn", "CppStd.Containers10.Span.subspanStatic", "CppStd.Containers10.Span.first", "CppStd.Containers10.Span.last", "CppStd.Containers10.Span.subspan", "CppStd.Containers10.Span.size_ge_Count_of_mandate", "CppStd.Containers10.Span.first_valid", "CppStd.Containers10.Span.subspan_valid"],
-      "gaps": ""
-    },
-    {
-      "label": "span.obs",
-      "paragraphs": 3,
-      "formalized": 3,
-      "decls": ["CppStd.Containers10.Span.size", "CppStd.Containers10.Span.sizeBytes", "CppStd.Containers10.Span.empty", "CppStd.Containers10.Span.size_constTime", "CppStd.Containers10.Span.data_constTime", "CppStd.Containers10.Span.empty_constTime", "CppStd.Containers10.Span.sizeBytes_constTime"],
-      "gaps": ""
-    },
-    {
-      "label": "span.elem",
-      "paragraphs": 12,
-      "formalized": 12,
-      "decls": ["CppStd.Containers10.Span.data", "CppStd.Containers10.Span.get", "CppStd.Containers10.Span.get_eq_derefAdd", "CppStd.Containers10.Span.get_isSome", "CppStd.Containers10.Span.at", "CppStd.Containers10.Span.at_ok", "CppStd.Containers10.Span.at_throw_of_ge", "CppStd.Containers10.Span.at_ok_of_lt", "CppStd.Containers10.Span.front", "CppStd.Containers10.Span.back", "CppStd.Containers10.Span.front_isSome", "CppStd.Containers10.Span.back_isSome", "CppStd.Containers10.Span.pos_of_not_empty"],
-      "gaps": ""
-    },
-    {
-      "label": "span.iterators",
-      "paragraphs": 6,
-      "formalized": 5,
-      "decls": ["CppStd.Containers10.Span.IteratorReq", "CppStd.Containers10.Span.MeetsContainerIteratorReqs", "CppStd.Containers10.Span.begin", "CppStd.Containers10.Span.end", "CppStd.Containers10.Span.ReverseIterator", "CppStd.Containers10.Span.rbegin", "CppStd.Containers10.Span.rend", "CppStd.Containers10.Span.rbegin_base", "CppStd.Containers10.Span.rend_base", "CppStd.Containers10.Span.begin_eq_end_of_empty"],
-      "gaps": "The implementation-defined type `span::iterator` and the random-access/constexpr-iterator property it must have are parameters (oracle fields `modelsRandomAccessIterator`, `isConstexprIterator`); no concrete iterator type is constructed."
-    },
-    {
-      "label": "span.objectrep",
-      "paragraphs": 4,
-      "formalized": 4,
-      "decls": ["CppStd.Containers10.Span.bytesExtent", "CppStd.Containers10.Span.asBytes", "CppStd.Containers10.Span.asWritableBytes", "CppStd.Containers10.Span.asBytes_data", "CppStd.Containers10.Span.asBytes_size", "CppStd.Containers10.Span.asBytes_fixed_extent"],
-      "gaps": "`sizeof(ElementType)` is an oracle function `Lang.sizeof`."
-    },
-    {
-      "label": "views.multidim",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.IndexSpace"],
-      "gaps": "Section heading only (no numbered paragraphs)."
-    },
-    {
-      "label": "mdspan.overview",
-      "paragraphs": 3,
-      "formalized": 3,
-      "decls": ["CppStd.Containers10.IndexSpace", "CppStd.Containers10.IndexSpace.rank", "CppStd.Containers10.IndexSpace.size", "CppStd.Containers10.IndexSpace.size_zero_lower", "CppStd.Containers10.IndexSpace.size_rank_zero", "CppStd.Containers10.IndexSpace.IsRankIndex", "CppStd.Containers10.IndexSpace.IsIndex", "CppStd.Containers10.IndexSpace.isIndex_iff", "CppStd.Containers10.IndexSpace.linear"],
-      "gaps": "The general Cartesian index space is modeled with lower bounds 0 (the only case `extents` produces); `IndexSpace.interval` records the half-open intervals."
-    },
-    {
-      "label": "mdspan.syn",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.Extents", "CppStd.Containers10.Extents.dextents", "CppStd.Containers10.Extents.dims", "CppStd.Containers10.LayoutPolicy", "CppStd.Containers10.LayoutPolicy.Mapping"],
-      "gaps": "Header synopsis (no numbered paragraphs). The entries `default_accessor`, `aligned_accessor` and `mdspan` itself are specified in later units (outside this range) and are not declared here."
-    },
-    {
-      "label": "mdspan.extents",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.Extents"],
-      "gaps": "Class synopsis only (no numbered paragraphs)."
-    },
-    {
-      "label": "mdspan.extents.overview",
-      "paragraphs": 4,
-      "formalized": 4,
-      "decls": ["CppStd.Containers10.Extents", "CppStd.Containers10.Extents.rank", "CppStd.Containers10.Extents.rankDynamic", "CppStd.Containers10.Extents.extent", "CppStd.Containers10.Extents.Wf", "CppStd.Containers10.Extents.staticExtent", "CppStd.Containers10.Extents.IsDynamic"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.extents.expo",
-      "paragraphs": 9,
-      "formalized": 9,
-      "decls": ["CppStd.Containers10.dynamicExtent", "CppStd.Containers10.countDyn", "CppStd.Containers10.Extents.dynamicIndex", "CppStd.Containers10.dynInvGo", "CppStd.Containers10.Extents.dynamicIndexInv", "CppStd.Containers10.Extents.fwdProdOfExtents", "CppStd.Containers10.Extents.revProdOfExtents", "CppStd.Containers10.Extents.indexCast", "CppStd.Containers10.Extents.indexCast_of_representable", "CppStd.Containers10.dynInvGo_spec", "CppStd.Containers10.dynInvGo_countDyn", "CppStd.Containers10.Extents.dynamicIndexInv_roundtrip", "CppStd.Containers10.Extents.dynamicIndexInv_spec"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.extents.cons",
-      "paragraphs": 13,
-      "formalized": 13,
-      "decls": ["CppStd.Containers10.ExtentsMandates", "CppStd.Containers10.Extents.ofStatic", "CppStd.Containers10.Extents.ofStatic_wf", "CppStd.Containers10.Extents.consOtherConstraints", "CppStd.Containers10.Extents.consOtherExpects", "CppStd.Containers10.Extents.consOtherExplicit", "CppStd.Containers10.Extents.fromOther", "CppStd.Containers10.Extents.fromOther_wf", "CppStd.Containers10.Extents.fromOther_eq", "CppStd.Containers10.Extents.consArrayConstraints", "CppStd.Containers10.Extents.consArrayExpects", "CppStd.Containers10.Extents.consArrayExplicit", "CppStd.Containers10.Extents.fromArray", "CppStd.Containers10.Extents.fromArray_wf", "CppStd.Containers10.Extents.fromArray_eq_self", "CppStd.Containers10.Extents.fromArray_all", "CppStd.Containers10.Extents.fromArray_dynamic"],
-      "gaps": "`is_convertible_v`/`is_constructible_v` between extents types are parameters of `Extents.consOther*` (the draft delegates them to the core language)."
-    },
-    {
-      "label": "mdspan.extents.obs",
-      "paragraphs": 4,
-      "formalized": 4,
-      "decls": ["CppStd.Containers10.Extents.rank", "CppStd.Containers10.Extents.rankDynamic", "CppStd.Containers10.Extents.staticExtent", "CppStd.Containers10.Extents.extent", "CppStd.Containers10.Extents.extent_static", "CppStd.Containers10.Extents.extent_dynamic", "CppStd.Containers10.Extents.extent_inv", "CppStd.Containers10.Extents.extent_of_le_rank", "CppStd.Containers10.Extents.rankDynamic_eq_count", "CppStd.Containers10.Extents.dynamicIndex_lt_rankDynamic"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.extents.cmp",
-      "paragraphs": 1,
-      "formalized": 1,
-      "decls": ["CppStd.Containers10.Extents.eqb", "CppStd.Containers10.Extents.Eq", "CppStd.Containers10.Extents.eq_iff", "CppStd.Containers10.Extents.Eq.refl", "CppStd.Containers10.Extents.Eq.symm", "CppStd.Containers10.Extents.Eq.trans", "CppStd.Containers10.Extents.Eq.of_eq"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.extents.dextents",
-      "paragraphs": 1,
-      "formalized": 1,
-      "decls": ["CppStd.Containers10.Extents.dextents", "CppStd.Containers10.Extents.dextents_rank", "CppStd.Containers10.Extents.dextents_rankDynamic", "CppStd.Containers10.Extents.dextents_spec", "CppStd.Containers10.Extents.dextents_wf", "CppStd.Containers10.Extents.dextents_isDynamic", "CppStd.Containers10.Extents.dextents_extent"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.extents.dims",
-      "paragraphs": 1,
-      "formalized": 1,
-      "decls": ["CppStd.Containers10.Extents.dims", "CppStd.Containers10.Extents.dims_spec", "CppStd.Containers10.Extents.dims_default"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.layout",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.LayoutPolicy", "CppStd.Containers10.LayoutMapping"],
-      "gaps": "Section heading only (no numbered paragraphs)."
-    },
-    {
-      "label": "mdspan.layout.general",
-      "paragraphs": 2,
-      "formalized": 2,
-      "decls": ["CppStd.Containers10.drPack", "CppStd.Containers10.drPack_getD", "CppStd.Containers10.leastMultipleAtLeast", "CppStd.Containers10.leastMultipleAtLeast_multiple", "CppStd.Containers10.leastMultipleAtLeast_ge", "CppStd.Containers10.leastMultipleAtLeast_least", "CppStd.Containers10.LayoutPolicy", "CppStd.Containers10.LayoutPolicy.Mapping", "CppStd.Containers10.IsMappingOf", "CppStd.Containers10.IsLayoutLeftPaddedMappingOf", "CppStd.Containers10.IsLayoutRightPaddedMappingOf", "CppStd.Containers10.LayoutLeftMapping", "CppStd.Containers10.LayoutRightMapping", "CppStd.Containers10.LayoutStrideMapping", "CppStd.Containers10.LayoutLeftPaddedMapping", "CppStd.Containers10.LayoutRightPaddedMapping"],
-      "gaps": "The synopsis's `layout_stride::mapping` and the padded mappings get state structures only; their full specifications ([mdspan.layout.stride], [mdspan.layout.leftpadded], [mdspan.layout.rightpadded]) are outside this unit."
-    },
-    {
-      "label": "mdspan.layout.reqmts",
-      "paragraphs": 28,
-      "formalized": 26,
-      "decls": ["CppStd.Containers10.LayoutMapping", "CppStd.Containers10.IsMaxCall", "CppStd.Containers10.MeetsLayoutMappingReqmts", "CppStd.Containers10.LayoutMapping.indexTypeOf", "CppStd.Containers10.LayoutMapping.rankTypeOf", "CppStd.Containers10.instLayoutMappingLayoutLeft", "CppStd.Containers10.instLayoutMappingLayoutRight"],
-      "gaps": "The `copyable`, `equality_comparable`, `nothrow-movable` and `swappable` requirements on `M` are expressed as `Nonempty (DecidableEq M)`, `Nonempty M` and the existence of the `LayoutMapping` record (no explicit move/swap operations); `m(i...) < numeric_limits<index_type>::max()` is derived from `call_bound` only under the stated representability precondition of the mappings, and the `is_always_*` rows are proved for the two layouts of this unit only."
-    },
-    {
-      "label": "mdspan.layout.policy.reqmts",
-      "paragraphs": 1,
-      "formalized": 1,
-      "decls": ["CppStd.Containers10.MeetsLayoutPolicyReqmts", "CppStd.Containers10.layoutLeft_meetsPolicyReqmts", "CppStd.Containers10.layoutRight_meetsPolicyReqmts", "CppStd.Containers10.layoutLeft_meetsMappingReqmts", "CppStd.Containers10.layoutRight_meetsMappingReqmts"],
-      "gaps": "`layout_stride` and the padded policies are not proved to meet the requirements (their mappings are specified in later units)."
-    },
-    {
-      "label": "mdspan.layout.policy.overview",
-      "paragraphs": 1,
-      "formalized": 1,
-      "decls": ["CppStd.Containers10.LayoutPolicy", "CppStd.Containers10.LayoutPolicy.Mapping"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.layout.left",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.LayoutLeftMapping"],
-      "gaps": "Class synopsis only (no numbered paragraphs)."
-    },
-    {
-      "label": "mdspan.layout.left.overview",
-      "paragraphs": 4,
-      "formalized": 4,
-      "decls": ["CppStd.Containers10.LayoutLeftMapping", "CppStd.Containers10.LayoutLeftMapping.get", "CppStd.Containers10.LayoutLeftMapping.call", "CppStd.Containers10.LayoutLeftMapping.strideOf", "CppStd.Containers10.LayoutLeftMapping.requiredSpanSizeOf", "CppStd.Containers10.extentsList", "CppStd.Containers10.stridesOf", "CppStd.Containers10.callOf"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.layout.left.cons",
-      "paragraphs": 16,
-      "formalized": 15,
-      "decls": ["CppStd.Containers10.LayoutLeftMapping.consExtents", "CppStd.Containers10.LayoutLeftMapping.consExtents_eq", "CppStd.Containers10.LayoutLeftMapping.consOther", "CppStd.Containers10.LayoutLeftMapping.consRightConstraints", "CppStd.Containers10.LayoutLeftMapping.consStrideExplicit", "CppStd.Containers10.LayoutLeftMapping.requiredSpanSize_of_consExtents"],
-      "gaps": "The constructor from `layout_stride::mapping<OtherExtents>` ([mdspan.layout.left.cons]/4) is represented only through its `explicit` expression; the strides-to-`layout_left` equivalence is defined in [mdspan.layout.stride], outside this unit."
-    },
-    {
-      "label": "mdspan.layout.left.obs",
-      "paragraphs": 9,
-      "formalized": 9,
-      "decls": ["CppStd.Containers10.LayoutLeftMapping.get_eq", "CppStd.Containers10.LayoutLeftMapping.strideOf_eq", "CppStd.Containers10.LayoutLeftMapping.requiredSpanSize_eq", "CppStd.Containers10.LayoutLeftMapping.eqb", "CppStd.Containers10.LayoutLeftMapping.eqb_iff", "CppStd.Containers10.LayoutLeftMapping.eqb_refl", "CppStd.Containers10.LayoutLeftMapping.eqb_symm", "CppStd.Containers10.LayoutLeftMapping.eqb_trans", "CppStd.Containers10.callOf_inj", "CppStd.Containers10.callOf_lt_prod", "CppStd.Containers10.callOf_surj", "CppStd.Containers10.callOf_add_step", "CppStd.Containers10.instLayoutMappingLayoutLeft"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.layout.right",
-      "paragraphs": 0,
-      "formalized": 0,
-      "decls": ["CppStd.Containers10.LayoutRightMapping"],
-      "gaps": "Class synopsis only (no numbered paragraphs)."
-    },
-    {
-      "label": "mdspan.layout.right.overview",
-      "paragraphs": 4,
-      "formalized": 4,
-      "decls": ["CppStd.Containers10.LayoutRightMapping", "CppStd.Containers10.LayoutRightMapping.get", "CppStd.Containers10.LayoutRightMapping.call", "CppStd.Containers10.LayoutRightMapping.strideOf", "CppStd.Containers10.LayoutRightMapping.requiredSpanSizeOf", "CppStd.Containers10.mirrorList", "CppStd.Containers10.mirrorList_eq_reverse", "CppStd.Containers10.LayoutRightMapping.mirrorFun"],
-      "gaps": ""
-    },
-    {
-      "label": "mdspan.layout.right.cons",
-      "paragraphs": 16,
-      "formalized": 15,
-      "decls": ["CppStd.Containers10.LayoutRightMapping.consExtents", "CppStd.Containers10.LayoutRightMapping.consExtents_eq", "CppStd.Containers10.LayoutRightMapping.consOther", "CppStd.Containers10.LayoutRightMapping.consLeftConstraints", "CppStd.Containers10.LayoutRightMapping.consStrideExplicit", "CppStd.Containers10.LayoutRightMapping.requiredSpanSize_of_consExtents"],
-      "gaps": "The constructor from `layout_stride::mapping<OtherExtents>` is represented only through its `explicit` expression (see [mdspan.layout.left.cons])."
-    },
-    {
-      "label": "mdspan.layout.right.obs",
-      "paragraphs": 9,
-      "formalized": 9,
-      "decls": ["CppStd.Containers10.LayoutRightMapping.strideOf_eq", "CppStd.Containers10.LayoutRightMapping.requiredSpanSize_eq", "CppStd.Containers10.LayoutRightMapping.eqb", "CppStd.Containers10.LayoutRightMapping.eqb_iff", "CppStd.Containers10.LayoutRightMapping.eqb_refl", "CppStd.Containers10.LayoutRightMapping.eqb_symm", "CppStd.Containers10.LayoutRightMapping.eqb_trans", "CppStd.Containers10.LayoutRightMapping.mirrorFun_add_step", "CppStd.Containers10.instLayoutMappingLayoutRight"],
-      "gaps": ""
-    }
-  ]
+ "unit": "containers-10",
+ "module": "CppStd.U.Containers10",
+ "labels": [
+  {
+   "label": "views.contiguous",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.Span",
+    "CppStd.Containers10.SpanRep",
+    "CppStd.Containers10.Span.ValidIn"
+   ],
+   "gaps": "Section heading only (no numbered paragraphs); the contiguous-access vocabulary it introduces is modeled by the span abstraction state."
+  },
+  {
+   "label": "span.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.Span",
+    "CppStd.Containers10.Span.deductIteratorSentinel",
+    "CppStd.Containers10.Span.deductArray",
+    "CppStd.Containers10.Span.deductConstArray",
+    "CppStd.Containers10.Span.deductRange",
+    "CppStd.Containers10.Span.begin",
+    "CppStd.Containers10.Span.end",
+    "CppStd.Containers10.Span.rbegin",
+    "CppStd.Containers10.Span.rend",
+    "CppStd.Containers10.Span.size",
+    "CppStd.Containers10.Span.sizeBytes",
+    "CppStd.Containers10.Span.empty",
+    "CppStd.Containers10.Span.data",
+    "CppStd.Containers10.Span.first",
+    "CppStd.Containers10.Span.last",
+    "CppStd.Containers10.Span.subspan",
+    "CppStd.Containers10.Span.get",
+    "CppStd.Containers10.Span.at",
+    "CppStd.Containers10.Span.front",
+    "CppStd.Containers10.Span.back",
+    "CppStd.Containers10.Span.asBytes",
+    "CppStd.Containers10.Span.asWritableBytes"
+   ],
+   "gaps": "Header synopsis (no numbered paragraphs): every entity declared in it is given a signature in Span.lean."
+  },
+  {
+   "label": "views.span",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.Span",
+    "CppStd.Containers10.Span.ElementType",
+    "CppStd.Containers10.Span.ValueType",
+    "CppStd.Containers10.Span.Extent",
+    "CppStd.Containers10.Span.IteratorReq",
+    "CppStd.Containers10.Span.Pointer",
+    "CppStd.Containers10.Span.Reference",
+    "CppStd.Containers10.Span.ReverseIterator",
+    "CppStd.Containers10.Span.cbegin",
+    "CppStd.Containers10.Span.cend",
+    "CppStd.Containers10.Span.crbegin",
+    "CppStd.Containers10.Span.crend"
+   ],
+   "gaps": "Class synopsis and member-type table (no numbered paragraphs); the implementation-defined `span::iterator` is a parameter of the model (recorded as an oracle field)."
+  },
+  {
+   "label": "span.overview",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Containers10.Span",
+    "CppStd.Containers10.Span.make",
+    "CppStd.Containers10.Span.mkDyn",
+    "CppStd.Containers10.Span.TAEq",
+    "CppStd.Containers10.Span.ElementTypeOk",
+    "CppStd.Containers10.Span.InvalidatedBy",
+    "CppStd.Containers10.Span.invalidated_not_valid",
+    "CppStd.Containers10.Span.copy_TAEq",
+    "CppStd.Containers10.Span.ConstTime"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "span.cons",
+   "paragraphs": 27,
+   "formalized": 27,
+   "decls": [
+    "CppStd.Containers10.Span.default",
+    "CppStd.Containers10.Span.consIteratorConstraints",
+    "CppStd.Containers10.Span.consItCount",
+    "CppStd.Containers10.Span.consItEnd",
+    "CppStd.Containers10.Span.consItEndThrows",
+    "CppStd.Containers10.Span.consArrayConstraints",
+    "CppStd.Containers10.Span.consArray",
+    "CppStd.Containers10.Span.consRangeConstraints",
+    "CppStd.Containers10.Span.consRange",
+    "CppStd.Containers10.Span.consRangeThrows",
+    "CppStd.Containers10.Span.copy",
+    "CppStd.Containers10.Span.consOtherConstraints",
+    "CppStd.Containers10.Span.consOtherExplicit",
+    "CppStd.Containers10.Span.consOther",
+    "CppStd.Containers10.Span.assign",
+    "CppStd.Containers10.Span.explicit",
+    "CppStd.Containers10.Span.ValidIn",
+    "CppStd.Containers10.qualArrayConvertible_refl",
+    "CppStd.Containers10.qualArrayConvertible_trans",
+    "CppStd.Containers10.qualArrayConvertible_cv",
+    "CppStd.Containers10.qualArrayConvertible_addCV",
+    "CppStd.Containers10.Span.Ctor",
+    "CppStd.Containers10.Span.ctorThrows",
+    "CppStd.Containers10.Span.ctorThrowsRange",
+    "CppStd.Containers10.Span.ctorNoexcept",
+    "CppStd.Containers10.Span.ctorIsConstexpr",
+    "CppStd.Containers10.Span.ctorExplicit",
+    "CppStd.Containers10.Span.ctorExplicit_other",
+    "CppStd.Containers10.Span.ctorExplicit_fixed",
+    "CppStd.Containers10.Span.ctorExplicit_fixed_dynamic",
+    "CppStd.Containers10.Span.ctorExplicit_dynamic",
+    "CppStd.Containers10.Span.ctorExplicit_other_true",
+    "CppStd.Containers10.Span.ctorExplicit_other_false",
+    "CppStd.Containers10.Span.ctorNoexcept_iff_nothing",
+    "CppStd.Containers10.Span.ctorThrows_itEnd",
+    "CppStd.Containers10.Span.consRangeThrows_sources",
+    "CppStd.Containers10.Span.CtorConstexpr",
+    "CppStd.Containers10.Span.ctor_constexpr",
+    "CppStd.Containers10.Span.consItCount_rep",
+    "CppStd.Containers10.Span.consItEnd_rep",
+    "CppStd.Containers10.Span.consItEnd_eq_consItCount",
+    "CppStd.Containers10.Mem.ValidRange_mono"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "span.deduct",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Containers10.Span.deductIteratorSentinel",
+    "CppStd.Containers10.Span.deductArray",
+    "CppStd.Containers10.Span.deductConstArray",
+    "CppStd.Containers10.Span.deductRange"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "span.sub",
+   "paragraphs": 16,
+   "formalized": 16,
+   "decls": [
+    "CppStd.Containers10.Span.firstStatic",
+    "CppStd.Containers10.Span.lastStatic",
+    "CppStd.Containers10.Span.subspanExtent",
+    "CppStd.Containers10.Span.subspanMandates",
+    "CppStd.Containers10.Span.subspanExtent_fixed",
+    "CppStd.Containers10.Span.subspanExtent_dyn",
+    "CppStd.Containers10.Span.subspanStatic",
+    "CppStd.Containers10.Span.first",
+    "CppStd.Containers10.Span.last",
+    "CppStd.Containers10.Span.subspan",
+    "CppStd.Containers10.Span.size_ge_Count_of_mandate",
+    "CppStd.Containers10.Span.first_valid",
+    "CppStd.Containers10.Span.subspan_valid"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "span.obs",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Containers10.Span.size",
+    "CppStd.Containers10.Span.sizeBytes",
+    "CppStd.Containers10.Span.empty",
+    "CppStd.Containers10.Span.size_constTime",
+    "CppStd.Containers10.Span.data_constTime",
+    "CppStd.Containers10.Span.empty_constTime",
+    "CppStd.Containers10.Span.sizeBytes_constTime"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "span.elem",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Containers10.Span.data",
+    "CppStd.Containers10.Span.get",
+    "CppStd.Containers10.Span.get_eq_derefAdd",
+    "CppStd.Containers10.Span.get_isSome",
+    "CppStd.Containers10.Span.at",
+    "CppStd.Containers10.Span.at_ok",
+    "CppStd.Containers10.Span.at_throw_of_ge",
+    "CppStd.Containers10.Span.at_ok_of_lt",
+    "CppStd.Containers10.Span.front",
+    "CppStd.Containers10.Span.back",
+    "CppStd.Containers10.Span.front_isSome",
+    "CppStd.Containers10.Span.back_isSome",
+    "CppStd.Containers10.Span.pos_of_not_empty"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "span.iterators",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Containers10.Span.IteratorReq",
+    "CppStd.Containers10.Span.MeetsContainerIteratorReqs",
+    "CppStd.Containers10.Span.begin",
+    "CppStd.Containers10.Span.end",
+    "CppStd.Containers10.Span.ReverseIterator",
+    "CppStd.Containers10.Span.rbegin",
+    "CppStd.Containers10.Span.rend",
+    "CppStd.Containers10.Span.rbegin_base",
+    "CppStd.Containers10.Span.rend_base",
+    "CppStd.Containers10.Span.begin_eq_end_of_empty",
+    "CppStd.Containers10.Span.Iterator",
+    "CppStd.Containers10.Span.Iterator.valueType",
+    "CppStd.Containers10.Span.Iterator.reference",
+    "CppStd.Containers10.Span.Iterator.addr",
+    "CppStd.Containers10.Span.Iterator.InRange",
+    "CppStd.Containers10.Span.Iterator.Derefable",
+    "CppStd.Containers10.Span.Iterator.deref",
+    "CppStd.Containers10.Span.Iterator.deref_eq_get",
+    "CppStd.Containers10.Span.Iterator.deref_isSome",
+    "CppStd.Containers10.Span.Iterator.next",
+    "CppStd.Containers10.Span.Iterator.prev",
+    "CppStd.Containers10.Span.Iterator.advance",
+    "CppStd.Containers10.Span.Iterator.retreat",
+    "CppStd.Containers10.Span.Iterator.difference",
+    "CppStd.Containers10.Span.Iterator.at",
+    "CppStd.Containers10.Span.Iterator.lt",
+    "CppStd.Containers10.Span.Iterator.le",
+    "CppStd.Containers10.Span.Iterator.eq",
+    "CppStd.Containers10.instDecidableLtSpanIterator",
+    "CppStd.Containers10.instDecidableLeSpanIterator",
+    "CppStd.Containers10.instDecidableEqPropSpanIterator",
+    "CppStd.Containers10.Span.Iterator.ext",
+    "CppStd.Containers10.Span.Iterator.advance_zero",
+    "CppStd.Containers10.Span.Iterator.advance_add",
+    "CppStd.Containers10.Span.Iterator.advance_comm",
+    "CppStd.Containers10.Span.Iterator.next_eq_advance",
+    "CppStd.Containers10.Span.Iterator.prev_eq_retreat",
+    "CppStd.Containers10.Span.Iterator.difference_self",
+    "CppStd.Containers10.Span.Iterator.difference_add",
+    "CppStd.Containers10.Span.Iterator.difference_symm",
+    "CppStd.Containers10.Span.Iterator.difference_advance",
+    "CppStd.Containers10.Span.Iterator.advance_difference",
+    "CppStd.Containers10.Span.Iterator.difference_unique",
+    "CppStd.Containers10.Span.Iterator.prev_next",
+    "CppStd.Containers10.Span.Iterator.next_prev",
+    "CppStd.Containers10.Span.Iterator.deref_next",
+    "CppStd.Containers10.Span.Iterator.deref_at",
+    "CppStd.Containers10.Span.Iterator.lt_iff",
+    "CppStd.Containers10.Span.Iterator.le_iff",
+    "CppStd.Containers10.Span.Iterator.eq_iff",
+    "CppStd.Containers10.Span.Iterator.lt_irrefl",
+    "CppStd.Containers10.Span.Iterator.lt_trans",
+    "CppStd.Containers10.Span.Iterator.lt_trichotomy",
+    "CppStd.Containers10.Span.Iterator.lt_of_lt_of_le",
+    "CppStd.Containers10.Span.Iterator.le_of_lt",
+    "CppStd.Containers10.Span.Iterator.not_lt_iff_le",
+    "CppStd.Containers10.Span.Iterator.lt_iff_difference_pos",
+    "CppStd.Containers10.Span.Iterator.eq_iff_difference_zero",
+    "CppStd.Containers10.Span.Iterator.lt_iff_add_one_le",
+    "CppStd.Containers10.Span.Iterator.lt_add_iff",
+    "CppStd.Containers10.Span.iterBegin",
+    "CppStd.Containers10.Span.iterEnd",
+    "CppStd.Containers10.Span.toNat_zero",
+    "CppStd.Containers10.Span.iterBegin_addr",
+    "CppStd.Containers10.Span.iterEnd_addr",
+    "CppStd.Containers10.Span.iterBegin_eq_iterEnd_of_empty",
+    "CppStd.Containers10.Span.empty_of_iterBegin_eq_iterEnd",
+    "CppStd.Containers10.Span.iterBegin_eq_iterEnd_iff",
+    "CppStd.Containers10.Span.iterDifference_begin_end",
+    "CppStd.Containers10.Span.iterAdvance_begin",
+    "CppStd.Containers10.Span.Iterator.deref_begin_add",
+    "CppStd.Containers10.Span.Iterator.front_eq_deref_begin",
+    "CppStd.Containers10.Span.Iterator.back_eq_deref_end_retreat",
+    "CppStd.Containers10.Span.Iterator.inRange_iff",
+    "CppStd.Containers10.Span.Iterator.derefable_iff",
+    "CppStd.Containers10.Span.Iterator.reverse",
+    "CppStd.Containers10.Span.iterRbegin",
+    "CppStd.Containers10.Span.iterRend",
+    "CppStd.Containers10.Span.iterRbegin_pos",
+    "CppStd.Containers10.Span.iterRend_pos",
+    "CppStd.Containers10.Span.Iterator.reverse_reverse",
+    "CppStd.Containers10.Span.Iterator.reverse_next",
+    "CppStd.Containers10.Span.Iterator.iterBegin_reverse",
+    "CppStd.Containers10.Span.Iterator.iterEnd_reverse",
+    "CppStd.Containers10.instDecidableEqSpanIterator",
+    "CppStd.Containers10.Span.iteratorLang",
+    "CppStd.Containers10.Span.iterator_req",
+    "CppStd.Containers10.Span.meetsContainerIteratorReqs",
+    "CppStd.Containers10.Span.Iterator.addr_advance",
+    "CppStd.Containers10.Span.Iterator.addr_begin",
+    "CppStd.Containers10.Span.Iterator.deref_congr",
+    "CppStd.Containers10.Span.Iterator.advance_congr"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "span.objectrep",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers10.Span.bytesExtent",
+    "CppStd.Containers10.Span.asBytes",
+    "CppStd.Containers10.Span.asWritableBytes",
+    "CppStd.Containers10.Span.asBytes_data",
+    "CppStd.Containers10.Span.asBytes_size",
+    "CppStd.Containers10.Span.asBytes_fixed_extent"
+   ],
+   "gaps": "`sizeof(ElementType)` is an oracle function `Lang.sizeof`."
+  },
+  {
+   "label": "views.multidim",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.IndexSpace"
+   ],
+   "gaps": "Section heading only (no numbered paragraphs)."
+  },
+  {
+   "label": "mdspan.overview",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Containers10.IndexSpace",
+    "CppStd.Containers10.IndexSpace.rank",
+    "CppStd.Containers10.IndexSpace.size",
+    "CppStd.Containers10.IndexSpace.size_zero_lower",
+    "CppStd.Containers10.IndexSpace.size_rank_zero",
+    "CppStd.Containers10.IndexSpace.IsRankIndex",
+    "CppStd.Containers10.IndexSpace.IsIndex",
+    "CppStd.Containers10.IndexSpace.isIndex_iff",
+    "CppStd.Containers10.IndexSpace.linear"
+   ],
+   "gaps": "The general Cartesian index space is modeled with lower bounds 0 (the only case `extents` produces); `IndexSpace.interval` records the half-open intervals."
+  },
+  {
+   "label": "mdspan.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.Extents",
+    "CppStd.Containers10.Extents.dextents",
+    "CppStd.Containers10.Extents.dims",
+    "CppStd.Containers10.LayoutPolicy",
+    "CppStd.Containers10.LayoutPolicy.Mapping"
+   ],
+   "gaps": "Header synopsis (no numbered paragraphs). The entries `default_accessor`, `aligned_accessor` and `mdspan` itself are specified in later units (outside this range) and are not declared here."
+  },
+  {
+   "label": "mdspan.extents",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.Extents"
+   ],
+   "gaps": "Class synopsis only (no numbered paragraphs)."
+  },
+  {
+   "label": "mdspan.extents.overview",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers10.Extents",
+    "CppStd.Containers10.Extents.rank",
+    "CppStd.Containers10.Extents.rankDynamic",
+    "CppStd.Containers10.Extents.extent",
+    "CppStd.Containers10.Extents.Wf",
+    "CppStd.Containers10.Extents.staticExtent",
+    "CppStd.Containers10.Extents.IsDynamic"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.extents.expo",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Containers10.dynamicExtent",
+    "CppStd.Containers10.countDyn",
+    "CppStd.Containers10.Extents.dynamicIndex",
+    "CppStd.Containers10.dynInvGo",
+    "CppStd.Containers10.Extents.dynamicIndexInv",
+    "CppStd.Containers10.Extents.fwdProdOfExtents",
+    "CppStd.Containers10.Extents.revProdOfExtents",
+    "CppStd.Containers10.Extents.indexCast",
+    "CppStd.Containers10.Extents.indexCast_of_representable",
+    "CppStd.Containers10.dynInvGo_spec",
+    "CppStd.Containers10.dynInvGo_countDyn",
+    "CppStd.Containers10.Extents.dynamicIndexInv_roundtrip",
+    "CppStd.Containers10.Extents.dynamicIndexInv_spec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.extents.cons",
+   "paragraphs": 13,
+   "formalized": 13,
+   "decls": [
+    "CppStd.Containers10.ExtentsMandates",
+    "CppStd.Containers10.Extents.ofStatic",
+    "CppStd.Containers10.Extents.ofStatic_wf",
+    "CppStd.Containers10.Extents.consOtherConstraints",
+    "CppStd.Containers10.Extents.consOtherExpects",
+    "CppStd.Containers10.Extents.consOtherExplicit",
+    "CppStd.Containers10.Extents.fromOther",
+    "CppStd.Containers10.Extents.fromOther_wf",
+    "CppStd.Containers10.Extents.fromOther_eq",
+    "CppStd.Containers10.Extents.consArrayConstraints",
+    "CppStd.Containers10.Extents.consArrayExpects",
+    "CppStd.Containers10.Extents.consArrayExplicit",
+    "CppStd.Containers10.Extents.fromArray",
+    "CppStd.Containers10.Extents.fromArray_wf",
+    "CppStd.Containers10.Extents.fromArray_eq_self",
+    "CppStd.Containers10.Extents.fromArray_all",
+    "CppStd.Containers10.Extents.fromArray_dynamic"
+   ],
+   "gaps": "`is_convertible_v`/`is_constructible_v` between extents types are parameters of `Extents.consOther*` (the draft delegates them to the core language)."
+  },
+  {
+   "label": "mdspan.extents.obs",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers10.Extents.rank",
+    "CppStd.Containers10.Extents.rankDynamic",
+    "CppStd.Containers10.Extents.staticExtent",
+    "CppStd.Containers10.Extents.extent",
+    "CppStd.Containers10.Extents.extent_static",
+    "CppStd.Containers10.Extents.extent_dynamic",
+    "CppStd.Containers10.Extents.extent_inv",
+    "CppStd.Containers10.Extents.extent_of_le_rank",
+    "CppStd.Containers10.Extents.rankDynamic_eq_count",
+    "CppStd.Containers10.Extents.dynamicIndex_lt_rankDynamic"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.extents.cmp",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers10.Extents.eqb",
+    "CppStd.Containers10.Extents.Eq",
+    "CppStd.Containers10.Extents.eq_iff",
+    "CppStd.Containers10.Extents.Eq.refl",
+    "CppStd.Containers10.Extents.Eq.symm",
+    "CppStd.Containers10.Extents.Eq.trans",
+    "CppStd.Containers10.Extents.Eq.of_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.extents.dextents",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers10.Extents.dextents",
+    "CppStd.Containers10.Extents.dextents_rank",
+    "CppStd.Containers10.Extents.dextents_rankDynamic",
+    "CppStd.Containers10.Extents.dextents_spec",
+    "CppStd.Containers10.Extents.dextents_wf",
+    "CppStd.Containers10.Extents.dextents_isDynamic",
+    "CppStd.Containers10.Extents.dextents_extent"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.extents.dims",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers10.Extents.dims",
+    "CppStd.Containers10.Extents.dims_spec",
+    "CppStd.Containers10.Extents.dims_default"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.LayoutPolicy",
+    "CppStd.Containers10.LayoutMapping"
+   ],
+   "gaps": "Section heading only (no numbered paragraphs)."
+  },
+  {
+   "label": "mdspan.layout.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Containers10.drPack",
+    "CppStd.Containers10.drPack_getD",
+    "CppStd.Containers10.leastMultipleAtLeast",
+    "CppStd.Containers10.leastMultipleAtLeast_multiple",
+    "CppStd.Containers10.leastMultipleAtLeast_ge",
+    "CppStd.Containers10.leastMultipleAtLeast_least",
+    "CppStd.Containers10.LayoutPolicy",
+    "CppStd.Containers10.LayoutPolicy.Mapping",
+    "CppStd.Containers10.IsMappingOf",
+    "CppStd.Containers10.IsLayoutLeftPaddedMappingOf",
+    "CppStd.Containers10.IsLayoutRightPaddedMappingOf",
+    "CppStd.Containers10.LayoutLeftMapping",
+    "CppStd.Containers10.LayoutRightMapping",
+    "CppStd.Containers10.LayoutStrideMapping",
+    "CppStd.Containers10.LayoutLeftPaddedMapping",
+    "CppStd.Containers10.LayoutRightPaddedMapping"
+   ],
+   "gaps": "The synopsis's `layout_stride::mapping` and the padded mappings get state structures only; their full specifications ([mdspan.layout.stride], [mdspan.layout.leftpadded], [mdspan.layout.rightpadded]) are outside this unit."
+  },
+  {
+   "label": "mdspan.layout.reqmts",
+   "paragraphs": 28,
+   "formalized": 28,
+   "decls": [
+    "CppStd.Containers10.LayoutMapping",
+    "CppStd.Containers10.IsMaxCall",
+    "CppStd.Containers10.MeetsLayoutMappingReqmts",
+    "CppStd.Containers10.LayoutMapping.indexTypeOf",
+    "CppStd.Containers10.LayoutMapping.rankTypeOf",
+    "CppStd.Containers10.instLayoutMappingLayoutLeft",
+    "CppStd.Containers10.instLayoutMappingLayoutRight",
+    "CppStd.Containers10.LayoutMappingOps",
+    "CppStd.Containers10.LayoutLeftMapping.ext",
+    "CppStd.Containers10.LayoutRightMapping.ext",
+    "CppStd.Containers10.LayoutLeftMapping.ops",
+    "CppStd.Containers10.LayoutRightMapping.ops",
+    "CppStd.Containers10.instLayoutMappingLayoutLeft_extents",
+    "CppStd.Containers10.instLayoutMappingLayoutRight_extents",
+    "CppStd.Containers10.instLayoutMappingLayoutLeft_call",
+    "CppStd.Containers10.instLayoutMappingLayoutRight_call",
+    "CppStd.Containers10.MeetsLayoutMappingReqmts'",
+    "CppStd.Containers10.meetsLayoutMappingReqmts'_left",
+    "CppStd.Containers10.meetsLayoutMappingReqmts'_right",
+    "CppStd.Containers10.Extents.RepresentableSpace",
+    "CppStd.Containers10.LayoutMapping.call_lt_max",
+    "CppStd.Containers10.Extents.representableSpace_of_static",
+    "CppStd.Containers10.LayoutLeftMapping.call_lt_max",
+    "CppStd.Containers10.LayoutRightMapping.call_lt_max",
+    "CppStd.Containers10.LayoutLeftMapping.call_le_sizeTMax",
+    "CppStd.Containers10.LayoutMapping.isAlways",
+    "CppStd.Containers10.LayoutLeftMapping.isAlways",
+    "CppStd.Containers10.LayoutRightMapping.isAlways",
+    "CppStd.Containers10.partialIndex",
+    "CppStd.Containers10.partialIndex_length",
+    "CppStd.Containers10.partialIndex_getD",
+    "CppStd.Containers10.partialIndex_zero",
+    "CppStd.Containers10.partialIndex_all",
+    "CppStd.Containers10.stepN",
+    "CppStd.Containers10.zipWith_length",
+    "CppStd.Containers10.stepN_length",
+    "CppStd.Containers10.stepN_getD",
+    "CppStd.Containers10.isIndex_of_getD",
+    "CppStd.Containers10.LayoutMapping.NoWrap",
+    "CppStd.Containers10.LayoutMapping.call_stepN",
+    "CppStd.Containers10.LayoutMapping.call_eq_affine_of_strided",
+    "CppStd.Containers10.LayoutLeftMapping.noWrap",
+    "CppStd.Containers10.LayoutRightMapping.noWrap",
+    "CppStd.Containers10.LayoutLeftMapping.call_eq_affine",
+    "CppStd.Containers10.LayoutRightMapping.call_eq_affine"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.policy.reqmts",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers10.MeetsLayoutPolicyReqmts",
+    "CppStd.Containers10.layoutLeft_meetsPolicyReqmts",
+    "CppStd.Containers10.layoutRight_meetsPolicyReqmts",
+    "CppStd.Containers10.layoutLeft_meetsMappingReqmts",
+    "CppStd.Containers10.layoutRight_meetsMappingReqmts"
+   ],
+   "gaps": "`layout_stride` and the padded policies are not proved to meet the requirements (their mappings are specified in later units)."
+  },
+  {
+   "label": "mdspan.layout.policy.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers10.LayoutPolicy",
+    "CppStd.Containers10.LayoutPolicy.Mapping"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.left",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.LayoutLeftMapping"
+   ],
+   "gaps": "Class synopsis only (no numbered paragraphs)."
+  },
+  {
+   "label": "mdspan.layout.left.overview",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers10.LayoutLeftMapping",
+    "CppStd.Containers10.LayoutLeftMapping.get",
+    "CppStd.Containers10.LayoutLeftMapping.call",
+    "CppStd.Containers10.LayoutLeftMapping.strideOf",
+    "CppStd.Containers10.LayoutLeftMapping.requiredSpanSizeOf",
+    "CppStd.Containers10.extentsList",
+    "CppStd.Containers10.stridesOf",
+    "CppStd.Containers10.callOf"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.left.cons",
+   "paragraphs": 16,
+   "formalized": 16,
+   "decls": [
+    "CppStd.Containers10.LayoutLeftMapping.consExtents",
+    "CppStd.Containers10.LayoutLeftMapping.consExtents_eq",
+    "CppStd.Containers10.LayoutLeftMapping.consOther",
+    "CppStd.Containers10.LayoutLeftMapping.consRightConstraints",
+    "CppStd.Containers10.LayoutLeftMapping.consStrideExplicit",
+    "CppStd.Containers10.LayoutLeftMapping.requiredSpanSize_of_consExtents",
+    "CppStd.Containers10.Extents.Eq.fwdProdOfExtents",
+    "CppStd.Containers10.Extents.Eq.revProdOfExtents",
+    "CppStd.Containers10.LayoutLeftMapping.call_zero",
+    "CppStd.Containers10.LayoutLeftMapping.call_eq_sum",
+    "CppStd.Containers10.LayoutStrideMapping.call",
+    "CppStd.Containers10.LayoutStrideMapping.requiredSpanSize",
+    "CppStd.Containers10.LayoutStrideMapping.strideOf",
+    "CppStd.Containers10.LayoutLeftMapping.consOtherExplicit",
+    "CppStd.Containers10.LayoutLeftMapping.consStrideConstraints",
+    "CppStd.Containers10.LayoutLeftMapping.consStrideExpects",
+    "CppStd.Containers10.LayoutLeftMapping.consStrideExpects_strides",
+    "CppStd.Containers10.LayoutLeftMapping.consStride",
+    "CppStd.Containers10.LayoutLeftMapping.consStride_explicit",
+    "CppStd.Containers10.LayoutLeftMapping.consStrideExplicit_rank_zero",
+    "CppStd.Containers10.LayoutLeftMapping.consStride_call_eq",
+    "CppStd.Containers10.LayoutLeftMapping.consPaddedConstraints",
+    "CppStd.Containers10.LayoutLeftMapping.consPaddedMandates",
+    "CppStd.Containers10.LayoutLeftMapping.consPaddedExpects",
+    "CppStd.Containers10.LayoutLeftMapping.consPadded",
+    "CppStd.Containers10.LayoutLeftMapping.consPaddedExplicit",
+    "CppStd.Containers10.LayoutLeftMapping.consPadded_extents"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.left.obs",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Containers10.LayoutLeftMapping.get_eq",
+    "CppStd.Containers10.LayoutLeftMapping.strideOf_eq",
+    "CppStd.Containers10.LayoutLeftMapping.requiredSpanSize_eq",
+    "CppStd.Containers10.LayoutLeftMapping.eqb",
+    "CppStd.Containers10.LayoutLeftMapping.eqb_iff",
+    "CppStd.Containers10.LayoutLeftMapping.eqb_refl",
+    "CppStd.Containers10.LayoutLeftMapping.eqb_symm",
+    "CppStd.Containers10.LayoutLeftMapping.eqb_trans",
+    "CppStd.Containers10.callOf_inj",
+    "CppStd.Containers10.callOf_lt_prod",
+    "CppStd.Containers10.callOf_surj",
+    "CppStd.Containers10.callOf_add_step",
+    "CppStd.Containers10.instLayoutMappingLayoutLeft"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.right",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers10.LayoutRightMapping"
+   ],
+   "gaps": "Class synopsis only (no numbered paragraphs)."
+  },
+  {
+   "label": "mdspan.layout.right.overview",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers10.LayoutRightMapping",
+    "CppStd.Containers10.LayoutRightMapping.get",
+    "CppStd.Containers10.LayoutRightMapping.call",
+    "CppStd.Containers10.LayoutRightMapping.strideOf",
+    "CppStd.Containers10.LayoutRightMapping.requiredSpanSizeOf",
+    "CppStd.Containers10.mirrorList",
+    "CppStd.Containers10.mirrorList_eq_reverse",
+    "CppStd.Containers10.LayoutRightMapping.mirrorFun"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.right.cons",
+   "paragraphs": 16,
+   "formalized": 16,
+   "decls": [
+    "CppStd.Containers10.LayoutRightMapping.consExtents",
+    "CppStd.Containers10.LayoutRightMapping.consExtents_eq",
+    "CppStd.Containers10.LayoutRightMapping.consOther",
+    "CppStd.Containers10.LayoutRightMapping.consLeftConstraints",
+    "CppStd.Containers10.LayoutRightMapping.consStrideExplicit",
+    "CppStd.Containers10.LayoutRightMapping.requiredSpanSize_of_consExtents",
+    "CppStd.Containers10.Extents.Eq.fwdProdOfExtents",
+    "CppStd.Containers10.Extents.Eq.revProdOfExtents",
+    "CppStd.Containers10.LayoutRightMapping.call_zero",
+    "CppStd.Containers10.LayoutRightMapping.call_eq_sum",
+    "CppStd.Containers10.LayoutStrideMapping.call",
+    "CppStd.Containers10.LayoutStrideMapping.requiredSpanSize",
+    "CppStd.Containers10.LayoutStrideMapping.strideOf",
+    "CppStd.Containers10.LayoutRightMapping.consOtherExplicit",
+    "CppStd.Containers10.LayoutRightMapping.consStrideConstraints",
+    "CppStd.Containers10.LayoutRightMapping.consStrideExpects",
+    "CppStd.Containers10.LayoutRightMapping.consStrideExpects_strides",
+    "CppStd.Containers10.LayoutRightMapping.consStride",
+    "CppStd.Containers10.LayoutRightMapping.consStride_explicit",
+    "CppStd.Containers10.LayoutRightMapping.consStride_call_eq",
+    "CppStd.Containers10.LayoutRightMapping.consPaddedConstraints",
+    "CppStd.Containers10.LayoutRightMapping.consPaddedMandates",
+    "CppStd.Containers10.LayoutRightMapping.consPaddedExpects",
+    "CppStd.Containers10.LayoutRightMapping.consPadded",
+    "CppStd.Containers10.LayoutRightMapping.consPaddedExplicit",
+    "CppStd.Containers10.LayoutRightMapping.consPadded_extents"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.right.obs",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Containers10.LayoutRightMapping.strideOf_eq",
+    "CppStd.Containers10.LayoutRightMapping.requiredSpanSize_eq",
+    "CppStd.Containers10.LayoutRightMapping.eqb",
+    "CppStd.Containers10.LayoutRightMapping.eqb_iff",
+    "CppStd.Containers10.LayoutRightMapping.eqb_refl",
+    "CppStd.Containers10.LayoutRightMapping.eqb_symm",
+    "CppStd.Containers10.LayoutRightMapping.eqb_trans",
+    "CppStd.Containers10.LayoutRightMapping.mirrorFun_add_step",
+    "CppStd.Containers10.instLayoutMappingLayoutRight"
+   ],
+   "gaps": ""
+  }
+ ]
 }

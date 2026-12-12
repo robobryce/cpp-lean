@@ -4,6 +4,9 @@ import CppStd.U.Numerics02.Philox
 import CppStd.U.Numerics02.Adaptors
 import CppStd.U.Numerics02.Predef
 import CppStd.U.Numerics02.Util
+import CppStd.U.Numerics02.Prob
+import CppStd.U.Numerics02.Device
+import CppStd.U.Numerics02.Canonical
 
 /-!
 # [rand.eng] – [rand.util.canonical]  (numerics.tex, lines 2590–4481)
@@ -17,6 +20,9 @@ predefined engines, `random_device`, `seed_seq` and `generate_canonical`.
 * `Adaptors` — [rand.adapt.disc], [rand.adapt.ibits], [rand.adapt.shuf]
 * `Predef`   — [rand.predef]
 * `Util`     — [rand.device], [rand.util.seedseq], [rand.util.canonical]
+* `Prob`     — finite counting-measure probability model (shared by the two files below)
+* `Device`   — [rand.device]/6: `random_device` outcomes are uniformly distributed
+* `Canonical` — [rand.util.canonical]/6: results are "as uniformly distributed as possible"
 -/
 
 namespace CppStd.Numerics02

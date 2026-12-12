@@ -63,6 +63,7 @@ import CppStd.U.Iostreams11.OpsCreate
 import CppStd.U.Iostreams11.OpsFile
 import CppStd.U.Iostreams11.CFiles
 import CppStd.U.Iostreams11.Remarks
+import CppStd.U.Iostreams11.Notes
 import CppStd.U.Iostreams11.CStdio
 
 namespace CppStd.Iostreams11
