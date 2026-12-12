@@ -1,0 +1,186 @@
+{
+ "unit": "templates-05",
+ "module": "CppStd.U.Templates05",
+ "labels": [
+  {
+   "label": "temp.fct.spec",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only: no numbered paragraphs of its own."
+  },
+  {
+   "label": "temp.fct.spec.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Templates05.FunctionTemplate",
+    "CppStd.Templates05.ArgSource",
+    "CppStd.Templates05.FnSpec",
+    "CppStd.Templates05.argsBindings",
+    "CppStd.Templates05.FnSpec.functionType",
+    "CppStd.Templates05.FnSpec.staticVarType"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.arg.explicit",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Templates05.ExplicitContext",
+    "CppStd.Templates05.ExplicitContext.allowsList",
+    "CppStd.Templates05.canSpecifyExplicit",
+    "CppStd.Templates05.ArgSource.omittable",
+    "CppStd.Templates05.allOmittable",
+    "CppStd.Templates05.ExplicitContext.prefixOK",
+    "CppStd.Templates05.resolvesToTemplate",
+    "CppStd.Templates05.explicitListOK",
+    "CppStd.Templates05.participates",
+    "CppStd.Templates05.needsConversion",
+    "CppStd.Templates05.ctorTemplateExplicitAllowed"
+   ],
+   "gaps": "The syntactic forms in which an explicit template argument list may appear (/3) are parameters of the grammar; the examples (/5, /8) are checks."
+  },
+  {
+   "label": "temp.deduct",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only: no numbered paragraphs of its own."
+  },
+  {
+   "label": "temp.deduct.general",
+   "paragraphs": 12,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Templates05.TemplateParams.explicitCountOK",
+    "CppStd.Templates05.TemplateParams.extendPack",
+    "CppStd.Templates05.Bindings",
+    "CppStd.Templates05.Expr.subst",
+    "CppStd.Templates05.Args.subst",
+    "CppStd.Templates05.Validity",
+    "CppStd.Templates05.Invalid",
+    "CppStd.Templates05.numericValidity",
+    "CppStd.Templates05.structuralTy",
+    "CppStd.Templates05.argsBindings",
+    "CppStd.Templates05.FnSpec.functionType",
+    "CppStd.Templates05.adjustArg",
+    "CppStd.Templates05.adjustCall",
+    "CppStd.Templates05.resolvesToTemplate",
+    "CppStd.Templates05.complete"
+   ],
+   "gaps": "Paragraph /6 (forming the function type used for deduction by dropping default arguments and the parameter names) has no separate declaration: function types carry parameter types only, so the rule holds by construction; /4 and /9-/12 are notes and examples."
+  },
+  {
+   "label": "temp.deduct.call",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Templates05.Arg",
+    "CppStd.Templates05.adjustArg",
+    "CppStd.Templates05.adjustCall",
+    "CppStd.Templates05.callPair",
+    "CppStd.Templates05.deduceInitList",
+    "CppStd.Templates05.deducePair",
+    "CppStd.Templates05.deduceCall",
+    "CppStd.Templates05.deduceArg"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.deduct.funcaddr",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Templates05.adjustParams",
+    "CppStd.Templates05.deduceFuncAddr",
+    "CppStd.Templates05.placeholderInReturn"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.deduct.conv",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Templates05.adjustConvP",
+    "CppStd.Templates05.adjustConvA",
+    "CppStd.Templates05.deduceConv"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.deduct.partial",
+   "paragraphs": 13,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Templates05.OrderContext",
+    "CppStd.Templates05.typesForOrdering",
+    "CppStd.Templates05.transformedFor",
+    "CppStd.Templates05.stripForOrdering",
+    "CppStd.Templates05.moreCVThan",
+    "CppStd.Templates05.atLeastAsSpecializedType",
+    "CppStd.Templates05.orderingOK",
+    "CppStd.Templates05.Ty.paramCount",
+    "CppStd.Templates05.atLeastAsSpecialized",
+    "CppStd.Templates05.hasTrailingPack",
+    "CppStd.Templates05.moreSpecializedThan"
+   ],
+   "gaps": "Synthesized unique types are modelled by renumbering template parameters (Ty.shift) rather than by fresh type constants; the tie-break on trailing parameter packs (/11) is modelled, the note /13 is not."
+  },
+  {
+   "label": "temp.deduct.type",
+   "paragraphs": 24,
+   "formalized": 21,
+   "decls": [
+    "CppStd.Templates05.DedCtx",
+    "CppStd.Templates05.MatchOpts",
+    "CppStd.Templates05.Fail",
+    "CppStd.Templates05.matchTy",
+    "CppStd.Templates05.matchExpr",
+    "CppStd.Templates05.matchNoexcept",
+    "CppStd.Templates05.matchBound",
+    "CppStd.Templates05.matchList",
+    "CppStd.Templates05.deduceValue",
+    "CppStd.Templates05.mergeBindings",
+    "CppStd.Templates05.bindEmptyPacks",
+    "CppStd.Templates05.matchWithDerived",
+    "CppStd.Templates05.derivedCandidates",
+    "CppStd.Templates05.excludedBases",
+    "CppStd.Templates05.matchSucceeds",
+    "CppStd.Templates05.adjustForwardingFor",
+    "CppStd.Templates05.Ty.adjustedForwarding",
+    "CppStd.Templates05.Ty.requalify",
+    "CppStd.Templates05.Ty.withoutTopCV",
+    "CppStd.Templates05.Ty.referent",
+    "CppStd.Templates05.CV.subsetOf",
+    "CppStd.Templates05.Expr.typeOfBound",
+    "CppStd.Templates05.Expr.typeOfNoexcept"
+   ],
+   "gaps": "Paragraphs /3 and /4 describe the composition of P from types, templates and constant arguments and the cases in which those components are used; this is modelled structurally by Ty rather than by a separate rule. /22 (no deduction from the type of a function default argument) holds by construction, as function types carry no default arguments. /16-/19 are notes and examples."
+  },
+  {
+   "label": "temp.deduct.decl",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Templates05.declarationMatches",
+    "CppStd.Templates05.deduceDecl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.over",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Templates05.synthesize",
+    "CppStd.Templates05.candidates",
+    "CppStd.Templates05.signatureOf",
+    "CppStd.Templates05.complete"
+   ],
+   "gaps": "Overload resolution among the candidates ([over.match]) is outside this unit; the candidate set is the function types of the synthesized specializations and the non-template functions."
+  }
+ ]
+}

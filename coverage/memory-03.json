@@ -1,0 +1,549 @@
+{
+  "unit": "memory-03",
+  "module": "CppStd.U.Memory03",
+  "labels": [
+    {
+      "label": "util.sharedptr",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Memory03.Action",
+        "CppStd.Memory03.Ctrl",
+        "CppStd.Memory03.Deleter",
+        "CppStd.Memory03.Exception",
+        "CppStd.Memory03.Obj",
+        "CppStd.Memory03.Outcome",
+        "CppStd.Memory03.Ptr",
+        "CppStd.Memory03.Var",
+        "CppStd.Memory03.World",
+        "CppStd.Memory03.World.WF",
+        "CppStd.Memory03.World.eraseCtrl",
+        "CppStd.Memory03.World.release",
+        "CppStd.Memory03.World.retire",
+        "CppStd.Memory03.World.mem_of_ctrl?",
+        "CppStd.Memory03.World.WF_pushVar_empty",
+        "CppStd.Memory03.World.ownsGroup_shared_self",
+        "CppStd.Memory03.World.ownsGroup_shared_ne",
+        "CppStd.Memory03.World.ownsGroup_shared_empty",
+        "CppStd.Memory03.World.any_some_ownsGroup",
+        "CppStd.Memory03.World.pushVar_shared",
+        "CppStd.Memory03.World.pushVar_weak",
+        "CppStd.Memory03.SharedPtr.swap_pushVar_vars"
+      ],
+      "gaps": "Section heading only (no numbered paragraphs): the abstract state shared by [util.smartptr] is the World model (ownership groups, release/retire/erase actions, smart-pointer objects, well-formedness)."
+    },
+    {
+      "label": "util.smartptr.weak.bad",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.General.BadWeakPtr",
+        "CppStd.Memory03.General.bad_weak_ptr_thrown_by_ctor"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.shared",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Memory03.CtorException",
+        "CppStd.Memory03.SharedPtr.get",
+        "CppStd.Memory03.SharedPtr.ptrAt",
+        "CppStd.Memory03.SharedPtr.useCount",
+        "CppStd.Memory03.Step"
+      ],
+      "gaps": "Heading and synopsis only: the members are specified in the subclauses below; the synopsis entries are the signatures under CppStd.Memory03.SharedPtr, CppStd.Memory03.WeakPtr, CppStd.Memory03.Compare, CppStd.Memory03.Spec, CppStd.Memory03.GetDeleter and CppStd.Memory03.SharedPtrIO."
+    },
+    {
+      "label": "util.smartptr.shared.general",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": [
+        "CppStd.Memory03.Compatible",
+        "CppStd.Memory03.General.Requirements",
+        "CppStd.Memory03.General.TouchesOnlySmartPointers",
+        "CppStd.Memory03.General.assignPtr_touchesOnly",
+        "CppStd.Memory03.General.ctorCopy_touchesOnly",
+        "CppStd.Memory03.General.destroy_touchesOnly",
+        "CppStd.Memory03.General.dynamicCast_bool_example",
+        "CppStd.Memory03.General.incomplete_type_ok",
+        "CppStd.Memory03.General.requirements",
+        "CppStd.Memory03.General.swap_touchesOnly",
+        "CppStd.Memory03.SharedPtr.weakThisRaceBehavior",
+        "CppStd.Memory03.TypeFacts"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.shared.const",
+      "paragraphs": 29,
+      "formalized": 28,
+      "decls": [
+        "CppStd.Memory03.Compatible",
+        "CppStd.Memory03.CtorDeleterConstraint",
+        "CppStd.Memory03.CtorPtrConstraint",
+        "CppStd.Memory03.CtorUniqueConstraint",
+        "CppStd.Memory03.CtorWeakConstraint",
+        "CppStd.Memory03.DeleterCallable",
+        "CppStd.Memory03.SharedPtr.UniquePtr",
+        "CppStd.Memory03.SharedPtr.ctorAlias",
+        "CppStd.Memory03.SharedPtr.ctorCopy",
+        "CppStd.Memory03.SharedPtr.ctorCopy_spec",
+        "CppStd.Memory03.SharedPtr.ctorDefault",
+        "CppStd.Memory03.SharedPtr.ctorDefault_spec",
+        "CppStd.Memory03.SharedPtr.ctorMove",
+        "CppStd.Memory03.SharedPtr.ctorMove_spec",
+        "CppStd.Memory03.SharedPtr.ctorOwns",
+        "CppStd.Memory03.SharedPtr.ctorOwns_fail",
+        "CppStd.Memory03.SharedPtr.ctorOwns_ok",
+        "CppStd.Memory03.SharedPtr.ctorUnique",
+        "CppStd.Memory03.SharedPtr.ctorWeak",
+        "CppStd.Memory03.SharedPtr.ctorWeak_spec",
+        "CppStd.Memory03.SharedPtr.enableSharedFromThis",
+        "CppStd.Memory03.SharedPtr.enableSharedFromThis_effect",
+        "CppStd.Memory03.SharedPtr.ctorOwnsAlloc",
+        "CppStd.Memory03.SharedPtr.ctorOwnsAlloc_alloc_fail",
+        "CppStd.Memory03.SharedPtr.ctorOwnsAlloc_init_fail",
+        "CppStd.Memory03.SharedPtr.ctorOwnsAlloc_eq_ctorOwns",
+        "CppStd.Memory03.SharedPtr.Allocator",
+        "CppStd.Memory03.SharedPtr.ctorAlias_stored_independent",
+        "CppStd.Memory03.SharedPtr.ctorAlias_empty"
+      ],
+      "gaps": "The (Y*, D, A) overloads (/9-/13) are modelled by ctorOwnsAlloc with an abstract Allocator (allocate : Nat \u2192 Option Exception); the CppStd allocator requirements and the internal use of the allocator copy are not modelled. /29's case of a reference-type deleter D (ref(r.get_deleter())) is not distinguished from the non-reference case."
+    },
+    {
+      "label": "util.smartptr.shared.dest",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.SharedPtr.assignPtr",
+        "CppStd.Memory03.SharedPtr.destroy",
+        "CppStd.Memory03.SharedPtr.destroy_no_effect",
+        "CppStd.Memory03.World.release",
+        "CppStd.Memory03.World.retire"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.shared.assign",
+      "paragraphs": 7,
+      "formalized": 7,
+      "decls": [
+        "CppStd.Memory03.SharedPtr.assignCopy",
+        "CppStd.Memory03.SharedPtr.assignMove",
+        "CppStd.Memory03.SharedPtr.assignPtr",
+        "CppStd.Memory03.SharedPtr.assignUnique",
+        "CppStd.Memory03.SharedPtr.assignViaTemporary",
+        "CppStd.Memory03.SharedPtr.assignViaTemporary_spec",
+        "CppStd.Memory03.SharedPtr.assignCopy_viaTemporary",
+        "CppStd.Memory03.SharedPtr.assignVar",
+        "CppStd.Memory03.SharedPtr.release_congr",
+        "CppStd.Memory03.SharedPtr.releaseOpt_congr"
+      ],
+      "gaps": "The remark /5 (implementation may avoid the temporary) is captured by assignCopy_viaTemporary: the literal temporary-plus-swap reading agrees with the direct assignment on value, events, control blocks and counts."
+    },
+    {
+      "label": "util.smartptr.shared.mod",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Memory03.SharedPtr.reset",
+        "CppStd.Memory03.SharedPtr.resetPtr",
+        "CppStd.Memory03.SharedPtr.reset_spec",
+        "CppStd.Memory03.SharedPtr.swap",
+        "CppStd.Memory03.SharedPtr.swap_spec"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.shared.obs",
+      "paragraphs": 22,
+      "formalized": 22,
+      "decls": [
+        "CppStd.Memory03.OwnerHash.ownerHash",
+        "CppStd.Memory03.OwnerOrder.ownerBefore",
+        "CppStd.Memory03.SharedPtr.ObserverDeclarations",
+        "CppStd.Memory03.SharedPtr.accessBehavior",
+        "CppStd.Memory03.SharedPtr.accessBehavior_null",
+        "CppStd.Memory03.SharedPtr.accessBehavior_outOfBounds",
+        "CppStd.Memory03.SharedPtr.arrow",
+        "CppStd.Memory03.SharedPtr.deref",
+        "CppStd.Memory03.SharedPtr.get",
+        "CppStd.Memory03.SharedPtr.inBounds",
+        "CppStd.Memory03.SharedPtr.nonNull",
+        "CppStd.Memory03.SharedPtr.subscript",
+        "CppStd.Memory03.SharedPtr.toBool",
+        "CppStd.Memory03.SharedPtr.toBool_iff",
+        "CppStd.Memory03.SharedPtr.useCount",
+        "CppStd.Memory03.ownerEqual",
+        "CppStd.Memory03.ownerEqual_trans",
+        "CppStd.Memory03.rankBefore_strictWeakOrder"
+      ],
+      "gaps": "The multi-threaded remarks on use_count() (/13-/14: approximate results under concurrent access) are captured only as the sequential count; the 'unspecified whether declared' remarks (/4, /7, /11) are modelled as the implementation-choice record ObserverDeclarations."
+    },
+    {
+      "label": "util.smartptr.shared.create",
+      "paragraphs": 29,
+      "formalized": 29,
+      "decls": [
+        "CppStd.Memory03.Creation.AllocatorOps",
+        "CppStd.Memory03.Creation.KnownBound",
+        "CppStd.Memory03.Creation.NonArray",
+        "CppStd.Memory03.Creation.UnknownBound",
+        "CppStd.Memory03.Creation.allocateShared",
+        "CppStd.Memory03.Creation.allocateShared'",
+        "CppStd.Memory03.Creation.arrayInit",
+        "CppStd.Memory03.Creation.arrayInit_get",
+        "CppStd.Memory03.Creation.forOverwriteInit",
+        "CppStd.Memory03.Creation.make",
+        "CppStd.Memory03.Creation.makeArray",
+        "CppStd.Memory03.Creation.makeArray_initFail_events",
+        "CppStd.Memory03.Creation.makeArray_spec",
+        "CppStd.Memory03.Creation.makeShared",
+        "CppStd.Memory03.Creation.make_no_effect_alloc",
+        "CppStd.Memory03.Creation.make_no_effect_init",
+        "CppStd.Memory03.Creation.make_out",
+        "CppStd.Memory03.Creation.make_shared_spec",
+        "CppStd.Memory03.Creation.make_spec",
+        "CppStd.Memory03.Creation.nonArray_not_array",
+        "CppStd.Memory03.CreateExamples.example_make_shared_int",
+        "CppStd.Memory03.CreateExamples.example_make_shared_vector",
+        "CppStd.Memory03.CreateExamples.make_shared_array_replicate",
+        "CppStd.Memory03.CreateExamples.example_make_shared_double_array",
+        "CppStd.Memory03.CreateExamples.example_make_shared_known_bound",
+        "CppStd.Memory03.CreateExamples.example_make_shared_array_fill",
+        "CppStd.Memory03.CreateExamples.example_make_shared_array_per_element"
+      ],
+      "gaps": "The example paragraphs (/11, /14, /17, /20, /23, /26, /29) are turned into checks of makeShared/makeArray with concrete initializer shapes; the recommendation of 'no more than one memory allocation' (/7, first bullet) is not modelled (the model records no allocation events)."
+    },
+    {
+      "label": "util.smartptr.shared.cmp",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Memory03.Compare.compare",
+        "CppStd.Memory03.Compare.compareThreeWay",
+        "CppStd.Memory03.Compare.compare_eq_iff",
+        "CppStd.Memory03.Compare.compare_lt_iff",
+        "CppStd.Memory03.Compare.eq",
+        "CppStd.Memory03.Compare.eqNullptr",
+        "CppStd.Memory03.Compare.eq_iff",
+        "CppStd.Memory03.Compare.ne",
+        "CppStd.Memory03.General.requirements",
+        "CppStd.Memory03.Compare.lt_strictWeakOrder"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.shared.spec",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Memory03.Spec.swap",
+        "CppStd.Memory03.Spec.swap_eq_member",
+        "CppStd.Memory03.Spec.swap_spec"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.shared.cast",
+      "paragraphs": 13,
+      "formalized": 13,
+      "decls": [
+        "CppStd.Memory03.Cast.constCast",
+        "CppStd.Memory03.Cast.dynamicCast",
+        "CppStd.Memory03.Cast.dynamicCast_spec",
+        "CppStd.Memory03.Cast.reinterpretCast",
+        "CppStd.Memory03.Cast.staticCast",
+        "CppStd.Memory03.Cast.staticCast_spec",
+        "CppStd.Memory03.Cast.naiveCast",
+        "CppStd.Memory03.Cast.naiveCastCtrl",
+        "CppStd.Memory03.Cast.naiveCastVar",
+        "CppStd.Memory03.Cast.naiveCastWorld",
+        "CppStd.Memory03.Cast.naiveCast_world",
+        "CppStd.Memory03.Cast.naiveCast_doubleDelete"
+      ],
+      "gaps": "The cast conversion itself (static_cast<T*>(U*> well-formed, dynamic_cast result) is a parameter of each specification; the undefined behaviour of the seemingly equivalent shared_ptr<T>(cast(r.get())) construction in the notes (/3, /6, /9, /13) is captured by naiveCast_doubleDelete."
+    },
+    {
+      "label": "util.smartptr.getdeleter",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Memory03.GetDeleter.getDeleter",
+        "CppStd.Memory03.GetDeleter.getDeleterShared",
+        "CppStd.Memory03.GetDeleter.getDeleter_of_ctorOwns",
+        "CppStd.Memory03.GetDeleter.getDeleter_of_no_deleter",
+        "CppStd.Memory03.GetDeleter.getDeleter_of_other_type",
+        "CppStd.Memory03.GetDeleter.getDeleter_of_stored"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.shared.io",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.SharedPtrIO.output",
+        "CppStd.Memory03.SharedPtrIO.output_eq_get",
+        "CppStd.Memory03.SharedPtrIO.output_of_alias"
+      ],
+      "gaps": "The ostream is abstract: operator<< is modelled as the value written, get()."
+    },
+    {
+      "label": "util.smartptr.weak",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Memory03.SharedPtr.ptrAt",
+        "CppStd.Memory03.WeakPtr.expired",
+        "CppStd.Memory03.WeakPtr.lock"
+      ],
+      "gaps": "Heading and synopsis only; members are specified in the subclauses below (WeakPtr reuses SharedPtr.ptrAt/useCount for its stored pointer and use_count)."
+    },
+    {
+      "label": "util.smartptr.weak.general",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.General.WeakRequirements",
+        "CppStd.Memory03.General.weakRequirements",
+        "CppStd.Memory03.WeakPtr.lock",
+        "CppStd.Memory03.WeakPtr.lock_live"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.weak.const",
+      "paragraphs": 8,
+      "formalized": 8,
+      "decls": [
+        "CppStd.Memory03.Compatible",
+        "CppStd.Memory03.WeakPtr.ctorCopy",
+        "CppStd.Memory03.WeakPtr.ctorCopy_spec",
+        "CppStd.Memory03.WeakPtr.ctorDefault",
+        "CppStd.Memory03.WeakPtr.ctorMove",
+        "CppStd.Memory03.WeakPtr.ctorMove_spec",
+        "CppStd.Memory03.WeakPtr.ctorShared",
+        "CppStd.Memory03.WeakPtr.ctorShared_spec"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.weak.dest",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Memory03.WeakPtr.destroy"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.weak.assign",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": [
+        "CppStd.Memory03.WeakPtr.assignCopy",
+        "CppStd.Memory03.WeakPtr.assignCopy_spec",
+        "CppStd.Memory03.WeakPtr.assignMove",
+        "CppStd.Memory03.WeakPtr.assignShared",
+        "CppStd.Memory03.WeakPtr.assignCopy_viaTemporary",
+        "CppStd.Memory03.WeakPtr.swap_weak"
+      ],
+      "gaps": "The remark /3 (implementation may avoid the temporary) is captured by WeakPtr.assignCopy_viaTemporary: the temporary-plus-swap reading agrees with the direct assignment on value, events, control blocks and counts."
+    },
+    {
+      "label": "util.smartptr.weak.mod",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.WeakPtr.reset",
+        "CppStd.Memory03.WeakPtr.reset_spec",
+        "CppStd.Memory03.WeakPtr.swap",
+        "CppStd.Memory03.WeakPtr.swap_spec"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.weak.obs",
+      "paragraphs": 7,
+      "formalized": 7,
+      "decls": [
+        "CppStd.Memory03.AnyPtr.isTransparent",
+        "CppStd.Memory03.AnyPtr.ownerBefore",
+        "CppStd.Memory03.AnyPtr.ownerBefore_swo",
+        "CppStd.Memory03.AnyPtr.ownerEq",
+        "CppStd.Memory03.AnyPtr.ownerHash",
+        "CppStd.Memory03.SharedPtr.useCount",
+        "CppStd.Memory03.WeakPtr.expired",
+        "CppStd.Memory03.WeakPtr.expired_iff",
+        "CppStd.Memory03.WeakPtr.lock",
+        "CppStd.Memory03.WeakPtr.lock_expired",
+        "CppStd.Memory03.WeakPtr.lock_live",
+        "CppStd.Memory03.WeakPtr.useCount_setVar_weak"
+      ],
+      "gaps": "Atomicity of lock() (/3) is not modelled; lock is a single state step."
+    },
+    {
+      "label": "util.smartptr.weak.spec",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": [
+        "CppStd.Memory03.WeakPtr.swap",
+        "CppStd.Memory03.WeakPtr.swap_spec"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.ownerless",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.AnyPtr.ownerBefore",
+        "CppStd.Memory03.AnyPtr.ownerBefore_swo",
+        "CppStd.Memory03.AnyPtr.ownerBefore_transparent",
+        "CppStd.Memory03.AnyPtr.ownerEq_iff",
+        "CppStd.Memory03.PtrKind"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.owner.hash",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Memory03.AnyPtr.ownerHash",
+        "CppStd.Memory03.OwnerHash.ownerHash",
+        "CppStd.Memory03.OwnerHash.ownerHash_congr"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.owner.equal",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": [
+        "CppStd.Memory03.AnyPtr.isTransparent",
+        "CppStd.Memory03.AnyPtr.ownerEq",
+        "CppStd.Memory03.AnyPtr.ownerEq_transparent",
+        "CppStd.Memory03.ownerEqual",
+        "CppStd.Memory03.ownerEqual_iff",
+        "CppStd.Memory03.ownerEqual_refl",
+        "CppStd.Memory03.ownerEqual_symm",
+        "CppStd.Memory03.ownerEqual_trans"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.enab",
+      "paragraphs": 8,
+      "formalized": 8,
+      "decls": [
+        "CppStd.Memory03.Enab.copy",
+        "CppStd.Memory03.Enab.copy_weakThis",
+        "CppStd.Memory03.Enab.sharedFromThis",
+        "CppStd.Memory03.Enab.sharedFromThis_expired",
+        "CppStd.Memory03.Enab.sharedFromThis_spec",
+        "CppStd.Memory03.Enab.shared_ptr_sets_weakThis",
+        "CppStd.Memory03.Enab.weakFromThis",
+        "CppStd.Memory03.Enab.weakFromThis_spec",
+        "CppStd.Memory03.Enab.weakThis",
+        "CppStd.Memory03.enab_T_unconstrained",
+        "CppStd.Memory03.Enab.example_shared_from_this"
+      ],
+      "gaps": ""
+    },
+    {
+      "label": "util.smartptr.hash",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.Hash.hashShared",
+        "CppStd.Memory03.Hash.hashShared_congr",
+        "CppStd.Memory03.Hash.hashWeak",
+        "CppStd.Memory03.Hash.hashWeak_expired",
+        "CppStd.Memory03.Hash.hashWeak_lock"
+      ],
+      "gaps": "The unique_ptr hash of /1 (enabled iff hash<unique_ptr::pointer> is enabled) is not modelled; only its shared_ptr part (/2) and the weak_ptr consistency with hash<shared_ptr> are."
+    },
+    {
+      "label": "smartptr.adapt",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [
+        "CppStd.Memory03.Adapt.Smart",
+        "CppStd.Memory03.Adapt.Storage"
+      ],
+      "gaps": "Heading only: the Smart/Storage model of a smart pointer adapted by out_ptr_t/inout_ptr_t is declared here."
+    },
+    {
+      "label": "out.ptr.t",
+      "paragraphs": 17,
+      "formalized": 15,
+      "decls": [
+        "CppStd.Memory03.Adapt.OutPtrWellFormed",
+        "CppStd.Memory03.Adapt.Smart",
+        "CppStd.Memory03.Adapt.Smart.empty",
+        "CppStd.Memory03.Adapt.Smart.release",
+        "CppStd.Memory03.Adapt.Smart.reset",
+        "CppStd.Memory03.Adapt.Storage",
+        "CppStd.Memory03.Adapt.outPtr",
+        "CppStd.Memory03.Adapt.outPtrDestroy",
+        "CppStd.Memory03.Adapt.outPtrDestroy_of_null",
+        "CppStd.Memory03.Adapt.outPtrDestroy_of_set",
+        "CppStd.Memory03.Adapt.outPtrInit",
+        "CppStd.Memory03.Adapt.outPtrWellFormed_shared_args",
+        "CppStd.Memory03.Adapt.outPtrWellFormed_shared_zero_args",
+        "CppStd.Memory03.Adapt.outPtr_of_null",
+        "CppStd.Memory03.Adapt.outPtr_of_set",
+        "CppStd.Memory03.Adapt.example_out_ptr_file",
+        "CppStd.Memory03.Adapt.outPtrCtorThrows",
+        "CppStd.Memory03.Adapt.outPtrCtorThrows_no_effect"
+      ],
+      "gaps": "The permission for program-defined specializations to differ (/4) and the data-race remark /5 on concurrent conversions are not modelled. Pointer*/void** conversion operators are modelled through the abstract Storage and the null/set postconditions only."
+    },
+    {
+      "label": "out.ptr",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.Adapt.outPtr",
+        "CppStd.Memory03.Adapt.outPtrInit"
+      ],
+      "gaps": "[out.ptr]/1's choice of Pointer vs POINTER_OF(Smart) is the Storage type parameter; /2 is outPtrInit."
+    },
+    {
+      "label": "inout.ptr.t",
+      "paragraphs": 19,
+      "formalized": 16,
+      "decls": [
+        "CppStd.Memory03.Adapt.InoutPtrWellFormed",
+        "CppStd.Memory03.Adapt.inoutPtr",
+        "CppStd.Memory03.Adapt.inoutPtrDestroy",
+        "CppStd.Memory03.Adapt.inoutPtrDestroy_of_null",
+        "CppStd.Memory03.Adapt.inoutPtrDestroy_of_set",
+        "CppStd.Memory03.Adapt.inoutPtrInit",
+        "CppStd.Memory03.Adapt.inoutPtrWellFormed_shared",
+        "CppStd.Memory03.Adapt.inoutPtrWellFormed_unique",
+        "CppStd.Memory03.Adapt.inoutPtr_init_ptr",
+        "CppStd.Memory03.Adapt.inoutPtr_init_storage",
+        "CppStd.Memory03.Adapt.inoutPtr_of_keep",
+        "CppStd.Memory03.Adapt.inoutPtr_of_null",
+        "CppStd.Memory03.Adapt.example_inout_ptr_starfish",
+        "CppStd.Memory03.Adapt.example_inout_ptr_starfish_fail"
+      ],
+      "gaps": "/4 (program-defined specializations) and the race remark /5 are not modelled; the implementation freedom of calling s.release() in the constructor (/7, /9) is the callRelease parameter of inoutPtrInit, captured through its two cases."
+    },
+    {
+      "label": "inout.ptr",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": [
+        "CppStd.Memory03.Adapt.inoutPtr",
+        "CppStd.Memory03.Adapt.inoutPtrInit"
+      ],
+      "gaps": "[inout.ptr]/1's choice of Pointer vs POINTER_OF(Smart) is the Storage type parameter; /2 is inoutPtrInit."
+    }
+  ]
+}

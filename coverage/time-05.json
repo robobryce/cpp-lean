@@ -1,0 +1,179 @@
+{
+ "unit": "time-05",
+ "source": "time.tex",
+ "first_line": 8742,
+ "last_line": 11060,
+ "module": "Time05",
+ "labels": [
+  {
+   "label": "time.zone",
+   "paragraphs": 0,
+   "formalized": 0
+  },
+  {
+   "label": "time.zone.general",
+   "paragraphs": 1,
+   "formalized": 1
+  },
+  {
+   "label": "time.zone.db",
+   "paragraphs": 0,
+   "formalized": 0
+  },
+  {
+   "label": "time.zone.db.tzdb",
+   "paragraphs": 4,
+   "formalized": 4,
+   "gaps": "zones-sorted requirement not proved"
+  },
+  {
+   "label": "time.zone.db.list",
+   "paragraphs": 13,
+   "formalized": 13,
+   "gaps": "iterators / copyability prose not modelled"
+  },
+  {
+   "label": "time.zone.db.access",
+   "paragraphs": 8,
+   "formalized": 7,
+   "gaps": "thread-safety is modelled only as idempotence of repeated access"
+  },
+  {
+   "label": "time.zone.db.remote",
+   "paragraphs": 7,
+   "formalized": 5,
+   "gaps": "thread-safety of reload_tzdb and the runtime_error case not modelled"
+  },
+  {
+   "label": "time.zone.exception",
+   "paragraphs": 0,
+   "formalized": 0
+  },
+  {
+   "label": "time.zone.exception.nonexist",
+   "paragraphs": 4,
+   "formalized": 4
+  },
+  {
+   "label": "time.zone.exception.ambig",
+   "paragraphs": 4,
+   "formalized": 4
+  },
+  {
+   "label": "time.zone.info",
+   "paragraphs": 0,
+   "formalized": 0
+  },
+  {
+   "label": "time.zone.info.sys",
+   "paragraphs": 8,
+   "formalized": 8,
+   "gaps": "save/abbrev prose only partly covered"
+  },
+  {
+   "label": "time.zone.info.local",
+   "paragraphs": 4,
+   "formalized": 4
+  },
+  {
+   "label": "time.zone.timezone",
+   "paragraphs": 0,
+   "formalized": 0
+  },
+  {
+   "label": "time.zone.overview",
+   "paragraphs": 1,
+   "formalized": 1
+  },
+  {
+   "label": "time.zone.members",
+   "paragraphs": 8,
+   "formalized": 8
+  },
+  {
+   "label": "time.zone.nonmembers",
+   "paragraphs": 2,
+   "formalized": 2
+  },
+  {
+   "label": "time.zone.zonedtraits",
+   "paragraphs": 3,
+   "formalized": 3
+  },
+  {
+   "label": "time.zone.zonedtime",
+   "paragraphs": 0,
+   "formalized": 0
+  },
+  {
+   "label": "time.zone.zonedtime.overview",
+   "paragraphs": 3,
+   "formalized": 3
+  },
+  {
+   "label": "time.zone.zonedtime.ctor",
+   "paragraphs": 36,
+   "formalized": 33,
+   "gaps": "CTAD and a few is_convertible constraints only modelled at seconds precision (ZonedTimeP)"
+  },
+  {
+   "label": "time.zone.zonedtime.members",
+   "paragraphs": 10,
+   "formalized": 10,
+   "gaps": "fine-precision conversion requirements not modelled"
+  },
+  {
+   "label": "time.zone.zonedtime.nonmembers",
+   "paragraphs": 2,
+   "formalized": 2
+  },
+  {
+   "label": "time.zone.leap",
+   "paragraphs": 0,
+   "formalized": 0
+  },
+  {
+   "label": "time.zone.leap.overview",
+   "paragraphs": 2,
+   "formalized": 2
+  },
+  {
+   "label": "time.zone.leap.members",
+   "paragraphs": 2,
+   "formalized": 2
+  },
+  {
+   "label": "time.zone.leap.nonmembers",
+   "paragraphs": 12,
+   "formalized": 12,
+   "gaps": "only some of the synthesized operators proved"
+  },
+  {
+   "label": "time.zone.link",
+   "paragraphs": 0,
+   "formalized": 0
+  },
+  {
+   "label": "time.zone.link.overview",
+   "paragraphs": 1,
+   "formalized": 1
+  },
+  {
+   "label": "time.zone.link.members",
+   "paragraphs": 2,
+   "formalized": 2
+  },
+  {
+   "label": "time.zone.link.nonmembers",
+   "paragraphs": 2,
+   "formalized": 2
+  },
+  {
+   "label": "time.format",
+   "paragraphs": 19,
+   "formalized": 18,
+   "gaps": "\"no abbreviation/offset unless requested\" paragraph not proved"
+  }
+ ],
+ "notes": "Modelled at seconds precision; tzdb supplied by an initialization oracle; throwing constructors return Except, zone lookup returns Option."
+}

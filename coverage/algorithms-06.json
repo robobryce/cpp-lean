@@ -1,0 +1,242 @@
+{
+ "unit": "algorithms-06",
+ "module": "CppStd.U.Algorithms06",
+ "labels": [
+  {
+   "label": "alg.min.max",
+   "paragraphs": 32,
+   "formalized": 32,
+   "decls": [
+    "CppStd.Algorithms06.abbrev",
+    "CppStd.Algorithms06.def",
+    "CppStd.Algorithms06.inductive",
+    "CppStd.Algorithms06.structure",
+    "CppStd.Algorithms06.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.clamp",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Algorithms06.def",
+    "CppStd.Algorithms06.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.lex.comparison",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Algorithms06.def",
+    "CppStd.Algorithms06.inductive",
+    "CppStd.Algorithms06.lexCompareOverloads",
+    "CppStd.Algorithms06.lexCompareProj",
+    "CppStd.Algorithms06.structure",
+    "CppStd.Algorithms06.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.three.way",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "alg.permutation.generators",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Algorithms06.def",
+    "CppStd.Algorithms06.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "numeric.ops.overview",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "numeric.ops",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "numeric.ops.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "numerics.defns",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "accumulate",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [],
+   "gaps": []
+  },
+  {
+   "label": "reduce",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [],
+   "gaps": "Mandates (convertibility of binary_op results to T) and Expects paragraphs (MoveConstructible, non-modification) are not modelled as type constraints."
+  },
+  {
+   "label": "inner.product",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [],
+   "gaps": "Expects paragraph is not modelled."
+  },
+  {
+   "label": "transform.reduce",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [],
+   "gaps": "Mandates/Expects (convertibility, MoveConstructible, non-modification) and the Remarks on order of evaluation/unspecified are not modelled; only Effects (for all four overloads) are."
+  },
+  {
+   "label": "partial.sum",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [],
+   "gaps": "Expects (T MoveConstructible) not modelled."
+  },
+  {
+   "label": "exclusive.scan",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Algorithms06.exclusiveScanRight",
+    "CppStd.Algorithms06.exclusiveScanRight_eq",
+    "CppStd.Algorithms06.foldl_shift",
+    "CppStd.Algorithms06.foldrOp",
+    "CppStd.Algorithms06.foldrOp_assoc",
+    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "inclusive.scan",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Algorithms06.exclusiveScanRight",
+    "CppStd.Algorithms06.exclusiveScanRight_eq",
+    "CppStd.Algorithms06.foldl_shift",
+    "CppStd.Algorithms06.foldrOp",
+    "CppStd.Algorithms06.foldrOp_assoc",
+    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "transform.exclusive.scan",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Algorithms06.exclusiveScanRight",
+    "CppStd.Algorithms06.exclusiveScanRight_eq",
+    "CppStd.Algorithms06.foldl_shift",
+    "CppStd.Algorithms06.foldrOp",
+    "CppStd.Algorithms06.foldrOp_assoc",
+    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "transform.inclusive.scan",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Algorithms06.exclusiveScanRight",
+    "CppStd.Algorithms06.exclusiveScanRight_eq",
+    "CppStd.Algorithms06.foldl_shift",
+    "CppStd.Algorithms06.foldrOp",
+    "CppStd.Algorithms06.foldrOp_assoc",
+    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "adjacent.difference",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Algorithms06.exclusiveScanRight",
+    "CppStd.Algorithms06.exclusiveScanRight_eq",
+    "CppStd.Algorithms06.foldl_shift",
+    "CppStd.Algorithms06.foldrOp",
+    "CppStd.Algorithms06.foldrOp_assoc",
+    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "numeric.iota",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "numeric.ops.gcd",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [],
+   "gaps": "/4 Throws: Nothing is not modelled (no exception model)."
+  },
+  {
+   "label": "numeric.ops.lcm",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [],
+   "gaps": "/4 Throws: Nothing is not modelled (no exception model)."
+  },
+  {
+   "label": "numeric.ops.midpoint",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [],
+   "gaps": "The floating-point remark \"at most one inexact operation\" is not modelled (no floating-point model); no-overflow is captured by the unbounded Int definition and `midpoint_mem_interval_*`."
+  },
+  {
+   "label": "numeric.sat",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "numeric.sat.func",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "numeric.sat.cast",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [],
+   "gaps": ""
+  }
+ ]
+}

@@ -1,0 +1,616 @@
+{
+ "unit": "iterators-02",
+ "module": "CppStd.U.Iterators02",
+ "labels": [
+  {
+   "label": "iterator.requirements",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.requirements.general",
+   "paragraphs": 17,
+   "formalized": 17,
+   "decls": [
+    "CppStd.Iterators02.Category",
+    "CppStd.Iterators02.CountedRange",
+    "CppStd.Iterators02.CountedRange.contains",
+    "CppStd.Iterators02.CountedRange.valid",
+    "CppStd.Iterators02.CountedRange.valid_succ",
+    "CppStd.Iterators02.CountedRange.valid_zero",
+    "CppStd.Iterators02.Invalid",
+    "CppStd.Iterators02.IterModel.AddressObservable",
+    "CppStd.Iterators02.IterModel.reachableFrom",
+    "CppStd.Iterators02.IterModel.singular",
+    "CppStd.Iterators02.contiguous_randomAccess",
+    "CppStd.Iterators02.countedRange_empty",
+    "CppStd.Iterators02.countedValid",
+    "CppStd.Iterators02.counted_empty_valid",
+    "CppStd.Iterators02.counted_positive_deref",
+    "CppStd.Iterators02.invalidRangeBehavior",
+    "CppStd.Iterators02.isIterator"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.assoc.types",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "None."
+  },
+  {
+   "label": "incrementable.traits",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators02.incrementableTraitsBody",
+    "CppStd.Iterators02.incrementableTraitsDifference",
+    "CppStd.Iterators02.incrementableTraitsDifference_const",
+    "CppStd.Iterators02.incrementableTraitsUnqualified",
+    "CppStd.Iterators02.iterDifferenceT",
+    "CppStd.Iterators02.iterDifferenceT_spec"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "readable.traits",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iterators02.condValueType",
+    "CppStd.Iterators02.condValueType_object",
+    "CppStd.Iterators02.condValueType_void",
+    "CppStd.Iterators02.hasMemberElementType",
+    "CppStd.Iterators02.hasMemberValueType",
+    "CppStd.Iterators02.indirectlyReadableTraitsValue",
+    "CppStd.Iterators02.iterValueT",
+    "CppStd.Iterators02.iterValueT_pointer",
+    "CppStd.Iterators02.iterValueT_spec",
+    "CppStd.Iterators02.langWithMembers",
+    "CppStd.Iterators02.readableTraitsMembers",
+    "CppStd.Iterators02.readableTraitsUnqualified"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.traits",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iterators02.IteratorTraits",
+    "CppStd.Iterators02.cpp17BidirectionalIterator",
+    "CppStd.Iterators02.cpp17Category",
+    "CppStd.Iterators02.cpp17ForwardIterator",
+    "CppStd.Iterators02.cpp17InputIterator",
+    "CppStd.Iterators02.cpp17Iterator",
+    "CppStd.Iterators02.cpp17RandomAccessIterator",
+    "CppStd.Iterators02.cpp17RandomAccess_bidirectional",
+    "CppStd.Iterators02.cpp17_input_primary_traits",
+    "CppStd.Iterators02.extraTraitMembers",
+    "CppStd.Iterators02.hasFourMemberTypes",
+    "CppStd.Iterators02.inputIteratorCategory",
+    "CppStd.Iterators02.iterDifferenceT_of_spec",
+    "CppStd.Iterators02.iteratorConcept",
+    "CppStd.Iterators02.iteratorTraitsFor",
+    "CppStd.Iterators02.iteratorTraitsFor_pointer",
+    "CppStd.Iterators02.iteratorTraitsFor_pointer_members",
+    "CppStd.Iterators02.iteratorTraitsIsPrimary",
+    "CppStd.Iterators02.iteratorTraitsPointer",
+    "CppStd.Iterators02.iteratorTraitsPrimary",
+    "CppStd.Iterators02.no_members_if_not_iterator",
+    "CppStd.Iterators02.no_members_if_not_iterator_primary",
+    "CppStd.Iterators02.pointerOrVoid",
+    "CppStd.Iterators02.pointer_of_member",
+    "CppStd.Iterators02.pointer_void_if_no_arrow",
+    "CppStd.Iterators02.typedefs_direct"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.cust",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.cust.move",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.iterMoveExpand",
+    "CppStd.Iterators02.iterMoveExpand_adl",
+    "CppStd.Iterators02.iterMoveExpand_deref",
+    "CppStd.Iterators02.iterMoveExpand_none",
+    "CppStd.Iterators02.iterMoveResultRequirement",
+    "CppStd.Iterators02.iterRvalueReferenceT",
+    "CppStd.Iterators02.iterRvalueReferenceT_stdMove"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.cust.swap",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iterators02.iterExchangeMoveModel",
+    "CppStd.Iterators02.iterExchangeMove_effects",
+    "CppStd.Iterators02.iterSwapAdlExchanges",
+    "CppStd.Iterators02.iterSwapAdlExchanges_violated",
+    "CppStd.Iterators02.iterSwapAdlOk",
+    "CppStd.Iterators02.iterSwapAdlOk_requires_class_or_enum",
+    "CppStd.Iterators02.iterSwapCall",
+    "CppStd.Iterators02.iterSwapConstexpr",
+    "CppStd.Iterators02.iterSwapConstexpr_of_adl",
+    "CppStd.Iterators02.iterSwapExpand",
+    "CppStd.Iterators02.iterSwapExpand_move_bullet",
+    "CppStd.Iterators02.iterSwapExpand_not_recursive",
+    "CppStd.Iterators02.iterSwapExpand_swap_bullet",
+    "CppStd.Iterators02.iterSwapMoveBullet",
+    "CppStd.Iterators02.iterSwapSwapBullet"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concepts",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concepts.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.ExampleGeneral.lang",
+    "CppStd.Iterators02.IterModel.outputCounterModel",
+    "CppStd.Iterators02.IterModel.wincNoSubstModel",
+    "CppStd.Iterators02.iterConcept",
+    "CppStd.Iterators02.iterTraits",
+    "CppStd.Iterators02.iterTraitsCategory",
+    "CppStd.Iterators02.iterTraitsConcept"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.readable",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.IterModel.ReadableSem",
+    "CppStd.Iterators02.indirectlyReadable"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.writable",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iterators02.IterModel.WritableSem",
+    "CppStd.Iterators02.IterModel.assignOnlyOnce",
+    "CppStd.Iterators02.IterModel.mayLoseDerefAfterWrite",
+    "CppStd.Iterators02.IterModel.outputCounterModel_mayLoseDeref",
+    "CppStd.Iterators02.IterModel.writeLeavesValidButUnspecified",
+    "CppStd.Iterators02.indirectlyWritable",
+    "CppStd.Iterators02.indirectlyWritable_prvalue_nonproxy",
+    "CppStd.Iterators02.prvalueNonProxyRejected",
+    "CppStd.Iterators02.prvalueNonProxyRejected_of"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.winc",
+   "paragraphs": 15,
+   "formalized": 15,
+   "decls": [
+    "CppStd.Iterators02.IntegerClass",
+    "CppStd.Iterators02.IntegerClass.postInc_prior",
+    "CppStd.Iterators02.IntegerClass.representable",
+    "CppStd.Iterators02.IntegerClass.toBool_ne_zero",
+    "CppStd.Iterators02.IntegerClass.value_init_zero",
+    "CppStd.Iterators02.IntegerClasses",
+    "CppStd.Iterators02.IterModel.WeaklyIncrementableSem",
+    "CppStd.Iterators02.IterModel.incrementable",
+    "CppStd.Iterators02.IterModel.notReferentiallyTransparent",
+    "CppStd.Iterators02.IterModel.wincNoSubstModel_notReferentiallyTransparent",
+    "CppStd.Iterators02.Lang.isIntegerLike",
+    "CppStd.Iterators02.Lang.isSignedIntegerLike",
+    "CppStd.Iterators02.Lang.isUnsignedIntegerLike",
+    "CppStd.Iterators02.bOf",
+    "CppStd.Iterators02.convertTo",
+    "CppStd.Iterators02.numericLimitsOfClass",
+    "CppStd.Iterators02.numericLimitsSpecializationRequirement",
+    "CppStd.Iterators02.numericLimitsSpecialization_members",
+    "CppStd.Iterators02.weaklyIncrementable"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.inc",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators02.IterModel.IncrementableSem",
+    "CppStd.Iterators02.IterModel.multipass_n",
+    "CppStd.Iterators02.incrementable"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.iterator",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.inputOrOutputIterator",
+    "CppStd.Iterators02.inputOrOutputIterator_iff",
+    "CppStd.Iterators02.inputOrOutputIterator_no_copyable_requirement"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.sentinel",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators02.IterModel.SentinelSem",
+    "CppStd.Iterators02.sentinelFor",
+    "CppStd.Iterators02.sentinel_assignable_not_constrained"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.sizedsentinel",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iterators02.IterModel.SizedSentinelSem",
+    "CppStd.Iterators02.disableSizedSentinelForSpec",
+    "CppStd.Iterators02.sizedSentinelFor",
+    "CppStd.Iterators02.sizedSentinelFor_disabled_iff"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.input",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.inputIterator",
+    "CppStd.Iterators02.inputIterator_no_eq_requirement"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.output",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators02.IterModel.OutputSem",
+    "CppStd.Iterators02.IterModel.mayLoseDerefAfterWrite",
+    "CppStd.Iterators02.outputIterator",
+    "CppStd.Iterators02.outputIterator_no_eq_requirement"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.forward",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iterators02.IterModel.ForwardDomainSem",
+    "CppStd.Iterators02.IterModel.MultiPassSem",
+    "CppStd.Iterators02.IterModel.ValueInitEqualSem",
+    "CppStd.Iterators02.IterModel.eqByPos",
+    "CppStd.Iterators02.IterModel.multipass_n",
+    "CppStd.Iterators02.forwardIterator"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.bidir",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators02.IterModel.BidirectionalSem",
+    "CppStd.Iterators02.IterModel.decrementable",
+    "CppStd.Iterators02.IterModel.decrementable_in_domain",
+    "CppStd.Iterators02.bidirectionalIterator"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.random.access",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.IterModel.RandomAccessSem",
+    "CppStd.Iterators02.IterModel.lt",
+    "CppStd.Iterators02.randomAccessIterator"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.concept.contiguous",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.IterModel.ContiguousSem",
+    "CppStd.Iterators02.contiguousIterator"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.cpp17",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.cpp17.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.cpp17Ctx",
+    "CppStd.Iterators02.cpp17DifferenceType"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "iterator.iterators",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.cpp17IteratorConcept",
+    "CppStd.Iterators02.cpp17IteratorConcept_copyable",
+    "CppStd.Iterators02.cpp17IteratorRows",
+    "CppStd.Iterators02.modelsCpp17Iterator",
+    "CppStd.Iterators02.valueInitPastTheEnd",
+    "CppStd.Iterators02.valueInitPastTheEnd_of_eqByPos"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "input.iterators",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators02.cpp17InputIteratorFull",
+    "CppStd.Iterators02.cpp17InputIteratorMeets",
+    "CppStd.Iterators02.cpp17InputIteratorMeets_iterator",
+    "CppStd.Iterators02.cpp17InputIteratorRows",
+    "CppStd.Iterators02.cpp17InputIteratorTable",
+    "CppStd.Iterators02.cpp17IteratorRequirements",
+    "CppStd.Iterators02.findDefined",
+    "CppStd.Iterators02.hasPropertyP",
+    "CppStd.Iterators02.hasPropertyP_of_hit",
+    "CppStd.Iterators02.hasPropertyP_of_miss",
+    "CppStd.Iterators02.input_table_length"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "output.iterators",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.cpp17OutputIteratorFull",
+    "CppStd.Iterators02.cpp17OutputIteratorRows",
+    "CppStd.Iterators02.cpp17OutputIteratorTable",
+    "CppStd.Iterators02.cpp17OutputSinglePass",
+    "CppStd.Iterators02.outputMayInvalidateAfterWrite",
+    "CppStd.Iterators02.outputWriteSameDomain",
+    "CppStd.Iterators02.output_assign_no_type_requirement"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "forward.iterators",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iterators02.IterModel.ForwardDomainSem",
+    "CppStd.Iterators02.IterModel.ValueInitEqualSem",
+    "CppStd.Iterators02.IterModel.forwardDomainSem_of_eqByPos",
+    "CppStd.Iterators02.IterModel.multipass_n",
+    "CppStd.Iterators02.IterModel.read_stable_under_copy_increment",
+    "CppStd.Iterators02.IterModel.valueInitEqualSem_of_eqByPos",
+    "CppStd.Iterators02.cpp17ForwardDomain",
+    "CppStd.Iterators02.cpp17ForwardIteratorMeets",
+    "CppStd.Iterators02.cpp17ForwardIteratorRequirements",
+    "CppStd.Iterators02.forwardMultipass",
+    "CppStd.Iterators02.forward_multipass_eq"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "bidirectional.iterators",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.IterModel.decrementable_preInc",
+    "CppStd.Iterators02.cpp17BidirectionalIteratorFull",
+    "CppStd.Iterators02.cpp17BidirectionalIteratorRows"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "random.access.iterators",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.add_reach",
+    "CppStd.Iterators02.cpp17RandomAccessIteratorFull",
+    "CppStd.Iterators02.cpp17RandomAccessIteratorRows",
+    "CppStd.Iterators02.cpp17RandomAccessSemantics",
+    "CppStd.Iterators02.lt_def"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "indirectcallable",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "None."
+  },
+  {
+   "label": "indirectcallable.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.indirectCallableRequirement"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "indirectcallable.traits",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.indirectResultT",
+    "CppStd.Iterators02.indirectlyUnaryInvocable_result"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "indirectcallable.indirectinvocable",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.indirectBinaryPredicate",
+    "CppStd.Iterators02.indirectEquivalenceRelation",
+    "CppStd.Iterators02.indirectStrictWeakOrder",
+    "CppStd.Iterators02.indirectUnaryPredicate",
+    "CppStd.Iterators02.indirectValueT",
+    "CppStd.Iterators02.indirectValueT_plain",
+    "CppStd.Iterators02.indirectValueT_projected",
+    "CppStd.Iterators02.indirect_strict_weak_order_invocable",
+    "CppStd.Iterators02.indirect_unary_predicate_regular",
+    "CppStd.Iterators02.indirect_unary_predicate_testable",
+    "CppStd.Iterators02.indirectlyBinaryInvocable",
+    "CppStd.Iterators02.indirectlyRegularBinaryInvocable",
+    "CppStd.Iterators02.indirectlyRegularUnaryInvocable",
+    "CppStd.Iterators02.indirectlyUnaryInvocable"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "projected",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.indirectBinaryPredicateProjected",
+    "CppStd.Iterators02.indirectResultT_projected_ref",
+    "CppStd.Iterators02.projectedIterReferenceT",
+    "CppStd.Iterators02.projectedProj",
+    "CppStd.Iterators02.projectedValid",
+    "CppStd.Iterators02.projected_readable_reference"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iterators02.iterSwapExpandAlg"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators02.algReqRequirement",
+    "CppStd.Iterators02.rangesLessTotalOrder"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req.ind.move",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators02.MovableStorableSem",
+    "CppStd.Iterators02.indirectlyMovable",
+    "CppStd.Iterators02.indirectlyMovableStorable_constructible",
+    "CppStd.Iterators02.indirectlyMovableStorable_movable"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req.ind.copy",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators02.CopyableStorableSem",
+    "CppStd.Iterators02.indirectlyCopyable",
+    "CppStd.Iterators02.indirectlyCopyableStorable_const_writable",
+    "CppStd.Iterators02.indirectlyCopyableStorable_copyable"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req.ind.swap",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.indirectlySwappable",
+    "CppStd.Iterators02.indirectlySwappable_self",
+    "CppStd.Iterators02.permutable_iter_swap"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req.ind.cmp",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.indirectlyComparable_predicate"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req.permutable",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.permutable",
+    "CppStd.Iterators02.permutable_iter_swap",
+    "CppStd.Iterators02.permutable_parts",
+    "CppStd.Iterators02.sortable_forward"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req.mergeable",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.mergeable",
+    "CppStd.Iterators02.mergeable_inputs",
+    "CppStd.Iterators02.mergeable_out"
+   ],
+   "gaps": "None."
+  },
+  {
+   "label": "alg.req.sortable",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators02.sortable",
+    "CppStd.Iterators02.sortableWithLess",
+    "CppStd.Iterators02.sortable_forward",
+    "CppStd.Iterators02.sortable_permutable"
+   ],
+   "gaps": "None."
+  }
+ ]
+}

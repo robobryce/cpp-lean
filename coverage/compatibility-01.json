@@ -1,0 +1,1014 @@
+{
+ "unit": "compatibility-01",
+ "module": "CppStd.U.Compatibility01",
+ "labels": [
+  {
+   "label": "diff",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Compatibility01.Candidate",
+    "CppStd.Compatibility01.Candidate.atLeastAsGood",
+    "CppStd.Compatibility01.Candidate.better",
+    "CppStd.Compatibility01.Candidate.viable",
+    "CppStd.Compatibility01.ChangeKind",
+    "CppStd.Compatibility01.Chapter",
+    "CppStd.Compatibility01.ConvRank",
+    "CppStd.Compatibility01.ConvRank.le",
+    "CppStd.Compatibility01.ConvRank.lt",
+    "CppStd.Compatibility01.DiffEntry",
+    "CppStd.Compatibility01.DiffEntry.chapter",
+    "CppStd.Compatibility01.DiffEntry.section",
+    "CppStd.Compatibility01.EffectKind",
+    "CppStd.Compatibility01.Resolution",
+    "CppStd.Compatibility01.Revision",
+    "CppStd.Compatibility01.Revision.next",
+    "CppStd.Compatibility01.Revision.ordinal",
+    "CppStd.Compatibility01.Status",
+    "CppStd.Compatibility01.addedHeadersUpTo",
+    "CppStd.Compatibility01.addedKeywords",
+    "CppStd.Compatibility01.allHeadersUpTo",
+    "CppStd.Compatibility01.behavior",
+    "CppStd.Compatibility01.behavior_none_iff_illFormed",
+    "CppStd.Compatibility01.chapterOf",
+    "CppStd.Compatibility01.conformance",
+    "CppStd.Compatibility01.contract_assert_cpp23",
+    "CppStd.Compatibility01.entries",
+    "CppStd.Compatibility01.entries_have_section",
+    "CppStd.Compatibility01.entries_length",
+    "CppStd.Compatibility01.entries_since_mem",
+    "CppStd.Compatibility01.exists_section_of_entry",
+    "CppStd.Compatibility01.hasPrefix",
+    "CppStd.Compatibility01.hasPrefix_append",
+    "CppStd.Compatibility01.hasPrefix_length",
+    "CppStd.Compatibility01.hasPrefix_self",
+    "CppStd.Compatibility01.hasSection",
+    "CppStd.Compatibility01.headerStatus",
+    "CppStd.Compatibility01.headersOf",
+    "CppStd.Compatibility01.identifierStatus",
+    "CppStd.Compatibility01.isValid",
+    "CppStd.Compatibility01.isWellFormed",
+    "CppStd.Compatibility01.keywordAddedIn",
+    "CppStd.Compatibility01.keywordsOf",
+    "CppStd.Compatibility01.keywordsOf_current",
+    "CppStd.Compatibility01.le_current",
+    "CppStd.Compatibility01.le_refl",
+    "CppStd.Compatibility01.le_trans",
+    "CppStd.Compatibility01.length_dropWhile_le",
+    "CppStd.Compatibility01.lexFuel",
+    "CppStd.Compatibility01.lexPp",
+    "CppStd.Compatibility01.munch",
+    "CppStd.Compatibility01.munch_mem",
+    "CppStd.Compatibility01.name",
+    "CppStd.Compatibility01.newHeaders",
+    "CppStd.Compatibility01.newHeaders_defined",
+    "CppStd.Compatibility01.newHeaders_disjoint_removed",
+    "CppStd.Compatibility01.not_le_of_lt",
+    "CppStd.Compatibility01.paste",
+    "CppStd.Compatibility01.ppContinue",
+    "CppStd.Compatibility01.ppNumberChars",
+    "CppStd.Compatibility01.prev",
+    "CppStd.Compatibility01.prev_eq_none_iff",
+    "CppStd.Compatibility01.prev_lt",
+    "CppStd.Compatibility01.readCharLiteral",
+    "CppStd.Compatibility01.readPpNumber",
+    "CppStd.Compatibility01.removedHeaders",
+    "CppStd.Compatibility01.removedUpTo",
+    "CppStd.Compatibility01.resolve",
+    "CppStd.Compatibility01.resolveBest",
+    "CppStd.Compatibility01.resolveBest_eq_noViable_iff",
+    "CppStd.Compatibility01.resolveBest_eq_selected_iff",
+    "CppStd.Compatibility01.resolve_empty",
+    "CppStd.Compatibility01.resolve_selected_viable",
+    "CppStd.Compatibility01.splitMacroArgs",
+    "CppStd.Compatibility01.tokenise"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp26",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Compatibility01.PotentiallyThrowing",
+    "CppStd.Compatibility01.cpp26Entries",
+    "CppStd.Compatibility01.cpp26Entries_chapters",
+    "CppStd.Compatibility01.cpp26Entries_since",
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp26.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp26.basic",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.DeallocationFunction",
+    "CppStd.Compatibility01.cpp26ExampleDelete",
+    "CppStd.Compatibility01.deallocationStatus",
+    "CppStd.Compatibility01.deallocationStatus_current"
+   ],
+   "gaps": "The exception specification of the deallocation function is a Boolean parameter; the rules for exception specifications ([except.spec]) are outside this annex."
+  },
+  {
+   "label": "diff.cpp26.dcl",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.AggClass",
+    "CppStd.Compatibility01.DefaultedAssignment",
+    "CppStd.Compatibility01.aggA",
+    "CppStd.Compatibility01.aggB",
+    "CppStd.Compatibility01.defaultedAssignmentStatus",
+    "CppStd.Compatibility01.defaultedS",
+    "CppStd.Compatibility01.defaultedT",
+    "CppStd.Compatibility01.defaultedU",
+    "CppStd.Compatibility01.designatedInitCall",
+    "CppStd.Compatibility01.designatedInitStatus",
+    "CppStd.Compatibility01.designatedInitViable",
+    "CppStd.Compatibility01.designatedTarget",
+    "CppStd.Compatibility01.referentOf"
+   ],
+   "gaps": "Designated initialization of base classes is resolved with a miniature overload-resolution model (viable/better candidates); the full lookup and ambiguity rules of [over.match] are outside this annex. Defaulted assignment restrictions are stated per candidate parameter kind only."
+  },
+  {
+   "label": "diff.cpp26.class",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.ComparisonCategory",
+    "CppStd.Compatibility01.DefaultedSpaceship",
+    "CppStd.Compatibility01.defaultedSpaceshipStatus",
+    "CppStd.Compatibility01.exampleC"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp23",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Compatibility01.cpp23Entries",
+    "CppStd.Compatibility01.cpp23Entries_count",
+    "CppStd.Compatibility01.cpp23Entries_nodiffref",
+    "CppStd.Compatibility01.cpp23Entries_since",
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp23.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp23.lex",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.caretCaretStatus",
+    "CppStd.Compatibility01.contractAssertAsIdentifier",
+    "CppStd.Compatibility01.exampleCOperators",
+    "CppStd.Compatibility01.lexTokens",
+    "CppStd.Compatibility01.memberNameAfterOperator",
+    "CppStd.Compatibility01.opsLex"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp23.expr",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Compatibility01.ArithOperand",
+    "CppStd.Compatibility01.ClassCompleteness",
+    "CppStd.Compatibility01.CompareOperand",
+    "CppStd.Compatibility01.arithConvResult",
+    "CppStd.Compatibility01.arithConvResult_current_diffEnums",
+    "CppStd.Compatibility01.arithConvResult_refl",
+    "CppStd.Compatibility01.arrayCompare",
+    "CppStd.Compatibility01.arrayCompareStatus",
+    "CppStd.Compatibility01.arrayEqResult",
+    "CppStd.Compatibility01.deleteStatus",
+    "CppStd.Compatibility01.mixedEnumStatus"
+   ],
+   "gaps": "Arithmetic conversions are modeled for operand kinds (enumeration, floating, integral, Boolean) rather than for every value-category and integer-rank combination; array comparison and delete of incomplete class types are modeled as status transitions."
+  },
+  {
+   "label": "diff.cpp23.dcl.dcl",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Compatibility01.AbbreviatedPackParam",
+    "CppStd.Compatibility01.BackingLayout",
+    "CppStd.Compatibility01.abbreviatedPackArity",
+    "CppStd.Compatibility01.abbreviatedPackCall",
+    "CppStd.Compatibility01.attrTokens",
+    "CppStd.Compatibility01.attributeListWF",
+    "CppStd.Compatibility01.attributeNameTokens",
+    "CppStd.Compatibility01.attributeStatus",
+    "CppStd.Compatibility01.backingArrayCompare",
+    "CppStd.Compatibility01.backingPointersDiffer",
+    "CppStd.Compatibility01.opsAttr"
+   ],
+   "gaps": "Backing-array identity of initializer_list objects is modeled by an abstract layout with pointers; attribute tokenization covers the `:]` and `::` spellings of the example only."
+  },
+  {
+   "label": "diff.cpp23.temp",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.Constraint",
+    "CppStd.Compatibility01.ConstraintType",
+    "CppStd.Compatibility01.DeducedT",
+    "CppStd.Compatibility01.constraintStatus",
+    "CppStd.Compatibility01.exampleTrialOutcomes",
+    "CppStd.Compatibility01.overloadedSetDeductionStatus",
+    "CppStd.Compatibility01.parseFoldConstraint",
+    "CppStd.Compatibility01.trialDeduction"
+   ],
+   "gaps": "Fold-expansion of constraints is a parser over a small constraint grammar; overload-set deduction is modeled by its outcome (deduction failure) rather than by the full deduction algorithm."
+  },
+  {
+   "label": "diff.cpp23.cpp",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.macroNameStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp23.library",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.cpp23HeadersEntry",
+    "CppStd.Compatibility01.cpp26_headers_new",
+    "CppStd.Compatibility01.newHeaders_cpp20",
+    "CppStd.Compatibility01.newHeaders_cpp26"
+   ],
+   "gaps": "Header names are data; the contents of the new headers are outside this annex."
+  },
+  {
+   "label": "diff.cpp23.mem",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.reallocStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp23.strings",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.Char.isAlphanum",
+    "CppStd.Compatibility01.Decimal",
+    "CppStd.Compatibility01.Decimal.digitInt",
+    "CppStd.Compatibility01.Decimal.scaled",
+    "CppStd.Compatibility01.fmtFixed",
+    "CppStd.Compatibility01.fmtGeneral",
+    "CppStd.Compatibility01.fmtScientific",
+    "CppStd.Compatibility01.oneEminus7",
+    "CppStd.Compatibility01.to_string_double"
+   ],
+   "gaps": "The decimal formatting model reproduces the shortest round-trip, fixed and scientific forms of the example; the exact digit-generation algorithm of [string.conversions] is not proved."
+  },
+  {
+   "label": "diff.cpp23.io",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.IgnoreArg",
+    "CppStd.Compatibility01.clownFace",
+    "CppStd.Compatibility01.delimiterValue",
+    "CppStd.Compatibility01.ignoreCandidates",
+    "CppStd.Compatibility01.ignoreConv",
+    "CppStd.Compatibility01.ignoreCount",
+    "CppStd.Compatibility01.ignoreResolve",
+    "CppStd.Compatibility01.ignoreStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp23.depr",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Compatibility01.allocatorTraitsIsAlwaysEqual",
+    "CppStd.Compatibility01.libraryNameStatus",
+    "CppStd.Compatibility01.removedCpp23Names",
+    "CppStd.Compatibility01.removedCpp23Names_count",
+    "CppStd.Compatibility01.removedHeaders_cpp26",
+    "CppStd.Compatibility01.staticAssertStatus"
+   ],
+   "gaps": "Removed library names are recorded as data with a present/absent status per revision; the removed components themselves are specified elsewhere and are not modeled."
+  },
+  {
+   "label": "diff.cpp20",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Compatibility01.cpp20Entries",
+    "CppStd.Compatibility01.cpp20Entries_chapters",
+    "CppStd.Compatibility01.cpp20Entries_count",
+    "CppStd.Compatibility01.cpp20Entries_since",
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp20.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp20.lex",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.EncodingPrefix",
+    "CppStd.Compatibility01.concatenationStatus",
+    "CppStd.Compatibility01.cpp20IdentifierOK",
+    "CppStd.Compatibility01.exampleUnicode",
+    "CppStd.Compatibility01.identifierNameStatus"
+   ],
+   "gaps": "Identifier normalization is modeled through a Unicode-data parameter; the Unicode database itself is not embedded."
+  },
+  {
+   "label": "diff.cpp20.expr",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.IdExpr",
+    "CppStd.Compatibility01.SubscriptMeaning",
+    "CppStd.Compatibility01.decltypeAuto",
+    "CppStd.Compatibility01.exampleX",
+    "CppStd.Compatibility01.idExprCategory",
+    "CppStd.Compatibility01.returnStatus",
+    "CppStd.Compatibility01.subscriptMeaning"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp20.stmt",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.MutexState",
+    "CppStd.Compatibility01.lockGuardCtor",
+    "CppStd.Compatibility01.lockGuardDtor",
+    "CppStd.Compatibility01.rangedForResult"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp20.dcl",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.stringLiteralInitArray",
+    "CppStd.Compatibility01.utf8InitResolve"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp20.over",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.Bindings",
+    "CppStd.Compatibility01.DeducedT20",
+    "CppStd.Compatibility01.DeductionGuide",
+    "CppStd.Compatibility01.ctadInheritedStatus",
+    "CppStd.Compatibility01.deducedFromGuides",
+    "CppStd.Compatibility01.guidesOfD",
+    "CppStd.Compatibility01.memberInitWF",
+    "CppStd.Compatibility01.mergeBindings",
+    "CppStd.Compatibility01.mergeBindings_agree",
+    "CppStd.Compatibility01.mergeBindings_conflict"
+   ],
+   "gaps": "Class template argument deduction from inherited constructors is modeled with explicit deduction guides and a miniature overload-resolution model."
+  },
+  {
+   "label": "diff.cpp20.temp",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.attemptedEqualsResolve",
+    "CppStd.Compatibility01.deduceFromExceptionSpec",
+    "CppStd.Compatibility01.subsumes"
+   ],
+   "gaps": "Subsumption is modeled over a small atom/conjunction constraint grammar."
+  },
+  {
+   "label": "diff.cpp20.library",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.cpp20HeadersEntry",
+    "CppStd.Compatibility01.newHeaders_cpp17"
+   ],
+   "gaps": "Header names are data; the contents of the new headers are outside this annex."
+  },
+  {
+   "label": "diff.cpp20.concepts",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.ConceptAtom",
+    "CppStd.Compatibility01.attemptedEqualsStatus"
+   ],
+   "gaps": "Equality and ordering concepts are modeled by their required expressions on a candidate type."
+  },
+  {
+   "label": "diff.cpp20.memory",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.TraitsSpecialization",
+    "CppStd.Compatibility01.allocatorTraitsSpecializationStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp20.utilities",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Compatibility01.FormatArgType",
+    "CppStd.Compatibility01.formatArgsTStatus",
+    "CppStd.Compatibility01.formatBitfieldStatus",
+    "CppStd.Compatibility01.formatCompileCheck",
+    "CppStd.Compatibility01.formatterConstArrayStatus",
+    "CppStd.Compatibility01.specDValid",
+    "CppStd.Compatibility01.widthArgStatus",
+    "CppStd.Compatibility01.widthPrecisionArgOK"
+   ],
+   "gaps": "Format-string checking, width/precision arguments and formatter specializations are modeled as status functions; the format grammar itself is outside this annex."
+  },
+  {
+   "label": "diff.cpp20.containers",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.heterogeneousEraseStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp20.strings",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.StringState",
+    "CppStd.Compatibility01.substrAssertStatus",
+    "CppStd.Compatibility01.substrSourceAfter"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp20.thread",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.Arrival",
+    "CppStd.Compatibility01.BarrierImplementation",
+    "CppStd.Compatibility01.BarrierState",
+    "CppStd.Compatibility01.barrierArrive",
+    "CppStd.Compatibility01.barrierStepStatus",
+    "CppStd.Compatibility01.cpp20_completion_runs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Compatibility01.cpp17Entries",
+    "CppStd.Compatibility01.cpp17Entries_count",
+    "CppStd.Compatibility01.cpp17Entries_since",
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17.lex",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Compatibility01.ModuleLine",
+    "CppStd.Compatibility01.cpp17KeywordStatus",
+    "CppStd.Compatibility01.cpp17Keywords",
+    "CppStd.Compatibility01.cpp17Keywords_are_added",
+    "CppStd.Compatibility01.cpp17Keywords_status",
+    "CppStd.Compatibility01.headerNameAfterImportStatus",
+    "CppStd.Compatibility01.interpretModuleLine",
+    "CppStd.Compatibility01.literalCharType",
+    "CppStd.Compatibility01.literalInitStatus",
+    "CppStd.Compatibility01.moduleLineStatus",
+    "CppStd.Compatibility01.opsCpp17",
+    "CppStd.Compatibility01.spaceshipStatus",
+    "CppStd.Compatibility01.spaceshipTokens"
+   ],
+   "gaps": "Module line interpretation is decided by a token-level model; header-name tokenization after `import` and the `<=>`/UTF-8 literal entries are modeled as token lists and status transitions."
+  },
+  {
+   "label": "diff.cpp17.basic",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.AtomicOp",
+    "CppStd.Compatibility01.racesExample",
+    "CppStd.Compatibility01.readAfterPseudoDtor",
+    "CppStd.Compatibility01.synchronizesWith"
+   ],
+   "gaps": "Release sequences are modeled by an abstract synchronizes-with relation; the read-after-pseudo-destructor example is a status function."
+  },
+  {
+   "label": "diff.cpp17.expr",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.MemberKind",
+    "CppStd.Compatibility01.lambdaCaptures"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17.dcl.dcl",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Compatibility01.ClassDesc",
+    "CppStd.Compatibility01.ExplicitTail",
+    "CppStd.Compatibility01.InitOperand",
+    "CppStd.Compatibility01.TranslationUnit",
+    "CppStd.Compatibility01.aggA17",
+    "CppStd.Compatibility01.aggB17",
+    "CppStd.Compatibility01.aggC17",
+    "CppStd.Compatibility01.aggY17",
+    "CppStd.Compatibility01.aggregateInitStatus",
+    "CppStd.Compatibility01.defaultArgStatus",
+    "CppStd.Compatibility01.isAggregate",
+    "CppStd.Compatibility01.isNarrowing",
+    "CppStd.Compatibility01.narrowingStatus",
+    "CppStd.Compatibility01.typedefUnnamedClassStatus"
+   ],
+   "gaps": "The aggregate definition is a predicate on a class description (bases, non-static data initializers, user-declared constructors); the examples are evaluated against it."
+  },
+  {
+   "label": "diff.cpp17.class",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Compatibility01.CtorDeclaratorId",
+    "CppStd.Compatibility01.OpArg",
+    "CppStd.Compatibility01.SState",
+    "CppStd.Compatibility01.consumeStatus",
+    "CppStd.Compatibility01.ctorDeclaratorStatus",
+    "CppStd.Compatibility01.explicitDeclarationStatus",
+    "CppStd.Compatibility01.implicitMoveAccessible",
+    "CppStd.Compatibility01.opConv",
+    "CppStd.Compatibility01.sCtor"
+   ],
+   "gaps": "Copy elision is modeled by which constructor/destructor calls are elided; the full [class.copy.elision] rules are outside this annex."
+  },
+  {
+   "label": "diff.cpp17.over",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.equalityCandidates",
+    "CppStd.Compatibility01.equalityStatus",
+    "CppStd.Compatibility01.memberEqualityStatus"
+   ],
+   "gaps": "Reversed equality candidates are evaluated with the miniature overload-resolution model."
+  },
+  {
+   "label": "diff.cpp17.temp",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.LookupResult",
+    "CppStd.Compatibility01.lessThanTemplateNameStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17.except",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.ExcSpecSpelling",
+    "CppStd.Compatibility01.nonThrowingSpellings",
+    "CppStd.Compatibility01.nonThrowingSpellings_disjoint",
+    "CppStd.Compatibility01.throwEmptyStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17.library",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.cpp17HeadersEntry",
+    "CppStd.Compatibility01.cpp17VacuousHeadersEntry",
+    "CppStd.Compatibility01.newHeaders_cpp14",
+    "CppStd.Compatibility01.vacuousHeaderReplacements",
+    "CppStd.Compatibility01.vacuousHeaderReplacements_complete",
+    "CppStd.Compatibility01.vacuousHeaderReplacements_defined",
+    "CppStd.Compatibility01.vacuousHeaders_removed"
+   ],
+   "gaps": "Vacuous header replacements and the removed vacuous headers are data with per-revision status."
+  },
+  {
+   "label": "diff.cpp17.containers",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.PointerKind",
+    "CppStd.Compatibility01.listRemoveReturnType"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17.iterators",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.iteratorTraitsTypedefs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17.alg.reqs",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.explicitTemplateArgsToAlgorithms"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp17.input.output",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Compatibility01.ExtractArg",
+    "CppStd.Compatibility01.InserterArg",
+    "CppStd.Compatibility01.extractStatus",
+    "CppStd.Compatibility01.inserterFormattedAs",
+    "CppStd.Compatibility01.inserterStatus",
+    "CppStd.Compatibility01.u8stringReturnType"
+   ],
+   "gaps": "Extractor/inserter overloads are modeled by their argument categories; the stream classes themselves are outside this annex."
+  },
+  {
+   "label": "diff.cpp17.depr",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Compatibility01.cpp17Entries_nodiffref_depr",
+    "CppStd.Compatibility01.cpp17LibraryNameStatus",
+    "CppStd.Compatibility01.oldIostreamMemberStatus",
+    "CppStd.Compatibility01.oldIostreamMembers",
+    "CppStd.Compatibility01.removedCpp17Names",
+    "CppStd.Compatibility01.removedTypeTraits"
+   ],
+   "gaps": "Removed library names and type traits are recorded as data with a present/absent status per revision; the removed components themselves are not modeled."
+  },
+  {
+   "label": "diff.cpp14",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Compatibility01.cpp14Entries",
+    "CppStd.Compatibility01.cpp14Entries_count",
+    "CppStd.Compatibility01.cpp14Entries_since",
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.lex",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.TrigraphSupport",
+    "CppStd.Compatibility01.applyTrigraphs",
+    "CppStd.Compatibility01.applyTrigraphs_no_trigraph",
+    "CppStd.Compatibility01.applyTrigraphs_table",
+    "CppStd.Compatibility01.expandF",
+    "CppStd.Compatibility01.macroExampleTokens",
+    "CppStd.Compatibility01.phase1Trigraphs",
+    "CppStd.Compatibility01.ppNumberMacroStatus",
+    "CppStd.Compatibility01.trigraphStatus",
+    "CppStd.Compatibility01.trigraphs"
+   ],
+   "gaps": "Trigraph translation is an implementation choice; pp-number tokenization is an executable lexer with the macro examples as checks."
+  },
+  {
+   "label": "diff.cpp14.expr",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.Alignment",
+    "CppStd.Compatibility01.allocationFunction",
+    "CppStd.Compatibility01.boolIncrement"
+   ],
+   "gaps": "Over-aligned allocation is modeled by the allocation function selected; the `bool` increment entry is a status function."
+  },
+  {
+   "label": "diff.cpp14.dcl.dcl",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Compatibility01.AutoElem",
+    "CppStd.Compatibility01.autoBraced",
+    "CppStd.Compatibility01.baseDefaultCtorAccessible",
+    "CppStd.Compatibility01.deduceExceptionSpecType",
+    "CppStd.Compatibility01.derivedAgg",
+    "CppStd.Compatibility01.derivedInitStatus",
+    "CppStd.Compatibility01.registerStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.class",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.BCandidate",
+    "CppStd.Compatibility01.inheritingCtorCall"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.temp",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.FooCandidate",
+    "CppStd.Compatibility01.constantTemplateArgDeduction"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.except",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.DynamicExcSpec",
+    "CppStd.Compatibility01.dynamicExcSpec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.library",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.cpp14HeadersEntry",
+    "CppStd.Compatibility01.newHeaders_cpp11",
+    "CppStd.Compatibility01.reservedNamespace"
+   ],
+   "gaps": "Header names and the reserved `std`-digit namespaces are data/predicates; the contents of the new headers are outside this annex."
+  },
+  {
+   "label": "diff.cpp14.utilities",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.functionAllocatorCtor",
+    "CppStd.Compatibility01.sharedPtrFromUniquePtrArray"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.containers",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.findWithNonConstCompare"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.string",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.FOverload",
+    "CppStd.Compatibility01.dataCallStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp14.depr",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.cpp14LibraryNameStatus",
+    "CppStd.Compatibility01.removedCpp14Names"
+   ],
+   "gaps": "Removed library names and old iostream members are recorded as data with a present/absent status per revision; the removed components themselves are not modeled."
+  },
+  {
+   "label": "diff.cpp11",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Compatibility01.cpp11Entries",
+    "CppStd.Compatibility01.cpp11Entries_count",
+    "CppStd.Compatibility01.cpp11Entries_since",
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp11.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.differencesWith",
+    "CppStd.Compatibility01.differencesWith_cpp11",
+    "CppStd.Compatibility01.differencesWith_current",
+    "CppStd.Compatibility01.differencesWith_mono",
+    "CppStd.Compatibility01.entriesOf",
+    "CppStd.Compatibility01.general_names",
+    "CppStd.Compatibility01.general_paragraphs"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp11.lex",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.expandM",
+    "CppStd.Compatibility01.macroMExample"
+   ],
+   "gaps": "Digit separators are modeled by the executable pp-number lexer with the macro example as a check."
+  },
+  {
+   "label": "diff.cpp11.basic",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.DeallocationDecl",
+    "CppStd.Compatibility01.matchesUsualDeallocation",
+    "CppStd.Compatibility01.placementDeallocationStatus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp11.expr",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.SObj",
+    "CppStd.Compatibility01.conditionalThrowCall",
+    "CppStd.Compatibility01.conditionalThrowType",
+    "CppStd.Compatibility01.conditionalThrowType_ne",
+    "CppStd.Compatibility01.sizeofOf"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp11.dcl.dcl",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Compatibility01.aggInitKind",
+    "CppStd.Compatibility01.aggS11",
+    "CppStd.Compatibility01.constexprMemberCv",
+    "CppStd.Compatibility01.constexprMemberStatus",
+    "CppStd.Compatibility01.sameMemberFunction"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "diff.cpp11.library",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.cpp11HeadersEntry"
+   ],
+   "gaps": "Header names are data; the contents of the new header are outside this annex."
+  },
+  {
+   "label": "diff.cpp11.input.output",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Compatibility01.getsStatus"
+   ],
+   "gaps": ""
+  }
+ ]
+}

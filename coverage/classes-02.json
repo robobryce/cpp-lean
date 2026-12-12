@@ -1,0 +1,305 @@
+{
+ "unit": "classes-02",
+ "module": "CppStd.U.Classes02",
+ "file": "classes.tex",
+ "lines": [
+  2403,
+  4320
+ ],
+ "labels": [
+  {
+   "label": "class.conv",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Classes02.CppStd.Classes02.UserDefinedConversion",
+    "CppStd.Classes02.CppStd.Classes02.ConversionStep",
+    "CppStd.Classes02.CppStd.Classes02.Candidate",
+    "CppStd.Classes02.CppStd.Classes02.Constructor",
+    "CppStd.Classes02.CppStd.Classes02.ConversionFunction"
+   ],
+   "gaps": "Umbrella label; content in class.conv.general/.ctor/.fct (Conv.lean)."
+  },
+  {
+   "label": "class.conv.general",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Classes02.CppStd.Classes02.UserDefinedConversion",
+    "CppStd.Classes02.ConversionStep.countUserDefined",
+    "CppStd.Classes02.CppStd.Classes02.not_implicit_of_two_user_defined",
+    "CppStd.Classes02.Candidate.resolve"
+   ],
+   "gaps": "User-defined conversions are one-user-defined-conversion-at-most sequences; constructor vs conversion function ambiguity is decided by [over.match] (overloading-02), only the 'at most one' bound is formalized."
+  },
+  {
+   "label": "class.conv.ctor",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Classes02.Constructor.specifiesConversion",
+    "CppStd.Classes02.Constructor.specifies_conversion_iff",
+    "CppStd.Classes02.Constructor.conversionFrom",
+    "CppStd.Classes02.InitContext.usesExplicitConstructor"
+   ],
+   "gaps": "Explicit constructors are treated separately in [over.match.copy] (overloading-01)."
+  },
+  {
+   "label": "class.conv.fct",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Classes02.ConversionFunction.wellFormed",
+    "CppStd.Classes02.ConversionFunction.wellFormed_iff",
+    "CppStd.Classes02.ConversionFunction.not_static_of_wellFormed",
+    "CppStd.Classes02.ConversionFunction.no_defining_type_specifier_of_wellFormed",
+    "CppStd.Classes02.CppStd.Classes02.declaresConversionFunction",
+    "CppStd.Classes02.CppStd.Classes02.longestConversionTypeId",
+    "CppStd.Classes02.CppStd.Classes02.longestConversionTypeId_maximal",
+    "CppStd.Classes02.ConversionFunction.consideredIn"
+   ],
+   "gaps": "'Shall not return an object of class type' is captured as a Boolean rule on the declarator; 'shall not be static, constexpr, inline' etc. are modeled as flags with Boolean well-formedness."
+  },
+  {
+   "label": "class.static",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Classes02.CppStd.Classes02.StaticDeclaration",
+    "CppStd.Classes02.CppStd.Classes02.MemberRules",
+    "CppStd.Classes02.CppStd.Classes02.StaticData",
+    "CppStd.Classes02.CppStd.Classes02.StaticDataDecl",
+    "CppStd.Classes02.CppStd.Classes02.MemberRef"
+   ],
+   "gaps": "Umbrella label; content in class.static.general/.mfct/.data (Static.lean)."
+  },
+  {
+   "label": "class.static.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Classes02.CppStd.Classes02.MemberRef",
+    "CppStd.Classes02.StaticData.isSubobjectOfInstance",
+    "CppStd.Classes02.StaticData.copies",
+    "CppStd.Classes02.StaticDeclaration.wellFormed"
+   ],
+   "gaps": "Static data members and static member functions; their storage duration and name lookup."
+  },
+  {
+   "label": "class.static.mfct",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Classes02.MemberRules.hasThisPointer",
+    "CppStd.Classes02.MemberRules.static_has_no_this",
+    "CppStd.Classes02.MemberRules.staticMemberFunctionWellFormed",
+    "CppStd.Classes02.StaticData.copyMode"
+   ],
+   "gaps": "Static member functions have no this pointer, cannot be const/volatile/ref-qualified, cannot be virtual."
+  },
+  {
+   "label": "class.static.data",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Classes02.CppStd.Classes02.StaticDataDecl",
+    "CppStd.Classes02.StaticDataDecl.wellFormed",
+    "CppStd.Classes02.StaticDataDecl.inClassInitializerAllowed",
+    "CppStd.Classes02.CppStd.Classes02.inClassInitializerAllowed_iff",
+    "CppStd.Classes02.StaticDataDecl.validDefinitions",
+    "CppStd.Classes02.StaticDataDecl.linkageOf",
+    "CppStd.Classes02.CppStd.Classes02.resolveInMemberInitializer",
+    "CppStd.Classes02.CppStd.Classes02.sdConstexprRedeclared"
+   ],
+   "gaps": "Inline and constexpr static data members, definitions, out-of-class definitions, name lookup for in-class initializers."
+  },
+  {
+   "label": "class.bit",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Classes02.CppStd.Classes02.BitField",
+    "CppStd.Classes02.BitField.wellFormed",
+    "CppStd.Classes02.BitField.unnamedRules",
+    "CppStd.Classes02.CppStd.Classes02.BitFieldLayout",
+    "CppStd.Classes02.CppStd.Classes02.alignsNextToUnit",
+    "CppStd.Classes02.CppStd.Classes02.widthHoldsAllValuesB",
+    "CppStd.Classes02.CppStd.Classes02.storeSigned",
+    "CppStd.Classes02.CppStd.Classes02.storeUnsigned",
+    "CppStd.Classes02.CppStd.Classes02.storeBool",
+    "CppStd.Classes02.AddressOf.wellFormed",
+    "CppStd.Classes02.Reference.wellFormed"
+   ],
+   "gaps": "Allocation and value representation of bit-fields (signed/unsigned, width limits, alignment, no address), unnamed bit-fields."
+  },
+  {
+   "label": "class.free",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Classes02.ClassMember.isAllocationFunction",
+    "CppStd.Classes02.ClassMember.isDeallocationFunction",
+    "CppStd.Classes02.CppStd.Classes02.allocationWellFormed",
+    "CppStd.Classes02.CppStd.Classes02.plainNewWellFormed",
+    "CppStd.Classes02.CppStd.Classes02.deallocationForDynamicType",
+    "CppStd.Classes02.CppStd.Classes02.deleteAccessOk",
+    "CppStd.Classes02.CppStd.Classes02.deallocationIsNoexcept"
+   ],
+   "gaps": "Allocation and deallocation functions as member functions: cannot be static, virtual, const; lookup rules; delete-expression access, noexcept and dynamic type rules."
+  },
+  {
+   "label": "class.nest",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Classes02.Class.isNested",
+    "CppStd.Classes02.Class.isNestedIn",
+    "CppStd.Classes02.CppStd.Classes02.Scope",
+    "CppStd.Classes02.Scope.encloses",
+    "CppStd.Classes02.Scope.chain",
+    "CppStd.Classes02.CppStd.Classes02.resolvedScope",
+    "CppStd.Classes02.MemberUse.wellFormedIn",
+    "CppStd.Classes02.MemberUse.isOdrUse",
+    "CppStd.Classes02.Class.definitionContext",
+    "CppStd.Classes02.ClassTable.nestedDefinitionsOk",
+    "CppStd.Classes02.FriendAccess.grants"
+   ],
+   "gaps": "Nested classes: membership, access to enclosing class, complete-class context and name lookup of members from nested classes (Scopes)."
+  },
+  {
+   "label": "class.mem.ambig",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Classes02.CppStd.Classes02.AmbigMemberDecl",
+    "CppStd.Classes02.AmbigMemberDecl.resolve"
+   ],
+   "gaps": "Ambiguous member lookups are ill-formed; resolution via qualification; the example is formalized end-to-end with decide."
+  },
+  {
+   "label": "class.union",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Classes02.Union.wellFormed",
+    "CppStd.Classes02.CppStd.Classes02.UnionState",
+    "CppStd.Classes02.Class.isAnonymousUnion",
+    "CppStd.Classes02.CppStd.Classes02.AnonymousUnion"
+   ],
+   "gaps": "Umbrella label; content in class.union.general/.anon (Union.lean)."
+  },
+  {
+   "label": "class.union.general",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Classes02.Union.wellFormed",
+    "CppStd.Classes02.UnionState.valid",
+    "CppStd.Classes02.CppStd.Classes02.unionSize",
+    "CppStd.Classes02.Union.specialMemberDeleted",
+    "CppStd.Classes02.CppStd.Classes02.trivialDtorOrDefaultCtor",
+    "CppStd.Classes02.CppStd.Classes02.switchActive_valid",
+    "CppStd.Classes02.ClassTable.variantInitializersOk"
+   ],
+   "gaps": "Unions: storage, member size/alignment, deleted special members, restrictions on virtual functions, base classes, reference members and static data members."
+  },
+  {
+   "label": "class.union.anon",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Classes02.Class.isAnonymousUnion",
+    "CppStd.Classes02.Class.anonymousUnionMemberOk",
+    "CppStd.Classes02.AnonymousUnion.wellFormed",
+    "CppStd.Classes02.AnonymousUnion.storageSpecOk",
+    "CppStd.Classes02.CppStd.Classes02.namesBoundIn",
+    "CppStd.Classes02.ClassTable.isAnonymousUnionMember"
+   ],
+   "gaps": "Anonymous unions: no private/protected members, member names injected into enclosing scope, must have no deleted default ctor; union-like classes and variant members."
+  },
+  {
+   "label": "class.local",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Classes02.ClassTable.isLocal",
+    "CppStd.Classes02.LocalClass.wellFormed",
+    "CppStd.Classes02.LocalMember.declarationOk",
+    "CppStd.Classes02.OdrUse.allowed",
+    "CppStd.Classes02.LocalScope.contains"
+   ],
+   "gaps": "Local classes: declared in block scope, no static data members, members restrictions, enclosing function has no special access."
+  },
+  {
+   "label": "class.derived",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Classes02.ClassTable.basesOf",
+    "CppStd.Classes02.CppStd.Classes02.IsBaseClass",
+    "CppStd.Classes02.ClassTable.overrides",
+    "CppStd.Classes02.ClassTable.isAbstractIn",
+    "CppStd.Classes02.CppStd.Classes02.OverrideRules"
+   ],
+   "gaps": "Umbrella label; content in class.derived.general/.mi/.virtual/.abstract (Derived.lean, Virtual.lean)."
+  },
+  {
+   "label": "class.derived.general",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Classes02.ClassTable.basesOf",
+    "CppStd.Classes02.CppStd.Classes02.IsBaseClass",
+    "CppStd.Classes02.CppStd.Classes02.isBaseClassB",
+    "CppStd.Classes02.CppStd.Classes02.IsIndirectBaseClass",
+    "CppStd.Classes02.ClassTable.allMembers",
+    "CppStd.Classes02.CppStd.Classes02.baseSubobjectPaths",
+    "CppStd.Classes02.CppStd.Classes02.baseSubobjectContainers",
+    "CppStd.Classes02.CppStd.Classes02.subobjectCount"
+   ],
+   "gaps": "Base class specifiers, direct/indirect base classes, virtual bases, subobjects and their containers; grammar rules from CppStd.Grammar.Rules are instantiated."
+  },
+  {
+   "label": "class.mi",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Classes02.CppStd.Classes02.baseSubobjectContainers",
+    "CppStd.Classes02.CppStd.Classes02.noDuplicateDirectBases",
+    "CppStd.Classes02.CppStd.Classes02.lookupAmbiguous",
+    "CppStd.Classes02.CppStd.Classes02.SubobjectLattice"
+   ],
+   "gaps": "Multiple inheritance: non-virtual duplicate base subobjects vs virtual base single subobject, ambiguous name lookup, lattice of subobjects."
+  },
+  {
+   "label": "class.virtual",
+   "paragraphs": 18,
+   "formalized": 18,
+   "decls": [
+    "CppStd.Classes02.ClassMember.corresponds",
+    "CppStd.Classes02.ClassTable.isVirtualFunction",
+    "CppStd.Classes02.ClassTable.overrides",
+    "CppStd.Classes02.ClassTable.finalOverriders",
+    "CppStd.Classes02.CppStd.Classes02.uniqueFinalOverrider",
+    "CppStd.Classes02.CppStd.Classes02.OverrideRules",
+    "CppStd.Classes02.OverrideRules.returnTypeOk",
+    "CppStd.Classes02.CppStd.Classes02.covariant",
+    "CppStd.Classes02.UsingDeclaration.target",
+    "CppStd.Classes02.Call.target"
+   ],
+   "gaps": "Virtual functions: overriding, covariant return types, final overrider, virtual calls, pure virtual functions, overriding with using-declarations; the constructor/destructor final-overrider context is captured as the mode flag."
+  },
+  {
+   "label": "class.abstract",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Classes02.ClassTable.isAbstractIn",
+    "CppStd.Classes02.ClassTable.isAbstract",
+    "CppStd.Classes02.PureVirtual.definitionRequired",
+    "CppStd.Classes02.CppStd.Classes02.VirtualFunctionUse"
+   ],
+   "gaps": "Abstract classes: creation restrictions and pure virtual definition rules, with the undefined behavior of calling a pure virtual function classified."
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "unit": "support-01",
+ "module": "CppStd.U.Support01",
+ "labels": [
+  {
+   "label": "support",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only; no paragraphs of its own (the content is in [support.general] onward)."
+  },
+  {
+   "label": "support.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support01.SupportSummaryRow",
+    "CppStd.Support01.supportSummary",
+    "CppStd.Support01.supportSummary_headers_nonempty",
+    "CppStd.Support01.supportSummary_limits"
+   ],
+   "gaps": "Paragraph 1 (descriptive scope) is captured only by the summary-table data and the nonempty-header check; the implicit function signatures themselves are owned by the later subclauses."
+  },
+  {
+   "label": "support.types",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "cstddef.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support01.byteType",
+    "CppStd.Support01.nullptrT",
+    "CppStd.Support01.cstddefTypes",
+    "CppStd.Support01.byteOpNames",
+    "CppStd.Support01.cstddefAdded",
+    "CppStd.Support01.CstddefHeader",
+    "CppStd.Support01.cstddef_declares_byte",
+    "CppStd.Support01.cstddef_no_wchar_t",
+    "CppStd.Support01.cstddef_no_unreachable",
+    "CppStd.Support01.cstddef_declares_byte_ops",
+    "CppStd.Support01.cstddef_declares_C_types",
+    "CppStd.Support01.cstddef_defines_NULL",
+    "CppStd.Support01.cstddef_defines_offsetof",
+    "CppStd.Support01.CDecl",
+    "CppStd.Support01.CHeader",
+    "CppStd.Support01.CHeader.sameExcept",
+    "CppStd.Support01.CHeader.sameMeaning",
+    "CppStd.Support01.CStandardLibrary"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cstdlib.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support01.CstdlibKind",
+    "CppStd.Support01.CstdlibItem",
+    "CppStd.Support01.cstdlibItems",
+    "CppStd.Support01.CstdlibHeader",
+    "CppStd.Support01.cstdlib_no_wchar_t",
+    "CppStd.Support01.cstdlib_no_once_flag",
+    "CppStd.Support01.cstdlib_no_call_once"
+   ],
+   "gaps": "The synopsis is data (names, kinds, freestanding flags) without parameter types; the C-meaning of the non-termination functions is an opaque header meaning."
+  },
+  {
+   "label": "support.types.nullptr",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support01.NullExpr",
+    "CppStd.Support01.NullExpr.isLvalue",
+    "CppStd.Support01.NullExpr.typeOf",
+    "CppStd.Support01.nullptrLit_type",
+    "CppStd.Support01.cannotTakeNullptrAddress",
+    "CppStd.Support01.canTakeNullptrTObjectAddress",
+    "CppStd.Support01.NullDef",
+    "CppStd.Support01.NullMacro"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.types.layout",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Support01.LayoutImpl",
+    "CppStd.Support01.subarrayDiff",
+    "CppStd.Support01.convRank",
+    "CppStd.Support01.largeEnoughForPtrdiff",
+    "CppStd.Support01.largeEnoughForSize",
+    "CppStd.Support01.recommendedLayoutChoice",
+    "CppStd.Support01.TypeProps",
+    "CppStd.Support01.MaxAlignT",
+    "CppStd.Support01.offsetofBehavior",
+    "CppStd.Support01.offsetof_static_or_function_undefined",
+    "CppStd.Support01.offsetof_non_standard_layout"
+   ],
+   "gaps": "The implementation-defined choices of ptrdiff_t/size_t/max_align_t are parameters; the 'should' recommendation is a predicate, not a theorem."
+  },
+  {
+   "label": "support.types.byteops",
+   "paragraphs": 17,
+   "formalized": 17,
+   "decls": [
+    "CppStd.Support01.IsByte",
+    "CppStd.Support01.toByte",
+    "CppStd.Support01.toUnsigned",
+    "CppStd.Support01.ByteImpl",
+    "CppStd.Support01.shl",
+    "CppStd.Support01.shr",
+    "CppStd.Support01.orOp",
+    "CppStd.Support01.andOp",
+    "CppStd.Support01.xorOp",
+    "CppStd.Support01.notOp",
+    "CppStd.Support01.convIntegral",
+    "CppStd.Support01.toInteger",
+    "CppStd.Support01.intTypeConstraint",
+    "CppStd.Support01.shlAssign",
+    "CppStd.Support01.shrAssign",
+    "CppStd.Support01.orAssign",
+    "CppStd.Support01.andAssign",
+    "CppStd.Support01.xorAssign",
+    "CppStd.Support01.byteOpsNoexcept",
+    "CppStd.Support01.lp64",
+    "CppStd.Support01.lp64Byte"
+   ],
+   "gaps": "The 'promoted' integral operand types are parameters (IntType constraint); the numeric checks run under the lp64 model only."
+  },
+  {
+   "label": "support.limits",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "support.limits.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support01.ArithCharacteristics",
+    "CppStd.Support01.ArithCharacteristics.digits_agree",
+    "CppStd.Support01.ArithCharacteristics.int_width_of_digits",
+    "CppStd.Support01.transportVal"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "version.syn",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Support01.MacroValue",
+    "CppStd.Support01.FeatureMacro",
+    "CppStd.Support01.FeatureMacro.definedAfterInclusion",
+    "CppStd.Support01.featureTestMacros",
+    "CppStd.Support01.hardenedMacros",
+    "CppStd.Support01.VersionHeader",
+    "CppStd.Support01.VersionHeader.freestandingOperatorNew",
+    "CppStd.Support01.VersionHeader.replaceableContractViolationHandler",
+    "CppStd.Support01.VersionHeader.macroValue",
+    "CppStd.Support01.VersionHeader.definesAfter",
+    "CppStd.Support01.definesAfter_version",
+    "CppStd.Support01.definesAfter_alsoIn",
+    "CppStd.Support01.find_freestandingOperatorNew",
+    "CppStd.Support01.find_replaceableHandler",
+    "CppStd.Support01.find_byte",
+    "CppStd.Support01.macroValue_freestandingOperatorNew",
+    "CppStd.Support01.macroValue_replaceableHandler",
+    "CppStd.Support01.macroValue_byte",
+    "CppStd.Support01.macroValue_unknown",
+    "CppStd.Support01.VersionHeader.recommendedFreestanding",
+    "CppStd.Support01.VersionHeader.recommendedNonHardened",
+    "CppStd.Support01.hardened_defines",
+    "CppStd.Support01.nonHardened_defines_none"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "limits.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support01.LimitsDecl",
+    "CppStd.Support01.limitsSyn",
+    "CppStd.Support01.explicitlySpecialized",
+    "CppStd.Support01.explicitlySpecialized_iff",
+    "CppStd.Support01.explicitlySpecialized_arithmetic"
+   ],
+   "gaps": "No numbered paragraphs; the synopsis is data."
+  },
+  {
+   "label": "round.style",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support01.FloatRoundStyle",
+    "CppStd.Support01.FloatRoundStyle.toInt",
+    "CppStd.Support01.RepValues",
+    "CppStd.Support01.RoundsTowardZero",
+    "CppStd.Support01.RoundsToNearest",
+    "CppStd.Support01.RoundsTowardInfinity",
+    "CppStd.Support01.RoundsTowardNegInfinity",
+    "CppStd.Support01.RoundingStyleMeaning",
+    "CppStd.Support01.RoundsTowardInfinity_unique",
+    "CppStd.Support01.RoundsTowardNegInfinity_unique",
+    "CppStd.Support01.RoundsToNearest_unique",
+    "CppStd.Support01.roundHalfEven",
+    "CppStd.Support01.roundTowardZero",
+    "CppStd.Support01.roundUp",
+    "CppStd.Support01.roundDown"
+   ],
+   "gaps": "Uniqueness of round_toward_zero is not proved (ties give several valid roundings); only the three other styles are proved unique."
+  },
+  {
+   "label": "numeric.limits",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "numeric.limits.general",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Support01.ZeroSpec",
+    "CppStd.Support01.ConstExprSpec",
+    "CppStd.Support01.NumericLimits",
+    "CppStd.Support01.defaultLimits",
+    "CppStd.Support01.defaultLimits_value_initialized",
+    "CppStd.Support01.defaultLimits_not_specialized",
+    "CppStd.Support01.ValidSpecialization",
+    "CppStd.Support01.cvEqualToUnqualified",
+    "CppStd.Support01.NoSpecialization",
+    "CppStd.Support01.NumericLimitsImpl",
+    "CppStd.Support01.NumericLimitsImpl.arith_specialized",
+    "CppStd.Support01.NumericLimitsImpl.integer_round_toward_zero",
+    "CppStd.Support01.NumericLimitsImpl.iec559_has_infinity"
+   ],
+   "gaps": "constexpr-ness of members is an abstract ConstExprSpec parameter; 'value-initialized' is an abstract ZeroSpec parameter."
+  },
+  {
+   "label": "numeric.limits.members",
+   "paragraphs": 65,
+   "formalized": 65,
+   "decls": [
+    "CppStd.Support01.NumericLimits",
+    "CppStd.Support01.ValMember",
+    "CppStd.Support01.IntMember",
+    "CppStd.Support01.BoolMember",
+    "CppStd.Support01.Member",
+    "CppStd.Support01.MemberVal",
+    "CppStd.Support01.memberFunctions",
+    "CppStd.Support01.MemberFnsSignalSafe",
+    "CppStd.Support01.MemberFnsSignalSafe_iff",
+    "CppStd.Support01.NumericLimits.get",
+    "CppStd.Support01.MemberVal.isZeroOrFalse",
+    "CppStd.Support01.NumericLimits.meaningful"
+   ],
+   "gaps": "Each member's 'Meaningful for' rule is a predicate; actual values are only given for the float and bool specializations ([numeric.special]); the noexcept/signature types of the member functions are data, not typed model."
+  },
+  {
+   "label": "numeric.special",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support01.FPModel",
+    "CppStd.Support01.maxFiniteNat",
+    "CppStd.Support01.digits10",
+    "CppStd.Support01.maxDigits10",
+    "CppStd.Support01.rpow",
+    "CppStd.Support01.minNormal",
+    "CppStd.Support01.minExponent10Neg",
+    "CppStd.Support01.maxExponent10",
+    "CppStd.Support01.epsilon",
+    "CppStd.Support01.denormMin",
+    "CppStd.Support01.FPSpecial",
+    "CppStd.Support01.FPValue",
+    "CppStd.Support01.limitsOfModel",
+    "CppStd.Support01.binary32",
+    "CppStd.Support01.floatLimits",
+    "CppStd.Support01.floatLimits_meaningful",
+    "CppStd.Support01.floatLimits_valid",
+    "CppStd.Support01.boolLimits",
+    "CppStd.Support01.boolLimits_valid"
+   ],
+   "gaps": "The decimal literals of the example (1.17549435E-38F etc.) are checked as Nat inequalities on neighbours, not as Rat equalities."
+  },
+  {
+   "label": "climits.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support01.ClimitsMacro",
+    "CppStd.Support01.ClimitsHeader",
+    "CppStd.Support01.climits_no_BITINT_MAXWIDTH",
+    "CppStd.Support01.ClimitsMacro.refersTo",
+    "CppStd.Support01.climitsValue",
+    "CppStd.Support01.climitsMacroType",
+    "CppStd.Support01.climitsMacroType_promoted",
+    "CppStd.Support01.promote"
+   ],
+   "gaps": "MB_LEN_MAX is a locale parameter; the promoted-type rule is stated for the macros that refer to an integer type."
+  },
+  {
+   "label": "cfloat.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support01.FloatKind",
+    "CppStd.Support01.CfloatMacro",
+    "CppStd.Support01.CfloatMacroName",
+    "CppStd.Support01.CfloatMacro.suffixName",
+    "CppStd.Support01.CfloatMacroName.name",
+    "CppStd.Support01.CfloatValue",
+    "CppStd.Support01.cfloatValue",
+    "CppStd.Support01.CfloatHeader",
+    "CppStd.Support01.cfloat_version_macro",
+    "CppStd.Support01.cfloat_limits_agree"
+   ],
+   "gaps": "FLT_EVAL_METHOD is a parameter; NaN/Infinity values are symbolic."
+  },
+  {
+   "label": "support.arith.types",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "cstdint.syn",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support01.WidthN",
+    "CppStd.Support01.StdintFamily",
+    "CppStd.Support01.StdintSuffix",
+    "CppStd.Support01.StdintMacro",
+    "CppStd.Support01.StdintTypedef",
+    "CppStd.Support01.StdintImpl",
+    "CppStd.Support01.StdintImpl.exact_signed",
+    "CppStd.Support01.StdintImpl.definesMacro",
+    "CppStd.Support01.definesMacro_INT_C_iff",
+    "CppStd.Support01.definesMacro_INT_MIN_iff",
+    "CppStd.Support01.intLimitValue",
+    "CppStd.Support01.intLimitValue_exact",
+    "CppStd.Support01.StdintImpl.declaresOnly"
+   ],
+   "gaps": "'No padding bits' is a padding-count parameter; the C macro values of the named macros (PTRDIFF_MAX etc.) are not computed, only their definedness."
+  },
+  {
+   "label": "stdfloat.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support01.StdFloatKind",
+    "CppStd.Support01.StdFloatKind.macro",
+    "CppStd.Support01.ieeeBinary",
+    "CppStd.Support01.StdFloatKind.model",
+    "CppStd.Support01.StdfloatHeader",
+    "CppStd.Support01.stdfloat_declares_of_macro",
+    "CppStd.Support01.stdfloat_macro_of_declares"
+   ],
+   "gaps": "The numeric_limits specializations of the extended types are tied to the formats only via FPModel; the [basic.extended.fp] grammar of literals is outside this unit."
+  },
+  {
+   "label": "support.start.term",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": [
+    "CppStd.Support01.ExitHandler",
+    "CppStd.Support01.ExitStatus",
+    "CppStd.Support01.ExitEvent",
+    "CppStd.Support01.TerminationSem",
+    "CppStd.Support01.atexitRegistry",
+    "CppStd.Support01.atexitResult",
+    "CppStd.Support01.atQuickExitResult",
+    "CppStd.Support01.atexitResult_succ",
+    "CppStd.Support01.atexitResult_fail",
+    "CppStd.Support01.anyThrows",
+    "CppStd.Support01.exitTrace",
+    "CppStd.Support01.exitTrace_events",
+    "CppStd.Support01.exitTrace_normal",
+    "CppStd.Support01.exitTrace_throws",
+    "CppStd.Support01.exitTrace_success",
+    "CppStd.Support01.exitTrace_failure",
+    "CppStd.Support01.exit_ExitTrace",
+    "CppStd.Support01.abortTrace",
+    "CppStd.Support01.exit_ExitTrace_bare",
+    "CppStd.Support01.abortTrace_bare",
+    "CppStd.Support01.quickExitTrace",
+    "CppStd.Support01.quickExitTrace_calls_in_reverse",
+    "CppStd.Support01.quickExitTrace_no_destruction"
+   ],
+   "gaps": "Signal-safety is not modelled (no signal model in this unit); happens-before is an abstract 'registered before exit' parameter; the C-stream flush/close/tmpfile removal are single events."
+  }
+ ]
+}

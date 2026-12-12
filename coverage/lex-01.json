@@ -1,0 +1,352 @@
+{
+ "unit": "lex-01",
+ "module": "CppStd.U.Lex01",
+ "labels": [
+  {
+   "label": "lex",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause [lex] has no numbered paragraphs of its own; its introductory table of contents and the notes on lexical conventions (physical source file/new-line/translation character set terminology) are formalized in CppStd.Lex.Charset/Phases and restated in the helper modules below."
+  },
+  {
+   "label": "lex.separate",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Lex01.SourceFile",
+    "CppStd.Lex01.SourceLine",
+    "CppStd.Lex01.IncludeProcess",
+    "CppStd.Lex01.PreprocessingTranslationUnit",
+    "CppStd.Lex01.DirectiveBehavior",
+    "CppStd.Lex01.lineList"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.phases",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Lex01.phase3Comments",
+    "CppStd.Lex01.phase3Ucn",
+    "CppStd.Lex01.phase3",
+    "CppStd.Lex01.DirectiveExecution",
+    "CppStd.Lex01.phase4",
+    "CppStd.Lex01.phase5",
+    "CppStd.Lex01.phase6'",
+    "CppStd.Lex01.TranslationUnit",
+    "CppStd.Lex01.phase6Unit",
+    "CppStd.Lex01.Phase7",
+    "CppStd.Lex01.Phase8",
+    "CppStd.Lex01.phases1to6"
+   ],
+   "gaps": "Phases 1-2 are the existing CppStd.Lex.Phases (phase1, phase2). Phase 3: comment and UCN replacement are computed, tokenization is the [lex.pptoken] scanner. Phase 4: directive execution, macro expansion and recursive #include processing are a parameter (DirectiveExecution.execute); the directive-deletion property is a trivially-true field. Phases 7-8: parsing, instantiation and constant evaluation are parameters (Phase7, Phase8); the token-replacement note and the linkage note are not modelled beyond the structures."
+  },
+  {
+   "label": "lex.char",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause heading only: [lex.char] (Characters) has no numbered paragraphs of its own; its content is the nested subclause [lex.charset] (translation character set, basic character set, basic execution character set), which is formalized in CppStd.U.Lex01.Charset (basicCharsetTable, literalControlTable, EncodingPrefix, ExecutionCharsets, CharsetImpl)."
+  },
+  {
+   "label": "lex.charset",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Lex01.basicCharsetTable",
+    "CppStd.Lex01.literalControlTable",
+    "CppStd.Lex01.CodeUnitType",
+    "CppStd.Lex01.EncodingPrefix",
+    "CppStd.Lex01.ExecutionCharsets",
+    "CppStd.Lex01.utf8LiteralEncoding",
+    "CppStd.Lex01.utf16LiteralEncoding",
+    "CppStd.Lex01.utf32LiteralEncoding",
+    "CppStd.Lex01.CharsetImpl"
+   ],
+   "gaps": "The execution character set's extended characters and the mapping from the basic character set are parameters of ExecutionCharsets; the Unicode encoding forms are proved to be literal encodings (single unit, distinct, null, consecutive digits)."
+  },
+  {
+   "label": "lex.universal.char",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Lex01.UCN",
+    "CppStd.Lex01.IsScalarValue",
+    "CppStd.Lex01.digitsValue",
+    "CppStd.Lex01.parseUCN",
+    "CppStd.Lex01.UCN.designate",
+    "CppStd.Lex01.UCN.conformanceInLiteral",
+    "CppStd.Lex01.UCN.named_not_found_illFormed",
+    "CppStd.Lex01.UCN.surrogate_illFormed"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.comment",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Lex01.CommentKind",
+    "CppStd.Lex01.commentStart",
+    "CppStd.Lex01.skipBlockComment",
+    "CppStd.Lex01.skipLineComment",
+    "CppStd.Lex01.Whitespace"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.pptoken",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Lex01.PpToken",
+    "CppStd.Lex01.HeaderContext",
+    "CppStd.Lex01.scanPpToken",
+    "CppStd.Lex01.tokenize",
+    "CppStd.Lex01.PpToken.toToken",
+    "CppStd.Lex01.phase6",
+    "CppStd.Lex01.header_preferred",
+    "CppStd.Lex01.example_R_y"
+   ],
+   "gaps": "/3 (if the first character is not basic the program is ill-formed) is captured only through PpToken.conformance over conversion failure; the three examples are checks on the tokenizer (R\"y\", 0xe+foo, x+++++y). Phase-6 conversion of a user-defined literal recognises the suffix but the literal-operator call itself is [lex.ext]."
+  },
+  {
+   "label": "lex.header",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Lex01.HeaderName",
+    "CppStd.Lex01.isHChar",
+    "CppStd.Lex01.isQChar",
+    "CppStd.Lex01.parseHeaderName",
+    "CppStd.Lex01.HeaderSpecial",
+    "CppStd.Lex01.HeaderCharBehavior",
+    "CppStd.Lex01.HeaderMap",
+    "CppStd.Lex01.HeaderName.supported"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.ppnumber",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Lex01.scanPpNumber",
+    "CppStd.Lex01.PpNumber"
+   ],
+   "gaps": "/1 (every integer and floating literal is lexically a pp-number) is checked on the draft's examples rather than proved for all literals."
+  },
+  {
+   "label": "lex.operators",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Lex01.preprocessingOperatorTable",
+    "CppStd.Lex01.operatorOrPunctuatorTable",
+    "CppStd.Lex01.matchOperator",
+    "CppStd.Lex01.operatorTokenSpelling"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.digraph",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Lex01.primary",
+    "CppStd.Lex01.digraphTable",
+    "CppStd.Lex01.TokenEq",
+    "CppStd.Lex01.Token.sameBehavior"
+   ],
+   "gaps": "The note on stringization is not modelled (owned by [cpp.stringize])."
+  },
+  {
+   "label": "lex.token",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Lex01.Token",
+    "CppStd.Lex01.TokenKind",
+    "CppStd.Lex01.Token.kind",
+    "CppStd.Lex01.Token.spelling"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.name",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Lex01.Identifier",
+    "CppStd.Lex01.SpecialIdentifier",
+    "CppStd.Lex01.specialIdentifierTable",
+    "CppStd.Lex01.IdentifierMeaning",
+    "CppStd.Lex01.resolveMeaning",
+    "CppStd.Lex01.canBeMacroName",
+    "CppStd.Lex01.ReservedKind",
+    "CppStd.Lex01.reserved",
+    "CppStd.Lex01.useConformance"
+   ],
+   "gaps": "/2 (the special meanings depend on context) is a context parameter; the /1 example and the /3 example are checks on the ASCII instance; /4's exemption for identifiers specified by the document is a list parameter."
+  },
+  {
+   "label": "lex.key",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Lex01.keywordTable",
+    "CppStd.Lex01.isKeyword",
+    "CppStd.Lex01.treatedAsKeyword",
+    "CppStd.Lex01.Keyword.canBeMacroName",
+    "CppStd.Lex01.alternativeRepresentationTable",
+    "CppStd.Lex01.alternativeRepresentationConformance"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.literal",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "[lex.literal] has no numbered paragraphs; its grammar (literal) is covered by LiteralKind in the helper module for [lex.literal.kinds]."
+  },
+  {
+   "label": "lex.literal.kinds",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Lex01.LiteralKind",
+    "CppStd.Lex01.LiteralType",
+    "CppStd.Lex01.LiteralKind.valueCategory",
+    "CppStd.Lex01.LiteralKind.typeKind",
+    "CppStd.Lex01.LiteralType.fundamental"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.icon",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Lex01.IntegerLiteral",
+    "CppStd.Lex01.candidateTypes",
+    "CppStd.Lex01.typeOfIntegerLiteral",
+    "CppStd.Lex01.LitTypeResult.conformance",
+    "CppStd.Lex01.integerLiteralConformance",
+    "CppStd.Lex01.illFormed_iff_no_type",
+    "CppStd.Lex01.sizeSuffix_illFormed",
+    "CppStd.Lex01.isDeprecated"
+   ],
+   "gaps": "The integer-literal grammar and parser are the existing CppStd.Lex.Integer (parseIntegerLiteral, candidateTypes, typeOfIntegerLiteral, lp64); this unit restates the paragraph facts and proves the ill-formedness criterion for size-suffixed literals."
+  },
+  {
+   "label": "lex.ccon",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Lex01.CChar",
+    "CppStd.Lex01.Escape",
+    "CppStd.Lex01.simpleEscapeTable",
+    "CppStd.Lex01.CharLiteral",
+    "CppStd.Lex01.parseEscape",
+    "CppStd.Lex01.parseCharLiteral",
+    "CppStd.Lex01.CharValueResult",
+    "CppStd.Lex01.numericEscapeConformance",
+    "CppStd.Lex01.ucnConformance",
+    "CppStd.Lex01.CharLiteral.conformance",
+    "CppStd.Lex01.CharLiteral.type"
+   ],
+   "gaps": "/2: the value of a multi-character literal and of a character not encodable in one unit is implementation-defined (CharValueResult.implementationDefined / hasSingleUnitValue); the numeric-escape range rule uses Implementation.representable on the prefix's character type."
+  },
+  {
+   "label": "lex.fcon",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Lex01.FloatSuffix",
+    "CppStd.Lex01.FloatLiteral",
+    "CppStd.Lex01.placeValue",
+    "CppStd.Lex01.FloatLiteral.scaled",
+    "CppStd.Lex01.FracEq",
+    "CppStd.Lex01.parseFloatLiteral",
+    "CppStd.Lex01.FloatLiteral.type",
+    "CppStd.Lex01.FpFormat",
+    "CppStd.Lex01.FloatLiteral.round",
+    "CppStd.Lex01.FloatLiteral.conformance"
+   ],
+   "gaps": "/1: the choice between adjacent representable values and the formats' representable sets are parameters (FpFormat); the equality of 49.625 and 0xC.68p+2 is proved by decide on the scaled fractions."
+  },
+  {
+   "label": "lex.string",
+   "paragraphs": 10,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Lex01.StringLiteral",
+    "CppStd.Lex01.RawString",
+    "CppStd.Lex01.parseStringLiteral",
+    "CppStd.Lex01.StringLiteral.delimiterOk",
+    "CppStd.Lex01.StringLiterals.commonPrefix",
+    "CppStd.Lex01.StringLiteral.concatenate",
+    "CppStd.Lex01.StringElement",
+    "CppStd.Lex01.numericEscapeValue",
+    "CppStd.Lex01.StringLiteral.codeUnits",
+    "CppStd.Lex01.StringLiteral.typeOf",
+    "CppStd.Lex01.StringLiteral.conformance"
+   ],
+   "gaps": "/9 (initialization with the code unit sequence, stateful encodings, numeric escape values) is only partially captured: numericEscapeValue states the escape value rule and codeUnits appends the terminating null, but escape sequences inside a string are not decoded into code units and stateful encoding is a parameter without constraints."
+  },
+  {
+   "label": "lex.string.uneval",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Lex01.StringLiteral.isUnevaluatedOk",
+    "CppStd.Lex01.UnevalStringResult",
+    "CppStd.Lex01.StringLiteral.unevaluated",
+    "CppStd.Lex01.UnevalStringResult.conformance"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.bool",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Lex01.BooleanLiteral.type",
+    "CppStd.Lex01.BooleanLiteral.isKeyword",
+    "CppStd.Lex01.BooleanLiteral.typeKind"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.nullptr",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Lex01.PointerLiteral.type",
+    "CppStd.Lex01.PointerLiteral.isKeyword",
+    "CppStd.Lex01.NullPointerConstant"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "lex.ext",
+   "paragraphs": 9,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Lex01.UdLiteralKind",
+    "CppStd.Lex01.LiteralOperatorSet",
+    "CppStd.Lex01.UdCall",
+    "CppStd.Lex01.UdLiteralKind.call",
+    "CppStd.Lex01.UdLiteralKind.floatCall",
+    "CppStd.Lex01.UdLiteralKind.stringCall",
+    "CppStd.Lex01.UdLiteralKind.charCall",
+    "CppStd.Lex01.StringLiteral.concatUd",
+    "CppStd.Lex01.StringLiteral.concatUdConformance"
+   ],
+   "gaps": "/3 and /4: which literal operators are found by unqualified lookup (S) is a parameter; the choice among numeric/raw/template forms is computed from the counts in S. The string-template case of /5 is a parameter (stringTemplate count), not a check that str is a well-formed template-argument. /7 example: \"two\"_w is reduced to its call form; the absence of a matching operator is not computed."
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "unit": "algorithms-04",
+ "file": "algorithms.tex",
+ "lines": [
+  6344,
+  8753
+ ],
+ "labels": [
+  {
+   "label": "alg.modifying.operations",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": 0,
+   "gaps": "Introductory heading only; no numbered paragraphs or declarations."
+  },
+  {
+   "label": "alg.copy",
+   "paragraphs": 30,
+   "formalized": 30,
+   "decls": 5,
+   "gaps": "All five overloads (copy, copy with execution policy, copy_n, copy_if, copy_backward) with Preconditions, Effects, Returns and Complexity; parallel/non-overlap precondition modelled as a capacity bound. [alg.copy]/10 Size mandate captured."
+  },
+  {
+   "label": "alg.move",
+   "paragraphs": 17,
+   "formalized": 17,
+   "decls": 3,
+   "gaps": "move, move with execution policy and move_backward as copy with a move Assign; Preconditions, Effects, Returns, Complexity."
+  },
+  {
+   "label": "alg.swap",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": 2,
+   "gaps": "swap_ranges and iter_swap with Preconditions, Effects (elementwise), Returns and Complexity; [alg.swap]/7 ValueSwappable precondition noted."
+  },
+  {
+   "label": "alg.transform",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": 1,
+   "gaps": "Unary and binary transform (all six overloads) with Definitions, Preconditions, Effects, Returns, Complexity and Remarks (in-place)."
+  },
+  {
+   "label": "alg.replace",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": 2,
+   "gaps": "replace, replace_if, replace_copy, replace_copy_if and the ranges overloads: Effects (elementwise), Returns, Complexity, Mandates, Remarks."
+  },
+  {
+   "label": "alg.fill",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": 1,
+   "gaps": "fill and fill_n: Definitions (N), Mandates, Effects, Returns, Complexity."
+  },
+  {
+   "label": "alg.generate",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": 1,
+   "gaps": "generate and generate_n: Definitions, Mandates, Effects, Returns, Complexity; the Remarks paragraph on stateful generators is only noted."
+  },
+  {
+   "label": "alg.remove",
+   "paragraphs": 15,
+   "formalized": 15,
+   "decls": 2,
+   "gaps": "remove, remove_if, remove_copy, remove_copy_if: stable Effects (Subsequence), Returns, Complexity, Remarks."
+  },
+  {
+   "label": "alg.unique",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": 2,
+   "gaps": "unique and unique_copy: Effects against the original predecessor, stable (Subsequence), Returns, Complexity, Remarks."
+  },
+  {
+   "label": "alg.reverse",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": 3,
+   "gaps": "reverse and reverse_copy (both overload sets): Effects, Returns, Complexity, Preconditions; the swap count (last-first)/2 stated."
+  },
+  {
+   "label": "alg.rotate",
+   "paragraphs": 18,
+   "formalized": 18,
+   "decls": 7,
+   "gaps": "rotate and rotate_copy for all overloads: Effects (elementwise, with % (last-first)), Returns, Complexity bound, Preconditions."
+  },
+  {
+   "label": "alg.random.sample",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": 1,
+   "gaps": "sample: Mandates, Preconditions, Effects (stable subsequence of size min(n, last-first)), Returns, Complexity; equal probability modelled as equal seed counts over a finite uniform random source."
+  },
+  {
+   "label": "alg.random.shuffle",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": 1,
+   "gaps": "shuffle: Preconditions, Effects (permutation with equal probability via equal seed counts), Returns, Complexity; (last-first)-1 swaps stated as a spec field."
+  },
+  {
+   "label": "alg.shift",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": 2,
+   "gaps": "shift_left and shift_right: Preconditions, Effects (elementwise), Returns, Complexity."
+  },
+  {
+   "label": "alg.sorting",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": 0,
+   "gaps": "Heading only; content is in [alg.sorting.general] and later units."
+  },
+  {
+   "label": "alg.sorting.general",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": 0,
+   "gaps": "Compare, operator< defaults, strict weak ordering (irreflexive, comp and equiv transitive) with the noted consequences (equiv is an equivalence relation, comp respects equiv, trichotomy), sorted with respect to comp/proj, partitioned with respect to pred/proj."
+  }
+ ]
+}

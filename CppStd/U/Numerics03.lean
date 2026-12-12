@@ -1,0 +1,33 @@
+import CppStd.U.Numerics03.Field
+import CppStd.U.Numerics03.General
+import CppStd.U.Numerics03.Classes
+import CppStd.U.Numerics03.Uniform
+import CppStd.U.Numerics03.Bernoulli
+import CppStd.U.Numerics03.Poisson
+import CppStd.U.Numerics03.Normal
+import CppStd.U.Numerics03.Sampling
+import CppStd.U.Numerics03.SamplingLinear
+import CppStd.U.Numerics03.MathRand
+
+/-!
+# Unit numerics-03: [rand.dist] through [c.math.rand]
+
+Random number distribution class templates of `<random>`
+([rand.dist.general], [rand.dist.uni], [rand.dist.bern], [rand.dist.pois],
+[rand.dist.norm], [rand.dist.samp]) and the low-quality generators `rand`
+and `srand` of `<cstdlib>` ([c.math.rand]).
+
+The module is split by subclause group:
+
+* `CppStd.U.Numerics03.Field`: ordered-field infrastructure (powers,
+  inverses, factorials, finite sums, binomial coefficients and the binomial
+  theorem, the transcendental functions `RealFuncs`, `RealResult`).
+* `CppStd.U.Numerics03.General`: [rand.req.dist] — `DistributionReq`,
+  `Randomness`, `MeetsDistributionReq` and [rand.dist.general]/1 to /6.
+* `CppStd.U.Numerics03.Classes`: the class-level requirement `MeetsClassReq`
+  and the `distOf` / `RealDistSpec` builders.
+* `CppStd.U.Numerics03.Uniform`, `.Bernoulli`, `.Poisson`, `.Normal`,
+  `.Sampling`: the discrete and piecewise-constant sampling distributions.
+  `.SamplingLinear`: `piecewise_linear_distribution` ([rand.dist.samp.plinear]).
+* `CppStd.U.Numerics03.MathRand`: [c.math.rand].
+-/

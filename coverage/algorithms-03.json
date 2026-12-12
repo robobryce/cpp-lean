@@ -1,0 +1,411 @@
+{
+ "unit": "algorithms-03",
+ "module": "CppStd.U.Algorithms03",
+ "labels": [
+  {
+   "label": "algorithms.results",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Algorithms03.HMap",
+    "CppStd.Algorithms03.ConvKind",
+    "CppStd.Algorithms03.Convertible",
+    "CppStd.Algorithms03.MemberType",
+    "CppStd.Algorithms03.Member",
+    "CppStd.Algorithms03.ResultTemplate",
+    "CppStd.Algorithms03.resultTemplates",
+    "CppStd.Algorithms03.WellFormed",
+    "CppStd.Algorithms03.resultTemplates_spec",
+    "CppStd.Algorithms03.resultTemplates_names",
+    "CppStd.Algorithms03.paramMembers",
+    "CppStd.Algorithms03.boolMembers",
+    "CppStd.Algorithms03.Specialization",
+    "CppStd.Algorithms03.conversionConstraint",
+    "CppStd.Algorithms03.conversionConstraint_refl",
+    "CppStd.Algorithms03.for_each_result",
+    "CppStd.Algorithms03.for_each_n_result",
+    "CppStd.Algorithms03.mismatch_result",
+    "CppStd.Algorithms03.fold_left_with_iter_result",
+    "CppStd.Algorithms03.fold_left_first_with_iter_result",
+    "CppStd.Algorithms03.aliases_spec",
+    "CppStd.Algorithms03.inFunExample",
+    "CppStd.Algorithms03.inFunExampleIn",
+    "CppStd.Algorithms03.inFunExampleFun",
+    "CppStd.Algorithms03.inFunConverted"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.nonmodifying",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only ([alg.nonmodifying] has no numbered paragraphs); the shared model of the synopsis (overloads, iterator categories, the \"Let E be\" expressions, positions) is in Common, Scan and Scan2."
+  },
+  {
+   "label": "alg.all.of",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.allOfOverloads",
+    "CppStd.Algorithms03.allOf",
+    "CppStd.Algorithms03.AllOfReturns",
+    "CppStd.Algorithms03.allOf_returns",
+    "CppStd.Algorithms03.allOf_complexity",
+    "CppStd.Algorithms03.mkOverload",
+    "CppStd.Algorithms03.mkOverload_wellFormed"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.any.of",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.anyOfOverloads",
+    "CppStd.Algorithms03.anyOf",
+    "CppStd.Algorithms03.AnyOfReturns",
+    "CppStd.Algorithms03.anyOf_returns",
+    "CppStd.Algorithms03.anyOf_complexity",
+    "CppStd.Algorithms03.mkOverload",
+    "CppStd.Algorithms03.mkOverload_wellFormed"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.none.of",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.noneOfOverloads",
+    "CppStd.Algorithms03.noneOf",
+    "CppStd.Algorithms03.NoneOfReturns",
+    "CppStd.Algorithms03.noneOf_returns",
+    "CppStd.Algorithms03.noneOf_complexity",
+    "CppStd.Algorithms03.mkOverload",
+    "CppStd.Algorithms03.mkOverload_wellFormed"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.contains",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Algorithms03.containsOverloads",
+    "CppStd.Algorithms03.contains",
+    "CppStd.Algorithms03.contains_iff",
+    "CppStd.Algorithms03.contains_eq_find"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.foreach",
+   "paragraphs": 38,
+   "formalized": 33,
+   "decls": [
+    "CppStd.Algorithms03.Fun",
+    "CppStd.Algorithms03.forEachOverloads",
+    "CppStd.Algorithms03.forEach_expects",
+    "CppStd.Algorithms03.forEach",
+    "CppStd.Algorithms03.forEach_state_nil",
+    "CppStd.Algorithms03.forEach_state_cons",
+    "CppStd.Algorithms03.forEach_returns",
+    "CppStd.Algorithms03.forEach_complexity",
+    "CppStd.Algorithms03.foldl_congr",
+    "CppStd.Algorithms03.forEach_ignores_results",
+    "CppStd.Algorithms03.forEachParallel_expects",
+    "CppStd.Algorithms03.forEachParallel",
+    "CppStd.Algorithms03.forEachParallel_complexity",
+    "CppStd.Algorithms03.forEachRanges_expects",
+    "CppStd.Algorithms03.forEachRanges",
+    "CppStd.Algorithms03.forEachRanges_state",
+    "CppStd.Algorithms03.forEachRanges_returns",
+    "CppStd.Algorithms03.forEachRanges_complexity",
+    "CppStd.Algorithms03.forEachRanges_ignores_results",
+    "CppStd.Algorithms03.forEachRangesParallel",
+    "CppStd.Algorithms03.forEachRangesParallel_returns",
+    "CppStd.Algorithms03.forEachN_sizeIntegral",
+    "CppStd.Algorithms03.forEachN_expects",
+    "CppStd.Algorithms03.forEachN",
+    "CppStd.Algorithms03.forEachN_state",
+    "CppStd.Algorithms03.forEachN_returns",
+    "CppStd.Algorithms03.forEachN_applies",
+    "CppStd.Algorithms03.forEachN_ignores_results",
+    "CppStd.Algorithms03.forEachNParallel_expects",
+    "CppStd.Algorithms03.forEachNParallel",
+    "CppStd.Algorithms03.forEachNParallel_returns",
+    "CppStd.Algorithms03.forEachNRanges",
+    "CppStd.Algorithms03.forEachNRanges_state",
+    "CppStd.Algorithms03.forEachNRanges_returns",
+    "CppStd.Algorithms03.forEachNRanges_ignores_results",
+    "CppStd.Algorithms03.forEachNRangesParallel",
+    "CppStd.Algorithms03.forEachNRangesParallel_returns"
+   ],
+   "gaps": "/7 and /16 (the execution-policy Effects) are modelled only as the count of applications; the \"do not make arbitrary copies of elements\" remarks (/9, /19, /29, /38) and the notes on state accumulation are comments only. The n >= 0 precondition of for_each_n is implicit in Nat; n <= last - first is assumed."
+  },
+  {
+   "label": "alg.find",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.findOverloads",
+    "CppStd.Algorithms03.findE",
+    "CppStd.Algorithms03.findE_std",
+    "CppStd.Algorithms03.findE_ranges",
+    "CppStd.Algorithms03.findPos",
+    "CppStd.Algorithms03.findPos_returns",
+    "CppStd.Algorithms03.findPos_cases",
+    "CppStd.Algorithms03.findPos_complexity",
+    "CppStd.Algorithms03.findOf",
+    "CppStd.Algorithms03.findOf_returns",
+    "CppStd.Algorithms03.findOf_complexity",
+    "CppStd.Algorithms03.findIfNot_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.find.last",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.findLastOverloads",
+    "CppStd.Algorithms03.findLastPos",
+    "CppStd.Algorithms03.findLastPos_returns",
+    "CppStd.Algorithms03.findLastPos_cases",
+    "CppStd.Algorithms03.findLastPos_complexity",
+    "CppStd.Algorithms03.findLastSubrange",
+    "CppStd.Algorithms03.findLastSubrange_fst",
+    "CppStd.Algorithms03.findLastSubrange_snd",
+    "CppStd.Algorithms03.Pat"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.find.end",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.findEndOverloads",
+    "CppStd.Algorithms03.matchesAt",
+    "CppStd.Algorithms03.matchesAt_iff",
+    "CppStd.Algorithms03.matchesAt_cost",
+    "CppStd.Algorithms03.findEnd",
+    "CppStd.Algorithms03.findEnd_returns",
+    "CppStd.Algorithms03.findEnd_last",
+    "CppStd.Algorithms03.findEndSubrange",
+    "CppStd.Algorithms03.findEndSubrange_fst",
+    "CppStd.Algorithms03.findEnd_complexity"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.find.first.of",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Algorithms03.findFirstOfOverloads",
+    "CppStd.Algorithms03.anyMatchAt",
+    "CppStd.Algorithms03.anyMatchAt_iff",
+    "CppStd.Algorithms03.anyMatchAt_empty",
+    "CppStd.Algorithms03.findFirstOf",
+    "CppStd.Algorithms03.findFirstOf_returns",
+    "CppStd.Algorithms03.findFirstOf_complexity",
+    "CppStd.Algorithms03.findFirstOf_last"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.adjacent.find",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.adjacentFindOverloads",
+    "CppStd.Algorithms03.adjacentFind",
+    "CppStd.Algorithms03.adjacentFind_returns",
+    "CppStd.Algorithms03.adjacentFind_last",
+    "CppStd.Algorithms03.adjacentFind_complexity",
+    "CppStd.Algorithms03.adjacentFind_complexity_le"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.count",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.countOverloads",
+    "CppStd.Algorithms03.countPos",
+    "CppStd.Algorithms03.countPos_returns",
+    "CppStd.Algorithms03.countPos_complexity",
+    "CppStd.Algorithms03.countE",
+    "CppStd.Algorithms03.countOf",
+    "CppStd.Algorithms03.countOf_returns",
+    "CppStd.Algorithms03.countOf_complexity"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.mismatch",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Algorithms03.mismatchOverloads",
+    "CppStd.Algorithms03.At2_false",
+    "CppStd.Algorithms03.mismatch_last2",
+    "CppStd.Algorithms03.mismatchPos",
+    "CppStd.Algorithms03.mismatchPos_returns",
+    "CppStd.Algorithms03.mismatchPos_cases",
+    "CppStd.Algorithms03.mismatchPos_complexity",
+    "CppStd.Algorithms03.mismatchResult",
+    "CppStd.Algorithms03.mismatchOf",
+    "CppStd.Algorithms03.mismatchOf_returns",
+    "CppStd.Algorithms03.mismatchOf_complexity",
+    "CppStd.Algorithms03.At2_ge_right",
+    "CppStd.Algorithms03.mismatchOf_lt"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.equal",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Algorithms03.equalOverloads",
+    "CppStd.Algorithms03.equalRanges",
+    "CppStd.Algorithms03.equalRanges_returns",
+    "CppStd.Algorithms03.equalRanges_false",
+    "CppStd.Algorithms03.equalRanges_complexity",
+    "CppStd.Algorithms03.equalOf",
+    "CppStd.Algorithms03.equalOf_returns",
+    "CppStd.Algorithms03.equalOf_complexity",
+    "CppStd.Algorithms03.equalOf_complexity_zero"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.is.permutation",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Algorithms03.isPermutationOverloads",
+    "CppStd.Algorithms03.ListEq",
+    "CppStd.Algorithms03.IsPermutationSpec",
+    "CppStd.Algorithms03.decide_Classical",
+    "CppStd.Algorithms03.isPermutation",
+    "CppStd.Algorithms03.isPermutation_spec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.search",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Algorithms03.searchOverloads",
+    "CppStd.Algorithms03.searchMatch",
+    "CppStd.Algorithms03.searchMatch_iff",
+    "CppStd.Algorithms03.searchMatch_cost",
+    "CppStd.Algorithms03.searchMatch_ge",
+    "CppStd.Algorithms03.searchPos",
+    "CppStd.Algorithms03.searchPos_returns",
+    "CppStd.Algorithms03.searchPos_empty",
+    "CppStd.Algorithms03.searchPos_bounds",
+    "CppStd.Algorithms03.searchPos_last",
+    "CppStd.Algorithms03.searchPos_found",
+    "CppStd.Algorithms03.searchPos_found_le",
+    "CppStd.Algorithms03.searchSubrange",
+    "CppStd.Algorithms03.searchSubrange_found",
+    "CppStd.Algorithms03.searchSubrange_last",
+    "CppStd.Algorithms03.searchSubrange_notFound",
+    "CppStd.Algorithms03.le_mul_sub_add_one",
+    "CppStd.Algorithms03.searchPos_complexity",
+    "CppStd.Algorithms03.containsSubrange",
+    "CppStd.Algorithms03.containsSubrange_empty",
+    "CppStd.Algorithms03.containsSubrange_iff",
+    "CppStd.Algorithms03.searchNFrom",
+    "CppStd.Algorithms03.searchNFrom_cost",
+    "CppStd.Algorithms03.searchNFrom_gt",
+    "CppStd.Algorithms03.RunBefore",
+    "CppStd.Algorithms03.RunFound",
+    "CppStd.Algorithms03.RunNotFound",
+    "CppStd.Algorithms03.searchNFrom_spec",
+    "CppStd.Algorithms03.searchNPos",
+    "CppStd.Algorithms03.searchNPos_returns",
+    "CppStd.Algorithms03.searchNPos_found",
+    "CppStd.Algorithms03.searchNPos_first",
+    "CppStd.Algorithms03.searchNPos_le",
+    "CppStd.Algorithms03.searchNSubrange",
+    "CppStd.Algorithms03.searchNSubrange_found",
+    "CppStd.Algorithms03.searchNSubrange_notFound",
+    "CppStd.Algorithms03.searchNPos_complexity",
+    "CppStd.Algorithms03.searchNSubrange_bounds",
+    "CppStd.Algorithms03.searchWithSearcher"
+   ],
+   "gaps": "The \"with a searcher\" overload (/11\u201312) is modelled as the same search function; the complexity of search is stated as N * (N2 - N + 1) applications only for the non-empty-pattern case."
+  },
+  {
+   "label": "alg.starts.with",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Algorithms03.startsWithOverloads",
+    "CppStd.Algorithms03.startsWith",
+    "CppStd.Algorithms03.startsWith_iff",
+    "CppStd.Algorithms03.startsWith_empty"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.ends.with",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Algorithms03.endsWithOverloads",
+    "CppStd.Algorithms03.endsWith",
+    "CppStd.Algorithms03.endsWith_iff",
+    "CppStd.Algorithms03.endsWith_short",
+    "CppStd.Algorithms03.endsWith_complexity",
+    "CppStd.Algorithms03.endsWithRanges",
+    "CppStd.Algorithms03.endsWithRanges_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alg.fold",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Algorithms03.foldLeftWithIter",
+    "CppStd.Algorithms03.foldLeftWithIter_iterator",
+    "CppStd.Algorithms03.foldLeftWithIter_nil",
+    "CppStd.Algorithms03.foldLeftWithIter_cons",
+    "CppStd.Algorithms03.foldLeft",
+    "CppStd.Algorithms03.foldLeft_eq",
+    "CppStd.Algorithms03.foldLeft_nil",
+    "CppStd.Algorithms03.foldLeft_cons",
+    "CppStd.Algorithms03.foldLeftFirstWithIter",
+    "CppStd.Algorithms03.foldLeftFirst",
+    "CppStd.Algorithms03.foldLeftFirstWithIter_nil",
+    "CppStd.Algorithms03.foldLeftFirstWithIter_cons",
+    "CppStd.Algorithms03.foldLeftFirstWithIter_iterator",
+    "CppStd.Algorithms03.foldLeftFirst_nil",
+    "CppStd.Algorithms03.foldLeftFirst_cons",
+    "CppStd.Algorithms03.foldLeftFirst_eq_withIter",
+    "CppStd.Algorithms03.foldRight",
+    "CppStd.Algorithms03.foldRight_nil",
+    "CppStd.Algorithms03.foldRight_cons",
+    "CppStd.Algorithms03.foldRight_eq_foldr",
+    "CppStd.Algorithms03.butLast",
+    "CppStd.Algorithms03.butLast_cons_cons",
+    "CppStd.Algorithms03.butLast_singleton",
+    "CppStd.Algorithms03.foldRightLast",
+    "CppStd.Algorithms03.foldRightLast_nil",
+    "CppStd.Algorithms03.foldRightLast_cons",
+    "CppStd.Algorithms03.foldRightLast_singleton",
+    "CppStd.Algorithms03.foldRightLast_eq_foldRight"
+   ],
+   "gaps": "The exposition-only concepts indirectly-binary-left/right-foldable (type-level constraints on F) are not stated as declarations: the model fixes the type of the folded function, so the constraint is carried by the type."
+  }
+ ]
+}

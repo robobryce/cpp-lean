@@ -1,0 +1,29 @@
+{
+ "unit": "time-01",
+ "file": "time.tex",
+ "lines": [1, 2212],
+ "module": "CppStd/U/Time01.lean",
+ "labels": [
+  {"label": "time", "paragraphs": 0, "formalized": 0, "gaps": "Clause heading only; its content is the subclauses below and the summary table of [time.general]."},
+  {"label": "time.general", "paragraphs": 1, "formalized": 1, "gaps": ""},
+  {"label": "time.syn", "paragraphs": 0, "formalized": 0, "decls": 39, "gaps": "Synopsis lines 60-178 and 225-227 (duration, common_type of durations, treat_as_floating_point(_v), duration_values, is_clock(_v), non-member arithmetic, comparisons, conversions, operator<<, from_stream, the convenience typedefs, abs) are formalized; the remaining synopsis entries (time_point, clocks, civil calendar, hh_mm_ss, 12/24 hour functions, time zones, formatting, parsing, hash, lines 179-966) belong to units time-02 and later."},
+  {"label": "time.clock.req", "paragraphs": 4, "formalized": 4, "gaps": "The Clock requirements table is formalized as ClockReqRowSemantics over an abstract Clock and ClockEnv; 'now() returns a time_point representing the current point in time' is a parameter of the environment, and the requirement that C1 and C2 refer to the same epoch is the predicate SameEpochAsTimePointClock."},
+  {"label": "time.traits", "paragraphs": 0, "formalized": 0, "gaps": "Heading only; its content is in the subclauses below."},
+  {"label": "time.traits.is.fp", "paragraphs": 1, "formalized": 1, "gaps": "is_floating_point<Rep> is the oracle TypeTraits.isFloatingPoint; the note is not formalized."},
+  {"label": "time.traits.duration.values", "paragraphs": 7, "formalized": 7, "gaps": ""},
+  {"label": "time.traits.specializations", "paragraphs": 3, "formalized": 3, "gaps": "common_type<Rep1, Rep2>::type is the parameter CommonRep; the gcd period and the no-division property are proved from it."},
+  {"label": "time.traits.is.clock", "paragraphs": 2, "formalized": 2, "gaps": "The syntactic condition (the six member types/expressions) and the semantic condition (meeting the Clock requirements) are separated via ClockUniverse; whether a program may add a specialization (undefined behaviour) is a flag."},
+  {"label": "time.duration", "paragraphs": 0, "formalized": 0, "decls": 24, "gaps": "Class synopsis: all 24 members (rep, period, constructors, observer, arithmetic, special values) are formalized in the subclauses below."},
+  {"label": "time.duration.general", "paragraphs": 6, "formalized": 6, "gaps": "Members not throwing exceptions other than those of representation operations is modelled with exception-tracing evaluations (ThrowsOnlyRepOps); 'constexpr-suitable' is a parameter."},
+  {"label": "time.duration.cons", "paragraphs": 4, "formalized": 4, "gaps": ""},
+  {"label": "time.duration.observer", "paragraphs": 1, "formalized": 1, "gaps": ""},
+  {"label": "time.duration.arithmetic", "paragraphs": 20, "formalized": 20, "gaps": ""},
+  {"label": "time.duration.special", "paragraphs": 3, "formalized": 3, "gaps": ""},
+  {"label": "time.duration.nonmember", "paragraphs": 14, "formalized": 14, "gaps": ""},
+  {"label": "time.duration.comparisons", "paragraphs": 7, "formalized": 7, "gaps": "three_way_comparable_with<CT::rep> is a ThreeWay type-class parameter; the Int instance is proved."},
+  {"label": "time.duration.cast", "paragraphs": 9, "formalized": 9, "gaps": "The four cases of duration_cast are formalized for any Arith representation; floor, ceil and round (greatest/least/closest, ties to even) are proved for the Int representation, where truncated division and remainder are available."},
+  {"label": "time.duration.literals", "paragraphs": 11, "formalized": 11, "gaps": "The floating-point representation of a floating literal is left unspecified (BehaviorClass.unspecified)."},
+  {"label": "time.duration.alg", "paragraphs": 2, "formalized": 2, "gaps": ""},
+  {"label": "time.duration.io", "paragraphs": 4, "formalized": 4, "gaps": "The unit-suffix table is computed for the SI prefixes, ratio<60>, ratio<3600>, ratio<86400> and the general [num/den]s form (micro is implementation-defined). The conversion of d.count() to text under the stream's flags, locale and precision, and the [time.parse] decoding performed by from_stream, are parameters (OStreamState.countText, StreamDecoder); only their effects on the stream state, d, *abbrev and *offset are formalized."}
+ ]
+}

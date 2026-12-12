@@ -1,0 +1,429 @@
+{
+ "unit": "preprocessor-01",
+ "module": "CppStd.U.Preprocessor01",
+ "labels": [
+  {
+   "label": "cpp",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Preprocessor01.preprocess"
+   ],
+   "gaps": "Section heading only: no numbered paragraphs of its own; its content is the subclauses below, tied together by `preprocess`."
+  },
+  {
+   "label": "cpp.pre",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Preprocessor01.splitLines",
+    "CppStd.Preprocessor01.introducesDirective",
+    "CppStd.Preprocessor01.classifyLine",
+    "CppStd.Preprocessor01.directiveWsOK",
+    "CppStd.Preprocessor01.directiveWsOK_tokList",
+    "CppStd.Preprocessor01.directiveWsOK_formFeed",
+    "CppStd.Preprocessor01.globalFragmentGroupOK",
+    "CppStd.Preprocessor01.embedNamesDefined",
+    "CppStd.Preprocessor01.stepLine",
+    "CppStd.Preprocessor01.PpEnv",
+    "CppStd.Preprocessor01.PpState"
+   ],
+   "gaps": "Paragraph 3's conditionally-supported-directive notion is modelled as the `conditionallySupported` line kind (implementation-defined semantics left to the environment). The directive-introducing `import`/`module` forms are recognized by `introducesDirective`; phase 1\u20133 (line splicing, comment removal) are taken from the Lex unit."
+  },
+  {
+   "label": "cpp.cond",
+   "paragraphs": 15,
+   "formalized": 15,
+   "decls": [
+    "CppStd.Preprocessor01.evalCondition",
+    "CppStd.Preprocessor01.evalDefined",
+    "CppStd.Preprocessor01.evalHasInclude",
+    "CppStd.Preprocessor01.evalHasEmbed",
+    "CppStd.Preprocessor01.evalHasAttribute",
+    "CppStd.Preprocessor01.attributeValueTable",
+    "CppStd.Preprocessor01.isDefinedForCond",
+    "CppStd.Preprocessor01.directiveCondition",
+    "CppStd.Preprocessor01.evalPExpr",
+    "CppStd.Preprocessor01.PExpr",
+    "CppStd.Preprocessor01.replaceIdentifiers",
+    "CppStd.Preprocessor01.CondGroup",
+    "CppStd.Preprocessor01.CondGroup.pushIf",
+    "CppStd.Preprocessor01.CondGroup.nextAlternative",
+    "CppStd.Preprocessor01.stepLine",
+    "CppStd.Preprocessor01.directiveCondition_ifdef",
+    "CppStd.Preprocessor01.embedDirective",
+    "CppStd.Preprocessor01.optionalEnv",
+    "CppStd.Preprocessor01.experimentalEnv",
+    "CppStd.Preprocessor01.envCond",
+    "CppStd.Preprocessor01.optionalExample",
+    "CppStd.Preprocessor01.attributeExample"
+   ],
+   "gaps": "The examples of paragraphs 13 and 15 are run as checks with the headers and the library feature-test macros supplied by the environment. The evaluation of the controlling expression (paragraph 10) follows [expr.const] only for integer operators, `?:`, unary `- + ! ~`, character and integer literals, and `defined`; floating literals, `sizeof`, casts and C++ value categories are not modelled (`PExpr`)."
+  },
+  {
+   "label": "cpp.include",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Preprocessor01.HeaderName",
+    "CppStd.Preprocessor01.formHeaderName",
+    "CppStd.Preprocessor01.HeaderSearch",
+    "CppStd.Preprocessor01.search",
+    "CppStd.Preprocessor01.sourceFileSearch",
+    "CppStd.Preprocessor01.sourceFileSearch_unsupported",
+    "CppStd.Preprocessor01.sourceFileSearch_supported",
+    "CppStd.Preprocessor01.resolveInclude",
+    "CppStd.Preprocessor01.IncludeForm",
+    "CppStd.Preprocessor01.includeForm",
+    "CppStd.Preprocessor01.UniqueHeaderMappings",
+    "CppStd.Preprocessor01.IncludeLimits",
+    "CppStd.Preprocessor01.replaceWithImport",
+    "CppStd.Preprocessor01.importDirectiveFor",
+    "CppStd.Preprocessor01.includeDirective",
+    "CppStd.Preprocessor01.includeExampleEnv",
+    "CppStd.Preprocessor01.envCond"
+   ],
+   "gaps": "Paragraph 11 is a note; its statement that an implementation can make source files available to the `< >` search is captured by `sourceFileSearch_unsupported` (the quoted form falls back to the header search)."
+  },
+  {
+   "label": "cpp.embed",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Preprocessor01.EmbedStatus",
+    "CppStd.Preprocessor01.EmbedParam",
+    "CppStd.Preprocessor01.Resource",
+    "CppStd.Preprocessor01.embedDirectiveTokens"
+   ],
+   "gaps": "Section heading only: no numbered paragraphs; its content is [cpp.embed.gen] and [cpp.embed.param]."
+  },
+  {
+   "label": "cpp.embed.gen",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": [
+    "CppStd.Preprocessor01.Resource",
+    "CppStd.Preprocessor01.Resource.count",
+    "CppStd.Preprocessor01.resolveEmbedDirective",
+    "CppStd.Preprocessor01.EmbedDirective",
+    "CppStd.Preprocessor01.embedDirective",
+    "CppStd.Preprocessor01.expandEmbed",
+    "CppStd.Preprocessor01.octetLiterals",
+    "CppStd.Preprocessor01.octetLiterals_spellings",
+    "CppStd.Preprocessor01.octetLiterals_length",
+    "CppStd.Preprocessor01.embedDirectiveTokens_search_indep",
+    "CppStd.Preprocessor01.embedParamsUnique",
+    "CppStd.Preprocessor01.parseEmbedParams",
+    "CppStd.Preprocessor01.embedDirectiveTokens",
+    "CppStd.Preprocessor01.embedEnv",
+    "CppStd.Preprocessor01.sixBitEnv"
+   ],
+   "gaps": "Paragraph 7 (recommendation) is captured only as the independence of `#embed` from the header searches; paragraph 13 (recommendation) as the fact that the literals spell the octets unmodified (`octetLiterals_spellings`). Paragraph 12's `std::fgetc`-based reading is modelled abstractly by `Resource.count`, `resourceOffset` and `resourceCount`, with the `EOF` case as the `octets.length < n` failure of `expandEmbed`."
+  },
+  {
+   "label": "cpp.embed.param",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Preprocessor01.EmbedParam",
+    "CppStd.Preprocessor01.EmbedParam.kindName",
+    "CppStd.Preprocessor01.embedParamNames"
+   ],
+   "gaps": "Section heading only: the grammar of embed parameters is the `EmbedParam` type and the four subclauses below."
+  },
+  {
+   "label": "cpp.embed.param.limit",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Preprocessor01.EmbedParam.limit",
+    "CppStd.Preprocessor01.limitValue",
+    "CppStd.Preprocessor01.hasEmbedStatus",
+    "CppStd.Preprocessor01.EmbedDirective",
+    "CppStd.Preprocessor01.condExampleMacros"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.embed.param.offset",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Preprocessor01.EmbedParam.offset",
+    "CppStd.Preprocessor01.resourceOffset",
+    "CppStd.Preprocessor01.EmbedDirective",
+    "CppStd.Preprocessor01.embedExampleMacros"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.embed.param.prefix",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Preprocessor01.EmbedParam.prefix",
+    "CppStd.Preprocessor01.expandEmbed",
+    "CppStd.Preprocessor01.embedFormMacros"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.embed.param.suffix",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Preprocessor01.EmbedParam.suffix",
+    "CppStd.Preprocessor01.expandEmbed",
+    "CppStd.Preprocessor01.embedFormMacros"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.embed.param.if.empty",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Preprocessor01.EmbedParam.ifEmpty",
+    "CppStd.Preprocessor01.expandEmbed",
+    "CppStd.Preprocessor01.emptyWav"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.module",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Preprocessor01.ModuleLine",
+    "CppStd.Preprocessor01.ModuleLine.nameLength",
+    "CppStd.Preprocessor01.parseModuleQualifiedName",
+    "CppStd.Preprocessor01.moduleLine",
+    "CppStd.Preprocessor01.moduleNameOK",
+    "CppStd.Preprocessor01.moduleTerminatorOK",
+    "CppStd.Preprocessor01.ModuleDirective",
+    "CppStd.Preprocessor01.moduleDirective",
+    "CppStd.Preprocessor01.afterModuleOK",
+    "CppStd.Preprocessor01.moduleDirectiveTokens",
+    "CppStd.Preprocessor01.keywordTokens",
+    "CppStd.Preprocessor01.commonEnv"
+   ],
+   "gaps": "The keyword tokens replacing `module` and `export` are kept as their spellings (not macro-replaced), since the token model has no separate keyword token."
+  },
+  {
+   "label": "cpp.import",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Preprocessor01.ImportForm",
+    "CppStd.Preprocessor01.importForm",
+    "CppStd.Preprocessor01.ImportForm.hasMacroImport",
+    "CppStd.Preprocessor01.importWellFormed",
+    "CppStd.Preprocessor01.importBody",
+    "CppStd.Preprocessor01.headerNameTok",
+    "CppStd.Preprocessor01.replaceWithImport",
+    "CppStd.Preprocessor01.importDirectiveTokens",
+    "CppStd.Preprocessor01.keywordTokens",
+    "CppStd.Preprocessor01.PpEnv",
+    "CppStd.Preprocessor01.MacroInstance",
+    "CppStd.Preprocessor01.Event",
+    "CppStd.Preprocessor01.importableName",
+    "CppStd.Preprocessor01.pointOfDefinition",
+    "CppStd.Preprocessor01.pointOfUndefinition",
+    "CppStd.Preprocessor01.firstUndef",
+    "CppStd.Preprocessor01.isActiveAt",
+    "CppStd.Preprocessor01.activeDefinitions",
+    "CppStd.Preprocessor01.activeDefinitionsAgree",
+    "CppStd.Preprocessor01.redefinitionOK",
+    "CppStd.Preprocessor01.numberDefines",
+    "CppStd.Preprocessor01.numberDefines_distinct",
+    "CppStd.Preprocessor01.defineIds_numberDefines_ge",
+    "CppStd.Preprocessor01.headerA",
+    "CppStd.Preprocessor01.headerB",
+    "CppStd.Preprocessor01.headerC",
+    "CppStd.Preprocessor01.headerD",
+    "CppStd.Preprocessor01.headerE"
+   ],
+   "gaps": "Points of definition and undefinition are computed over events (`#define`, `#undef`, imports of header units); the import of the module unit `f` in the example of paragraph 7 is modelled by the absence of events, so its macros are not active in the importing unit. The keyword tokens replacing `import` and `export` are kept as their spellings."
+  },
+  {
+   "label": "cpp.replace",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Preprocessor01.expand",
+    "CppStd.Preprocessor01.MacroTable"
+   ],
+   "gaps": "Section heading only: no numbered paragraphs; its content is [cpp.replace.general] through [cpp.scope], tied together by `expand`."
+  },
+  {
+   "label": "cpp.replace.general",
+   "paragraphs": 16,
+   "formalized": 16,
+   "decls": [
+    "CppStd.Preprocessor01.MacroDef",
+    "CppStd.Preprocessor01.MacroTable",
+    "CppStd.Preprocessor01.MacroTable.lookup?",
+    "CppStd.Preprocessor01.parseDefine",
+    "CppStd.Preprocessor01.parseParams",
+    "CppStd.Preprocessor01.DefineError",
+    "CppStd.Preprocessor01.badlyPlacedOperators",
+    "CppStd.Preprocessor01.canDefine",
+    "CppStd.Preprocessor01.validRedefinition",
+    "CppStd.Preprocessor01.Tok.identical",
+    "CppStd.Preprocessor01.argCountOK",
+    "CppStd.Preprocessor01.usesVaNames",
+    "CppStd.Preprocessor01.vaNames",
+    "CppStd.Preprocessor01.parseInvocation",
+    "CppStd.Preprocessor01.splitArgs",
+    "CppStd.Preprocessor01.mergeVarArgs",
+    "CppStd.Preprocessor01.couldIntroduceDirective",
+    "CppStd.Preprocessor01.defineDirective",
+    "CppStd.Preprocessor01.isReservedPredefinedName",
+    "CppStd.Preprocessor01.directiveNameAllowed"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.subst",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Preprocessor01.substitute",
+    "CppStd.Preprocessor01.substituteGo",
+    "CppStd.Preprocessor01.argument",
+    "CppStd.Preprocessor01.rawArg",
+    "CppStd.Preprocessor01.vaArgsEmpty",
+    "CppStd.Preprocessor01.vaOptArg",
+    "CppStd.Preprocessor01.vaDefines",
+    "CppStd.Preprocessor01.debugDefines"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.stringize",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Preprocessor01.stringize",
+    "CppStd.Preprocessor01.stringizeTok",
+    "CppStd.Preprocessor01.stringizedSpelling"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.concat",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Preprocessor01.paste",
+    "CppStd.Preprocessor01.processPaste",
+    "CppStd.Preprocessor01.argTok",
+    "CppStd.Preprocessor01.rawArg",
+    "CppStd.Preprocessor01.followedByPaste",
+    "CppStd.Preprocessor01.placemarkerTok",
+    "CppStd.Preprocessor01.macroTableOf"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.rescan",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Preprocessor01.expand",
+    "CppStd.Preprocessor01.expand_keep",
+    "CppStd.Preprocessor01.couldIntroduceDirective",
+    "CppStd.Preprocessor01.rescanDefines",
+    "CppStd.Preprocessor01.rescanExpected1",
+    "CppStd.Preprocessor01.rescanExpected2",
+    "CppStd.Preprocessor01.Tok.withHide",
+    "CppStd.Preprocessor01.Tok.hide'"
+   ],
+   "gaps": "Paragraph 4's clause on `#pragma` unary operator expressions (`_Pragma`) inside the replacement is not captured: a `#` that would start a directive is detected (`couldIntroduceDirective`) but `_Pragma` is left as a text token."
+  },
+  {
+   "label": "cpp.scope",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Preprocessor01.MacroTable.undef",
+    "CppStd.Preprocessor01.MacroTable.undef_defined",
+    "CppStd.Preprocessor01.MacroTable.undef_not_defined",
+    "CppStd.Preprocessor01.undefDirective",
+    "CppStd.Preprocessor01.MacroTable"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.line",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Preprocessor01.LineDirective",
+    "CppStd.Preprocessor01.lineDirective",
+    "CppStd.Preprocessor01.LineState",
+    "CppStd.Preprocessor01.applyLineDirective",
+    "CppStd.Preprocessor01.resolveLineDirective",
+    "CppStd.Preprocessor01.lineNumberSupported",
+    "CppStd.Preprocessor01.lineDirectiveTokens",
+    "CppStd.Preprocessor01.predefinedMacros_line",
+    "CppStd.Preprocessor01.predefinedMacros_file"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.error",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Preprocessor01.Diagnostic",
+    "CppStd.Preprocessor01.diagnosticOf",
+    "CppStd.Preprocessor01.stepLine",
+    "CppStd.Preprocessor01.toExceptMsg"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.pragma",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Preprocessor01.PragmaEffect",
+    "CppStd.Preprocessor01.stepLine"
+   ],
+   "gaps": "Implementation-defined behaviour is a parameter: `stepLine` records the pragma tokens and the environment decides; no concrete pragma is implemented."
+  },
+  {
+   "label": "cpp.null",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Preprocessor01.nullDirective",
+    "CppStd.Preprocessor01.stepLine"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cpp.predefined",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Preprocessor01.predefinedMacros",
+    "CppStd.Preprocessor01.fixedPredefinedMacros",
+    "CppStd.Preprocessor01.featureTestMacros",
+    "CppStd.Preprocessor01.cppVersion",
+    "CppStd.Preprocessor01.predefinedNames",
+    "CppStd.Preprocessor01.predefinedMacros_defined",
+    "CppStd.Preprocessor01.predefinedMacros_file",
+    "CppStd.Preprocessor01.predefinedMacros_line",
+    "CppStd.Preprocessor01.fixed_lookup_none",
+    "CppStd.Preprocessor01.isReservedPredefinedName",
+    "CppStd.Preprocessor01.directiveNameAllowed",
+    "CppStd.Preprocessor01.validDate",
+    "CppStd.Preprocessor01.validTime",
+    "CppStd.Preprocessor01.isDecimalLiteral"
+   ],
+   "gaps": ""
+  }
+ ]
+}

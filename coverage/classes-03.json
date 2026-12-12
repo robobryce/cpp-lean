@@ -1,0 +1,101 @@
+{
+ "unit": "classes-03",
+ "labels": [
+  {
+   "label": "class.access",
+   "paragraphs": 0,
+   "formalized": 0,
+   "gaps": "Unnumbered introduction; the access model (Access, Member, ClassDecl, Program, accessible) is in AccessModel.lean."
+  },
+  {
+   "label": "class.access.general",
+   "paragraphs": 9,
+   "formalized": 9,
+   "gaps": ""
+  },
+  {
+   "label": "class.access.spec",
+   "paragraphs": 4,
+   "formalized": 4,
+   "gaps": "Redeclaration consistency (/3) is stated as a Requirement, not proved decidable."
+  },
+  {
+   "label": "class.access.base",
+   "paragraphs": 6,
+   "formalized": 6,
+   "gaps": ""
+  },
+  {
+   "label": "class.friend",
+   "paragraphs": 10,
+   "formalized": 10,
+   "gaps": "Examples of /2, /3 are modelled as concrete programs; /10 only records that a friend declaration binds no names."
+  },
+  {
+   "label": "class.protected",
+   "paragraphs": 1,
+   "formalized": 1,
+   "gaps": ""
+  },
+  {
+   "label": "class.access.virt",
+   "paragraphs": 2,
+   "formalized": 2,
+   "gaps": ""
+  },
+  {
+   "label": "class.paths",
+   "paragraphs": 1,
+   "formalized": 1,
+   "gaps": "Ambiguity of multiple paths is modelled by the most-accessible path; duplicate-name ambiguity itself is not modelled."
+  },
+  {
+   "label": "class.access.nest",
+   "paragraphs": 1,
+   "formalized": 1,
+   "gaps": ""
+  },
+  {
+   "label": "class.init",
+   "paragraphs": 0,
+   "formalized": 0,
+   "gaps": "Unnumbered introduction (pointer to [class.init.general]); modelled by Initializer/Semantics in Init.lean."
+  },
+  {
+   "label": "class.init.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "gaps": "Array element constructors are modelled by call order lists, not by evaluation."
+  },
+  {
+   "label": "class.expl.init",
+   "paragraphs": 4,
+   "formalized": 4,
+   "gaps": ""
+  },
+  {
+   "label": "class.base.init",
+   "paragraphs": 20,
+   "formalized": 20,
+   "gaps": "Overload resolution for constructors and the evaluation of mem-initializers are abstracted (target selected by a parameter)."
+  },
+  {
+   "label": "class.inhctor.init",
+   "paragraphs": 3,
+   "formalized": 3,
+   "gaps": ""
+  },
+  {
+   "label": "class.cdtor",
+   "paragraphs": 6,
+   "formalized": 6,
+   "gaps": "Construction states and call forms are modelled abstractly (ConstructionState, CallForm), not by an operational semantics."
+  },
+  {
+   "label": "class.copy.elision",
+   "paragraphs": 4,
+   "formalized": 4,
+   "gaps": "Elision criteria are decision functions over syntactic categories; the constant-expression restriction is a context flag."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+import CppStd.U.Overloading01.Base
+import CppStd.U.Overloading01.Viable
+import CppStd.U.Overloading01.Funcs
+import CppStd.U.Overloading01.Resolve
+import CppStd.U.Overloading01.Toy
+import CppStd.U.Overloading01.Call
+import CppStd.U.Overloading01.Oper
+import CppStd.U.Overloading01.Init
+import CppStd.U.Overloading01.Deduct
+import CppStd.U.Overloading01.Examples
+
+/-!
+# Overloading ([over])
+
+This unit formalizes clause [over] of the working draft: overload resolution
+and its contexts. The module is split by subclause group:
+
+| Module          | Subclauses                                                       |
+|:----------------|:-----------------------------------------------------------------|
+| `Base`          | shared vocabulary: candidates, parameters, the oracle of [over.ics] and [over.best] |
+| `Viable`        | [over.match.viable]                                              |
+| `Funcs`         | [over.match.funcs.general]                                       |
+| `Resolve`       | [over.pre], [over.match.general]                                 |
+| `Toy`           | an executable model of the oracle, used for the examples         |
+| `Call`          | [over.match.call.general], [over.call.func], [over.call.object]  |
+| `Oper`          | [over.match.oper], including Table [over.match.oper]              |
+| `Init`          | [over.match.ctor], [over.match.copy], [over.match.conv], [over.match.ref], [over.match.list] |
+| `Deduct`        | [over.match.class.deduct]                                        |
+| `Examples`      | checks of the draft's examples for operators, list-initialization and deduction |
+
+Facts owned by other subclauses (implicit conversion sequences, constraints,
+accessibility, the better-than relation, template argument deduction) are
+supplied through the `Oracles` structure; the rules of this clause are stated
+on top of it as Bool-valued decision procedures with `= true ↔` theorems, and
+the consequences as `Conformance` values.
+-/

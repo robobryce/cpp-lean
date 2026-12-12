@@ -1,0 +1,364 @@
+{
+ "unit": "containers-12",
+ "module": "CppStd.U.Containers12",
+ "labels": [
+  {
+   "label": "mdspan.mdspan",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers12.Mdspan"
+   ],
+   "gaps": "Section heading only; its content is the subclauses below."
+  },
+  {
+   "label": "mdspan.mdspan.overview",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers12.AccessorPolicy",
+    "CppStd.Containers12.defaultAccessor",
+    "CppStd.Containers12.AccessibleRange",
+    "CppStd.Containers12.Mdspan",
+    "CppStd.Containers12.Mdspan.extents_type",
+    "CppStd.Containers12.Mdspan.layout_type",
+    "CppStd.Containers12.Mdspan.accessor_type",
+    "CppStd.Containers12.Mdspan.mapping_type",
+    "CppStd.Containers12.Mdspan.element_type",
+    "CppStd.Containers12.Mdspan.value_type",
+    "CppStd.Containers12.Mdspan.index_type",
+    "CppStd.Containers12.Mdspan.size_type",
+    "CppStd.Containers12.Mdspan.rank_type",
+    "CppStd.Containers12.Mdspan.data_handle_type",
+    "CppStd.Containers12.Mdspan.reference",
+    "CppStd.Containers12.Mdspan.rank",
+    "CppStd.Containers12.Mdspan.rank_dynamic",
+    "CppStd.Containers12.Mdspan.static_extent",
+    "CppStd.Containers12.Mdspan.extent",
+    "CppStd.Containers12.Mdspan.extents",
+    "CppStd.Containers12.Mdspan.data_handle",
+    "CppStd.Containers12.Mdspan.mapping",
+    "CppStd.Containers12.Mdspan.accessor",
+    "CppStd.Containers12.Mdspan.is_always_unique",
+    "CppStd.Containers12.Mdspan.is_always_exhaustive",
+    "CppStd.Containers12.Mdspan.is_always_strided",
+    "CppStd.Containers12.Mdspan.is_unique",
+    "CppStd.Containers12.Mdspan.is_exhaustive",
+    "CppStd.Containers12.Mdspan.is_strided",
+    "CppStd.Containers12.Mdspan.stride",
+    "CppStd.Containers12.Mdspan.ElementTypeOK",
+    "CppStd.Containers12.Mdspan.IsExtentsSpecialization",
+    "CppStd.Containers12.Mdspan.MdspanMandates",
+    "CppStd.Containers12.Mdspan.LayoutPolicyOK",
+    "CppStd.Containers12.Mdspan.AccessorPolicyOK",
+    "CppStd.Containers12.Mdspan.defaultAccessor_meets_reqmts",
+    "CppStd.Containers12.Mdspan.CopySemantics",
+    "CppStd.Containers12.Mdspan.mdspanCopySemantics",
+    "CppStd.Containers12.Mdspan.default_mandates"
+   ],
+   "gaps": "/5 (trivial copyability of a specialization given trivially copyable accessor, mapping and data-handle types) is not captured: the model has no notion of trivial copyability and the paragraph would reduce to a vacuous predicate. /2's 'abstract class' restriction is not modelled (CppType has no abstract-class flag); completeness and non-array-ness are. is_same_v<ElementType, AccessorPolicy::element_type> is enforced by the type parameter of AccessorPolicy rather than stated as a proposition."
+  },
+  {
+   "label": "mdspan.mdspan.cons",
+   "paragraphs": 24,
+   "formalized": 20,
+   "decls": [
+    "CppStd.Containers12.Mdspan.DefaultConstructible",
+    "CppStd.Containers12.Mdspan.defaultConstructibleOfInhabited",
+    "CppStd.Containers12.Mdspan.ConstructibleFromExtents",
+    "CppStd.Containers12.Mdspan.mappingOf",
+    "CppStd.Containers12.Mdspan.default",
+    "CppStd.Containers12.Mdspan.default_rank_dynamic",
+    "CppStd.Containers12.Mdspan.default_effects",
+    "CppStd.Containers12.Mdspan.copy",
+    "CppStd.Containers12.Mdspan.moveCtor",
+    "CppStd.Containers12.Mdspan.mkExts",
+    "CppStd.Containers12.Mdspan.mkExts_extents",
+    "CppStd.Containers12.Mdspan.mkExts_data_handle",
+    "CppStd.Containers12.Mdspan.mkSpan",
+    "CppStd.Containers12.Mdspan.mkSpan_explicit",
+    "CppStd.Containers12.Mdspan.mkExtents",
+    "CppStd.Containers12.Mdspan.mkMapping",
+    "CppStd.Containers12.Mdspan.mkWithAccessor",
+    "CppStd.Containers12.Mdspan.mk_effects",
+    "CppStd.Containers12.Mdspan.ConvertibleTo",
+    "CppStd.Containers12.Mdspan.convert",
+    "CppStd.Containers12.Mdspan.MappingConvertible",
+    "CppStd.Containers12.Mdspan.convert_explicit",
+    "CppStd.Containers12.Mdspan.assign",
+    "CppStd.Containers12.Mdspan.moveAssign"
+   ],
+   "gaps": "The deduction guides (construction from a contiguous iterator and size, from an array, from a span, and from another mdspan via CTAD) are modelled by the corresponding explicit constructors only; no separate deduction process is formalized. Constructors taking `std::span`/`std::array`/`shared_ptr` data handles are modelled through the Nat data handle with the AccessibleRange precondition instead of those library types."
+  },
+  {
+   "label": "mdspan.mdspan.members",
+   "paragraphs": 16,
+   "formalized": 16,
+   "decls": [
+    "CppStd.Containers12.Mdspan.get",
+    "CppStd.Containers12.Mdspan.get_offset_lt",
+    "CppStd.Containers12.Mdspan.getPacked",
+    "CppStd.Containers12.Mdspan.inBounds",
+    "CppStd.Containers12.Mdspan.inBounds_iff",
+    "CppStd.Containers12.Mdspan.\u00abat\u00bb",
+    "CppStd.Containers12.Mdspan.at_get",
+    "CppStd.Containers12.Mdspan.at_throws",
+    "CppStd.Containers12.Mdspan.atPacked",
+    "CppStd.Containers12.Mdspan.size",
+    "CppStd.Containers12.Mdspan.size_eq_prod",
+    "CppStd.Containers12.Mdspan.empty",
+    "CppStd.Containers12.Mdspan.swap",
+    "CppStd.Containers12.Mdspan.swap_effects",
+    "CppStd.Containers12.Mdspan.swap_swap"
+   ],
+   "gaps": "The exception type thrown by at() (out_of_range) is modelled as an Option-valued partiality rather than a C++ exception object."
+  },
+  {
+   "label": "mdspan.sub",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only; its content is the subclauses below."
+  },
+  {
+   "label": "mdspan.sub.overview",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Containers12.CanonicalIndex",
+    "CppStd.Containers12.CanonicalIndex.cw",
+    "CppStd.Containers12.CanonicalIndex.dyn",
+    "CppStd.Containers12.CanonicalIndex.isCW",
+    "CppStd.Containers12.CanonicalIndex.cw_isCW",
+    "CppStd.Containers12.CanonicalIndex.dyn_not_isCW",
+    "CppStd.Containers12.SliceSpecifier",
+    "CppStd.Containers12.SliceSpecifier.isExtentSlice",
+    "CppStd.Containers12.SliceSpecifier.isRangeSlice",
+    "CppStd.Containers12.SliceSpecifier.IsSliceType",
+    "CppStd.Containers12.CanonicalSlice",
+    "CppStd.Containers12.CanonicalSlice.collapsing",
+    "CppStd.Containers12.CanonicalSlice.IsUnitStride",
+    "CppStd.Containers12.CanonicalSlice.full_isUnitStride",
+    "CppStd.Containers12.CanonicalSlice.unitStride",
+    "CppStd.Containers12.CanonicalSlice.unitStride_iff",
+    "CppStd.Containers12.sliceRange",
+    "CppStd.Containers12.sliceRange_full",
+    "CppStd.Containers12.ValidSliceType",
+    "CppStd.Containers12.ValidSlice",
+    "CppStd.Containers12.mapRank",
+    "CppStd.Containers12.mapRank_zero",
+    "CppStd.Containers12.mapRank_length"
+   ],
+   "gaps": "Integral-constant-like modelling and convertibility to index_type are represented by the two CanonicalIndex constructors (constant wrapper vs dynamic value) rather than by a concept."
+  },
+  {
+   "label": "mdspan.sub.range.slices",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Containers12.canonicalRangeSlice",
+    "CppStd.Containers12.canonicalRangeSliceHelper",
+    "CppStd.Containers12.canonicalRangeSlice_full",
+    "CppStd.Containers12.canonicalRangeSlice_not_full",
+    "CppStd.Containers12.canonicalSlice"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.map.result",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Containers12.SubmdspanMappingResult",
+    "CppStd.Containers12.SubmdspanMappingResult.OK"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.helpers",
+   "paragraphs": 12,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Containers12.SliceSpecifier.isExtentSlice",
+    "CppStd.Containers12.SliceSpecifier.isRangeSlice",
+    "CppStd.Containers12.canonicalIndex",
+    "CppStd.Containers12.canonicalIndex_cw",
+    "CppStd.Containers12.canonicalIndex_dyn",
+    "CppStd.Containers12.canonicalRangeSliceHelper",
+    "CppStd.Containers12.canonicalRangeSlice",
+    "CppStd.Containers12.canonicalSlice"
+   ],
+   "gaps": "The mandates and preconditions of canonical-index on representability of index-cast values (IntegerType range) are stated in Extents.lean (IntegerType, Representable, indexCast) but not re-stated per helper; the extent-value computation of canonical-range-slice is captured."
+  },
+  {
+   "label": "mdspan.sub.canonical",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers12.canonicalSlices",
+    "CppStd.Containers12.canonicalSlice_other",
+    "CppStd.Containers12.canonicalSlices_isSliceType",
+    "CppStd.Containers12.canonicalSlices_eq_none_of_other",
+    "CppStd.Containers12.canonicalSlices_isSome",
+    "CppStd.Containers12.canonicalSlices_eq_none_iff",
+    "CppStd.Containers12.canonicalSlices_length"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.extents",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Containers12.subStatic",
+    "CppStd.Containers12.subExtent",
+    "CppStd.Containers12.subExtents",
+    "CppStd.Containers12.subExtents_rank",
+    "CppStd.Containers12.length_filter_map_isNone",
+    "CppStd.Containers12.subExtents_valid",
+    "CppStd.Containers12.subExtents_dynamic"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.map",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "mdspan.sub.map.sliceable",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Containers12.subStridesOf",
+    "CppStd.Containers12.dotSkip",
+    "CppStd.Containers12.jList",
+    "CppStd.Containers12.jList_cons",
+    "CppStd.Containers12.jList_cons_collapsing",
+    "CppStd.Containers12.jList_cons_not_collapsing",
+    "CppStd.Containers12.jList_length",
+    "CppStd.Containers12.dot_head_tail",
+    "CppStd.Containers12.strideFactor_unitStride",
+    "CppStd.Containers12.subStridesOf_eq",
+    "CppStd.Containers12.subStrides_eq",
+    "CppStd.Containers12.dot_subStridesOf",
+    "CppStd.Containers12.dotSkip_add_lowerBounds",
+    "CppStd.Containers12.MeetsSliceableMappingReqs",
+    "CppStd.Containers12.SliceableMapping"
+   ],
+   "gaps": "The requirement that the result type be a specialization of submdspan_mapping_result holds by construction in the model; the note about argument-dependent lookup is non-normative. No concrete layout is proved to satisfy all sliceable requirements (resultReqs for every slice pack is left as a field)."
+  },
+  {
+   "label": "mdspan.sub.map.common",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Containers12.strideFactor",
+    "CppStd.Containers12.subStrides",
+    "CppStd.Containers12.lowerBounds",
+    "CppStd.Containers12.submdspanOffset",
+    "CppStd.Containers12.sliceAt",
+    "CppStd.Containers12.SubmdspanMappingConstraints",
+    "CppStd.Containers12.SubmdspanMappingMandates",
+    "CppStd.Containers12.SubmdspanMappingExpects",
+    "CppStd.Containers12.lowerBounds_spec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.map.left",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers12.allFullRange",
+    "CppStd.Containers12.allFullRange_iff",
+    "CppStd.Containers12.smallestUnitStrideFrom",
+    "CppStd.Containers12.staticProduct",
+    "CppStd.Containers12.staticProductPad",
+    "CppStd.Containers12.submdspanMappingLeft"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.map.right",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers12.largestUnitStrideBelow",
+    "CppStd.Containers12.submdspanMappingRight"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.map.stride",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers12.submdspanMappingStride"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.map.leftpad",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers12.submdspanMappingLeftPadded"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.map.rightpad",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Containers12.submdspanMappingRightPadded"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.sub.sub",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Containers12.submdspanWith",
+    "CppStd.Containers12.SubmdspanConstraints",
+    "CppStd.Containers12.SubmdspanMandates",
+    "CppStd.Containers12.SubmdspanExpects",
+    "CppStd.Containers12.submdspan",
+    "CppStd.Containers12.submdspan_eq",
+    "CppStd.Containers12.submdspan_of_sliceTypes",
+    "CppStd.Containers12.submdspanWith_data_handle",
+    "CppStd.Containers12.submdspanWith_mapping",
+    "CppStd.Containers12.submdspanWith_accessor",
+    "CppStd.Containers12.submdspanWith_rank",
+    "CppStd.Containers12.submdspanMapping",
+    "CppStd.Containers12.grid3d"
+   ],
+   "gaps": "The zero_surface example is checked on a 3 x 4 x 5 row-major grid (several examples)."
+  },
+  {
+   "label": "mdspan.copy",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Containers12.get'",
+    "CppStd.Containers12.get_eq_get'",
+    "CppStd.Containers12.copyList",
+    "CppStd.Containers12.copyList_length",
+    "CppStd.Containers12.copyList_getElem!_not_mem",
+    "CppStd.Containers12.copyList_getElem!_mem_unique",
+    "CppStd.Containers12.CopyConstraints",
+    "CppStd.Containers12.CopyExpects",
+    "CppStd.Containers12.CopyHardExpects",
+    "CppStd.Containers12.copy",
+    "CppStd.Containers12.copy_effects",
+    "CppStd.Containers12.fill",
+    "CppStd.Containers12.fill_effects"
+   ],
+   "gaps": "The ExecutionPolicy overloads are the same algorithms with an execution policy parameter, which has no observable effect in the model and is not formalized separately."
+  }
+ ]
+}

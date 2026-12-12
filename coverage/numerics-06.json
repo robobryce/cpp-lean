@@ -1,0 +1,760 @@
+{
+ "unit": "numerics-06",
+ "module": "CppStd.U.Numerics06",
+ "labels": [
+  {
+   "label": "linalg.reqs",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.reqs.val",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics06.LAValueType",
+    "CppStd.Numerics06.LAValueType.add_zero",
+    "CppStd.Numerics06.LAValueType.additiveIdentity_unique",
+    "CppStd.Numerics06.LAValueType.complexInt",
+    "CppStd.Numerics06.LAValueType.int",
+    "CppStd.Numerics06.LAValueType.not_execution_policy",
+    "CppStd.Numerics06.LAValueType.not_mdspan",
+    "CppStd.Numerics06.LAValueType.semiregular_eq_true",
+    "CppStd.Numerics06.LAValueType.zero_add",
+    "CppStd.Numerics06.Op",
+    "CppStd.Numerics06.ValueTypeRole",
+    "CppStd.Numerics06.allowedOps",
+    "CppStd.Numerics06.blasOps",
+    "CppStd.Numerics06.blasOps_subset",
+    "CppStd.Numerics06.triangularSolveOps"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.reqs.alg",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics06.Algebra",
+    "CppStd.Numerics06.AlgorithmSpec",
+    "CppStd.Numerics06.DivisionAlgebra",
+    "CppStd.Numerics06.Expr",
+    "CppStd.Numerics06.Expr.WellFormed",
+    "CppStd.Numerics06.Expr.eval",
+    "CppStd.Numerics06.Expr.eval_congr",
+    "CppStd.Numerics06.Expr.intermediates",
+    "CppStd.Numerics06.Expr.operations",
+    "CppStd.Numerics06.Expr.usesOnly",
+    "CppStd.Numerics06.GNC",
+    "CppStd.Numerics06.GNC_eq_sumNe",
+    "CppStd.Numerics06.GNC_inj",
+    "CppStd.Numerics06.GSum",
+    "CppStd.Numerics06.OutputConvertible",
+    "CppStd.Numerics06.algebraInt",
+    "CppStd.Numerics06.sumNe",
+    "CppStd.Numerics06.sumNe_GNC"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.tags",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.tags.order",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics06.StorageOrder",
+    "CppStd.Numerics06.StorageOrder.swap",
+    "CppStd.Numerics06.StorageOrder.swap_swap",
+    "CppStd.Numerics06.columnMajor",
+    "CppStd.Numerics06.rowMajor"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.tags.triangle",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.Triangle",
+    "CppStd.Numerics06.Triangle.contains",
+    "CppStd.Numerics06.Triangle.entries",
+    "CppStd.Numerics06.Triangle.length_entries",
+    "CppStd.Numerics06.Triangle.swap",
+    "CppStd.Numerics06.lowerTriangle",
+    "CppStd.Numerics06.tri",
+    "CppStd.Numerics06.tri_mono",
+    "CppStd.Numerics06.tri_strict_mono",
+    "CppStd.Numerics06.tri_succ",
+    "CppStd.Numerics06.tri_two_mul",
+    "CppStd.Numerics06.upperTriangle"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.tags.diagonal",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics06.AccessPattern",
+    "CppStd.Numerics06.AccessPattern.subset",
+    "CppStd.Numerics06.Diagonal",
+    "CppStd.Numerics06.Diagonal.accessesDiagonal",
+    "CppStd.Numerics06.Diagonal.diagonalValue",
+    "CppStd.Numerics06.explicitDiagonal",
+    "CppStd.Numerics06.implicitUnitDiagonal"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.layout.packed",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.layout.packed.overview",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.packedCaseA",
+    "CppStd.Numerics06.packedIndex",
+    "CppStd.Numerics06.packedIndex_inj",
+    "CppStd.Numerics06.packedIndex_lt_required_span_size",
+    "CppStd.Numerics06.packedIndex_of_gt",
+    "CppStd.Numerics06.packedIndex_of_le",
+    "CppStd.Numerics06.packedIndex_symm"
+   ],
+   "gaps": "Prose description and figure of the storage scheme; captured only through the exposition-only index function and its proved properties."
+  },
+  {
+   "label": "linalg.layout.packed.cons",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.PackedMandates",
+    "CppStd.Numerics06.packedIsAlwaysUnique",
+    "CppStd.Numerics06.packedMapping",
+    "CppStd.Numerics06.packedRequiredSpanSize",
+    "CppStd.Numerics06.staticLtTwo"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.layout.packed.obs",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Numerics06.inDomain_square",
+    "CppStd.Numerics06.packedIsAlwaysUnique_dynamic",
+    "CppStd.Numerics06.packedIsAlwaysUnique_of_static_lt_two",
+    "CppStd.Numerics06.packedMapping_always_strided_eq_always_unique",
+    "CppStd.Numerics06.packedMapping_extents",
+    "CppStd.Numerics06.packedMapping_index_lt",
+    "CppStd.Numerics06.packedMapping_index_symm",
+    "CppStd.Numerics06.packedMapping_is_exhaustive",
+    "CppStd.Numerics06.packedMapping_is_strided_iff",
+    "CppStd.Numerics06.packedMapping_is_unique_iff",
+    "CppStd.Numerics06.packedMapping_not_unique_of_two_le",
+    "CppStd.Numerics06.packedMapping_required_span_size",
+    "CppStd.Numerics06.packedMapping_stride",
+    "CppStd.Numerics06.packedMapping_unique_of_lt_two"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.helpers",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.helpers.abs",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.Abs",
+    "CppStd.Numerics06.AdlOps",
+    "CppStd.Numerics06.ValueKind",
+    "CppStd.Numerics06.absIfNeeded",
+    "CppStd.Numerics06.absIfNeededRequirement",
+    "CppStd.Numerics06.absIfNeeded_arithmetic",
+    "CppStd.Numerics06.absIfNeeded_eq_abs",
+    "CppStd.Numerics06.absIfNeeded_unsigned"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.helpers.conj",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.Complex.conj_conj",
+    "CppStd.Numerics06.Conj",
+    "CppStd.Numerics06.conjIfNeeded",
+    "CppStd.Numerics06.conjIfNeededRequirement",
+    "CppStd.Numerics06.conjIfNeeded_arithmetic",
+    "CppStd.Numerics06.conjIfNeeded_eq_conj",
+    "CppStd.Numerics06.conjIfNeeded_other"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.helpers.real",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.RealImag",
+    "CppStd.Numerics06.realIfNeeded",
+    "CppStd.Numerics06.realIfNeededRequirement",
+    "CppStd.Numerics06.realIfNeeded_arithmetic",
+    "CppStd.Numerics06.realIfNeeded_eq_real",
+    "CppStd.Numerics06.realIfNeeded_other"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.helpers.imag",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.Complex",
+    "CppStd.Numerics06.imagIfNeeded",
+    "CppStd.Numerics06.imagIfNeededRequirement",
+    "CppStd.Numerics06.imagIfNeeded_arithmetic",
+    "CppStd.Numerics06.imagIfNeeded_eq_imag",
+    "CppStd.Numerics06.imagIfNeeded_other"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.helpers.concepts",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics06.TypeDesc",
+    "CppStd.Numerics06.TypeDesc.inMatrix",
+    "CppStd.Numerics06.TypeDesc.inMatrix_inObject",
+    "CppStd.Numerics06.TypeDesc.inObject",
+    "CppStd.Numerics06.TypeDesc.inVector",
+    "CppStd.Numerics06.TypeDesc.inVector_inObject",
+    "CppStd.Numerics06.TypeDesc.inoutMatrix",
+    "CppStd.Numerics06.TypeDesc.inoutObject",
+    "CppStd.Numerics06.TypeDesc.inoutVector",
+    "CppStd.Numerics06.TypeDesc.ofMdspan",
+    "CppStd.Numerics06.TypeDesc.outMatrix",
+    "CppStd.Numerics06.TypeDesc.outMatrix_inMatrix",
+    "CppStd.Numerics06.TypeDesc.outMatrix_possiblyPacked",
+    "CppStd.Numerics06.TypeDesc.outObject",
+    "CppStd.Numerics06.TypeDesc.outVector",
+    "CppStd.Numerics06.TypeDesc.outVector_inVector",
+    "CppStd.Numerics06.TypeDesc.possiblyPackedOutMatrix",
+    "CppStd.Numerics06.TypeDesc.possiblyPackedOutMatrix_inMatrix",
+    "CppStd.Numerics06.TypeDesc.scalar",
+    "CppStd.Numerics06.TypeDesc.scalar_not_mdspan"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.helpers.mandates",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.View.addableMat",
+    "CppStd.Numerics06.View.addableVec",
+    "CppStd.Numerics06.View.addableVec_of_eq",
+    "CppStd.Numerics06.View.compatible",
+    "CppStd.Numerics06.View.multipliableMatMat",
+    "CppStd.Numerics06.View.multipliableVecMat",
+    "CppStd.Numerics06.View.not_addableVec_of_not_possiblyAddable",
+    "CppStd.Numerics06.View.possiblyAddableMat",
+    "CppStd.Numerics06.View.possiblyAddableVec",
+    "CppStd.Numerics06.View.possiblyMultipliableMatMat",
+    "CppStd.Numerics06.View.possiblyMultipliableMatVec",
+    "CppStd.Numerics06.View.possiblyMultipliableVecMat",
+    "CppStd.Numerics06.compatibleStaticExtents",
+    "CppStd.Numerics06.compatibleStaticExtents_eq_false_iff",
+    "CppStd.Numerics06.compatibleStaticExtents_symm"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.helpers.precond",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.DoesNotModify",
+    "CppStd.Numerics06.NonOverlapRule",
+    "CppStd.Numerics06.Overlap",
+    "CppStd.Numerics06.Overlap.symm",
+    "CppStd.Numerics06.View.StaticConsistent",
+    "CppStd.Numerics06.not_overlap_of_extent_zero"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.scaled",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.scaled.intro",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.ScaledAccessor",
+    "CppStd.Numerics06.ScaledAccessor.access",
+    "CppStd.Numerics06.ScaledAccessor.offset",
+    "CppStd.Numerics06.ScaledAccessor.toAccessor",
+    "CppStd.Numerics06.ScaledAccessor.toAccessor_access",
+    "CppStd.Numerics06.ScaledAccessor.toAccessor_offset",
+    "CppStd.Numerics06.scaledAccessor"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.scaled.scaledaccessor",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Numerics06.ScaledAccessor",
+    "CppStd.Numerics06.ScaledAccessor.access",
+    "CppStd.Numerics06.ScaledAccessor.offset",
+    "CppStd.Numerics06.ScaledAccessor.scaling_factor",
+    "CppStd.Numerics06.ScaledAccessor.toAccessor"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.scaled.scaled",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics06.TransformedView",
+    "CppStd.Numerics06.TransformedView.InDomain",
+    "CppStd.Numerics06.TransformedView.comp",
+    "CppStd.Numerics06.TransformedView.get",
+    "CppStd.Numerics06.View.toTransformed",
+    "CppStd.Numerics06.scaled",
+    "CppStd.Numerics06.scaled_add_get",
+    "CppStd.Numerics06.scaled_extents",
+    "CppStd.Numerics06.scaled_get",
+    "CppStd.Numerics06.scaled_inDomain",
+    "CppStd.Numerics06.scaled_scaled"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.conj",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.conj.intro",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.ConjugatedAccessor",
+    "CppStd.Numerics06.ConjugatedAccessor.access",
+    "CppStd.Numerics06.ConjugatedAccessor.offset",
+    "CppStd.Numerics06.ConjugatedAccessor.toAccessor",
+    "CppStd.Numerics06.conjugatedAccessor"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.conj.conjugatedaccessor",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Numerics06.ConjugatedAccessor",
+    "CppStd.Numerics06.ConjugatedAccessor.toAccessor_access",
+    "CppStd.Numerics06.ConjugatedAccessor.toAccessor_offset"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.conj.conjugated",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics06.conjugated",
+    "CppStd.Numerics06.conjugated_arithmetic",
+    "CppStd.Numerics06.conjugated_conjugated_get",
+    "CppStd.Numerics06.conjugated_extents",
+    "CppStd.Numerics06.conjugated_get",
+    "CppStd.Numerics06.conjugated_inDomain"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.transp",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.transp.intro",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics06.TransposeMapping",
+    "CppStd.Numerics06.TransposeMapping.index",
+    "CppStd.Numerics06.TransposeMapping.required_span_size",
+    "CppStd.Numerics06.TransposeMapping.toLayoutMapping",
+    "CppStd.Numerics06.transposeMapping"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.transp.helpers",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics06.transposeExtents",
+    "CppStd.Numerics06.transposeExtents_extents",
+    "CppStd.Numerics06.transposeExtents_rank",
+    "CppStd.Numerics06.transposeExtents_transposeExtents"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.transp.layout.transpose",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Numerics06.TransposeMapping",
+    "CppStd.Numerics06.TransposeMapping.is_exhaustive",
+    "CppStd.Numerics06.TransposeMapping.is_strided",
+    "CppStd.Numerics06.TransposeMapping.is_unique",
+    "CppStd.Numerics06.TransposeMapping.sameNested",
+    "CppStd.Numerics06.TransposeMapping.stride",
+    "CppStd.Numerics06.TransposeMapping.traits",
+    "CppStd.Numerics06.transposeMapping_index",
+    "CppStd.Numerics06.transposeMapping_is_exhaustive",
+    "CppStd.Numerics06.transposeMapping_is_strided",
+    "CppStd.Numerics06.transposeMapping_is_unique",
+    "CppStd.Numerics06.transposeMapping_required_span_size",
+    "CppStd.Numerics06.transposeMapping_sameNested",
+    "CppStd.Numerics06.transposeMapping_stride"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.transp.transposed",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.packedCaseA_swap",
+    "CppStd.Numerics06.packedIndex_transposed",
+    "CppStd.Numerics06.transposed",
+    "CppStd.Numerics06.transposed_extent",
+    "CppStd.Numerics06.transposed_get",
+    "CppStd.Numerics06.transposed_is_exhaustive",
+    "CppStd.Numerics06.transposed_is_strided",
+    "CppStd.Numerics06.transposed_is_unique",
+    "CppStd.Numerics06.transposed_mapping",
+    "CppStd.Numerics06.transposed_rank",
+    "CppStd.Numerics06.transposed_stride",
+    "CppStd.Numerics06.transposed_transposed_get"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.conjtransposed",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics06.conjugate_transposed",
+    "CppStd.Numerics06.conjugate_transposedT",
+    "CppStd.Numerics06.conjugate_transposed_conjugated_get",
+    "CppStd.Numerics06.conjugate_transposed_extents",
+    "CppStd.Numerics06.conjugate_transposed_get"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.reqs",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.AlgorithmSpec",
+    "CppStd.Numerics06.AlgorithmSpec.body_also_triangular",
+    "CppStd.Numerics06.AlgorithmSpec.uses_blasOps",
+    "CppStd.Numerics06.Expr.usesOnly_mono",
+    "CppStd.Numerics06.Expr.wellFormed_of_usesOnly",
+    "CppStd.Numerics06.OutputConvertible.mono",
+    "CppStd.Numerics06.executionPolicyRequirement",
+    "CppStd.Numerics06.outputConvertible_of_ty"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1.complexity",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics06.ComplexityLinear",
+    "CppStd.Numerics06.ComplexityLinear.of_mul",
+    "CppStd.Numerics06.foldl_max_ge",
+    "CppStd.Numerics06.le_foldl_max_of_mem",
+    "CppStd.Numerics06.maxProduct",
+    "CppStd.Numerics06.product_le_maxProduct",
+    "CppStd.Numerics06.product_of_rank_one"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1.givens",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1.givens.lartg",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics06.GivensOps",
+    "CppStd.Numerics06.GivensResult",
+    "CppStd.Numerics06.GivensSpec",
+    "CppStd.Numerics06.gconj",
+    "CppStd.Numerics06.givens_real_second",
+    "CppStd.Numerics06.gnormSq",
+    "CppStd.Numerics06.setupGivensRotationSpec"
+   ],
+   "gaps": "The real-valued `c` is a structure field with its defining equation; numerical rounding behaviour of LAPACK xLARTG is not modeled."
+  },
+  {
+   "label": "linalg.algs.blas1.givens.rot",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics06.Store.update",
+    "CppStd.Numerics06.View.uniqueOn'",
+    "CppStd.Numerics06.applyGivensRotationMandate",
+    "CppStd.Numerics06.applyGivensRotationPrecondition",
+    "CppStd.Numerics06.applyGivensRotationStore",
+    "CppStd.Numerics06.applyGivensRotation_effect",
+    "CppStd.Numerics06.foldUpdates",
+    "CppStd.Numerics06.foldUpdates2",
+    "CppStd.Numerics06.foldUpdates2_effect",
+    "CppStd.Numerics06.foldUpdates_at",
+    "CppStd.Numerics06.foldUpdates_cons",
+    "CppStd.Numerics06.foldUpdates_effect",
+    "CppStd.Numerics06.foldUpdates_nil",
+    "CppStd.Numerics06.foldUpdates_out",
+    "CppStd.Numerics06.indices2",
+    "CppStd.Numerics06.indices2_pairwise",
+    "CppStd.Numerics06.offset_ne_of_not_overlap",
+    "CppStd.Numerics06.range_pairwise"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1.swap",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.InPlaceAlgorithm",
+    "CppStd.Numerics06.swapAlgorithm",
+    "CppStd.Numerics06.swapAlgorithm_effect_holds",
+    "CppStd.Numerics06.swapElementsConstraint",
+    "CppStd.Numerics06.swapElementsMandate",
+    "CppStd.Numerics06.swapElementsPrecondition",
+    "CppStd.Numerics06.swapStore",
+    "CppStd.Numerics06.swapStore_effect",
+    "CppStd.Numerics06.swap_complexity"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1.scal",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics06.scaleAlgorithm",
+    "CppStd.Numerics06.scaleAlgorithm_effect_holds",
+    "CppStd.Numerics06.scaleStore",
+    "CppStd.Numerics06.scaleStore_effect",
+    "CppStd.Numerics06.scale_complexity"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1.copy",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.copyAlgorithm",
+    "CppStd.Numerics06.copyAlgorithm_effect_holds",
+    "CppStd.Numerics06.copyConstraint",
+    "CppStd.Numerics06.copyMandate",
+    "CppStd.Numerics06.copyPrecondition",
+    "CppStd.Numerics06.copyStore",
+    "CppStd.Numerics06.copyStore_effect"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1.add",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Numerics06.addAlgorithm",
+    "CppStd.Numerics06.addAlgorithm_effect_holds",
+    "CppStd.Numerics06.addConstraint",
+    "CppStd.Numerics06.addMandateVec",
+    "CppStd.Numerics06.addPreconditionVec",
+    "CppStd.Numerics06.addStore",
+    "CppStd.Numerics06.addStore_effect",
+    "CppStd.Numerics06.addStore_effect_alias"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.algs.blas1.dot",
+   "paragraphs": 13,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Numerics06.argmax",
+    "CppStd.Numerics06.dotMandate",
+    "CppStd.Numerics06.dotPrecondition",
+    "CppStd.Numerics06.dotResult",
+    "CppStd.Numerics06.dotResult_GSum",
+    "CppStd.Numerics06.dotResult_unique",
+    "CppStd.Numerics06.dotResult_zero",
+    "CppStd.Numerics06.dot_default_init",
+    "CppStd.Numerics06.dotcMandate",
+    "CppStd.Numerics06.dotcPrecondition",
+    "CppStd.Numerics06.dotcResult",
+    "CppStd.Numerics06.dotcResult_GSum",
+    "CppStd.Numerics06.dotc_default_init",
+    "CppStd.Numerics06.dotc_effect",
+    "CppStd.Numerics06.dotc_terms",
+    "CppStd.Numerics06.vecTerms"
+   ],
+   "gaps": "Remarks on the precision of intermediate sums (floating-point rounding is not modeled); the execution-policy overloads are represented only by the absence of an execution-policy parameter."
+  },
+  {
+   "label": "linalg.algs.blas1.nrm2",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics06.Sqrt",
+    "CppStd.Numerics06.sumOfSquares",
+    "CppStd.Numerics06.sumOfSquares_GSum",
+    "CppStd.Numerics06.vectorTwoNorm",
+    "CppStd.Numerics06.vectorTwoNormMandate",
+    "CppStd.Numerics06.vectorTwoNorm_sum",
+    "CppStd.Numerics06.vectorTwoNorm_zero_init"
+   ],
+   "gaps": "The Mandates clause's floating-point/complex requirement is approximated by a `ValueKind` parameter and a convertibility flag; `std::sqrt` is an abstract `Sqrt` operation."
+  },
+  {
+   "label": "linalg.algs.blas1.asum",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.asumTerm",
+    "CppStd.Numerics06.asumTerm_arithmetic",
+    "CppStd.Numerics06.asumTerm_other",
+    "CppStd.Numerics06.vectorAbsSum",
+    "CppStd.Numerics06.vectorAbsSumMandate",
+    "CppStd.Numerics06.vectorAbsSum_GSum",
+    "CppStd.Numerics06.vectorAbsSum_default",
+    "CppStd.Numerics06.vectorAbsSum_zero"
+   ],
+   "gaps": "Convertibility mandates are parameters; execution-policy overloads not modeled."
+  },
+  {
+   "label": "linalg.algs.blas1.iamax",
+   "paragraphs": 4,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics06.StrictOrder",
+    "CppStd.Numerics06.argmax",
+    "CppStd.Numerics06.argmax_cons_ne_none",
+    "CppStd.Numerics06.argmax_spec",
+    "CppStd.Numerics06.eq_nil_of_argmax_eq_none",
+    "CppStd.Numerics06.getElem_map_range",
+    "CppStd.Numerics06.sizeTypeMax",
+    "CppStd.Numerics06.vectorIdxAbsMax",
+    "CppStd.Numerics06.vectorIdxAbsMax_spec",
+    "CppStd.Numerics06.vectorIdxAbsMax_zero"
+   ],
+   "gaps": "The `T{}`/`size_type` default and the execution-policy overloads are not modeled; the absolute-value function is a parameter."
+  },
+  {
+   "label": "linalg.algs.blas1.matfrobnorm",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.indices2_zero_left",
+    "CppStd.Numerics06.indices2_zero_right",
+    "CppStd.Numerics06.matrixFrobNorm",
+    "CppStd.Numerics06.matrixFrobNormMandate",
+    "CppStd.Numerics06.matrixFrobNorm_empty",
+    "CppStd.Numerics06.matrixFrobNorm_sum"
+   ],
+   "gaps": "Mandates approximated as for `vector_two_norm`."
+  },
+  {
+   "label": "linalg.algs.blas1.matonenorm",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.columnAbsSums",
+    "CppStd.Numerics06.foldl_maxOfStep_ne_none",
+    "CppStd.Numerics06.matrixOneNorm",
+    "CppStd.Numerics06.matrixOneNormMandate",
+    "CppStd.Numerics06.matrixOneNorm_spec",
+    "CppStd.Numerics06.matrixOneNorm_zero",
+    "CppStd.Numerics06.maxOf",
+    "CppStd.Numerics06.maxOfStep",
+    "CppStd.Numerics06.maxOfStep_ge",
+    "CppStd.Numerics06.maxOfStep_le",
+    "CppStd.Numerics06.maxOf_fold",
+    "CppStd.Numerics06.maxOf_ge",
+    "CppStd.Numerics06.maxOf_mem",
+    "CppStd.Numerics06.maxOf_ne_none_of_cons"
+   ],
+   "gaps": "The `max` reduction is specified by its characteristic properties (a member of the column sums, at least every column sum)."
+  },
+  {
+   "label": "linalg.algs.blas1.matinfnorm",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics06.matrixInfNorm",
+    "CppStd.Numerics06.matrixInfNormMandate",
+    "CppStd.Numerics06.matrixInfNorm_spec",
+    "CppStd.Numerics06.matrixInfNorm_zero",
+    "CppStd.Numerics06.rowAbsSums"
+   ],
+   "gaps": "The `max` reduction is specified by its characteristic properties, as for `matrix_one_norm`."
+  }
+ ]
+}

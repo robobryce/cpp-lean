@@ -1,0 +1,696 @@
+{
+ "unit": "future-01",
+ "module": "CppStd.U.Future01",
+ "labels": [
+  {
+   "label": "depr",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Future01.DeprecatedFeature",
+    "CppStd.Future01.DeprecatedFeature.not_illFormedNDR",
+    "CppStd.Future01.Deprecatable",
+    "CppStd.Future01.Diagnostic",
+    "CppStd.Future01.DeprecatedAttribute",
+    "CppStd.Future01.DeprecatedAttribute.diagnosticsFor",
+    "CppStd.Future01.DeprecatedAttribute.mem_diagnosticsFor_iff",
+    "CppStd.Future01.DeprecatedAttribute.diagnosticsFor_spec",
+    "CppStd.Future01.DeprecatedAttribute.marked_in_annex'"
+   ],
+   "gaps": "Annex heading only (no numbered paragraphs). The shared framework is formalized once: a deprecated feature is normative for the current revision, is a candidate for a diagnostic (warning) only when marked with the deprecated attribute, and never makes a program ill-formed by itself."
+  },
+  {
+   "label": "depr.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Future01.DeprecatedFeature",
+    "CppStd.Future01.DeprecatedFeature.not_illFormedNDR",
+    "CppStd.Future01.DeprecatedAttribute.diagnosticsFor",
+    "CppStd.Future01.DeprecatedAttribute.diagnosticsFor_spec"
+   ],
+   "gaps": "/2's statement that the rest of the annex states when a feature is deprecated is realized by the per-subclause DeprecatedFeature instances; the attribute grammar itself is owned by [dcl.attr.deprecated]."
+  },
+  {
+   "label": "depr.oct",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.deprOctalAlt",
+    "CppStd.Future01.derives_deprOctalAlt_shape",
+    "CppStd.Future01.deprOctal",
+    "CppStd.Future01.deprOctal_isUse_shape",
+    "CppStd.Future01.octalN",
+    "CppStd.Future01.octalRules_nonempty",
+    "CppStd.Future01.Derives_nonempty",
+    "CppStd.Future01.DerivesSeq_nonempty"
+   ],
+   "gaps": "The conformance clause is a conformance obligation; `Lex.IntegerLiteral.isDeprecated` (owned by [lex.icon]) supplies the spelling classification."
+  },
+  {
+   "label": "depr.local",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.EntityKind",
+    "CppStd.Future01.Entity",
+    "CppStd.Future01.Entity.isTULocal",
+    "CppStd.Future01.Declaration",
+    "CppStd.Future01.Declaration.isExposure",
+    "CppStd.Future01.isExposure_bodyIgnored",
+    "CppStd.Future01.isExposure_inlineBody",
+    "CppStd.Future01.deprLocal",
+    "CppStd.Future01.deprLocal_conformance",
+    "CppStd.Future01.deprLocal_not_use_in_module",
+    "CppStd.Future01.exampleA",
+    "CppStd.Future01.exampleH",
+    "CppStd.Future01.exampleG",
+    "CppStd.Future01.exampleGNonInline",
+    "CppStd.Future01.exampleHLocal"
+   ],
+   "gaps": "Whether an entity is 'usable in' a TU (exposure through a header vs a non-inline function body) is captured by the Declaration.isExposure predicate on an abstract declaration shape; name lookup and the module unit grammar are not modeled."
+  },
+  {
+   "label": "depr.capture.this",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.CaptureDefault",
+    "CppStd.Future01.Lambda",
+    "CppStd.Future01.ThisCapture",
+    "CppStd.Future01.Lambda.thisCapture",
+    "CppStd.Future01.deprCaptureThis",
+    "CppStd.Future01.deprCaptureThis_isUse_iff",
+    "CppStd.Future01.thisCapture_explicit",
+    "CppStd.Future01.thisCapture_amp"
+   ],
+   "gaps": "The lambda grammar and capture resolution are owned by [expr.prim.lambda]; only the capture-default/`this`-capture classification is modeled."
+  },
+  {
+   "label": "depr.volatile.type",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Future01.IncrDecrOp",
+    "CppStd.Future01.isDeprecatedVolatileIncrDecr",
+    "CppStd.Future01.deprVolatileIncrDecr",
+    "CppStd.Future01.isDeprecatedVolatileIncrDecr_op_indep",
+    "CppStd.Future01.Assignment",
+    "CppStd.Future01.Assignment.isDeprecated",
+    "CppStd.Future01.Assignment.isDeprecatedExprAssign",
+    "CppStd.Future01.Assignment.isDeprecated_eq",
+    "CppStd.Future01.deprVolatileAssign",
+    "CppStd.Future01.Assignment.isDeprecated_class",
+    "CppStd.Future01.isDeprecatedVolatileFunctionType",
+    "CppStd.Future01.deprVolatileFunctionType",
+    "CppStd.Future01.isDeprecatedVolatileFunctionType_notFunction",
+    "CppStd.Future01.isDeprecatedVolatileFunctionType_noParams",
+    "CppStd.Future01.isDeprecatedVolatileStructuredBinding",
+    "CppStd.Future01.deprVolatileStructuredBinding"
+   ],
+   "gaps": "Expression well-formedness (lvalue-to-rvalue conversion etc.) is assumed; the deprecation predicates classify abstract expression shapes (increment/decrement operand types, assignment operand cv-qualifiers, parameter/return types of function types, structured-binding cv-qualifiers)."
+  },
+  {
+   "label": "depr.ellipsis.comma",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Future01.ClauseEllipsis",
+    "CppStd.Future01.ParamDecl",
+    "CppStd.Future01.ParamDeclClause",
+    "CppStd.Future01.deprEllipsisAlt",
+    "CppStd.Future01.deprEllipsisComma",
+    "CppStd.Future01.deprEllipsisComma_isUse_iff"
+   ],
+   "gaps": "No \\pnum in this subclause (itemdecl + itemdescr only); its content (the deprecated `...` without a preceding comma) is fully captured by the predicate checked against the grammar production rule_declarations_57."
+  },
+  {
+   "label": "depr.impldec",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.ClassCopySpec",
+    "CppStd.Future01.ClassCopySpec.deprecatedCopyCtor",
+    "CppStd.Future01.ClassCopySpec.deprecatedCopyAssign",
+    "CppStd.Future01.deprImpldec",
+    "CppStd.Future01.deprImpldec_isUse_iff",
+    "CppStd.Future01.deprecated_both_of_dtor"
+   ],
+   "gaps": "The notions of 'user-declared' and 'implicitly declared' special members are inputs to ClassCopySpec; the special member rules of [class.copy.ctor]/[class.copy.assign] are owned by other units."
+  },
+  {
+   "label": "depr.static.constexpr",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.StaticConstexprRedecl",
+    "CppStd.Future01.StaticConstexprRedecl.isDeprecated",
+    "CppStd.Future01.deprStaticConstexpr",
+    "CppStd.Future01.isDeprecated_shape"
+   ],
+   "gaps": "The notion of a redundant declaration ('no token besides `;`' and 'no initializer') is captured structurally; the note recommending the C++17 form is non-normative and not modelled."
+  },
+  {
+   "label": "depr.lit",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.LiteralOperatorId",
+    "CppStd.Future01.LiteralOperatorId.isDeprecated",
+    "CppStd.Future01.deprLit",
+    "CppStd.Future01.deprLit_isUse_iff"
+   ],
+   "gaps": "The grammar of literal-operator-id is restated as an abstract classification; the actual grammar production belongs to [over.literal]."
+  },
+  {
+   "label": "depr.template.template",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.QualifiedNameUse",
+    "CppStd.Future01.QualifiedNameUse.isDeprecated",
+    "CppStd.Future01.deprTemplateTemplate",
+    "CppStd.Future01.deprTemplateTemplate_isUse_iff"
+   ],
+   "gaps": "Name lookup into dependent bases is not modeled; the deprecated shape is recognized from the grammar's nested-name-specifier alternative rule_expressions_4 (index 6) with the `template` keyword not followed by an argument list."
+  },
+  {
+   "label": "depr.numeric.limits.has.denorm",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Future01.FloatDenormStyle",
+    "CppStd.Future01.FloatDenormStyle.value",
+    "CppStd.Future01.FloatDenormStyle.value_injective",
+    "CppStd.Future01.DenormMembers",
+    "CppStd.Future01.primaryDenormMembers",
+    "CppStd.Future01.NumericLimitsDenorm",
+    "CppStd.Future01.NumericLimitsDenorm.behavior",
+    "CppStd.Future01.NumericLimitsDenorm.bool_members",
+    "CppStd.Future01.NumericLimitsDenorm.agree_only_on_bool"
+   ],
+   "gaps": "The C++03 semantics of the denorm styles (denorm_indeterminate etc.) are taken as an abstract enumeration; the IEEE float formats that would instantiate has_denorm are parameters."
+  },
+  {
+   "label": "depr.c.macros",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Future01.MacroValue",
+    "CppStd.Future01.CMacro",
+    "CppStd.Future01.cfloatMacros",
+    "CppStd.Future01.cfloatAgreesWithC",
+    "CppStd.Future01.cmathMacros",
+    "CppStd.Future01.cmathMacros_disjoint_cfloat",
+    "CppStd.Future01.stdboolMacros"
+   ],
+   "gaps": "The 'same as the C standard' clause is a parameter (cfloatAgreesWithC) since ISO C is not derived from the draft."
+  },
+  {
+   "label": "depr.cerrno",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Future01.MacroValue",
+    "CppStd.Future01.CMacro",
+    "CppStd.Future01.deprecatedErrnoMacros",
+    "CppStd.Future01.DeprecatedErrc",
+    "CppStd.Future01.deprecatedErrcTable",
+    "CppStd.Future01.ErrcMacroAgreement",
+    "CppStd.Future01.ErrcMacroAgreement.no_message_available",
+    "CppStd.Future01.ErrcMacroAgreement.stream_timeout",
+    "CppStd.Future01.posixErrno"
+   ],
+   "gaps": "Whether an implementation defines the POSIX names is a parameter (ErrcMacroAgreement); the equality between macro value and errc value is captured for the listed names."
+  },
+  {
+   "label": "depr.meta.types",
+   "paragraphs": 17,
+   "formalized": 17,
+   "decls": [
+    "CppStd.Future01.ClosureFacts",
+    "CppStd.Future01.ClassInfo",
+    "CppStd.Future01.ClassInfo.isTrivial",
+    "CppStd.Future01.ClassInfo.membersArePod",
+    "CppStd.Future01.ClosureFacts.isTrivialType",
+    "CppStd.Future01.ClosureFacts.isPodType",
+    "CppStd.Future01.ClosureFacts.isTrivialValue",
+    "CppStd.Future01.ClosureFacts.isPodValue",
+    "CppStd.Future01.ClassInfo.isPodType_members_iff",
+    "CppStd.Future01.isPod_implies_isTrivial",
+    "CppStd.Future01.isPodType_class_iff",
+    "CppStd.Future01.isTrivialType_cvq",
+    "CppStd.Future01.isPodType_cvq",
+    "CppStd.Future01.isPodType_array",
+    "CppStd.Future01.isTrivial_noDefaultCtor",
+    "CppStd.Future01.isTrivial_nonTrivialDefaultCtor",
+    "CppStd.Future01.metaA",
+    "CppStd.Future01.metaB",
+    "CppStd.Future01.metaC",
+    "CppStd.Future01.metaD",
+    "CppStd.Future01.metaE",
+    "CppStd.Future01.closuresNotTrivial",
+    "CppStd.Future01.TypeDesc",
+    "CppStd.Future01.TypeDesc.removeAllExtents",
+    "CppStd.Future01.TypeDesc.isCvVoid",
+    "CppStd.Future01.expectsCompleteOrCvVoid",
+    "CppStd.Future01.expectsCompleteOrCvVoid_void",
+    "CppStd.Future01.expectsCompleteOrCvVoid_array",
+    "CppStd.Future01.addsSpecializationOf",
+    "CppStd.Future01.deprMetaTemplates",
+    "CppStd.Future01.behaviorOfProgram",
+    "CppStd.Future01.behaviorOfProgram_undefined",
+    "CppStd.Future01.behaviorOfProgram_noSpecialization",
+    "CppStd.Future01.natMaximum",
+    "CppStd.Future01.natMaximum_mem",
+    "CppStd.Future01.natMaximum_le",
+    "CppStd.Future01.natMaximum_le_maximum",
+    "CppStd.Future01.Layout",
+    "CppStd.Future01.Layout.defaultAlignment",
+    "CppStd.Future01.defaultAlignment_isAlignOf",
+    "CppStd.Future01.alignedStorageMandates",
+    "CppStd.Future01.SuitableFor",
+    "CppStd.Future01.TypeDesc.isStandardLayout",
+    "CppStd.Future01.AlignedStorageType",
+    "CppStd.Future01.AlignedStorageType.mk'",
+    "CppStd.Future01.alignedUnionMandates",
+    "CppStd.Future01.Layout.alignmentValue",
+    "CppStd.Future01.alignmentValue_mem",
+    "CppStd.Future01.le_alignmentValue",
+    "CppStd.Future01.AlignedUnionType",
+    "CppStd.Future01.AlignedUnionType.ofSizes",
+    "CppStd.Future01.AlignedUnionType.ofSizes'",
+    "CppStd.Future01.sizeAtLeast_of_maximum"
+   ],
+   "gaps": "The trivial/standard-layout POD conditions are given as structure fields of an abstract ClassInfo/TypeDesc (the definitions of trivially copyable, standard-layout class and cv-unqualified types are owned by [basic.types], [class.prop]); alignment of object types is an abstract Layout. The /17 note recommending aligned_storage is non-normative."
+  },
+  {
+   "label": "depr.relops",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Future01.RelOpsFunction",
+    "CppStd.Future01.relOpsSynopsis",
+    "CppStd.Future01.IsEquivalence",
+    "CppStd.Future01.Incomparable",
+    "CppStd.Future01.IsStrictWeakOrder",
+    "CppStd.Future01.relOpsNe",
+    "CppStd.Future01.relOpsGt",
+    "CppStd.Future01.relOpsLe",
+    "CppStd.Future01.relOpsGe",
+    "CppStd.Future01.RelOpsFunction.expects",
+    "CppStd.Future01.RelOpsFunction.returns",
+    "CppStd.Future01.relOpsNe_eq_false",
+    "CppStd.Future01.relOpsNe_irrefl",
+    "CppStd.Future01.relOpsLe_refl",
+    "CppStd.Future01.relOpsGe_refl",
+    "CppStd.Future01.relOpsGt_trans",
+    "CppStd.Future01.relOpsGt_swo",
+    "CppStd.Future01.relOpsLeGe_refl",
+    "CppStd.Future01.relOpsLe_and_iff_incomparable",
+    "CppStd.Future01.natLt"
+   ],
+   "gaps": "Operators are modeled as Boolean functions satisfying the Cpp17 requirements as abstract predicates (IsEquivalence, IsStrictWeakOrder); overload resolution and the four operator functions' template signatures are data (RelOpsFunction)."
+  },
+  {
+   "label": "depr.tuple",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Future01.tupleDeprecatedHeaders",
+    "CppStd.Future01.tupleSynopsis",
+    "CppStd.Future01.AccessContext",
+    "CppStd.Future01.WellFormedness",
+    "CppStd.Future01.TupleSizeFacts",
+    "CppStd.Future01.TraitValue",
+    "CppStd.Future01.tupleSizeVolatileResult",
+    "CppStd.Future01.tupleSizeConstVolatileResult",
+    "CppStd.Future01.tupleSizeVolatileResult_both",
+    "CppStd.Future01.tupleSizeVolatileResult_wellFormed",
+    "CppStd.Future01.tupleSizeVolatileResult_illFormed",
+    "CppStd.Future01.tupleSizeVolatileResult_congr",
+    "CppStd.Future01.tupleElementVolatile",
+    "CppStd.Future01.tupleElementConstVolatile",
+    "CppStd.Future01.tupleElementVolatile_cv",
+    "CppStd.Future01.tupleElementConstVolatile_cv"
+   ],
+   "gaps": "The well-formedness of `TS::value` as an unevaluated operand is an input (TupleSizeFacts) rather than computed; the TransformationTrait requirements are realized as the TraitValue result."
+  },
+  {
+   "label": "depr.variant",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Future01.variantSynopsis",
+    "CppStd.Future01.variantSizeVolatileResult",
+    "CppStd.Future01.variantSizeVolatileResult_both",
+    "CppStd.Future01.variantAlternativeVolatile",
+    "CppStd.Future01.variantAlternativeConstVolatile",
+    "CppStd.Future01.variantAlternative_eq_tupleElement"
+   ],
+   "gaps": "`VS::value` of the cv-unqualified `T` is an input; the specialization results are constructed from it."
+  },
+  {
+   "label": "depr.vector.bool.swap",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Future01.vectorBoolSwapSig",
+    "CppStd.Future01.VectorBool",
+    "CppStd.Future01.VectorBool.get",
+    "CppStd.Future01.VectorBool.swap",
+    "CppStd.Future01.VectorBool.swapBySequence",
+    "CppStd.Future01.VectorBool.swap_get",
+    "CppStd.Future01.VectorBool.swap_other",
+    "CppStd.Future01.VectorBool.swap_length",
+    "CppStd.Future01.VectorBool.ext",
+    "CppStd.Future01.VectorBool.swap_eq_sequence",
+    "CppStd.Future01.VectorBool.swap_swap",
+    "CppStd.Future01.VectorBool.swap_self",
+    "CppStd.Future01.exampleVec"
+   ],
+   "gaps": "`vector<bool, Allocator>::reference` and the proxy object mechanics are owned by [vector.bool]; the swap is modeled on an abstract bit-store with the three-statement effect proved equivalent."
+  },
+  {
+   "label": "depr.iterator",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Future01.IteratorMember",
+    "CppStd.Future01.iteratorMembers",
+    "CppStd.Future01.IteratorCategory",
+    "CppStd.Future01.DeprecatedIterator",
+    "CppStd.Future01.DeprecatedIterator.default",
+    "CppStd.Future01.DeprecatedIterator.alias",
+    "CppStd.Future01.DerivesIterator",
+    "CppStd.Future01.LookupContext",
+    "CppStd.Future01.DerivesIterator.aliasVisible",
+    "CppStd.Future01.DerivesIterator.notVisibleInside",
+    "CppStd.Future01.DerivesIterator.visibleToCallers",
+    "CppStd.Future01.DerivesIterator.requiredTypes",
+    "CppStd.Future01.myIterator",
+    "CppStd.Future01.ptrdiffT",
+    "CppStd.Future01.pointerTo",
+    "CppStd.Future01.lrefTo"
+   ],
+   "gaps": "Dependent-base name lookup is captured only as the LookupContext-dependent visibility predicate; the example's iterator class is represented by its five aliases."
+  },
+  {
+   "label": "depr.move.iter.elem",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Future01.moveIteratorArrowSig",
+    "CppStd.Future01.MoveIterator",
+    "CppStd.Future01.MoveIterator.operatorArrow",
+    "CppStd.Future01.MoveIterator.operatorArrow_current"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "depr.locale.category",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Future01.CodecvtCharType",
+    "CppStd.Future01.Codecvt",
+    "CppStd.Future01.codecvtFacets",
+    "CppStd.Future01.codecvtBynameFacets",
+    "CppStd.Future01.codecvtBynameFacets_args",
+    "CppStd.Future01.localeHeaders",
+    "CppStd.Future01.char_toNat_lt",
+    "CppStd.Future01.utf32Decode",
+    "CppStd.Future01.utf32Decode_utf32Encode",
+    "CppStd.Future01.encodeAll",
+    "CppStd.Future01.utf16Decode",
+    "CppStd.Future01.utf16Decode_utf16Encode",
+    "CppStd.Future01.utf8EncodeNat",
+    "CppStd.Future01.utf8DecodeNat",
+    "CppStd.Future01.utf8_2",
+    "CppStd.Future01.utf8_3",
+    "CppStd.Future01.utf8_4",
+    "CppStd.Future01.utf8DecodeNat_utf8EncodeNat",
+    "CppStd.Future01.Conversion",
+    "CppStd.Future01.Codecvt.conversions",
+    "CppStd.Future01.codecvtFacets_conversions",
+    "CppStd.Future01.convertChar",
+    "CppStd.Future01.convertChar_utf32",
+    "CppStd.Future01.convertChar_utf16",
+    "CppStd.Future01.natToChar",
+    "CppStd.Future01.utf8ToUtf16",
+    "CppStd.Future01.utf8ToUtf16_utf8",
+    "CppStd.Future01.utf8_round_trip"
+   ],
+   "gaps": "The locale facet tables ([locale.category.facets], [locale.spec]) are extended as lists of Codecvt specializations; the codecvt member functions themselves (do_in/do_out, state) are not modeled beyond the UTF-16/32 to UTF-8 code-unit conversions, which are proved lossless round trips for all characters."
+  },
+  {
+   "label": "depr.format",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Future01.visitFormatArgSig"
+   ],
+   "gaps": "Heading only (no numbered paragraphs)."
+  },
+  {
+   "label": "depr.format.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.visitFormatArgSig",
+    "CppStd.Future01.BasicFormatArg"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "depr.format.arg",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.BasicFormatArg",
+    "CppStd.Future01.visitFormatArg",
+    "CppStd.Future01.visitFormatArg_eq"
+   ],
+   "gaps": "`std::visit` on a single-alternative variant is modeled as function application; the general visit machinery is owned by [variant.visit]."
+  },
+  {
+   "label": "depr.ctime",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Future01.asctimeSig",
+    "CppStd.Future01.ctimeSig",
+    "CppStd.Future01.ctimeSynopsis",
+    "CppStd.Future01.avoidsDataRaces",
+    "CppStd.Future01.asctime_ctime_notRequiredToAvoidDataRaces",
+    "CppStd.Future01.ctimeHeader",
+    "CppStd.Future01.ResOnDataRacesMayModify",
+    "CppStd.Future01.asctime_ctime_mayModify"
+   ],
+   "gaps": "[res.on.data.races] itself is owned by [res.on.data.races]; the exception is captured by the avoidsDataRaces predicate naming the two functions."
+  },
+  {
+   "label": "depr.filesystems",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Future01.u8pathSignatures"
+   ],
+   "gaps": "Heading only (no numbered paragraphs)."
+  },
+  {
+   "label": "depr.fs.path.factory",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Future01.PathValueType",
+    "CppStd.Future01.NativeEncoding",
+    "CppStd.Future01.PathConversion",
+    "CppStd.Future01.u8pathSignatures",
+    "CppStd.Future01.SourceValueType",
+    "CppStd.Future01.SourceValueType.mandates",
+    "CppStd.Future01.Utf8Source",
+    "CppStd.Future01.argumentFormatConversion",
+    "CppStd.Future01.Path",
+    "CppStd.Future01.u8pathReturnNarrow",
+    "CppStd.Future01.u8pathReturnStringType",
+    "CppStd.Future01.u8pathReturnU32",
+    "CppStd.Future01.u8path",
+    "CppStd.Future01.u8path_posix_utf8",
+    "CppStd.Future01.u8path_windows",
+    "CppStd.Future01.u8path_posix_nonUtf8",
+    "CppStd.Future01.u8path_char16",
+    "CppStd.Future01.u8path_mandates_char8",
+    "CppStd.Future01.preferredConstruction"
+   ],
+   "gaps": "The `Source` requirements of [fs.path.req] are assumed (encoded flag); how Unicode encoding conversions are performed is unspecified, hence a parameter (PathConversion). The /6 example's platform outcomes are proved as the three cases of u8path."
+  },
+  {
+   "label": "depr.fs.path.obs",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Future01.pathObserverSignatures",
+    "CppStd.Future01.PathNativeStrings",
+    "CppStd.Future01.PathNativeStrings.string",
+    "CppStd.Future01.PathNativeStrings.generic_string",
+    "CppStd.Future01.PathNativeStrings.string_spec",
+    "CppStd.Future01.PathNativeStrings.generic_string_spec",
+    "CppStd.Future01.pathStringSig",
+    "CppStd.Future01.sameStrings",
+    "CppStd.Future01.PathNativeStrings.string_eq_generic",
+    "CppStd.Future01.windowsStylePath"
+   ],
+   "gaps": "`native_encoded_string()` and `generic_native_encoded_string()` are exposition-only functions of [fs.path.generic]; their definitions are not modeled."
+  },
+  {
+   "label": "depr.atomics",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Future01.MemoryOrder",
+    "CppStd.Future01.MemoryOrder.meaning",
+    "CppStd.Future01.MemoryOrder.allowedIn"
+   ],
+   "gaps": "Heading only (no numbered paragraphs)."
+  },
+  {
+   "label": "depr.atomics.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.AtomicsSynopsisEntry",
+    "CppStd.Future01.AtomicsSynopsisEntry.isMacro",
+    "CppStd.Future01.AtomicsSynopsisEntry.freestanding",
+    "CppStd.Future01.atomicsSynopsis",
+    "CppStd.Future01.atomicsSynopsis_one_macro",
+    "CppStd.Future01.atomicsSynopsis_freestanding",
+    "CppStd.Future01.atomicsSynopsis_mentions_macro",
+    "CppStd.Future01.memoryOrderConsume",
+    "CppStd.Future01.kill_dependency_sig"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "depr.atomics.volatile",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.VolatileOverload",
+    "CppStd.Future01.volatileOverloads",
+    "CppStd.Future01.participatesInOverloadResolution",
+    "CppStd.Future01.participatesInOverloadResolution_indep",
+    "CppStd.Future01.participates_notLockFree",
+    "CppStd.Future01.volatileOverloadSignatures",
+    "CppStd.Future01.VolatileOverload.isVolatile",
+    "CppStd.Future01.VolatileOverload.isNoexcept",
+    "CppStd.Future01.volatileOverloads_volatile_noexcept",
+    "CppStd.Future01.volatileOverloads_all_volatile_noexcept"
+   ],
+   "gaps": "The semantics of each member on a volatile atomic object are those of [atomics.types.generic]; only the overload set and the is_always_lock_free independence are captured."
+  },
+  {
+   "label": "depr.atomics.nonmembers",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.Atomic",
+    "CppStd.Future01.atomic_store_explicit",
+    "CppStd.Future01.atomic_init",
+    "CppStd.Future01.atomic_init_eq",
+    "CppStd.Future01.atomic_init_value",
+    "CppStd.Future01.atomic_init_overloads"
+   ],
+   "gaps": "The actual relaxed store is an abstract value update (atomic_store_explicit)."
+  },
+  {
+   "label": "depr.atomics.types.operations",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Future01.ATOMIC_VAR_INIT_sig",
+    "CppStd.Future01.AtomicVarInit",
+    "CppStd.Future01.ATOMIC_VAR_INIT",
+    "CppStd.Future01.exampleAtomicVarInit",
+    "CppStd.Future01.Atomic.ofVarInit",
+    "CppStd.Future01.Atomic.ofVarInit_value"
+   ],
+   "gaps": "The macro's expansion (a token sequence suitable for constant initialization) is modeled by the AtomicVarInit record with the three normative properties; the concrete token sequence is unspecified."
+  },
+  {
+   "label": "depr.atomics.order",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Future01.MemoryOrder",
+    "CppStd.Future01.memoryOrderEnumerators",
+    "CppStd.Future01.memoryOrderConsume",
+    "CppStd.Future01.MemoryOrder.meaning",
+    "CppStd.Future01.MemoryOrder.allowedIn",
+    "CppStd.Future01.MemoryOrder.consume_allowed_of_acquire",
+    "CppStd.Future01.MemoryOrder.consume_meaning",
+    "CppStd.Future01.kill_dependency",
+    "CppStd.Future01.kill_dependency_eq",
+    "CppStd.Future01.kill_dependency_sig"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "depr.istream.extractors",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Future01.CharStream",
+    "CppStd.Future01.nullChar",
+    "CppStd.Future01.isSpace",
+    "CppStd.Future01.istreamSingleCharSignatures",
+    "CppStd.Future01.istreamArraySignatures",
+    "CppStd.Future01.istreamSynopsis",
+    "CppStd.Future01.extractChar",
+    "CppStd.Future01.istreamExtractReturns",
+    "CppStd.Future01.extractChar_available",
+    "CppStd.Future01.extractChar_eof",
+    "CppStd.Future01.extractChar_failbit_of_available",
+    "CppStd.Future01.arrayExtractCount",
+    "CppStd.Future01.arrayExtractCount_le",
+    "CppStd.Future01.arrayExtractCount_width0",
+    "CppStd.Future01.arrayExtractCount_widthPos",
+    "CppStd.Future01.extractUpTo",
+    "CppStd.Future01.extractUpTo_length_le",
+    "CppStd.Future01.extractUpTo_fst_failbit",
+    "CppStd.Future01.extractUpTo_empty",
+    "CppStd.Future01.extractUpTo_spec",
+    "CppStd.Future01.mem_takeWhile_of_mem",
+    "CppStd.Future01.extractArray",
+    "CppStd.Future01.extractArray_stored_length",
+    "CppStd.Future01.extractArray_stored_length'",
+    "CppStd.Future01.extractArray_width",
+    "CppStd.Future01.extractArray_endsWithNull",
+    "CppStd.Future01.extractArray_failbit",
+    "CppStd.Future01.extractArray_empty",
+    "CppStd.Future01.extractArray_spec",
+    "CppStd.Future01.istreamArrayReturns"
+   ],
+   "gaps": "Sentry construction, `use_facet<ctype<charT>>` and the formatted-input machinery are abstracted (isSpace predicate, no exceptions); the stored value conversion to signed/unsigned char is not modeled beyond storing the extracted char."
+  },
+  {
+   "label": "depr.ostream.inserters",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Future01.ostreamSignatures",
+    "CppStd.Future01.ostreamArraySignatures",
+    "CppStd.Future01.insertChar",
+    "CppStd.Future01.toChar",
+    "CppStd.Future01.insertSignedChar",
+    "CppStd.Future01.insertSignedChar_eq",
+    "CppStd.Future01.insertSignedChar_char",
+    "CppStd.Future01.insertCString",
+    "CppStd.Future01.insertSignedCString",
+    "CppStd.Future01.insertSignedCString_eq",
+    "CppStd.Future01.insertSignedCString_chars"
+   ],
+   "gaps": "The `operator<<` for `const char*` ([ostream.inserters.character]) is an abstract string append; `static_cast<char>` is modeled as the value modulo 2^8 and `reinterpret_cast` as the identity on char values."
+  }
+ ]
+}

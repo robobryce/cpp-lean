@@ -1,0 +1,271 @@
+{
+ "unit": "numerics-08",
+ "module": "CppStd.U.Numerics08",
+ "labels": [
+  {
+   "label": "simd.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics08.SynKind",
+    "CppStd.Numerics08.SynEntry",
+    "CppStd.Numerics08.simdSynopsis",
+    "CppStd.Numerics08.stdUsing",
+    "CppStd.Numerics08.basicVecDeductionGuides",
+    "CppStd.Numerics08.stdUsing_nodup",
+    "CppStd.Numerics08.stdUsing_declared",
+    "CppStd.Numerics08.declaredNames",
+    "CppStd.Numerics08.sameElems",
+    "CppStd.Numerics08.usingAlg_eq_declared",
+    "CppStd.Numerics08.usingMath_eq_declared",
+    "CppStd.Numerics08.usingBit_eq_declared",
+    "CppStd.Numerics08.usingComplex_eq_declared",
+    "CppStd.Numerics08.synopsisOwners",
+    "CppStd.Numerics08.synopsisOwners_subset",
+    "CppStd.Numerics08.synopsis_not_constexpr_consteval"
+   ],
+   "gaps": "No numbered paragraphs. The synopsis is data (312 entries with owner, kind, constexpr/consteval/noexcept); value-preserving and the exposition-only concepts are in [simd.general]/[simd.expos] (numerics-07). Modeled synopsis entries are listed in modeledDecls (top-level module)."
+  },
+  {
+   "label": "simd.traits",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Numerics08.DataType",
+    "CppStd.Numerics08.DataType.width",
+    "CppStd.Numerics08.DataType.isDataParallel",
+    "CppStd.Numerics08.DataType.valueType",
+    "CppStd.Numerics08.DataType.maskElementSize",
+    "CppStd.Numerics08.alignmentValue",
+    "CppStd.Numerics08.alignmentV",
+    "CppStd.Numerics08.SizeTConstant",
+    "CppStd.Numerics08.SizeTTrait",
+    "CppStd.Numerics08.alignmentTrait",
+    "CppStd.Numerics08.alignmentValue_deterministic",
+    "CppStd.Numerics08.rebindAbi",
+    "CppStd.Numerics08.rebindResult",
+    "CppStd.Numerics08.rebindType",
+    "CppStd.Numerics08.rebindT",
+    "CppStd.Numerics08.resizeSatisfies",
+    "CppStd.Numerics08.DataType.resizedTo",
+    "CppStd.Numerics08.resizeType",
+    "CppStd.Numerics08.resizeT"
+   ],
+   "gaps": "alignment_v and the size_t traits are Option-valued (none for disabled specializations); the requirement that alignment_v is a power of two is a property of the implementation parameter (alignmentTrait), not proved from the model."
+  },
+  {
+   "label": "simd.flags",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics08.Flag",
+    "CppStd.Numerics08.hasSingleBit",
+    "CppStd.Numerics08.Flags",
+    "CppStd.Numerics08.flagDefault",
+    "CppStd.Numerics08.flagConvert",
+    "CppStd.Numerics08.flagAligned",
+    "CppStd.Numerics08.flagOveraligned?"
+   ],
+   "gaps": "No numbered paragraphs; the synopsis (flag types, flags<Types...> as a predicate Flag \u2192 Bool) is formalized."
+  },
+  {
+   "label": "simd.flags.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics08.Flag",
+    "CppStd.Numerics08.Flags",
+    "CppStd.Numerics08.Flags.ext_iff",
+    "CppStd.Numerics08.Flags.le_iff",
+    "CppStd.Numerics08.flagDefault"
+   ],
+   "gaps": "flags<Types...> is modeled extensionally as the set of contained flags (Flags.types); the variadic pack structure itself is not modeled."
+  },
+  {
+   "label": "simd.flags.oper",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics08.Flags.OrSpec",
+    "CppStd.Numerics08.Flags.or",
+    "CppStd.Numerics08.Flags.or_spec",
+    "CppStd.Numerics08.Flags.OrSpec.eq",
+    "CppStd.Numerics08.Flags.le_or_left",
+    "CppStd.Numerics08.Flags.le_or_right",
+    "CppStd.Numerics08.Flags.or_le",
+    "CppStd.Numerics08.Flags.or_comm",
+    "CppStd.Numerics08.Flags.or_assoc",
+    "CppStd.Numerics08.Flags.or_default"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "simd.iterator",
+   "paragraphs": 21,
+   "formalized": 21,
+   "decls": [
+    "CppStd.Numerics08.SimdIterator",
+    "CppStd.Numerics08.SimdIterator.Traits",
+    "CppStd.Numerics08.DefaultSentinel",
+    "CppStd.Numerics08.OffsetInRange",
+    "CppStd.Numerics08.OffsetInside",
+    "CppStd.Numerics08.SimdIterator.mk'",
+    "CppStd.Numerics08.SimdIterator.toConst",
+    "CppStd.Numerics08.SimdIterator.deref",
+    "CppStd.Numerics08.SimdIterator.derefElem",
+    "CppStd.Numerics08.SimdIterator.subscript",
+    "CppStd.Numerics08.SimdIterator.inc",
+    "CppStd.Numerics08.SimdIterator.postInc",
+    "CppStd.Numerics08.SimdIterator.dec",
+    "CppStd.Numerics08.SimdIterator.postDec",
+    "CppStd.Numerics08.SimdIterator.addEq",
+    "CppStd.Numerics08.SimdIterator.subEq",
+    "CppStd.Numerics08.SimdIterator.eq",
+    "CppStd.Numerics08.SimdIterator.atEnd",
+    "CppStd.Numerics08.SimdIterator.cmp",
+    "CppStd.Numerics08.SimdIterator.diff",
+    "CppStd.Numerics08.SimdIterator.diffEnd",
+    "CppStd.Numerics08.SimdIterator.endDiff",
+    "CppStd.Numerics08.SimdIterator.add",
+    "CppStd.Numerics08.SimdIterator.sub"
+   ],
+   "gaps": "The iterator is modeled over the abstract Vec state with integer offsets; the difference type is Int (the signed simd-size-type width is not modelled), and the LegacyInputIterator/ForwardIterator concepts it is required to model are represented by the laws proved (inc_dec, add_diff, eq, cmp) rather than by a concept check."
+  },
+  {
+   "label": "simd.class",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics08.BasicVec",
+    "CppStd.Numerics08.basicVecSynopsis",
+    "CppStd.Numerics08.basicVecSynopsis_inRange",
+    "CppStd.Numerics08.basicVecSynopsis_ctors",
+    "CppStd.Numerics08.basicVecMembers",
+    "CppStd.Numerics08.BasicVec.Iterator",
+    "CppStd.Numerics08.BasicVec.ConstIterator",
+    "CppStd.Numerics08.BasicVec.begin",
+    "CppStd.Numerics08.BasicVec.cbegin",
+    "CppStd.Numerics08.BasicVec.end",
+    "CppStd.Numerics08.basicVecValueType",
+    "CppStd.Numerics08.basicVecAbiType"
+   ],
+   "gaps": "No numbered paragraphs; the class synopsis (member list, nested types) is data checked against the modeled members."
+  },
+  {
+   "label": "simd.overview",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics08.basicVecMembers_enabled",
+    "CppStd.Numerics08.basicVecMembers_disabled",
+    "CppStd.Numerics08.disabled_width_zero",
+    "CppStd.Numerics08.BasicVec.copy",
+    "CppStd.Numerics08.BasicVec.defaultInit",
+    "CppStd.Numerics08.BasicVec.valueInit",
+    "CppStd.Numerics08.basicVecSize",
+    "CppStd.Numerics08.basicVecSize_eq_mask_size",
+    "CppStd.Numerics08.basicVecMaskType",
+    "CppStd.Numerics08.basicVecMaskType_width",
+    "CppStd.Numerics08.vecTag",
+    "CppStd.Numerics08.vec_size",
+    "CppStd.Numerics08.vec_native",
+    "CppStd.Numerics08.rebindValueType",
+    "CppStd.Numerics08.realType",
+    "CppStd.Numerics08.rebindType_complex",
+    "CppStd.Numerics08.realType_complex_eq",
+    "CppStd.Numerics08.realType_not_complex",
+    "CppStd.Numerics08.realType_vectorizable",
+    "CppStd.Numerics08.realType_width"
+   ],
+   "gaps": "Enablement is a field of SimdImpl constrained by the rules of [simd.general] (numerics-07); the unspecified non-array object type real-type for non-complex T is an implementation parameter (realTypeOther)."
+  },
+  {
+   "label": "simd.ctor",
+   "paragraphs": 21,
+   "formalized": 21,
+   "decls": [
+    "CppStd.Numerics08.ValuePreserving",
+    "CppStd.Numerics08.ValuePreserving.mono_signed",
+    "CppStd.Numerics08.ValuePreserving.mono_unsigned",
+    "CppStd.Numerics08.valuePreservingBool",
+    "CppStd.Numerics08.FromDesc",
+    "CppStd.Numerics08.FromDesc.constraintsHold",
+    "CppStd.Numerics08.FromDesc.construct",
+    "CppStd.Numerics08.ConvDesc",
+    "CppStd.Numerics08.ConvDesc.isExplicit",
+    "CppStd.Numerics08.ConvDesc.construct",
+    "CppStd.Numerics08.intRank",
+    "CppStd.Numerics08.generateLogged",
+    "CppStd.Numerics08.generateLogged_log_nodup",
+    "CppStd.Numerics08.generateLogged_log_sorted",
+    "CppStd.Numerics08.Range",
+    "CppStd.Numerics08.RangeDesc",
+    "CppStd.Numerics08.RangeDesc.mandateHolds",
+    "CppStd.Numerics08.RangeDesc.preconditionsHold",
+    "CppStd.Numerics08.RangeDesc.load",
+    "CppStd.Numerics08.rangeDeduction",
+    "CppStd.Numerics08.maskDeduction",
+    "CppStd.Numerics08.ComplexElem",
+    "CppStd.Numerics08.ComplexElem.construct",
+    "CppStd.Numerics08.ComplexElem.constructDefault"
+   ],
+   "gaps": "Argument types are described structurally (FromDesc/ConvDesc/RangeDesc) instead of by the C++ concepts convertible_to, constexpr-wrapper-like and ranges concepts; value-preservation for floating-point types is a Bool parameter (only integral cases are decided via implementation widths). simd-complex<basic_vec> is the ComplexElem structure."
+  },
+  {
+   "label": "simd.subscr",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics08.Vec.subscript",
+    "CppStd.Numerics08.Vec.subscript_eq_get",
+    "CppStd.Numerics08.Vec.subscript_throws_nothing",
+    "CppStd.Numerics08.Vec.subscript?",
+    "CppStd.Numerics08.Vec.subscript?_eq_some_iff",
+    "CppStd.Numerics08.Indices",
+    "CppStd.Numerics08.Vec.permute",
+    "CppStd.Numerics08.Vec.permute_get",
+    "CppStd.Numerics08.Vec.permute_id"
+   ],
+   "gaps": "operator[] on simd-size-type is total on Fin n (precondition carried by the type); the simd-integral overload is specified as the dynamic permute of [simd.permute.dynamic] locally."
+  },
+  {
+   "label": "simd.complex.access",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics08.ComplexElem",
+    "CppStd.Numerics08.ComplexElem.real",
+    "CppStd.Numerics08.ComplexElem.imag",
+    "CppStd.Numerics08.ComplexElem.real_get",
+    "CppStd.Numerics08.ComplexElem.imag_get",
+    "CppStd.Numerics08.ComplexElem.setReal",
+    "CppStd.Numerics08.ComplexElem.setImag",
+    "CppStd.Numerics08.ComplexElem.real_setReal",
+    "CppStd.Numerics08.ComplexElem.imag_setImag",
+    "CppStd.Numerics08.ComplexElem.setReal_real",
+    "CppStd.Numerics08.ComplexElem.setImag_imag",
+    "CppStd.Numerics08.ComplexElem.prod"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "simd.unary",
+   "paragraphs": 21,
+   "formalized": 21,
+   "decls": [
+    "CppStd.Numerics08.UnaryOps",
+    "CppStd.Numerics08.UnaryOps.int",
+    "CppStd.Numerics08.UnaryOps.preInc?",
+    "CppStd.Numerics08.UnaryOps.postInc?",
+    "CppStd.Numerics08.UnaryOps.preDec?",
+    "CppStd.Numerics08.UnaryOps.postDec?",
+    "CppStd.Numerics08.UnaryOps.not?",
+    "CppStd.Numerics08.UnaryOps.bnot?",
+    "CppStd.Numerics08.UnaryOps.uplus?",
+    "CppStd.Numerics08.UnaryOps.neg?",
+    "CppStd.Numerics08.UnaryOps.noBNot"
+   ],
+   "gaps": "The requires-clauses on value_type are Bool fields paired with the operation; 'increments by one' is the operation inc of the record (checked to be +1 for int) rather than derived from arithmetic."
+  }
+ ]
+}

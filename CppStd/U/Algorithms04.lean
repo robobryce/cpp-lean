@@ -1,0 +1,12 @@
+import CppStd.U.Algorithms04.Common
+import CppStd.U.Algorithms04.Copy
+import CppStd.U.Algorithms04.Move
+import CppStd.U.Algorithms04.Transform
+import CppStd.U.Algorithms04.Replace
+import CppStd.U.Algorithms04.FillGenerate
+import CppStd.U.Algorithms04.Remove
+import CppStd.U.Algorithms04.Unique
+import CppStd.U.Algorithms04.ReverseRotate
+import CppStd.U.Algorithms04.Random
+import CppStd.U.Algorithms04.Shift
+import CppStd.U.Algorithms04.Sorting

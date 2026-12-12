@@ -1,0 +1,172 @@
+{
+ "labels": [
+  {
+   "label": "format.formatter",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": true,
+   "gaps": "Section heading only; its synopsis declarations (formatter primary template, disabled, and specializations) are formalized under formatter.requirements / format.formatter.spec via FormatterRepository in Formatter.lean."
+  },
+  {
+   "label": "formatter.requirements",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": true,
+   "gaps": "BasicFormatter (parse/format expressions, Table formatter.basic) and Formatter (const-correctness) are modeled over abstract argument types; the C++-concept machinery (DefaultConstructible etc.) is stated as explicit structure fields."
+  },
+  {
+   "label": "format.formatter.locking",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": true,
+   "gaps": "enable_nonlocking_formatter_optimization is modeled as a Boolean/Prop flag on the formatter repository; the exact set of specializations is an implementation parameter."
+  },
+  {
+   "label": "format.formattable",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": true,
+   "gaps": "formattable is a relation over (T, charT, R) with the remove_reference_t decomposition; the fact that enable_nonlocking_formatter_optimization disables formattable is stated via the formatter flag."
+  },
+  {
+   "label": "format.formatter.spec",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": true,
+   "gaps": "Grammar (format-spec, fill-and-align, width, precision, L option, type) and the optional interpretations: width/precision as nested replacement fields or constant expressions are parameters (Width/Precision with isStatic/ids); L-dependent interpretation (n/p) is modelled via the charT/locale parameter."
+  },
+  {
+   "label": "format.string.escaped",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": true,
+   "gaps": "All string/char escaping rules and the examples are verified (#guard s1-s9); UTF-8 decoding is the draft's algorithm with fuel; implementation-defined encoding assumptions (that \\ is not part of a divergent encoding) are stated as hypotheses."
+  },
+  {
+   "label": "format.parse.ctx",
+   "paragraphs": 17,
+   "formalized": 17,
+   "decls": true,
+   "gaps": "begin()/end() members, the constructor note (any call on a fresh context is not a core constant expression, derived from the three remarks collected in CoreConstRules), and the check_dynamic_spec mandates/remarks are formalized; the 'core constant expression' predicate is a parameter (IsCoreConst), not derived from [expr.const]."
+  },
+  {
+   "label": "format.context",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": true,
+   "gaps": "/5 is formalized as the recommended uniform contiguous-storage interface (ContiguousContainer/UniformAppend, shown satisfiable); the formatter<S> example is formalized (parse of {digit} with check_arg_id, visit-based width extraction, padded output verified by #guard). Note: the draft's comment says the result is \"xxxxxxxx42\", but the specification as written (fill 'x', presentation type x) yields \"xxxxxxxx2a\"; the formalization follows the specification."
+  },
+  {
+   "label": "format.range",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": true,
+   "gaps": "Section heading only; the range-format-spec grammar is formalized under format.range.formatter."
+  },
+  {
+   "label": "format.range.fmtkind",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": true,
+   "gaps": "range_format kinds (sequence/map/set/string/debug_string/path-like) with the classification theorems (map/set implications, path-like excludes others)."
+  },
+  {
+   "label": "format.range.formatter",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": true,
+   "gaps": "The range-format-spec grammar is a verified parser (parseRangeSpec: position within the input, never produces n or an underlying spec with s/?s); format returns an iterator past the output, characterized for a non-failing element formatter."
+  },
+  {
+   "label": "format.range.fmtdef",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": true,
+   "gaps": ""
+  },
+  {
+   "label": "format.range.fmtmap",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": true,
+   "gaps": ""
+  },
+  {
+   "label": "format.range.fmtset",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": true,
+   "gaps": ""
+  },
+  {
+   "label": "format.range.fmtstr",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": true,
+   "gaps": ""
+  },
+  {
+   "label": "format.arguments",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": true,
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "format.arg",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": true,
+   "gaps": "visit/visit<R> are characterized on value_; the handle constructor (TD/TQ selection, mandates, the stored lambda as HandleFormat.ofFormatter) and handle::format are formalized; the pointer-to-member note is captured by constructsHandle/constructsViaHandle."
+  },
+  {
+   "label": "format.arg.store",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": true,
+   "gaps": ""
+  },
+  {
+   "label": "format.args",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": true,
+   "gaps": ""
+  },
+  {
+   "label": "format.tuple",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": true,
+   "gaps": "The tuple-format-spec grammar is a verified parser (parseTupleSpec, position within the input, tuple-fill validity); parse also yields the iterator past the spec; format returns an iterator past the output (shown to succeed when the element formatters do)."
+  },
+  {
+   "label": "format.error",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": true,
+   "gaps": ""
+  },
+  {
+   "label": "re",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": true,
+   "gaps": "Clause heading only; the synopsis listing (re.summary) is data."
+  },
+  {
+   "label": "re.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": true,
+   "gaps": "/1-/2 are descriptive prose (components list captured as data); /3 (ECMA-262) is captured as a constant."
+  },
+  {
+   "label": "re.req",
+   "paragraphs": 33,
+   "formalized": 33,
+   "decls": true,
+   "gaps": "The requirements table is a structure with a law per paragraph (length, translate, transform, lookup_collatename, lookup_classname incl. or-combination/case-independence/no-case matching, isctype, value with I in {8,10,16}, imbue/getloc); /33 is proved for a model traits over char. The ECMA-262-specific values of /22-/32 (e.g. the exact class names) are parameters of the Collation record rather than enumerated."
+  }
+ ]
+}

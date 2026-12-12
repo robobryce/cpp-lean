@@ -1,0 +1,105 @@
+{
+ "unit": "threads-02",
+ "module": "Threads02",
+ "source": "threads.tex lines 2595-4671",
+ "labels": [
+  {
+   "label": "atomics.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "gaps": "The atomic properties (static storage duration, aggregate initialization, trivial destructor for atomic<T>) are recorded as predicates over AtomicImpl; the general library-wide 'atomic operations' of clause 31 that are referenced by /1 are parameters."
+  },
+  {
+   "label": "atomics.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "atomic",
+    "atomic_flag",
+    "atomic_ref",
+    "atomic_init",
+    "atomic_compare_exchange",
+    "atomic_is_lock_free",
+    "atomic_exchange",
+    "atomic_fetch_key",
+    "atomic_load",
+    "atomic_store",
+    "atomic_thread_fence",
+    "atomic_signal_fence",
+    "kill_dependency",
+    "atomic_signed_lock_free",
+    "atomic_unsigned_lock_free"
+   ],
+   "gaps": "The synopsis is captured as data: 23 atomic<T> families, 6 atomic_flag families and the fence functions, 108 signatures, all noexcept; parameter/return types use COPYCV(T, void)* for addressReturnType."
+  },
+  {
+   "label": "atomics.alias",
+   "paragraphs": 2,
+   "formalized": 2,
+   "gaps": "The consistency of the least-fast and N-bit aliases (atomic_intN_t etc.) with the fundamental types is a predicate on a declaration environment (intNAliasesConsistent); it is checked only on the example environment."
+  },
+  {
+   "label": "atomics.order",
+   "paragraphs": 13,
+   "formalized": 13,
+   "gaps": "Happens-before, synchronizes-with, release sequences, coherence-ordered-before, the single total order S and the read-modify-write rules are inductive definitions with the paragraph constraints as axioms of AtomicModel; the out-of-thin-air requirement is captured as a no-out-of-thin-air property of a happens-before ranking (NoOutOfThinAir_of_ranking) rather than a complete formal semantics of implementations."
+  },
+  {
+   "label": "atomics.lockfree",
+   "paragraphs": 5,
+   "formalized": 5,
+   "gaps": "Operations that 'are' lock-free are represented by LockFreeProperty per type; the 'should be' recommendations (consistency of is_lock_free, efficiency of atomic_signed_lock_free) are recorded as predicates, not derived."
+  },
+  {
+   "label": "atomics.wait",
+   "paragraphs": 4,
+   "formalized": 4,
+   "gaps": "The effects of notify_one/notify_all are relations over an execution; 'eligible to be unblocked' is defined relative to a wait's blocking phase. Implementation latitude (removing calls, spurious unblocks) is captured only as the absence of progress guarantees."
+  },
+  {
+   "label": "atomics.ref.generic",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "atomic_ref"
+   ],
+   "gaps": "Synopsis captured in Threads02.RefGeneral (AtomicRef with referenced object, lifetime and operations)."
+  },
+  {
+   "label": "atomics.ref.generic.general",
+   "paragraphs": 5,
+   "formalized": 5,
+   "gaps": "Program ill-formedness (volatile and not always lock-free) is a decision procedure atomicRefVolatileWellFormed; lifetime and concurrency requirements (atomic_with_respect_to, accessesThroughRefs) are predicates on programs; 'implementation-defined' access through non-atomic refs is left open as the Concurrent relation."
+  },
+  {
+   "label": "atomics.ref.ops",
+   "paragraphs": 37,
+   "formalized": 37,
+   "gaps": "Specifications of required_alignment (with the /2 note as RaisedAlignmentForLockFree), is_always_lock_free, is_lock_free, constructors, store/operator=/load/conversion, exchange, compare_exchange_weak/strong (value-representation comparison, the one-argument failure-order rule, spurious weak failure, RMW-versus-load classification), wait (fuel-based loop, an atomic waiting operation), notify_one/notify_all (effects, atomic notifying operations under UnblocksSound) and address() are relations over the referenced value and the memory model; memory effects of read-modify-writes use MemoryAffectedRMW. The notes in /27 are remarks captured by casOutcomes.spurious; the examples are not repeated."
+  },
+  {
+   "label": "atomics.ref.int",
+   "paragraphs": 15,
+   "formalized": 15,
+   "gaps": "fetch_key/store_key/operator op= are specified with two's complement wraparound arithmetic (computeSigned, executable on 8-bit examples, shown to be the unsigned computation converted back), max/min as the algorithms (greatest/least, returns an argument), no undefined results; Table atomic.types.int.comp is data; IntArithOps classifies the operations as read-modify-write / modify-write in the memory model. The note that atomic_ref<bool> uses the primary template is captured by IsIntegralRefType excluding bool."
+  },
+  {
+   "label": "atomics.ref.float",
+   "paragraphs": 18,
+   "formalized": 18,
+   "gaps": "FPResult gives the allowed results of fetch_max/fminimum/... including NaN and signed-zero rules; FPResult_total gives no undefined behavior for any arguments (given a NaN value); ConformsToNumericLimits ties NaN/inf to numeric_limits; FPEnvironment models that the atomic operation's floating-point environment may differ from the calling thread's (FetchKeySpecEnv); the -0 recommendation is recommendsNegativeZero. Tree reductions are not modelled beyond FPResult being a relation."
+  },
+  {
+   "label": "atomics.ref.pointer",
+   "paragraphs": 18,
+   "formalized": 18,
+   "gaps": "Pointer arithmetic (add/sub with element size), max/min, and the rule that an invalid result is replaced by the reinterpret_cast round trip except during constant evaluation (PointerRepr.compute, no_undefined_behavior) are formalized; the complete-object-type mandate and RMW/modify-write classes are PointerArithOps; the note that < does not establish a strict weak ordering across complete objects is noStrictWeakOrderAcrossObjects (within one object it does: PointerOrder_irrefl/trans)."
+  },
+  {
+   "label": "atomics.ref.memop",
+   "paragraphs": 9,
+   "formalized": 9,
+   "gaps": "operator++/-- and their postfix forms are defined in terms of fetch_add/fetch_sub with operand 1 over an ArithModel; the 'member operators common to integers and pointers' requirement is HasMemberOperators."
+  }
+ ]
+}

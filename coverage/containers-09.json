@@ -1,0 +1,178 @@
+{
+  "unit": "containers-09",
+  "file": "containers.tex",
+  "lines": [
+    18387,
+    20513
+  ],
+  "labels": [
+    {
+      "label": "flat.multimap",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": 1,
+      "gaps": "Heading only; the class template is modelled by FlatMultiMapState / FlatKeys from CppStd.Containers09.Flat (CppStd/U/Containers09/Flat.lean)."
+    },
+    {
+      "label": "flat.multimap.overview",
+      "paragraphs": 11,
+      "formalized": 11,
+      "decls": 11,
+      "gaps": "AdaptorRequirements (container/reversible/optional/associative requirements minus node handles, iterator invalidation and single-element complexity), supportsEquivalentKeys (a_eq), isAllocatorAware, FlatMultiMapInvariants (same number of keys/values, sorted keys, value/key pairing, exception guarantee), underlying_container_requirements (sequence container, random access iterators, noexcept size/max_size), ValueTypeMatches, SameSizes (UB on differing sizes), RequiresSorted (UB for unsorted sorted_equivalent_t/sorted_unique_t), iterators_are_constexpr; the 'pair<Key, T> value_type' paragraph is captured by FlatMultiMapTypes.value_type."
+    },
+    {
+      "label": "flat.multimap.defn",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": 4,
+      "gaps": "Member typedefs (FlatMultiMapTypes) and value_comp() semantics (valueComp_apply', valueComp_swo: a strict weak order)."
+    },
+    {
+      "label": "flat.multimap.cons",
+      "paragraphs": 4,
+      "formalized": 4,
+      "decls": 8,
+      "gaps": "flatMultiMapCtor (initialize from containers and sort with value_comp: invariant flatMultiMapCtor_invariant, length, cost linear when sorted (flatMultiMapCtor_cost_sorted) and N log N otherwise (flatMultiMapCtor_nlogN)); flatMultiMapCtorSorted for sorted_equivalent_t: no sorting, constant cost (flatMultiMapCtorSorted_cost) and the invariants hold for sorted input (flatMultiMapCtorSorted_invariant)."
+    },
+    {
+      "label": "flat.multimap.cons.alloc",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": 7,
+      "gaps": "UsesAllocator / allocCtorEnabled (the uses_allocator_v<key_container_type, Alloc> && uses_allocator_v<mapped_container_type, Alloc> constraint); flatMultiMapCtorAlloc equivalent to the non-allocator constructor (alloc_ctor_equivalent, alloc_ctor_invariant) with the same complexity (alloc_ctor_cost_sorted); flatMultiMapCtorSortedAlloc for sorted_equivalent_t (alloc_ctorSorted_equivalent, constant cost alloc_ctorSorted_cost). The remaining iterator-range/from_range/initializer-list overloads are modelled by flatMultiMapCtorRange / flatSetCtorRange / flatMultiSetCtorRange with allocator variants equal to them (paragraph 6); the default, copy and move constructors are outside the list-based model."
+    },
+    {
+      "label": "flat.multimap.erasure",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": 6,
+      "gaps": "flatMultiMapEraseIf (erases elements e with pred(e), returns the count: flatMultiMapEraseIf_count / count', exactly size() predicate applications (flatMultiMapEraseIf_cost via eraseIf_cost_exact), stable (eraseIf_eq_filter), invariants preserved (flatMultiMapEraseIf_invariant, eraseIf_invariants_restored))."
+    },
+    {
+      "label": "flat.set.syn",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": 2,
+      "gaps": "Synopsis operations enumerated as FlatSetOps (size, begin, end, find, count, contains, lower_bound, upper_bound, equal_range, key_comp, erase_if), instantiated as flatSetOps."
+    },
+    {
+      "label": "flat.set",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": 0,
+      "gaps": "Heading only; modelled by FlatKeys."
+    },
+    {
+      "label": "flat.set.overview",
+      "paragraphs": 10,
+      "formalized": 9,
+      "decls": 10,
+      "gaps": "FlatSetOverview structure with flatSetOverview instance: unique keys with logarithmic find (1), AdaptorRequirements (2), a_uniq operations: inserting an existing equivalent element leaves the set unchanged (3), sorted invariant (5), invariant restored by insert_range (6), vector/deque usable and vector<bool> not a sequence container (7), value_type == Key (8), sorted_unique_t requires sorted unique input (9), constexpr iterators (10). Paragraph 4 (editorial: which operations are described) is not formalizable."
+    },
+    {
+      "label": "flat.set.defn",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": 2,
+      "gaps": "FlatSetTypes (member typedefs) and value_comp() (valueComp_apply')."
+    },
+    {
+      "label": "flat.set.cons",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": 3,
+      "gaps": "flatSetCtor: sorts and erases all but the first of each group of equivalent elements (flatSetCtor_invariant gives SetInvariant), linear when sorted (flatSetCtor_cost_sorted) and N log N otherwise (flatSetCtor_nlogN). The sorted_unique_t constructor is flatSetCtor applied to an already sorted container."
+    },
+    {
+      "label": "flat.set.cons.alloc",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": 5,
+      "gaps": "flatSetCtorAlloc equivalent to flat_set(cont) (flatSetCtorAlloc_equivalent, invariant, same cost flatSetCtorAlloc_cost); flatSetCtorSortedAlloc for sorted_unique_t: linear (flatSetCtorSortedAlloc_linear), SetInvariant preserved (flatSetCtorSortedAlloc_invariant). The remaining iterator-range/from_range/initializer-list overloads are modelled by flatMultiMapCtorRange / flatSetCtorRange / flatMultiSetCtorRange with allocator variants equal to them (paragraph 6); the default, copy and move constructors are outside the list-based model."
+    },
+    {
+      "label": "flat.set.modifiers",
+      "paragraphs": 19,
+      "formalized": 19,
+      "decls": 22,
+      "gaps": "insert(K&&): TransparentInsert constraints (is_transparent denotes a type, constructible value_type), expects find(x)==find(u) (insertTransparent_expects via EquivHetero), effects (insert_present_unchanged, insert_not_present_sortedLt), returns (insert_return, insertTransparent_return); insert(first,last): effects (insertRange_mem, insertRange_cover), complexity N + M log M (insertRange_nplusmlogm), remarks: intermediate container holds N+M elements (insertRange_intermediate); insert(sorted_unique_t): equivalent when sorted (insertRangeSorted_eq_insertRange), linear (insertRangeSorted_linear); insert_range: same operation on the range, size bound (insertRangeSorted_size_le); swap (swap_spec, swap_involution); extract (extract_spec); replace (replace_spec, replace_invariant). The 'linear in N after the operation' wording is captured as linear in N + M."
+    },
+    {
+      "label": "flat.set.erasure",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": 3,
+      "gaps": "erase_if via FlatKeys.eraseKey / FlatSetOps.erase_if: erases exactly the elements satisfying pred, returns the count (eraseKey_spec, eraseKey_count_eq), exactly size() applications (eraseIf_cost_exact), stable, invariant preserved (eraseKey_sorted), linear cost (eraseKey_linear)."
+    },
+    {
+      "label": "flat.multiset",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": 0,
+      "gaps": "Heading only; modelled by FlatKeys with MultiSetInvariant."
+    },
+    {
+      "label": "flat.multiset.overview",
+      "paragraphs": 10,
+      "formalized": 9,
+      "decls": 9,
+      "gaps": "FlatMultiSetOverview structure with flatMultiSetOverview instance: equivalent keys with count (1), AdaptorRequirements (2), a_eq operations: count = number of equivalent keys (3), sorted invariant (5), invariant restored (6), vector/deque usable, vector<bool> not (7), value_type == Key (8), sorted_equivalent_t requires sorted input (9), constexpr iterators (10). Paragraph 4 (editorial) is not formalizable."
+    },
+    {
+      "label": "flat.multiset.defn",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": 2,
+      "gaps": "FlatSetTypes (member typedefs of flat_multiset) and value_comp()."
+    },
+    {
+      "label": "flat.multiset.cons",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": 2,
+      "gaps": "flatMultiSetCtor: sorts with respect to compare keeping duplicates (flatMultiSetCtor_invariant: MultiSetInvariant), N log N (flatMultiSetCtor_nlogN)."
+    },
+    {
+      "label": "flat.multiset.cons.alloc",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": 5,
+      "gaps": "flatMultiSetCtorAlloc equivalent to flat_multiset(cont) (flatMultiSetCtorAlloc_equivalent, invariant); flatMultiSetCtorSortedAlloc for sorted_equivalent_t: constant cost (flatMultiSetCtorSortedAlloc_cost), invariant for sorted input. The remaining iterator-range/from_range/initializer-list overloads are modelled by flatMultiMapCtorRange / flatSetCtorRange / flatMultiSetCtorRange with allocator variants equal to them (paragraph 6); the default, copy and move constructors are outside the list-based model."
+    },
+    {
+      "label": "flat.multiset.modifiers",
+      "paragraphs": 18,
+      "formalized": 17,
+      "decls": 10,
+      "gaps": "insert(K&&): shared TransparentInsert constraints/expects/effects/returns (insertTransparent_expects, insert_return, insert_present_unchanged); insert(first,last): effects keeping duplicates (insertRangeMulti_invariant, insertRangeMulti_eq_insertRange: the flat_set operation without dedup), complexity N + M log M (insertRangeMulti_nplusmlogm); insert(sorted_equivalent_t): linear merge only (insertRangeSortedMulti_linear, insertRangeMulti_sorted_invariant); swap/extract/replace: shared swap_spec, extract_spec, replace_spec. The 'may allocate memory' remark of insert_range is only captured through merge_length."
+    },
+    {
+      "label": "flat.multiset.erasure",
+      "paragraphs": 5,
+      "formalized": 5,
+      "decls": 3,
+      "gaps": "erase_if: FlatKeys.eraseKey with eraseKey_spec (exactly the elements satisfying pred are erased), eraseKey_count_eq (returns the number erased), exactly size() predicate applications (eraseIf_cost_exact), stable, MultiSetInvariant preserved (eraseKey_sorted), linear (eraseKey_linear)."
+    },
+    {
+      "label": "container.adaptors.format",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": 3,
+      "gaps": "AdaptorFormatter: the formatter specializations for queue, priority_queue and stack (paragraph 1), parse equivalent to the underlying formatter's parse (paragraph 2, parse_spec / adaptorFormatter_parse), format equivalent to formatting the underlying container r.c (paragraph 3, format_spec / adaptorFormatter_format)."
+    },
+    {
+      "label": "views",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": 0,
+      "gaps": "Heading only."
+    },
+    {
+      "label": "views.general",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": 4,
+      "gaps": "viewsHeaders (the headers <span> and <mdspan>), headerDefines (what each header defines: span_header_defines_span, mdspan_header_defines_mdspan), dynamic_extent available through both headers (dynamic_extent_both_headers)."
+    }
+  ]
+}

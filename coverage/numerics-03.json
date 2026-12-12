@@ -1,0 +1,438 @@
+{
+ "unit": "numerics-03",
+ "module": "CppStd.U.Numerics03",
+ "labels": [
+  {
+   "label": "rand.dist",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only: no numbered paragraphs of its own; its content is the subclauses below."
+  },
+  {
+   "label": "rand.dist.general",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics03.DistributionReq",
+    "CppStd.Numerics03.DistributionReq.sequence",
+    "CppStd.Numerics03.DistributionReq.sequenceWith",
+    "CppStd.Numerics03.MeetsDistributionReq",
+    "CppStd.Numerics03.MeetsDistributionReqOn",
+    "CppStd.Numerics03.meetsDistributionReqOn_of_unit",
+    "CppStd.Numerics03.DistributionReq.eq_iff_of_unit",
+    "CppStd.Numerics03.DistributionReq.eq_iff_forward",
+    "CppStd.Numerics03.DistributionReq.sequence_within"
+   ],
+   "gaps": "/1 (class requirements) is MeetsClassReq/MeetsDistributionReqOn; /2-/3 (complexity of generation, data races when the same object is called concurrently) are not formalized; /4 (probabilities outside the domain are 0, densities undefined at isolated points) is captured by `outside`/`outsideT` in each distribution; /5 (copying) and /6 (serialization, stream extractors failing to decode) are not formalized."
+  },
+  {
+   "label": "rand.dist.uni",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "rand.dist.uni.int",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.UniformIntParam",
+    "CppStd.Numerics03.UniformIntParam.Valid",
+    "CppStd.Numerics03.uniformIntProb",
+    "CppStd.Numerics03.uniformIntProb_total",
+    "CppStd.Numerics03.uniformIntDist",
+    "CppStd.Numerics03.uniformIntDist_min_max",
+    "CppStd.Numerics03.uniformIntDist_default_valid",
+    "CppStd.Numerics03.uniformIntClassReq",
+    "CppStd.Numerics03.uniformInt_call_mem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "rand.dist.uni.real",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.UniformRealParam",
+    "CppStd.Numerics03.UniformRealParam.Valid",
+    "CppStd.Numerics03.uniformRealDensity",
+    "CppStd.Numerics03.uniformRealDist",
+    "CppStd.Numerics03.uniformRealDist_min_max",
+    "CppStd.Numerics03.uniformRealClassReq",
+    "CppStd.Numerics03.uniformRealDensity_pos",
+    "CppStd.Numerics03.uniformRealDensity_of_mem",
+    "CppStd.Numerics03.uniformRealDensity_of_not_mem"
+   ],
+   "gaps": "Normalization of the density (integral equals 1) requires integration, which is not formalized; positivity on [a,b) and the precondition 0 \u2264 a, b - a \u2264 numeric_limits max are."
+  },
+  {
+   "label": "rand.dist.bern",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "rand.dist.bern.bernoulli",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics03.BernoulliParam",
+    "CppStd.Numerics03.BernoulliParam.Valid",
+    "CppStd.Numerics03.bernoulliProb",
+    "CppStd.Numerics03.bernoulliProb_total",
+    "CppStd.Numerics03.bernoulliParam_default_valid",
+    "CppStd.Numerics03.bernoulliDist",
+    "CppStd.Numerics03.bernoulliClassReq",
+    "CppStd.Numerics03.bernoulliDist_min_max"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "rand.dist.bern.bin",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.BinomialParam",
+    "CppStd.Numerics03.BinomialParam.Valid",
+    "CppStd.Numerics03.binomialProb",
+    "CppStd.Numerics03.binomialProb_total",
+    "CppStd.Numerics03.binomialDist",
+    "CppStd.Numerics03.binomialClassReq",
+    "CppStd.Numerics03.binomialDist_min_max"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "rand.dist.bern.geo",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics03.GeometricParam",
+    "CppStd.Numerics03.GeometricParam.Valid",
+    "CppStd.Numerics03.geometricProb",
+    "CppStd.Numerics03.geometricProb_partial_sum",
+    "CppStd.Numerics03.geometricDist",
+    "CppStd.Numerics03.geometricClassReq",
+    "CppStd.Numerics03.geometricDist_min_max"
+   ],
+   "gaps": "The infinite series \u03a3_i p(1-p)^i = 1 is not formalized (no infinite sums); the finite sums \u03a3_{i<n} = 1 - (1-p)^n are."
+  },
+  {
+   "label": "rand.dist.bern.negbin",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.NegBinParam",
+    "CppStd.Numerics03.NegBinParam.Valid",
+    "CppStd.Numerics03.negBinProb",
+    "CppStd.Numerics03.negBinProb_p_one",
+    "CppStd.Numerics03.negBinDist",
+    "CppStd.Numerics03.negBinClassReq",
+    "CppStd.Numerics03.negBinDist_min_max"
+   ],
+   "gaps": "The infinite series normalization is not formalized; the degenerate case p = 1 (P(0) = 1) is."
+  },
+  {
+   "label": "rand.dist.pois",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "rand.dist.pois.poisson",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics03.PoissonParam",
+    "CppStd.Numerics03.PoissonParam.Valid",
+    "CppStd.Numerics03.poissonProb",
+    "CppStd.Numerics03.poissonProb_pos_of_mem",
+    "CppStd.Numerics03.poissonDist",
+    "CppStd.Numerics03.poissonClassReq",
+    "CppStd.Numerics03.poissonDist_min_max"
+   ],
+   "gaps": "The infinite series normalization is not formalized; positivity via the factorial `factR` is."
+  },
+  {
+   "label": "rand.dist.pois.exp",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics03.ExponentialParam",
+    "CppStd.Numerics03.ExponentialParam.Valid",
+    "CppStd.Numerics03.exponentialDensity",
+    "CppStd.Numerics03.exponentialDensity_pos_of_mem",
+    "CppStd.Numerics03.exponentialDist",
+    "CppStd.Numerics03.exponentialClassReq",
+    "CppStd.Numerics03.exponentialDist_min_max"
+   ],
+   "gaps": "Normalization (integral of \u03bbe^{-\u03bbx}) not formalized."
+  },
+  {
+   "label": "rand.dist.pois.gamma",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.GammaParam",
+    "CppStd.Numerics03.GammaParam.Valid",
+    "CppStd.Numerics03.gammaDensity",
+    "CppStd.Numerics03.gammaDensity_pos_of_mem",
+    "CppStd.Numerics03.gammaDist",
+    "CppStd.Numerics03.gammaClassReq",
+    "CppStd.Numerics03.gammaDist_min_max"
+   ],
+   "gaps": "Normalization not formalized; the density uses the abstract `RealFuncs.gamma`."
+  },
+  {
+   "label": "rand.dist.pois.weibull",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.WeibullParam",
+    "CppStd.Numerics03.WeibullParam.Valid",
+    "CppStd.Numerics03.weibullDensity",
+    "CppStd.Numerics03.weibullDensity_pos_of_mem",
+    "CppStd.Numerics03.weibullDist",
+    "CppStd.Numerics03.weibullClassReq",
+    "CppStd.Numerics03.weibullDist_min_max"
+   ],
+   "gaps": "Normalization not formalized."
+  },
+  {
+   "label": "rand.dist.pois.extreme",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.ExtremeParam",
+    "CppStd.Numerics03.ExtremeParam.Valid",
+    "CppStd.Numerics03.extremeDensity",
+    "CppStd.Numerics03.extremeDensity_pos_of_mem",
+    "CppStd.Numerics03.extremeDist",
+    "CppStd.Numerics03.extremeClassReq",
+    "CppStd.Numerics03.extremeDist_min_max"
+   ],
+   "gaps": "Normalization not formalized; the support is all of R so min()/max() are modelled as \u00b1numeric_limits max."
+  },
+  {
+   "label": "rand.dist.norm",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "rand.dist.norm.normal",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.NormalParam",
+    "CppStd.Numerics03.NormalParam.Valid",
+    "CppStd.Numerics03.normalDensity",
+    "CppStd.Numerics03.normalDensity_pos",
+    "CppStd.Numerics03.normalDensity_nonneg",
+    "CppStd.Numerics03.normalDist",
+    "CppStd.Numerics03.normalClassReq",
+    "CppStd.Numerics03.normalDist_min_max"
+   ],
+   "gaps": "Normalization not formalized."
+  },
+  {
+   "label": "rand.dist.norm.lognormal",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.LognormalParam",
+    "CppStd.Numerics03.LognormalParam.Valid",
+    "CppStd.Numerics03.lognormalDensity",
+    "CppStd.Numerics03.lognormalDensity_pos",
+    "CppStd.Numerics03.lognormalDensity_zero",
+    "CppStd.Numerics03.lognormalDist",
+    "CppStd.Numerics03.lognormalClassReq",
+    "CppStd.Numerics03.lognormalDist_min_max"
+   ],
+   "gaps": "Normalization not formalized."
+  },
+  {
+   "label": "rand.dist.norm.chisq",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics03.ChisqParam",
+    "CppStd.Numerics03.ChisqParam.Valid",
+    "CppStd.Numerics03.chisqDensity",
+    "CppStd.Numerics03.chisqDensity_pos",
+    "CppStd.Numerics03.chisqDist",
+    "CppStd.Numerics03.chisqClassReq",
+    "CppStd.Numerics03.chisqDist_min_max"
+   ],
+   "gaps": "Normalization not formalized."
+  },
+  {
+   "label": "rand.dist.norm.cauchy",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.CauchyParam",
+    "CppStd.Numerics03.CauchyParam.Valid",
+    "CppStd.Numerics03.cauchyDensity",
+    "CppStd.Numerics03.cauchyDensity_pos",
+    "CppStd.Numerics03.cauchyDist",
+    "CppStd.Numerics03.cauchyClassReq",
+    "CppStd.Numerics03.cauchyDist_min_max"
+   ],
+   "gaps": "Normalization not formalized."
+  },
+  {
+   "label": "rand.dist.norm.f",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics03.FisherFParam",
+    "CppStd.Numerics03.FisherFParam.Valid",
+    "CppStd.Numerics03.fisherFDensity",
+    "CppStd.Numerics03.fisherFDensity_pos",
+    "CppStd.Numerics03.fisherFDist",
+    "CppStd.Numerics03.fisherFClassReq",
+    "CppStd.Numerics03.fisherFDist_min_max"
+   ],
+   "gaps": "Normalization not formalized."
+  },
+  {
+   "label": "rand.dist.norm.t",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics03.StudentTParam",
+    "CppStd.Numerics03.StudentTParam.Valid",
+    "CppStd.Numerics03.studentTDensity",
+    "CppStd.Numerics03.studentTDensity_pos",
+    "CppStd.Numerics03.studentTDist",
+    "CppStd.Numerics03.studentTClassReq",
+    "CppStd.Numerics03.studentTDist_min_max"
+   ],
+   "gaps": "Normalization not formalized."
+  },
+  {
+   "label": "rand.dist.samp",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "rand.dist.samp.discrete",
+   "paragraphs": 12,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Numerics03.DiscreteParam",
+    "CppStd.Numerics03.DiscreteParam.Valid",
+    "CppStd.Numerics03.discreteProb",
+    "CppStd.Numerics03.discreteProb_total",
+    "CppStd.Numerics03.discreteDist",
+    "CppStd.Numerics03.discreteClassReq",
+    "CppStd.Numerics03.discreteDist_min_max",
+    "CppStd.Numerics03.DiscreteParam.default_valid",
+    "CppStd.Numerics03.discreteOfWeights",
+    "CppStd.Numerics03.discreteOfWeights_valid",
+    "CppStd.Numerics03.discreteDelta",
+    "CppStd.Numerics03.discreteOfUniform",
+    "CppStd.Numerics03.discreteOfUniform_valid",
+    "CppStd.Numerics03.discreteOfUniform_length",
+    "CppStd.Numerics03.discreteProbabilities",
+    "CppStd.Numerics03.discreteProbabilities_getElem"
+   ],
+   "gaps": "Not formalized: the Mandates paragraphs of the iterator and UnaryOperation constructors (is_convertible_v, is_invocable_r_v; the sequence and operation are modelled directly as a list and a function), the InputIterator requirements of the expects paragraph; non-NaN/non-infinity on weights is not expressible in an ordered field. Normalization is proved (discreteProb_total)."
+  },
+  {
+   "label": "rand.dist.samp.pconst",
+   "paragraphs": 15,
+   "formalized": 13,
+   "decls": [
+    "CppStd.Numerics03.PiecewiseParam",
+    "CppStd.Numerics03.PiecewiseParam.Valid",
+    "CppStd.Numerics03.piecewiseConstantDensity",
+    "CppStd.Numerics03.piecewiseConstantDensity_nonneg",
+    "CppStd.Numerics03.piecewiseConstantDensity_pos",
+    "CppStd.Numerics03.piecewiseConstantDensity_of_lt",
+    "CppStd.Numerics03.piecewiseConstantDist",
+    "CppStd.Numerics03.piecewiseConstantClassReq",
+    "CppStd.Numerics03.piecewiseConstantDist_min_max",
+    "CppStd.Numerics03.PiecewiseParam.default_valid",
+    "CppStd.Numerics03.PiecewiseParam.rho",
+    "CppStd.Numerics03.PiecewiseParam.default_rho_zero",
+    "CppStd.Numerics03.pconstOfBounds",
+    "CppStd.Numerics03.pconstOfBounds_valid",
+    "CppStd.Numerics03.pconstOfMidpoints",
+    "CppStd.Numerics03.pconstOfMidpoints_weight",
+    "CppStd.Numerics03.pconstOfMidpoints_length",
+    "CppStd.Numerics03.pconstDelta",
+    "CppStd.Numerics03.pconstOfUniform",
+    "CppStd.Numerics03.pconstOfUniform_valid",
+    "CppStd.Numerics03.pconstOfUniform_length",
+    "CppStd.Numerics03.PiecewiseParam.intervals",
+    "CppStd.Numerics03.PiecewiseParam.intervals_getElem",
+    "CppStd.Numerics03.PiecewiseParam.densities",
+    "CppStd.Numerics03.PiecewiseParam.densities_getElem"
+   ],
+   "gaps": "Not formalized: the Mandates paragraphs (is_convertible_v, is_invocable_r_v) and the InputIterator requirements of the iterator constructor; non-NaN/non-infinity is not expressible in an ordered field. Normalization (the density integrates to 1) is not formalized."
+  },
+  {
+   "label": "rand.dist.samp.plinear",
+   "paragraphs": 15,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Numerics03.LinearParam",
+    "CppStd.Numerics03.LinearParam.Valid",
+    "CppStd.Numerics03.LinearParam.default_valid",
+    "CppStd.Numerics03.LinearParam.default_rho",
+    "CppStd.Numerics03.LinearParam.two_mul_S",
+    "CppStd.Numerics03.LinearParam.rho",
+    "CppStd.Numerics03.piecewiseLinearDensity",
+    "CppStd.Numerics03.piecewiseLinearDensity_nonneg",
+    "CppStd.Numerics03.piecewiseLinearDensity_pos",
+    "CppStd.Numerics03.piecewiseLinearDensity_of_lt",
+    "CppStd.Numerics03.piecewiseLinearDensity_at_left",
+    "CppStd.Numerics03.piecewiseLinearDist",
+    "CppStd.Numerics03.piecewiseLinearDist_min_max",
+    "CppStd.Numerics03.piecewiseLinearDist_call_within",
+    "CppStd.Numerics03.piecewiseLinearClassReq",
+    "CppStd.Numerics03.plinearOfBounds",
+    "CppStd.Numerics03.plinearOfBounds_valid",
+    "CppStd.Numerics03.plinearOfList",
+    "CppStd.Numerics03.plinearOfList_weight",
+    "CppStd.Numerics03.plinearOfList_length",
+    "CppStd.Numerics03.plinearOfList_valid",
+    "CppStd.Numerics03.plinearDelta",
+    "CppStd.Numerics03.plinearOfUniform",
+    "CppStd.Numerics03.plinearOfUniform_bounds",
+    "CppStd.Numerics03.plinearOfUniform_weight",
+    "CppStd.Numerics03.plinearOfUniform_length",
+    "CppStd.Numerics03.plinearOfUniform_valid",
+    "CppStd.Numerics03.LinearParam.intervals",
+    "CppStd.Numerics03.LinearParam.intervals_getElem",
+    "CppStd.Numerics03.LinearParam.densities",
+    "CppStd.Numerics03.LinearParam.densities_getElem"
+   ],
+   "gaps": "Not formalized: the three Mandates paragraphs (is_convertible_v, is_invocable_r_v; the sequence and operation are modelled directly as a list and a function) and the InputIterator requirements; non-NaN/non-infinity is not expressible in an ordered field. Normalization (the density integrates to 1) is not formalized."
+  },
+  {
+   "label": "c.math.rand",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics03.CRandEngine",
+    "CppStd.Numerics03.CRandSpec",
+    "CppStd.Numerics03.crandSeq",
+    "CppStd.Numerics03.crandSeqFrom",
+    "CppStd.Numerics03.crandSeq_mem_bounds",
+    "CppStd.Numerics03.crandSeq_deterministic",
+    "CppStd.Numerics03.cRandDefaultSeed"
+   ],
+   "gaps": "/2 remarks: which library functions may call rand and whether rand may introduce data races are implementation-defined and not formalized; the note (/3) is non-normative. randMax, the engine and its state are parameters."
+  }
+ ]
+}

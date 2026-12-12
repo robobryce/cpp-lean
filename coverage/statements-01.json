@@ -1,0 +1,492 @@
+{
+ "unit": "statements-01",
+ "module": "CppStd.U.Statements01",
+ "labels": [
+  {
+   "label": "stmt",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Statements01.subclauseIds"
+   ],
+   "gaps": "Introductory section without numbered paragraphs; grammar is in CppStd.Grammar."
+  },
+  {
+   "label": "stmt.pre",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Statements01.Syntax.Stmt",
+    "CppStd.Statements01.Syntax.StmtList",
+    "CppStd.Statements01.Syntax.Handler",
+    "CppStd.Statements01.Syntax.HandlerList",
+    "CppStd.Statements01.Syntax.AttributeSeq",
+    "CppStd.Statements01.Syntax.InitStatement",
+    "CppStd.Statements01.Syntax.Condition",
+    "CppStd.Statements01.Syntax.ForRangeDecl",
+    "CppStd.Statements01.Syntax.Operand",
+    "CppStd.Statements01.Semantics.StepsSeq",
+    "CppStd.Statements01.Semantics.StepsSeq.nil",
+    "CppStd.Statements01.Semantics.StepsSeq.cons",
+    "CppStd.Statements01.Pre.Stmt.attrs_appertains",
+    "CppStd.Statements01.Pre.InitStatement.toStmt_kind",
+    "CppStd.Statements01.Syntax.IsSubstatement",
+    "CppStd.Statements01.Syntax.IsSubstatement.nested",
+    "CppStd.Statements01.Syntax.Encloses",
+    "CppStd.Statements01.Syntax.EnclosedBy",
+    "CppStd.Statements01.Syntax.Within",
+    "CppStd.Statements01.Syntax.Encloses.size_lt",
+    "CppStd.Statements01.Pre.Condition.isExpression",
+    "CppStd.Statements01.Pre.Condition.isStructuredBinding",
+    "CppStd.Statements01.Pre.Condition.isDeclaration",
+    "CppStd.Statements01.Pre.Condition.kind_exclusive",
+    "CppStd.Statements01.Pre.DeclaratorFacts",
+    "CppStd.Statements01.Pre.Condition.wellFormedDecl",
+    "CppStd.Statements01.Pre.Condition.decisionVariable",
+    "CppStd.Statements01.Pre.Condition.boolValue",
+    "CppStd.Statements01.Pre.Condition.boolValue_of_decl",
+    "CppStd.Statements01.Pre.Condition.boolValue_of_expr",
+    "CppStd.Statements01.Pre.Condition.boolValue_inv",
+    "CppStd.Statements01.Pre.Condition.conversionWF",
+    "CppStd.Statements01.Pre.Condition.conversionConformance",
+    "CppStd.Statements01.Pre.AmbiguousCondition",
+    "CppStd.Statements01.Pre.AmbiguousCondition.resolve",
+    "CppStd.Statements01.Pre.AmbiguousCondition.resolve_isDeclaration",
+    "CppStd.Statements01.Pre.DeclFacts.condSpecsAllowed",
+    "CppStd.Statements01.Pre.DeclFacts.rangeSpecsAllowed"
+   ],
+   "gaps": "The grammar productions themselves live in CppStd.Grammar; the statement-sequence execution is the relation StepsSeq rather than per-production equations, and attributes on declarations are only recorded, not constrained."
+  },
+  {
+   "label": "stmt.label",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Statements01.Syntax.Label",
+    "CppStd.Statements01.Pre.Labels",
+    "CppStd.Statements01.Pre.Label.identifier",
+    "CppStd.Statements01.Pre.Label.isCaseOrDefault",
+    "CppStd.Statements01.Pre.caseLabelsOK",
+    "CppStd.Statements01.Pre.declaredLabels",
+    "CppStd.Statements01.Pre.gotoTargets",
+    "CppStd.Statements01.Semantics.Steps.labeled_iff",
+    "CppStd.Statements01.Pre.Stmt.trailingLabelsAsNull",
+    "CppStd.Statements01.Semantics.StepsSeq.nulls_normal"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.expr",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Statements01.Semantics.Steps.expr_iff",
+    "CppStd.Statements01.Pre.Steps.expr_iff",
+    "CppStd.Statements01.Pre.Steps.exprNone_iff",
+    "CppStd.Statements01.Pre.Stmt.exprExpression",
+    "CppStd.Statements01.Pre.StepsSeq.sideEffectsBeforeNext"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.block",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Statements01.Semantics.Steps.block_inv",
+    "CppStd.Statements01.Semantics.Steps.block_single_iff",
+    "CppStd.Statements01.Pre.Steps.block_trailingLabels",
+    "CppStd.Statements01.Pre.nullsOf",
+    "CppStd.Statements01.Semantics.StepsSeq.appendIf",
+    "CppStd.Statements01.Semantics.StepsSeq.append"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.select",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Introductory subclause without numbered paragraphs."
+  },
+  {
+   "label": "stmt.select.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Statements01.Select.Stmt.isSelection",
+    "CppStd.Statements01.Select.Stmt.selectionScopeCount",
+    "CppStd.Statements01.Select.Stmt.isBreakable",
+    "CppStd.Statements01.Select.Stmt.isContinuable",
+    "CppStd.Statements01.Select.Stmt.isBreakable_spec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.if",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Statements01.Select.Stmt.ifThen",
+    "CppStd.Statements01.Select.Stmt.ifElse",
+    "CppStd.Statements01.Select.danglingElseOK",
+    "CppStd.Statements01.Select.danglingElseConformance",
+    "CppStd.Statements01.Select.Stmt.isConstexprIf",
+    "CppStd.Statements01.Select.Stmt.discarded",
+    "CppStd.Statements01.Select.constexprIfRequiresCFL",
+    "CppStd.Statements01.Select.Stmt.desugarIfInit",
+    "CppStd.Statements01.Select.Steps.ifInit_iff",
+    "CppStd.Statements01.Select.Steps.constevalIf_iff",
+    "CppStd.Statements01.Select.Steps.constevalIfNegated_iff",
+    "CppStd.Statements01.Select.Stmt.desugarNotConsteval",
+    "CppStd.Statements01.Select.Equivalent",
+    "CppStd.Statements01.Select.equivalent_notConsteval",
+    "CppStd.Statements01.Pre.AmbiguousCondition",
+    "CppStd.Statements01.Pre.AmbiguousCondition.resolve",
+    "CppStd.Statements01.Select.Stmt.gotoEntry_ifThen",
+    "CppStd.Statements01.Select.Stmt.gotoEntry_ifElse",
+    "CppStd.Statements01.Select.Stmt.gotoEntry_sound",
+    "CppStd.Statements01.Pre.Steps.ifTrue_of_boolValue",
+    "CppStd.Statements01.Pre.Steps.ifFalse_of_boolValue"
+   ],
+   "gaps": "The equivalence of `if consteval` with its desugared form is a function, not a theorem (plain Steps has no induction principle); goto-entry lemmas cover the labelled substatements, not lambda bodies."
+  },
+  {
+   "label": "stmt.switch",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Statements01.Semantics.condValue",
+    "CppStd.Statements01.Semantics.firstCaseLabel",
+    "CppStd.Statements01.Semantics.firstDefaultLabel",
+    "CppStd.Statements01.Semantics.enter",
+    "CppStd.Statements01.Semantics.caseMatches",
+    "CppStd.Statements01.Semantics.selectLabel",
+    "CppStd.Statements01.Semantics.switchResult",
+    "CppStd.Statements01.Semantics.Steps.switch_inv",
+    "CppStd.Statements01.Semantics.Steps.switchBreak",
+    "CppStd.Statements01.Select.caseConstants",
+    "CppStd.Statements01.Select.caseConstantsPairwiseOK",
+    "CppStd.Statements01.Select.caseConstantsDistinct",
+    "CppStd.Statements01.Select.defaultCount",
+    "CppStd.Statements01.Select.atMostOneDefault",
+    "CppStd.Statements01.Select.SwitchFacts",
+    "CppStd.Statements01.Select.switchValue",
+    "CppStd.Statements01.Select.Stmt.desugarSwitchInit",
+    "CppStd.Statements01.Select.Steps.switchInit_iff",
+    "CppStd.Statements01.Select.Steps.switch_brk_iff",
+    "CppStd.Statements01.Select.Stmt.switch_breakable_not_continuable",
+    "CppStd.Statements01.Select.ConditionKind",
+    "CppStd.Statements01.Select.SwitchTyping",
+    "CppStd.Statements01.Select.SwitchTyping.adjusted",
+    "CppStd.Statements01.Select.SwitchTyping.adjusted_kind",
+    "CppStd.Statements01.Select.SwitchTyping.adjusted_isSome",
+    "CppStd.Statements01.Select.caseConstantAdjusted",
+    "CppStd.Statements01.Select.caseMatches_of_adjusted",
+    "CppStd.Statements01.Select.caseConstantsAllAdjusted",
+    "CppStd.Statements01.Select.caseConstants_switch",
+    "CppStd.Statements01.Select.defaultCount_switch",
+    "CppStd.Statements01.Select.enter_switch_none",
+    "CppStd.Statements01.Select.StepsSeq.enter_continues",
+    "CppStd.Statements01.Pre.condValue_of_expr"
+   ],
+   "gaps": "The promoted/adjusted condition type is abstracted into SwitchTyping; caseMatches_of_adjusted needs a consistency hypothesis between valuesEqual on adjusted and raw values. [stmt.switch]/7's equivalence is stated via Steps.switchInit_iff only for the `brk none` interception form."
+  },
+  {
+   "label": "stmt.iter",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Introductory subclause without numbered paragraphs."
+  },
+  {
+   "label": "stmt.iter.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Statements01.Iter.Stmt.iterationBody",
+    "CppStd.Statements01.Iter.Stmt.bodyAsBlock",
+    "CppStd.Statements01.Iter.Stmt.isTriviallyEmpty",
+    "CppStd.Statements01.Iter.Stmt.controllingExpression",
+    "CppStd.Statements01.Iter.Stmt.isTrivialInfiniteLoop",
+    "CppStd.Statements01.Iter.TrivialLoopImpl",
+    "CppStd.Statements01.Iter.TrivialLoopImpl.replaces",
+    "CppStd.Statements01.Iter.TrivialLoopImpl.expand",
+    "CppStd.Statements01.Iter.TrivialLoopImpl.expand_of_notTrivial",
+    "CppStd.Statements01.Iter.Steps.while_inv"
+   ],
+   "gaps": "The replacement of a trivial infinite loop by std::this_thread::yield is modelled as an implementation flag, not as a theorem about Steps."
+  },
+  {
+   "label": "stmt.while",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Statements01.Iter.Steps.while_inv",
+    "CppStd.Statements01.Iter.Stmt.whileDesugar",
+    "CppStd.Statements01.Iter.Label.idName",
+    "CppStd.Statements01.Iter.Steps.whileFalse_iff",
+    "CppStd.Statements01.Iter.Steps.whileBreak_iff",
+    "CppStd.Statements01.Iter.Steps.whileCont_iff",
+    "CppStd.Statements01.Iter.Steps.whileExit_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.do",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Statements01.Iter.doExpressionWF",
+    "CppStd.Statements01.Iter.Steps.doWhileFalse_iff",
+    "CppStd.Statements01.Iter.Steps.doWhile_contFalse",
+    "CppStd.Statements01.Iter.Steps.doWhileBreak_eq",
+    "CppStd.Statements01.Iter.Steps.doWhileContinue"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.for",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Statements01.Iter.Stmt.forDesugar",
+    "CppStd.Statements01.Iter.forCond_none",
+    "CppStd.Statements01.Iter.forCond_some",
+    "CppStd.Statements01.Iter.ForLoop.terminates",
+    "CppStd.Statements01.Iter.Steps.forStmt_iff",
+    "CppStd.Statements01.Iter.ForLoop.iterExpr_intro",
+    "CppStd.Statements01.Semantics.ForLoop",
+    "CppStd.Statements01.Semantics.forCond"
+   ],
+   "gaps": "The equivalence of the for statement with its while-form is stated by the desugaring function only, not proven."
+  },
+  {
+   "label": "stmt.ranged",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Statements01.Iter.RangeForm",
+    "CppStd.Statements01.Iter.RangeFacts",
+    "CppStd.Statements01.Iter.RangeFacts.form",
+    "CppStd.Statements01.Iter.RangeHidden",
+    "CppStd.Statements01.Iter.rangedForLoop",
+    "CppStd.Statements01.Iter.RangeLoop.done_eq",
+    "CppStd.Statements01.Iter.RangeLoop.break_eq",
+    "CppStd.Statements01.Iter.Steps.rangedFor_iff",
+    "CppStd.Statements01.Semantics.RangeLoop",
+    "CppStd.Statements01.Semantics.Hooks.initRange",
+    "CppStd.Statements01.Semantics.Hooks.rangeStep",
+    "CppStd.Statements01.Syntax.ForRangeDecl"
+   ],
+   "gaps": "The deduction of the range's type and begin/end (array, member, free forms) is captured by RangeFacts only, without typing rules; the equivalence with rangedForLoop is not proven."
+  },
+  {
+   "label": "stmt.expand",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Statements01.Iter.Operand.isExpansionList",
+    "CppStd.Statements01.Iter.ExpansionKind",
+    "CppStd.Statements01.Iter.ExpansionFacts",
+    "CppStd.Statements01.Iter.ExpansionFacts.expansionIterable",
+    "CppStd.Statements01.Iter.ExpansionFacts.kind",
+    "CppStd.Statements01.Iter.ExpansionFacts.count",
+    "CppStd.Statements01.Iter.enumerate",
+    "CppStd.Statements01.Iter.destructuringZero",
+    "CppStd.Statements01.Iter.expansionRequiresCFL",
+    "CppStd.Statements01.Iter.Steps.expansion_iff",
+    "CppStd.Statements01.Semantics.Hooks.expansionRuns",
+    "CppStd.Statements01.Iter.ForRangeDecl.name",
+    "CppStd.Statements01.Iter.DesugarHooks",
+    "CppStd.Statements01.Iter.constexprPresent",
+    "CppStd.Statements01.Iter.constexprPresent_of_mem",
+    "CppStd.Statements01.Iter.iterBody",
+    "CppStd.Statements01.Iter.elementBody",
+    "CppStd.Statements01.Iter.expansionDesugar",
+    "CppStd.Statements01.Iter.enumerate_length",
+    "CppStd.Statements01.Iter.expansionDesugar_braced",
+    "CppStd.Statements01.Iter.ExpansionFacts.count_iterating",
+    "CppStd.Statements01.Iter.ExpansionFacts.count_destructuring",
+    "CppStd.Statements01.Iter.expansionDesugar_destructuring_zero",
+    "CppStd.Statements01.Iter.expansionDesugar_destructuring_succ",
+    "CppStd.Statements01.Iter.StmtList.toList_append",
+    "CppStd.Statements01.Iter.StmtList.append_assoc"
+   ],
+   "gaps": "The equivalence of [stmt.expand]/5 is a desugaring function with shape lemmas (length, zero/succ destructuring); it is not proved equal to Steps.expansion since plain Steps has no induction principle (would need fuel). Examples of \u00b66\u20138 are illustrative on Unit."
+  },
+  {
+   "label": "stmt.jump",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Introductory subclause without numbered paragraphs."
+  },
+  {
+   "label": "stmt.jump.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Statements01.JumpTarget",
+    "CppStd.Statements01.Jump.Stmt.isJump",
+    "CppStd.Statements01.Jump.Result.not_normal_of_jump",
+    "CppStd.Statements01.Jump.Stmt.isTransfer",
+    "CppStd.Statements01.Jump.Result.isExit_of_transfer"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.break",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Statements01.Semantics.Steps.break_eq",
+    "CppStd.Statements01.Jump.Steps.break_none_eq",
+    "CppStd.Statements01.Jump.Steps.breakLabel_eq",
+    "CppStd.Statements01.Jump.breakTargetOK",
+    "CppStd.Statements01.Jump.Steps.whileBreak_normally",
+    "CppStd.Statements01.Jump.StepsSeq.continueAfterBreak",
+    "CppStd.Statements01.Select.Stmt.isBreakable",
+    "CppStd.Statements01.Select.Stmt.isBreakable_spec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.cont",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Statements01.Semantics.Steps.continue_eq",
+    "CppStd.Statements01.Jump.Steps.continue_none_eq",
+    "CppStd.Statements01.Jump.continueTargetOK",
+    "CppStd.Statements01.Jump.Steps.whileContinue",
+    "CppStd.Statements01.Jump.Steps.doWhileContinue",
+    "CppStd.Statements01.Select.Stmt.isContinuable"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.return",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Statements01.Jump.ReturnContext",
+    "CppStd.Statements01.Jump.returnWF",
+    "CppStd.Statements01.Jump.Steps.return_iff",
+    "CppStd.Statements01.Jump.Steps.returnNone_eq",
+    "CppStd.Statements01.Jump.Steps.returnValue_of_eval",
+    "CppStd.Statements01.Semantics.operandResult",
+    "CppStd.Statements01.Jump.FunctionKind",
+    "CppStd.Statements01.Jump.FunctionKind.flowsOffEndAsReturnNone",
+    "CppStd.Statements01.Jump.FunctionKind.flowOffEndBehavior",
+    "CppStd.Statements01.Jump.Steps.flowOffEnd_as_returnNone",
+    "CppStd.Statements01.Jump.FunctionKind.flowOffEndBehavior_other",
+    "CppStd.Statements01.Jump.ReturnEvent",
+    "CppStd.Statements01.Jump.ReturnEvent.sequence",
+    "CppStd.Statements01.Jump.ReturnEvent.index",
+    "CppStd.Statements01.Jump.ReturnEvent.sequencedBefore",
+    "CppStd.Statements01.Jump.ReturnEvent.sequencedBefore_trans",
+    "CppStd.Statements01.Jump.ReturnEvent.copyInit_before_destroyTemps",
+    "CppStd.Statements01.Jump.ReturnEvent.destroyTemps_before_destroyLocals",
+    "CppStd.Statements01.Jump.ReturnEvent.destroyLocals_before_postconditions",
+    "CppStd.Statements01.Jump.ReturnEvent.postconditions_before_destroyParams",
+    "CppStd.Statements01.Jump.ReturnEvent.copyInit_before_destroyParams",
+    "CppStd.Statements01.Jump.ReturnEvent.sequencedBefore_irrefl",
+    "CppStd.Statements01.Jump.ReturnBindingFacts",
+    "CppStd.Statements01.Jump.ReturnBindingFacts.returnWF"
+   ],
+   "gaps": "Flowing off the end is modelled per FunctionKind; `main` is treated as defined (return 0) per [basic.start.main]. The sequencing of \u00b65 is an abstract strict order, not integrated into Steps. The invented std::is_convertible function exception is documented, not modelled."
+  },
+  {
+   "label": "stmt.return.coroutine",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Statements01.Jump.Steps.coReturn_iff",
+    "CppStd.Statements01.Jump.CoroutineReturnKind",
+    "CppStd.Statements01.Jump.coReturnWF",
+    "CppStd.Statements01.Jump.FunctionKind.flowOffEndBehavior_coroutine_returnVoid",
+    "CppStd.Statements01.Jump.FunctionKind.flowOffEndBehavior_coroutine_noReturnVoid"
+   ],
+   "gaps": "Only the flow-off-end rule is theorem-level; the return_value/return_void overload resolution itself is abstracted into CoroutineReturnKind."
+  },
+  {
+   "label": "stmt.goto",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Statements01.Semantics.Steps.goto",
+    "CppStd.Statements01.Jump.Steps.goto_eq",
+    "CppStd.Statements01.Jump.gotoTargetExists",
+    "CppStd.Statements01.Jump.transferIntoScopeOK",
+    "CppStd.Statements01.Pre.declaredLabels",
+    "CppStd.Statements01.Pre.gotoTargets",
+    "CppStd.Statements01.Decl.transferOK"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.contract.assert",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Statements01.Assert.ContractAssertion",
+    "CppStd.Statements01.Assert.ContractAssertion.value",
+    "CppStd.Statements01.Assert.ContractAssertion.wellFormed",
+    "CppStd.Statements01.Assert.Steps.assertTrue_iff",
+    "CppStd.Statements01.Assert.Steps.assertFalse_iff",
+    "CppStd.Statements01.Assert.StepsSeq.assertSequence",
+    "CppStd.Statements01.Assert.StepsSeq.consecutiveAsserts",
+    "CppStd.Statements01.Assert.StepsSeq.assertSequence_true"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stmt.dcl",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Statements01.Decl.DeclarationFacts",
+    "CppStd.Statements01.Decl.DeclarationFacts.hides",
+    "CppStd.Statements01.Decl.DeclarationFacts.visibleNames",
+    "CppStd.Statements01.Decl.DeclarationFacts.activeAt",
+    "CppStd.Statements01.Decl.transferOK",
+    "CppStd.Statements01.Decl.JumpKind",
+    "CppStd.Statements01.Decl.transferIsJump",
+    "CppStd.Statements01.Decl.transferWF",
+    "CppStd.Statements01.Decl.destroyedOnExit",
+    "CppStd.Statements01.Decl.StaticInitFacts",
+    "CppStd.Statements01.Decl.StaticInitFacts.needsInit",
+    "CppStd.Statements01.Decl.StaticInitFacts.waits",
+    "CppStd.Statements01.Decl.StaticInitFacts.recursiveReentry",
+    "CppStd.Statements01.Decl.Steps.decl_iff",
+    "CppStd.Statements01.Decl.Steps.decl_none",
+    "CppStd.Statements01.Decl.DestroyOps",
+    "CppStd.Statements01.Decl.StaticInitFacts.destroy",
+    "CppStd.Statements01.Decl.StaticInitFacts.destroy_isSome_iff_constructed",
+    "CppStd.Statements01.Decl.StaticInitFacts.destroy_eq_none_of_not_constructed",
+    "CppStd.Statements01.Decl.StaticInitFacts.destroyed_not_constructed"
+   ],
+   "gaps": "Destroy/construct bookkeeping is a per-state record; the destroy-iff-constructed theorem is relative to DestroyOps. [stmt.dcl]/2 transfer rules are predicates over DeclarationFacts, not theorems about Steps."
+  },
+  {
+   "label": "stmt.ambig",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Statements01.Decl.DisambiguationFacts",
+    "CppStd.Statements01.Decl.DisambiguationFacts.isDeclaration",
+    "CppStd.Statements01.Decl.DisambiguationFacts.isDeclarationTrailing",
+    "CppStd.Statements01.Decl.DisambiguationFacts.resolve",
+    "CppStd.Statements01.Decl.DisambiguationFacts.resolve_purelySyntactic",
+    "CppStd.Statements01.Decl.DisambiguationFacts.resolve_selfBound",
+    "CppStd.Statements01.Pre.AmbiguousCondition",
+    "CppStd.Statements01.Decl.DisambiguationFacts.resolveWF",
+    "CppStd.Statements01.Decl.DisambiguationFacts.resolveWF_of_illFormedDeclaration",
+    "CppStd.Statements01.Decl.DisambiguationFacts.isDeclaration_depends_only_on_typeNames",
+    "CppStd.Statements01.Decl.DisambiguationFacts.isDeclarationTrailing_requires_auto"
+   ],
+   "gaps": "Disambiguation facts are abstract predicates on E; no parser is modelled."
+  }
+ ]
+}

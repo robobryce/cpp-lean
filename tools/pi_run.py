@@ -6,7 +6,7 @@ HOME = os.path.expanduser('~')
 REPO = f'{HOME}/repos/cpp-lean'
 BASE = f'{HOME}/work/_base'
 WORK = f'{HOME}/work'
-OUT = f'{HOME}/unit-tarballs'
+OUT = os.environ.get('OUT', f'{HOME}/unit-tarballs')
 DRAFT = f'{HOME}/repos/cppdraft/source'
 ENV = dict(os.environ, PATH=f"{HOME}/.local/bin:{HOME}/.elan/bin:" + os.environ['PATH'])
 UNITS = json.load(open(f'{REPO}/units.json'))

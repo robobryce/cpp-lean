@@ -1,0 +1,841 @@
+{
+ "unit": "support-02",
+ "module": "CppStd.U.Support02",
+ "labels": [
+  {
+   "label": "support.dynamic",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.structure"
+   ],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "support.dynamic.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "new.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support02.structure",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "No paragraphs; the synopsis is data (OpSignature list); the empty tag types nothrow_t and destroying_delete_t are not given separate declarations."
+  },
+  {
+   "label": "new.delete",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "new.delete.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "new.delete.single",
+   "paragraphs": 21,
+   "formalized": 21,
+   "decls": [
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": "Preconditions (10-11) and effects (15) are stated over an abstract heap of blocks; reuse of reclaimed storage (16) is recorded only as the unspecified behavior class."
+  },
+  {
+   "label": "new.delete.array",
+   "paragraphs": 19,
+   "formalized": 19,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "Specified together with the single-object forms (shared preconditions, required behavior, defaults, replacement rules); the footnote is captured as arrayNewSize."
+  },
+  {
+   "label": "new.delete.placement",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "new.delete.dataraces",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.structure",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "alloc.errors",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "bad.alloc",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "new.badlength",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "new.handler",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.inductive"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "set.new.handler",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "get.new.handler",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ptr.launder",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.structure"
+   ],
+   "gaps": "Paragraph 5 (note) is not formalized beyond the Replacement model of [basic.life]/8 used for the example; type similarity and reachability are parameters (TypeSimilarity, Reachability)."
+  },
+  {
+   "label": "hardware.interference",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.rtti",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "support.rtti.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "typeinfo.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "No paragraphs; the synopsis is data (TypeinfoEntity list)."
+  },
+  {
+   "label": "type.info",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "The remark that name() may be a null-terminated multibyte string suitable for conversion to wstring is not captured beyond the NTBS model."
+  },
+  {
+   "label": "bad.cast",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "bad.typeid",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "type.index.synopsis",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "No paragraphs; the synopsis is data (TypeindexEntity list)."
+  },
+  {
+   "label": "type.index",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.srcloc",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "source.location.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.srcloc.class",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "support.srcloc.class.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.srcloc.cons",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "Paragraph 2 (remarks on default member initializers / default arguments) is captured only as the recommended-correspondence predicate correspondsTo with the site argument of current; the example is checked on the exampleCurrent implementation."
+  },
+  {
+   "label": "support.srcloc.obs",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.exception",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "support.exception.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "exception.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "No paragraphs; the synopsis is data (ExceptionSynEntity list with constexpr/noexcept/noreturn flags)."
+  },
+  {
+   "label": "exception",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": "Paragraph 5 (the destructor destroys an object of class exception) has no formal content beyond the class model."
+  },
+  {
+   "label": "bad.exception",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "exception.terminate",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "terminate.handler",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "set.terminate",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "get.terminate",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "terminate",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.inductive"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "uncaught.exceptions",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "propagation",
+   "paragraphs": 14,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": "Paragraph 5 (no implicit conversion to arithmetic, enumeration or pointer types) cannot be expressed beyond exception_ptr being a distinct structure without coercions; paragraph 6 is a note."
+  },
+  {
+   "label": "except.nested",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.instance",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.contract",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "contracts.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.structure"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.contract.enum",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.contract.violation",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Support02.structure",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "The recommended contents of comment() and location() are predicates over an undecidable isTextOfPredicate / siteOf parameter."
+  },
+  {
+   "label": "support.contract.invoke",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.def"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.initlist",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support02.def"
+   ],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "support.initlist.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": "Signal-safety is a predicate on an implementation-provided signalSafe relation ([support.signal])."
+  },
+  {
+   "label": "initializer.list.syn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.abbrev",
+    "CppStd.Support02.structure",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.def"
+   ],
+   "gaps": "Paragraph 1's note on representations is reflected in the model (base address plus shared backing list); copying shares the backing array."
+  },
+  {
+   "label": "support.initlist.cons",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.initlist.access",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.inductive",
+    "CppStd.Support02.def",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem",
+    "CppStd.Support02.theorem"
+   ],
+   "gaps": ""
+  }
+ ]
+}

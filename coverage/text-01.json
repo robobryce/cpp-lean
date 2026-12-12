@@ -1,0 +1,642 @@
+{
+ "unit": "text-01",
+ "module": "CppStd.U.Text01",
+ "labels": [
+  {
+   "label": "text",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Clause heading only; no numbered paragraphs."
+  },
+  {
+   "label": "text.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text01.textLibrarySummary",
+    "CppStd.Text01.SummaryRow"
+   ],
+   "gaps": "Table text.summary is transcribed as `textLibrarySummary` (each row names a library entity); the paragraph text is a summary table with no numbered paragraphs."
+  },
+  {
+   "label": "charconv",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause heading only."
+  },
+  {
+   "label": "charconv.syn",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Text01.CharsFormat",
+    "CppStd.Text01.Errc",
+    "CppStd.Text01.ToCharsResult",
+    "CppStd.Text01.ToCharsResult.toBool",
+    "CppStd.Text01.FromCharsResult",
+    "CppStd.Text01.FromCharsResult.toBool",
+    "CppStd.Text01.toCharsInt",
+    "CppStd.Text01.fromCharsInt",
+    "CppStd.Text01.toCharsFloat",
+    "CppStd.Text01.fromCharsFloat"
+   ],
+   "gaps": "The synopsis is captured as the signatures of the modelled functions; the declaration forms (char*, const char*) are implicit in the List Char inputs."
+  },
+  {
+   "label": "charconv.to.chars",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": [
+    "CppStd.Text01.toCharsInt",
+    "CppStd.Text01.toCharsIntExpects",
+    "CppStd.Text01.toCharsInt_agreement",
+    "CppStd.Text01.toCharsInt_ok_iff",
+    "CppStd.Text01.toCharsInt_fail",
+    "CppStd.Text01.toCharsFloat",
+    "CppStd.Text01.toCharsFloat_agreement",
+    "CppStd.Text01.FloatValue",
+    "CppStd.Text01.FloatPattern",
+    "CppStd.Text01.ConversionSpecifier",
+    "CppStd.Text01.conversionSpecifier",
+    "CppStd.Text01.RoundingMode",
+    "CppStd.Text01.roundUp",
+    "CppStd.Text01.roundUp_tiesToEven_half",
+    "CppStd.Text01.shortestPrecision?",
+    "CppStd.Text01.shortestPrecision?_spec"
+   ],
+   "gaps": "The shortest round-trip representation (/2) is modelled as an implementation-chosen precision satisfying the round-trip property (shortestPrecision?); the printf-style conversions are parameterized by RoundingMode/ConversionSpecifier for the implementation-defined rounding rather than derived from printf; the /3 specifier table is `ConversionSpecifier`."
+  },
+  {
+   "label": "charconv.from.chars",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Text01.fromCharsInt",
+    "CppStd.Text01.fromCharsIntExpects",
+    "CppStd.Text01.fromCharsIntMatch",
+    "CppStd.Text01.fromCharsInt_invalid_iff",
+    "CppStd.Text01.fromCharsInt_ok_iff",
+    "CppStd.Text01.fromCharsInt_out_of_range",
+    "CppStd.Text01.fromCharsInt_agreement",
+    "CppStd.Text01.fromCharsFloat",
+    "CppStd.Text01.fromCharsFloatMatch",
+    "CppStd.Text01.fromCharsFloat_invalid_iff",
+    "CppStd.Text01.fromCharsFloat_out_of_range",
+    "CppStd.Text01.fromCharsFloat_agreement",
+    "CppStd.Text01.scanInt",
+    "CppStd.Text01.scanFloat"
+   ],
+   "gaps": "The pattern grammar of the 'C' locale subject sequence is encoded in the scanners scanInt/scanFloat and their lemmas (sign, leading zeros, '0x'/'0X' prefix, exponent rules per format); loc.errc values invalid_argument and result_out_of_range are the two failure outcomes."
+  },
+  {
+   "label": "localization",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Clause heading only."
+  },
+  {
+   "label": "localization.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Text01.CulturalConcern",
+    "CppStd.Text01.localizationSummary"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text01.SynopsisKind",
+    "CppStd.Text01.SynopsisEntry",
+    "CppStd.Text01.localeSynopsis",
+    "CppStd.Text01.classificationFunctions",
+    "CppStd.Text01.classificationFunctions_length"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locales",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause heading only."
+  },
+  {
+   "label": "locale",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text01.Locale",
+    "CppStd.Text01.FacetPayload",
+    "CppStd.Text01.FacetPayload.interface",
+    "CppStd.Text01.FacetPayload.WellTyped",
+    "CppStd.Text01.Locale.WellFormed"
+   ],
+   "gaps": "Class heading: the synopsis members are the signatures modelled in the [locale.general]..[locale.statics] entries."
+  },
+  {
+   "label": "locale.general",
+   "paragraphs": 9,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Text01.Locale",
+    "CppStd.Text01.FacetPayload",
+    "CppStd.Text01.lookupFacet",
+    "CppStd.Text01.facet?",
+    "CppStd.Text01.hasFacet",
+    "CppStd.Text01.useFacet",
+    "CppStd.Text01.useFacet_throws_iff",
+    "CppStd.Text01.useFacet_ok_of_hasFacet",
+    "CppStd.Text01.facet?_eq_of_mem",
+    "CppStd.Text01.facet?_ctype_eq",
+    "CppStd.Text01.withFacet_user",
+    "CppStd.Text01.facet?_withFacet_ne",
+    "CppStd.Text01.classify_congr",
+    "CppStd.Text01.equal_of_unnamed",
+    "CppStd.Text01.equal_of_named",
+    "CppStd.Text01.nameString",
+    "CppStd.Text01.nameString_unnamed",
+    "CppStd.Text01.GlobalLocaleScope",
+    "CppStd.Text01.GlobalLocaleScope.raceAvoidanceRequired"
+   ],
+   "gaps": "/3 is an example (iostream operator<< using use_facet<time_put>) with no normative content; the footnote on the deleted copy/assignment of facets is not modelled."
+  },
+  {
+   "label": "locale.types",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; its content is [locale.category] below."
+  },
+  {
+   "label": "locale.category",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Text01.StdCategory",
+    "CppStd.Text01.Category",
+    "CppStd.Text01.Category.none",
+    "CppStd.Text01.Category.collate",
+    "CppStd.Text01.Category.ctype",
+    "CppStd.Text01.Category.monetary",
+    "CppStd.Text01.Category.numeric",
+    "CppStd.Text01.Category.time",
+    "CppStd.Text01.Category.messages",
+    "CppStd.Text01.Category.all",
+    "CppStd.Text01.Category.single",
+    "CppStd.Text01.Category.bor",
+    "CppStd.Text01.Category.band",
+    "CppStd.Text01.Category.beq",
+    "CppStd.Text01.Category.toMask",
+    "CppStd.Text01.Category.borAll",
+    "CppStd.Text01.Category.members",
+    "CppStd.Text01.Category.Valid",
+    "CppStd.Text01.Category.selects",
+    "CppStd.Text01.Category.selects_iff_mem",
+    "CppStd.Text01.numericFacetUses",
+    "CppStd.Text01.NumericFacetAccess",
+    "CppStd.Text01.FacetTemplateParameter",
+    "CppStd.Text01.CharacterContainerTypes",
+    "CppStd.Text01.CharacterContainerTypes.denotedBy",
+    "CppStd.Text01.facetParameterConventions"
+   ],
+   "gaps": "The exposition-only mask values are fixed as the draft's values (0x010..0x200, all = 0x3F0); 'category is a bitmask type' is modelled by bor/band and their laws."
+  },
+  {
+   "label": "locale.facet",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Text01.Facet",
+    "CppStd.Text01.Facet.lifetime",
+    "CppStd.Text01.FacetLifetime",
+    "CppStd.Text01.facetArgumentConformance",
+    "CppStd.Text01.facetArgument_const",
+    "CppStd.Text01.facetArgument_volatile",
+    "CppStd.Text01.facetArgument_notFacet",
+    "CppStd.Text01.FacetCtor",
+    "CppStd.Text01.BynameCtors"
+   ],
+   "gaps": "The deleted copy constructor and copy assignment of locale::facet and its protected constructor are represented by the FacetCtor/BynameCtors specification of constructor arguments only."
+  },
+  {
+   "label": "locale.id",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text01.FacetId",
+    "CppStd.Text01.Facet.id",
+    "CppStd.Text01.lookupFacet"
+   ],
+   "gaps": "/2 is a note on an initialization strategy (ids initialized on first installation, relying on zero-initialized static storage); it has no normative content. The deleted copy/assignment of locale::id is not modelled."
+  },
+  {
+   "label": "locale.cons",
+   "paragraphs": 17,
+   "formalized": 17,
+   "decls": [
+    "CppStd.Text01.GlobalLocale",
+    "CppStd.Text01.Locale.default",
+    "CppStd.Text01.Locale.initialGlobal",
+    "CppStd.Text01.Locale.initialGlobal_default",
+    "CppStd.Text01.Locale.named",
+    "CppStd.Text01.Locale.named_valid",
+    "CppStd.Text01.Locale.named_invalid",
+    "CppStd.Text01.Locale.named_null",
+    "CppStd.Text01.Locale.named_C",
+    "CppStd.Text01.Locale.named_empty",
+    "CppStd.Text01.Locale.named_name",
+    "CppStd.Text01.Locale.selectsFacet",
+    "CppStd.Text01.Locale.selectsFacet_none",
+    "CppStd.Text01.Locale.withCategories",
+    "CppStd.Text01.Locale.withCategories_name",
+    "CppStd.Text01.Locale.withCategories_valid",
+    "CppStd.Text01.Locale.withCategories_invalid",
+    "CppStd.Text01.Locale.withCategories_null",
+    "CppStd.Text01.Locale.withCategories_expects",
+    "CppStd.Text01.Locale.withCategories_keeps",
+    "CppStd.Text01.Locale.withFacet",
+    "CppStd.Text01.Locale.withFacet_null",
+    "CppStd.Text01.Locale.withFacet_name",
+    "CppStd.Text01.Locale.withFacet_facet?",
+    "CppStd.Text01.Locale.withFacet_wellFormed",
+    "CppStd.Text01.Locale.combineCategories",
+    "CppStd.Text01.Locale.combineCategories_none",
+    "CppStd.Text01.Locale.combineCategories_named",
+    "CppStd.Text01.Locale.combineCategories_unnamed",
+    "CppStd.Text01.Locale.combineCategories_none_eq",
+    "CppStd.Text01.Locale.destroy",
+    "CppStd.Text01.mem_destroy_iff",
+    "CppStd.Text01.Locale.assign",
+    "CppStd.Text01.assign_self"
+   ],
+   "gaps": "The const string& constructors (/5, /10) coincide with the const char* constructors in the model since both take a String; 'a copy of other' (copy constructor) is structure equality of the record; noexcept is not modelled."
+  },
+  {
+   "label": "locale.members",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Text01.Locale.combine",
+    "CppStd.Text01.combine_throws_iff",
+    "CppStd.Text01.combine_name",
+    "CppStd.Text01.Locale.nameString",
+    "CppStd.Text01.nameString_unnamed",
+    "CppStd.Text01.nameString_named",
+    "CppStd.Text01.encodingMandate",
+    "CppStd.Text01.Locale.encodingOf"
+   ],
+   "gaps": "The text_encoding object returned by encoding() is an opaque result type β supplied as a parameter (the encoding scheme is implementation-defined)."
+  },
+  {
+   "label": "locale.operators",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Text01.Locale.equal",
+    "CppStd.Text01.equal_refl",
+    "CppStd.Text01.equal_symm",
+    "CppStd.Text01.equal_trans",
+    "CppStd.Text01.Locale.less",
+    "CppStd.Text01.less_eq_compare",
+    "CppStd.Text01.CollateOrder",
+    "CppStd.Text01.less_irrefl",
+    "CppStd.Text01.less_trans"
+   ],
+   "gaps": "/5 is an example (std::sort with a locale as comparator). 'Meets the requirements for a comparator predicate' (/4) is proved for collate facets whose compare is a strict weak order (CollateOrder)."
+  },
+  {
+   "label": "locale.statics",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Text01.Locale.setGlobal",
+    "CppStd.Text01.global_default",
+    "CppStd.Text01.global_returns",
+    "CppStd.Text01.Locale.globalCEvent",
+    "CppStd.Text01.global_only",
+    "CppStd.Text01.Locale.classic",
+    "CppStd.Text01.classic_eq_named",
+    "CppStd.Text01.classic_name",
+    "CppStd.Text01.classic_has_table_facets"
+   ],
+   "gaps": "The call setlocale(LC_ALL, name) and the data-race note are recorded as the implementation-defined C-locale effect (globalCEvent), not executed."
+  },
+  {
+   "label": "locale.global.templates",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Text01.Locale.useFacet",
+    "CppStd.Text01.useFacet_throws_iff",
+    "CppStd.Text01.useFacet_ok_of_hasFacet",
+    "CppStd.Text01.useFacet_ok_of_mem",
+    "CppStd.Text01.Locale.hasFacet",
+    "CppStd.Text01.facet?_withFacet_ne"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.convenience",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "classification",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text01.Locale.classify",
+    "CppStd.Text01.classify_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "conversions.character",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Text01.Locale.toUpper",
+    "CppStd.Text01.Locale.toLower",
+    "CppStd.Text01.toUpper_toLower_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.categories",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "locale.categories.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Text01.IOSBase",
+    "CppStd.Text01.IOState",
+    "CppStd.Text01.FormatContext",
+    "CppStd.Text01.PutGet",
+    "CppStd.Text01.PutGet.GetSpec",
+    "CppStd.Text01.PutGet.alwaysFail",
+    "CppStd.Text01.PutGet.alwaysFail_getSpec",
+    "CppStd.Text01.PutGet.Interchangeable",
+    "CppStd.Text01.PutGet.Interchangeable.refl",
+    "CppStd.Text01.PutGet.Interchangeable.symm",
+    "CppStd.Text01.PutGet.Interchangeable.trans",
+    "CppStd.Text01.PutGet.interchangeable_getSpec"
+   ],
+   "gaps": "/3 (unspecified whether one virtual function calls another) has no observable content; it is captured as the interchangeability of facets with equal member results."
+  },
+  {
+   "label": "category.ctype",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "category.ctype.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text01.Mask",
+    "CppStd.Text01.CtypeMaskName",
+    "CppStd.Text01.CtypeMaskName.value",
+    "CppStd.Text01.CtypeMaskName.function",
+    "CppStd.Text01.classificationMask",
+    "CppStd.Text01.Mask.Valid",
+    "CppStd.Text01.Mask.valid_named",
+    "CppStd.Text01.mask_ne_zero_iff_testBit"
+   ],
+   "gaps": "The mask constants are fixed to the exposition values of the draft (space 0x0001 .. blank 0x1000, alnum/graph as ors)."
+  },
+  {
+   "label": "locale.ctype",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "locale.ctype.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Text01.Ctype",
+    "CppStd.Text01.Ctype.is",
+    "CppStd.Text01.Ctype.isRange",
+    "CppStd.Text01.Ctype.scanIs",
+    "CppStd.Text01.Ctype.scanNot",
+    "CppStd.Text01.Ctype.toupper",
+    "CppStd.Text01.Ctype.tolower",
+    "CppStd.Text01.Ctype.widen",
+    "CppStd.Text01.Ctype.narrow"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.ctype.members",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Text01.Ctype.is",
+    "CppStd.Text01.Ctype.isRange",
+    "CppStd.Text01.Ctype.scanIs",
+    "CppStd.Text01.Ctype.scanNot",
+    "CppStd.Text01.Ctype.toupper",
+    "CppStd.Text01.Ctype.toupperRange",
+    "CppStd.Text01.Ctype.tolower",
+    "CppStd.Text01.Ctype.tolowerRange",
+    "CppStd.Text01.Ctype.widen",
+    "CppStd.Text01.Ctype.widenRange",
+    "CppStd.Text01.Ctype.narrow",
+    "CppStd.Text01.Ctype.narrowRange",
+    "CppStd.Text01.members_forward"
+   ],
+   "gaps": "Members forward to the virtual functions (members_forward); the 'low'/'high' pointer-form is modelled on lists."
+  },
+  {
+   "label": "locale.ctype.virtuals",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": [
+    "CppStd.Text01.Ctype.Conforms",
+    "CppStd.Text01.Ctype.Tables",
+    "CppStd.Text01.Ctype.ofTables",
+    "CppStd.Text01.ofTables_conforms",
+    "CppStd.Text01.codecvtCharChar"
+   ],
+   "gaps": "The implementation-defined classic tables are parameters (Tables); the /14 remark that the C locale is the classic table is captured by CtypeChar.classicTable."
+  },
+  {
+   "label": "locale.ctype.byname",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text01.ctypeByName",
+    "CppStd.Text01.ctypeByName_conforms"
+   ],
+   "gaps": "Heading plus a synopsis with no numbered paragraphs: the byname class is modelled as a conforming ctype parameterized by the named locale's semantics."
+  },
+  {
+   "label": "facet.ctype.special",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "facet.ctype.special.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text01.CtypeCharImplementation",
+    "CppStd.Text01.CtypeChar",
+    "CppStd.Text01.CtypeChar.ctorPrecondition",
+    "CppStd.Text01.CtypeChar.construct",
+    "CppStd.Text01.CtypeChar.construct_table"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.ctype.char.dtor",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text01.CtypeChar.dtorDeletes",
+    "CppStd.Text01.CtypeChar.dtorDeletes_classic",
+    "CppStd.Text01.CtypeChar.dtorDeletes_supplied"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.ctype.char.members",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Text01.CtypeChar.is",
+    "CppStd.Text01.CtypeChar.isRange",
+    "CppStd.Text01.CtypeChar.scanIs",
+    "CppStd.Text01.CtypeChar.scanNot",
+    "CppStd.Text01.CtypeChar.toupper",
+    "CppStd.Text01.CtypeChar.toupperRange",
+    "CppStd.Text01.CtypeChar.tolower",
+    "CppStd.Text01.CtypeChar.tolowerRange",
+    "CppStd.Text01.CtypeChar.widen",
+    "CppStd.Text01.CtypeChar.widenRange",
+    "CppStd.Text01.CtypeChar.narrow",
+    "CppStd.Text01.CtypeChar.narrowRange",
+    "CppStd.Text01.CtypeChar.lookup"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.ctype.char.statics",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text01.classicTable",
+    "CppStd.Text01.classicIs",
+    "CppStd.Text01.classicTableList",
+    "CppStd.Text01.classicTableList_length",
+    "CppStd.Text01.classicTable_alnum",
+    "CppStd.Text01.classicTable_graph"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.ctype.char.virtuals",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text01.CtypeChar.virtuals",
+    "CppStd.Text01.CtypeChar.virtuals_conforms",
+    "CppStd.Text01.CtypeChar.forward",
+    "CppStd.Text01.CtypeChar.is_eq_doIs",
+    "CppStd.Text01.CtypeChar.is_classic"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.codecvt",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "locale.codecvt.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Text01.CodecvtResult",
+    "CppStd.Text01.CodecvtOutcome",
+    "CppStd.Text01.Codecvt",
+    "CppStd.Text01.Codecvt.doOut",
+    "CppStd.Text01.Codecvt.doIn",
+    "CppStd.Text01.Codecvt.doUnshift",
+    "CppStd.Text01.Codecvt.encoding",
+    "CppStd.Text01.Codecvt.alwaysNoconv",
+    "CppStd.Text01.Codecvt.doLength",
+    "CppStd.Text01.Codecvt.doMaxLength"
+   ],
+   "gaps": "The internT/externT/stateT parameters are fixed to char/wchar_t kinds and mbstate_t (Unit); other specializations are parameters of the generic Codecvt structure."
+  },
+  {
+   "label": "locale.codecvt.members",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Text01.Codecvt.out",
+    "CppStd.Text01.Codecvt.«in»",
+    "CppStd.Text01.Codecvt.unshift",
+    "CppStd.Text01.Codecvt.encoding",
+    "CppStd.Text01.Codecvt.alwaysNoconv",
+    "CppStd.Text01.Codecvt.length",
+    "CppStd.Text01.Codecvt.doMaxLength",
+    "CppStd.Text01.members_forward"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.codecvt.virtuals",
+   "paragraphs": 15,
+   "formalized": 15,
+   "decls": [
+    "CppStd.Text01.Codecvt.Conforms",
+    "CppStd.Text01.UnshiftSpec",
+    "CppStd.Text01.EncodingMeaning",
+    "CppStd.Text01.AlwaysNoconvMeaning",
+    "CppStd.Text01.LengthSpec",
+    "CppStd.Text01.MaxLengthMeaning",
+    "CppStd.Text01.codecvtCharChar_conforms",
+    "CppStd.Text01.codecvtCharChar_unshift",
+    "CppStd.Text01.codecvtCharChar_lengthSpec",
+    "CppStd.Text01.codecvtCharChar_maxLengthMeaning",
+    "CppStd.Text01.codecvtCharChar_encoding",
+    "CppStd.Text01.codecvtCharChar_noconv"
+   ],
+   "gaps": "The out/in/unshift semantics are specified as the Conforms structure relating the virtual functions through the result table [locale.codecvt.inout] (ok, the third result, error/noconv with consumed/produced/state); the filebuf paragraph (/15) is the `filebuf` field."
+  },
+  {
+   "label": "locale.codecvt.byname",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text01.codecvtByName",
+    "CppStd.Text01.codecvtByName_conforms"
+   ],
+   "gaps": "Heading plus synopsis without numbered paragraphs."
+  }
+ ]
+}
