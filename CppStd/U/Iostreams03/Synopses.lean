@@ -201,11 +201,6 @@ def basicStreambufVirtualMembers : List ClassMember :=
     ⟨"xsputn", .prot, true, "streambuf.virt.put"⟩,
     ⟨"overflow", .prot, true, "streambuf.virt.put"⟩]
 
-/-- [streambuf.general]/2: `basic_streambuf` serves as a base class for
-deriving stream buffers whose objects each control two character sequences,
-an *input sequence* and an *output sequence*. -/
-theorem basicStreambuf_controls_two_sequences
-    (_m : Members Locale) : True := trivial
 
 /-- Every virtual member of the class synopsis is protected. -/
 theorem virtual_members_protected :

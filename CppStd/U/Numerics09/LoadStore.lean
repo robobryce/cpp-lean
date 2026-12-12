@@ -213,9 +213,6 @@ theorem uncheckedLoad_eq_partialLoad {U T : Type} (cast : U → T) (dflt : T) (n
     (mask : SimdMask) (h : n ≤ r.length) :
     uncheckedLoad cast dflt n r mask h = partialLoad cast dflt n r mask := rfl
 
-/-- [simd.loadstore]/5 (Remarks): the default argument for `V` is
-`basic_vec<ranges::range_value_t<R>>`, i.e. the element type of the range. -/
-theorem uncheckedLoad_defaultV (U : Type) (_n : Nat) (_r : List U) : True := trivial
 
 /-! ## `partial_store` -/
 

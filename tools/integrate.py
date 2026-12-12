@@ -60,7 +60,7 @@ def integrate(path):
 def regenerate():
     mods = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'CppStd/U')) if f.endswith('.lean'))
     open(os.path.join(ROOT, 'CppStd/Units.lean'), 'w').write(''.join(f'import CppStd.U.{m}\n' for m in mods))
-    rows, tp, tf, full, part, none_, missing = [], 0, 0, 0, 0, 0, []
+    rows, tp, tf, full, part, none_, missing, heading = [], 0, 0, 0, 0, 0, [], 0
     for uid, u in UNITS.items():
         p = os.path.join(ROOT, 'coverage', uid + '.json')
         if not os.path.exists(p): missing.append(uid); none_ += u['n_labels']; continue
@@ -68,14 +68,14 @@ def regenerate():
         for lab in u['labels']:
             l = by.get(lab, {}); n = int(l.get('paragraphs', 0) or 0); f = min(n, int(l.get('formalized', 0) or 0))
             tp += n; tf += f
-            st = 'full' if (f == n and (n or l.get('decls'))) else 'partial' if (f or l.get('decls')) else 'none'
-            full += st == 'full'; part += st == 'partial'; none_ += st == 'none'
+            st = 'full' if (f == n and (n or l.get('decls'))) else 'partial' if (f or l.get('decls')) else 'none' if n else 'heading'
+            full += st == 'full'; part += st == 'partial'; none_ += st == 'none'; heading += st == 'heading'
             rows.append(f"| {lab} | {uid} | {f}/{n} | {st} | {str(l.get('gaps', 'no coverage entry')).replace('|', '/').replace(chr(10), ' ')} |")
     total = sum(u['n_labels'] for u in UNITS.values())
     with open(os.path.join(ROOT, 'COVERAGE.md'), 'w') as o:
         o.write(f"# Coverage\n\nSelf-reported by each unit's author; see `coverage/*.json`.\n\n"
                 f"- Units integrated: {len(UNITS) - len(missing)}/{len(UNITS)}\n"
-                f"- Subclauses: {full} full, {part} partial, {none_} none (of {total})\n"
+                f"- Subclauses: {full} full, {part} partial, {none_} none, {heading} headings with no paragraphs or declarations of their own (of {total})\n"
                 f"- Numbered paragraphs captured: {tf}/{tp}\n"
                 f"- Units not integrated: {', '.join(missing) or 'none'}\n\n"
                 "| Subclause | Unit | Paragraphs | Status | Gaps |\n|---|---|---|---|---|\n" + '\n'.join(rows) + '\n')

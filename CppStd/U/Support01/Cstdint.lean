@@ -184,10 +184,6 @@ the mandatory names. -/
 def StdintImpl.declaresOnly (S : StdintImpl I) (P : StdintTypedef → Prop) : Prop :=
   ∀ d, (S.typeOf d).isSome → P d
 
-/-- The optional-without-obligation reading of [cstdint.syn]/3 is consistent:
-`int24_t` need not be declared even when a 24-bit type exists, since
-`exact_declared` only speaks about `N ∈ {8, 16, 32, 64}`. -/
-example (S : StdintImpl I) (_h24 : S.typeOf (StdintTypedef.exact true 24) = none) : True := trivial
 
 /-! ## [stdfloat.syn] Header `<stdfloat>` synopsis -/
 

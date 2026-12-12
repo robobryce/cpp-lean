@@ -13,9 +13,6 @@ namespace CppStd.Declarations03
 
 /-! ## Sameness of predicates and specifiers -/
 
-/-- Parameters are positional: a predicate does not depend on the names of the
-parameters of the declaration it is attached to. -/
-theorem PredExpr.paramNamesIrrelevant (p : PredExpr) (names₁ names₂ : List String) : True := trivial
 
 /-- [dcl.contract.func]/5: a predicate would satisfy the one-definition rule
 with itself in the same translation unit. -/
