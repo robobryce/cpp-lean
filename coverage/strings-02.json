@@ -1,0 +1,420 @@
+{
+ "unit": "strings-02",
+ "module": "CppStd.U.Strings02",
+ "labels": [
+  {
+   "label": "string.cons",
+   "paragraphs": 36,
+   "formalized": 36,
+   "decls": [
+    "CppStd.Strings02.Exn",
+    "CppStd.Strings02.TProfile.viewLike",
+    "CppStd.Strings02.MovedFrom",
+    "CppStd.Strings02.ctorAlloc",
+    "CppStd.Strings02.ctorAlloc_size",
+    "CppStd.Strings02.ctorCopy",
+    "CppStd.Strings02.CtorMove",
+    "CppStd.Strings02.ctorSubstrRlen",
+    "CppStd.Strings02.ctorSubstr",
+    "CppStd.Strings02.ctorSubstr_throws_iff",
+    "CppStd.Strings02.CtorSubstrMove",
+    "CppStd.Strings02.ctorSubstrMove_shouldAvoidAllocation",
+    "CppStd.Strings02.ctorPtrN",
+    "CppStd.Strings02.ctorPtrN_ensures",
+    "CppStd.Strings02.ctorView",
+    "CppStd.Strings02.ctorViewPosN",
+    "CppStd.Strings02.ctorCStr",
+    "CppStd.Strings02.ctorFill",
+    "CppStd.Strings02.ctorIter",
+    "CppStd.Strings02.ctorFromRange",
+    "CppStd.Strings02.ctorIl",
+    "CppStd.Strings02.CtorCopyAlloc",
+    "CppStd.Strings02.CtorMoveAlloc",
+    "CppStd.Strings02.ctorMoveAlloc_nothrow",
+    "CppStd.Strings02.opAssignCopy",
+    "CppStd.Strings02.opAssignCopy_eq",
+    "CppStd.Strings02.OpAssignMove",
+    "CppStd.Strings02.allocNoexcept",
+    "CppStd.Strings02.opAssignView",
+    "CppStd.Strings02.opAssignCStr",
+    "CppStd.Strings02.opAssignChar",
+    "CppStd.Strings02.opAssignIl",
+    "CppStd.Strings02.getAllocator_constructed"
+   ],
+   "gaps": "All 36 paragraphs have content. Approximations: allocator-thrown exceptions (bad_alloc) and element-wise construction via allocator_traits are not modeled; iterator-pair and range constructors take the already-traversed character sequence; deduction guides are captured only through their Constraints."
+  },
+  {
+   "label": "string.iterators",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Strings02.begin_",
+    "CppStd.Strings02.end_",
+    "CppStd.Strings02.rbegin",
+    "CppStd.Strings02.rend",
+    "CppStd.Strings02.deref_begin",
+    "CppStd.Strings02.begin_eq_end_iff",
+    "CppStd.Strings02.deref_end",
+    "CppStd.Strings02.rbegin_iterate",
+    "CppStd.Strings02.rbegin_deref"
+   ],
+   "gaps": "Iterators are modeled as distances from begin(); iterator category/type aliases are not modeled."
+  },
+  {
+   "label": "string.capacity",
+   "paragraphs": 20,
+   "formalized": 19,
+   "decls": [
+    "CppStd.Strings02.Exn",
+    "CppStd.Strings02.Outcome.Conforms",
+    "CppStd.Strings02.Impl",
+    "CppStd.Strings02.size",
+    "CppStd.Strings02.maxSize",
+    "CppStd.Strings02.capacity",
+    "CppStd.Strings02.ConstantTimeMember.complexity",
+    "CppStd.Strings02.resize",
+    "CppStd.Strings02.resizeDefault",
+    "CppStd.Strings02.resize_size",
+    "CppStd.Strings02.resize_prefix",
+    "CppStd.Strings02.OpResult",
+    "CppStd.Strings02.RawBuffer",
+    "CppStd.Strings02.resizeAndOverwrite_mandates",
+    "CppStd.Strings02.ResizeAndOverwritePre",
+    "CppStd.Strings02.resizeAndOverwrite",
+    "CppStd.Strings02.resizeAndOverwrite_size",
+    "CppStd.Strings02.ReferencesInvalidated",
+    "CppStd.Strings02.Reserve",
+    "CppStd.Strings02.reserve_capacity",
+    "CppStd.Strings02.reserve_noop",
+    "CppStd.Strings02.ShrinkToFit",
+    "CppStd.Strings02.shrinkToFit_complexity",
+    "CppStd.Strings02.shrinkToFit_noop",
+    "CppStd.Strings02.shrinkToFit_exact",
+    "CppStd.Strings02.clear",
+    "CppStd.Strings02.empty"
+   ],
+   "gaps": "Paragraph 11 (Recommended practice for resize_and_overwrite: avoid unnecessary copies/allocations, restore *(p + r) to charT()) is not formalized: it constrains implementation strategy, which the abstract value model cannot express."
+  },
+  {
+   "label": "string.access",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Strings02.ConstantTimeMember.complexity",
+    "CppStd.Strings02.subscript",
+    "CppStd.Strings02.subscript_ok_iff",
+    "CppStd.Strings02.subscript_nothrow",
+    "CppStd.Strings02.subscript_size",
+    "CppStd.Strings02.at_",
+    "CppStd.Strings02.front",
+    "CppStd.Strings02.back"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.modifiers",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "string.op.append",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Strings02.TProfile.viewLike",
+    "CppStd.Strings02.opAppendStr",
+    "CppStd.Strings02.opAppendView",
+    "CppStd.Strings02.opAppendCStr",
+    "CppStd.Strings02.opAppendChar",
+    "CppStd.Strings02.opAppendIl",
+    "CppStd.Strings02.opAppendChar_eq_pushBack"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.append",
+   "paragraphs": 18,
+   "formalized": 18,
+   "decls": [
+    "CppStd.Strings02.TProfile.viewLike",
+    "CppStd.Strings02.cstrSubstr",
+    "CppStd.Strings02.appendPtrN",
+    "CppStd.Strings02.appendStr",
+    "CppStd.Strings02.appendView",
+    "CppStd.Strings02.appendStrPosN",
+    "CppStd.Strings02.appendViewPosN",
+    "CppStd.Strings02.appendCStr",
+    "CppStd.Strings02.appendCStrPosN",
+    "CppStd.Strings02.appendFill",
+    "CppStd.Strings02.appendIter",
+    "CppStd.Strings02.appendRange",
+    "CppStd.Strings02.appendIl",
+    "CppStd.Strings02.pushBack",
+    "CppStd.Strings02.appendStr_eq",
+    "CppStd.Strings02.appendPtrN_size",
+    "CppStd.Strings02.appendPtrN_prefix",
+    "CppStd.Strings02.popBack_pushBack",
+    "CppStd.Strings02.opAppendChar_eq_pushBack"
+   ],
+   "gaps": "Iterator-pair/range arguments are taken as the already-traversed character sequence."
+  },
+  {
+   "label": "string.assign",
+   "paragraphs": 17,
+   "formalized": 17,
+   "decls": [
+    "CppStd.Strings02.TProfile.viewLike",
+    "CppStd.Strings02.cstrSubstr",
+    "CppStd.Strings02.allocNoexcept",
+    "CppStd.Strings02.assignPtrN",
+    "CppStd.Strings02.assignView",
+    "CppStd.Strings02.assignStr",
+    "CppStd.Strings02.AssignMove",
+    "CppStd.Strings02.assignStrPosN",
+    "CppStd.Strings02.assignViewPosN",
+    "CppStd.Strings02.assignCStr",
+    "CppStd.Strings02.assignCStrPosN",
+    "CppStd.Strings02.assignIl",
+    "CppStd.Strings02.assignFill",
+    "CppStd.Strings02.assignFill_eq",
+    "CppStd.Strings02.assignIter",
+    "CppStd.Strings02.assignRange"
+   ],
+   "gaps": "Iterator-pair/range arguments are taken as the already-traversed character sequence."
+  },
+  {
+   "label": "string.insert",
+   "paragraphs": 28,
+   "formalized": 28,
+   "decls": [
+    "CppStd.Strings02.Exn",
+    "CppStd.Strings02.Outcome.Conforms",
+    "CppStd.Strings02.TProfile.viewLike",
+    "CppStd.Strings02.ValidIter",
+    "CppStd.Strings02.insertPtrN",
+    "CppStd.Strings02.insertStr",
+    "CppStd.Strings02.insertView",
+    "CppStd.Strings02.insertViewPosN",
+    "CppStd.Strings02.insertStrPosN",
+    "CppStd.Strings02.insertCStr",
+    "CppStd.Strings02.insertFill",
+    "CppStd.Strings02.insertItChar",
+    "CppStd.Strings02.insertItFill",
+    "CppStd.Strings02.insertItIter",
+    "CppStd.Strings02.insertItRange",
+    "CppStd.Strings02.insertItIl",
+    "CppStd.Strings02.insertPtrN_ok",
+    "CppStd.Strings02.insertPtrN_outOfRange",
+    "CppStd.Strings02.insertPtrN_lengthError",
+    "CppStd.Strings02.insertItChar_deref",
+    "CppStd.Strings02.insertStr_eq",
+    "CppStd.Strings02.replacePtrN_zero_eq_insert"
+   ],
+   "gaps": "When both the out_of_range and length_error conditions hold the draft gives no order; the model reports out_of_range."
+  },
+  {
+   "label": "string.erase",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": [
+    "CppStd.Strings02.Dereferenceable",
+    "CppStd.Strings02.erase",
+    "CppStd.Strings02.eraseIt",
+    "CppStd.Strings02.eraseRange",
+    "CppStd.Strings02.popBack",
+    "CppStd.Strings02.eraseIt_nothrow",
+    "CppStd.Strings02.eraseRange_nothrow",
+    "CppStd.Strings02.popBack_nothrow",
+    "CppStd.Strings02.erase_throws_iff",
+    "CppStd.Strings02.erase_size",
+    "CppStd.Strings02.eraseIt_last",
+    "CppStd.Strings02.eraseRange_iter_valid",
+    "CppStd.Strings02.popBack_pushBack",
+    "CppStd.Strings02.replacePtrN_empty_eq_erase"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.replace",
+   "paragraphs": 26,
+   "formalized": 26,
+   "decls": [
+    "CppStd.Strings02.Exn",
+    "CppStd.Strings02.Outcome.Conforms",
+    "CppStd.Strings02.TProfile.viewLike",
+    "CppStd.Strings02.replacePtrN",
+    "CppStd.Strings02.replaceStr",
+    "CppStd.Strings02.replaceView",
+    "CppStd.Strings02.replaceViewPosN",
+    "CppStd.Strings02.replaceStrPosN",
+    "CppStd.Strings02.replaceCStr",
+    "CppStd.Strings02.replaceFill",
+    "CppStd.Strings02.ReplaceItPre",
+    "CppStd.Strings02.replaceItView",
+    "CppStd.Strings02.replaceItStr",
+    "CppStd.Strings02.replaceItPtrN",
+    "CppStd.Strings02.replaceItCStr",
+    "CppStd.Strings02.replaceItFill",
+    "CppStd.Strings02.replaceItIter",
+    "CppStd.Strings02.replaceWithRange",
+    "CppStd.Strings02.replaceItIl",
+    "CppStd.Strings02.replacePtrN_ok",
+    "CppStd.Strings02.replacePtrN_outOfRange",
+    "CppStd.Strings02.replacePtrN_empty_eq_erase",
+    "CppStd.Strings02.replacePtrN_zero_eq_insert"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.copy",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Strings02.copy",
+    "CppStd.Strings02.copy_ok"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.swap",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Strings02.ConstantTimeMember.complexity",
+    "CppStd.Strings02.allocNoexcept",
+    "CppStd.Strings02.swap",
+    "CppStd.Strings02.swap_ensures",
+    "CppStd.Strings02.swap_nothrow",
+    "CppStd.Strings02.swapNoexcept",
+    "CppStd.Strings02.getAllocator_swap"
+   ],
+   "gaps": "Paragraph 4 (constant time) is recorded as a complexity-class tag only; no cost model."
+  },
+  {
+   "label": "string.ops",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "string.accessors",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Strings02.dataPtr",
+    "CppStd.Strings02.ConstantTimeMember.complexity",
+    "CppStd.Strings02.data",
+    "CppStd.Strings02.cStr",
+    "CppStd.Strings02.data_complexity",
+    "CppStd.Strings02.data_range",
+    "CppStd.Strings02.data_subscript",
+    "CppStd.Strings02.toView",
+    "CppStd.Strings02.toView_eq",
+    "CppStd.Strings02.getAllocator",
+    "CppStd.Strings02.getAllocator_constructed",
+    "CppStd.Strings02.getAllocator_swap"
+   ],
+   "gaps": "Paragraph 2 (constant time) is recorded as a complexity-class tag only; pointer identity (to_address(begin())) is modeled as the pointed-to character sequence."
+  },
+  {
+   "label": "string.find",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Strings02.Finder",
+    "CppStd.Strings02.TProfile.viewLike",
+    "CppStd.Strings02.Constrained.noexceptSpec",
+    "CppStd.Strings02.Finder.view",
+    "CppStd.Strings02.Finder.defaultPos",
+    "CppStd.Strings02.findView",
+    "CppStd.Strings02.findStr",
+    "CppStd.Strings02.findCStr",
+    "CppStd.Strings02.findPtrN",
+    "CppStd.Strings02.findChar",
+    "CppStd.Strings02.findT_constraint",
+    "CppStd.Strings02.findT_noexcept",
+    "CppStd.Strings02.findView_eq_npos_iff",
+    "CppStd.Strings02.findChar_eq_findStr"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.substr",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Strings02.substr",
+    "CppStd.Strings02.SubstrMove",
+    "CppStd.Strings02.subview",
+    "CppStd.Strings02.substr_throws_iff",
+    "CppStd.Strings02.substr_eq_subview",
+    "CppStd.Strings02.substr_default"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.compare",
+   "paragraphs": 13,
+   "formalized": 13,
+   "decls": [
+    "CppStd.Strings02.TProfile.viewLike",
+    "CppStd.Strings02.Constrained.noexceptSpec",
+    "CppStd.Strings02.compareView",
+    "CppStd.Strings02.comparePosView",
+    "CppStd.Strings02.comparePosViewPos",
+    "CppStd.Strings02.compareStr",
+    "CppStd.Strings02.comparePosStr",
+    "CppStd.Strings02.comparePosStrPos",
+    "CppStd.Strings02.compareCStr",
+    "CppStd.Strings02.comparePosCStr",
+    "CppStd.Strings02.comparePosPtrN",
+    "CppStd.Strings02.compareT_constraints",
+    "CppStd.Strings02.compareT_noexcept",
+    "CppStd.Strings02.compareStr_self",
+    "CppStd.Strings02.comparePosView_outOfRange",
+    "CppStd.Strings02.comparePosView_whole"
+   ],
+   "gaps": "The int result is modeled by its sign (Ordering)."
+  },
+  {
+   "label": "string.starts.with",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Strings02.Needle",
+    "CppStd.Strings02.Needle.isNoexcept",
+    "CppStd.Strings02.startsWith",
+    "CppStd.Strings02.startsWith_view_ok"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.ends.with",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Strings02.Needle",
+    "CppStd.Strings02.Needle.isNoexcept",
+    "CppStd.Strings02.endsWith",
+    "CppStd.Strings02.endsWith_view_ok"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "string.contains",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Strings02.Exn",
+    "CppStd.Strings02.Needle",
+    "CppStd.Strings02.Needle.isNoexcept",
+    "CppStd.Strings02.contains",
+    "CppStd.Strings02.contains_view_eq_find"
+   ],
+   "gaps": ""
+  }
+ ]
+}

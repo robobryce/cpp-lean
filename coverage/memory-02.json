@@ -1,0 +1,456 @@
+{
+ "unit": "memory-02",
+ "module": "CppStd.U.Memory02",
+ "labels": [
+  {
+   "label": "unique.ptr",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory02.TypeEnv",
+    "CppStd.Memory02.NamedReq",
+    "CppStd.Memory02.ReqEnv",
+    "CppStd.Memory02.State",
+    "CppStd.Memory02.subclauses"
+   ],
+   "gaps": "No numbered paragraphs; the label only groups its subclauses."
+  },
+  {
+   "label": "unique.ptr.general",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Memory02.UniquePtr",
+    "CppStd.Memory02.State.set",
+    "CppStd.Memory02.UniquePtr.owned",
+    "CppStd.Memory02.UniquePtr.Owns",
+    "CppStd.Memory02.UniquePtr.dispose",
+    "CppStd.Memory02.resetWith",
+    "CppStd.Memory02.UniquePtr.dispose_of_owns_nothing",
+    "CppStd.Memory02.UniquePtr.dispose_of_owns",
+    "CppStd.Memory02.UniquelyOwned",
+    "CppStd.Memory02.specialMemberAvailable",
+    "CppStd.Memory02.uniquePtrMeets",
+    "CppStd.Memory02.Inst.instantiation_independent_of_completeness",
+    "CppStd.Memory02.Single.moveConstruct_uniquelyOwned",
+    "CppStd.Memory02.Single.opBool_iff_owns",
+    "CppStd.Memory02.Single.destroy_of_owns"
+   ],
+   "gaps": "/5 is a note listing typical uses of unique_ptr (non-normative); no declaration."
+  },
+  {
+   "label": "unique.ptr.dltr",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory02.DeleteForm",
+    "CppStd.Memory02.defaultDeleterFor",
+    "CppStd.Memory02.defaultDeleteSem"
+   ],
+   "gaps": "No numbered paragraphs; content is in the nested subclauses."
+  },
+  {
+   "label": "unique.ptr.dltr.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory02.defaultDeleterFor",
+    "CppStd.Memory02.DefaultDelete.defaultCtor",
+    "CppStd.Memory02.DefaultDelete.incomplete_ok",
+    "CppStd.Memory02.defaultDeleteSem",
+    "CppStd.Memory02.Inst.withDefaultDeleter",
+    "CppStd.Memory02.Inst.instantiation_independent_of_completeness"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.dltr.dflt",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Memory02.TypeEnv.defaultDeleteType",
+    "CppStd.Memory02.DeleteForm",
+    "CppStd.Memory02.DefaultDelete.defaultCtor",
+    "CppStd.Memory02.DefaultDelete.convertCtor",
+    "CppStd.Memory02.DefaultDelete.convert",
+    "CppStd.Memory02.DefaultDelete.call",
+    "CppStd.Memory02.DefaultDelete.invoke",
+    "CppStd.Memory02.DefaultDelete.incomplete_ok",
+    "CppStd.Memory02.DefaultDelete.invoke_null",
+    "CppStd.Memory02.DefaultDelete.invoke_mismatch",
+    "CppStd.Memory02.Runtime.defaultDeleteForm",
+    "CppStd.Memory02.Create.Call.deleter",
+    "CppStd.Memory02.Create.run_dispose"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.dltr.dflt1",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Memory02.ptrToUnboundedArray",
+    "CppStd.Memory02.TypeEnv.arrayPtrConvertible",
+    "CppStd.Memory02.DeleteForm",
+    "CppStd.Memory02.DefaultDelete.convert",
+    "CppStd.Memory02.DefaultDelete.invoke",
+    "CppStd.Memory02.DefaultDelete.arrayConvertCtor",
+    "CppStd.Memory02.DefaultDelete.arrayCall",
+    "CppStd.Memory02.DefaultDelete.invoke_mismatch",
+    "CppStd.Memory02.Runtime.defaultDeleteForm",
+    "CppStd.Memory02.Create.Call.deleter",
+    "CppStd.Memory02.Create.run_dispose"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.single",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory02.arrayForm",
+    "CppStd.Memory02.Runtime.differsFromPrimary",
+    "CppStd.Memory02.Inst",
+    "CppStd.Memory02.Single.synopsis",
+    "CppStd.Memory02.UniquePtr"
+   ],
+   "gaps": "No numbered paragraphs; content is in the nested subclauses."
+  },
+  {
+   "label": "unique.ptr.single.general",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Memory02.ptrTo",
+    "CppStd.Memory02.isRefType",
+    "CppStd.Memory02.removeReference",
+    "CppStd.Memory02.addLvalueReference",
+    "CppStd.Memory02.typeIdentity",
+    "CppStd.Memory02.pointerTypeValid",
+    "CppStd.Memory02.TypeEnv.isFunctionObjectType",
+    "CppStd.Memory02.TypeEnv.defaultDeleteType",
+    "CppStd.Memory02.Sem.ofValueDeleter",
+    "CppStd.Memory02.specialMemberAvailable",
+    "CppStd.Memory02.defaultDeleterFor",
+    "CppStd.Memory02.Inst",
+    "CppStd.Memory02.Inst.elementType",
+    "CppStd.Memory02.Inst.deleterType",
+    "CppStd.Memory02.Inst.pointer",
+    "CppStd.Memory02.Inst.withDefaultDeleter",
+    "CppStd.Memory02.Inst.instantiationConformance",
+    "CppStd.Memory02.Inst.deleterTypeFormOk",
+    "CppStd.Memory02.Inst.ClientRequirements",
+    "CppStd.Memory02.Member",
+    "CppStd.Memory02.Single.synopsis",
+    "CppStd.Memory02.Single.opStarReturnType",
+    "CppStd.Memory02.Runtime.ClientRequirements"
+   ],
+   "gaps": "/5 is an example about allocator_traits<X> pointer types ([allocator.requirements.general]), which the model cannot express; no declaration. The NullablePointer and Destructible requirements of /3, /4 are recorded as obligations on the ReqEnv parameter rather than defined, since the tables belong to [nullablepointer.requirements] and [utility.arg.requirements]."
+  },
+  {
+   "label": "unique.ptr.single.ctor",
+   "paragraphs": 22,
+   "formalized": 22,
+   "decls": [
+    "CppStd.Memory02.qualTypeBeq",
+    "CppStd.Memory02.cppTypeBeq",
+    "CppStd.Memory02.qualTypeListBeq",
+    "CppStd.Memory02.lref",
+    "CppStd.Memory02.rref",
+    "CppStd.Memory02.isRefType",
+    "CppStd.Memory02.removeReference",
+    "CppStd.Memory02.addConst",
+    "CppStd.Memory02.isPointerV",
+    "CppStd.Memory02.TypeEnv.isDefaultConstructible",
+    "CppStd.Memory02.TypeEnv.isMoveConstructible",
+    "CppStd.Memory02.DeleterOp",
+    "CppStd.Memory02.Sem.transferD",
+    "CppStd.Memory02.UniquePtr.owned",
+    "CppStd.Memory02.Single.ctorDefault",
+    "CppStd.Memory02.Single.ctorPtr",
+    "CppStd.Memory02.Single.DeleterCtor",
+    "CppStd.Memory02.Single.deleterParamType",
+    "CppStd.Memory02.Single.ctorPtrDeleter",
+    "CppStd.Memory02.Single.canBind",
+    "CppStd.Memory02.Single.selectDeleterCtor",
+    "CppStd.Memory02.Single.deleterCtorCallConformance",
+    "CppStd.Memory02.Single.ctorMove",
+    "CppStd.Memory02.Single.deleterConvertible",
+    "CppStd.Memory02.Single.convertExpects",
+    "CppStd.Memory02.Single.ctorConvert",
+    "CppStd.Memory02.Single.mkDefault",
+    "CppStd.Memory02.Single.mkFromPtr",
+    "CppStd.Memory02.Single.mkFromPtrDeleter",
+    "CppStd.Memory02.Single.constructAt",
+    "CppStd.Memory02.Single.moveConstruct",
+    "CppStd.Memory02.Single.Conv",
+    "CppStd.Memory02.Single.convertConstruct",
+    "CppStd.Memory02.Single.mkDefault_post",
+    "CppStd.Memory02.Single.mkFromPtr_post",
+    "CppStd.Memory02.Single.mkFromPtrDeleter_get",
+    "CppStd.Memory02.Single.mkFromPtrDeleter_ref",
+    "CppStd.Memory02.Single.moveConstruct_post",
+    "CppStd.Memory02.Single.moveConstruct_ref",
+    "CppStd.Memory02.Single.moveConstruct_uniquelyOwned",
+    "CppStd.Memory02.Single.convertConstruct_post",
+    "CppStd.Memory02.Single.convertConstruct_ref",
+    "CppStd.Memory02.Runtime.mkFromPtr",
+    "CppStd.Memory02.Runtime.mkFromPtrDeleter",
+    "CppStd.Memory02.Create.run",
+    "CppStd.Memory02.Create.run_eq_ctor"
+   ],
+   "gaps": "Type-system facts (is_constructible, convertibility, template argument deduction failure of /13, /16) are parameters of TypeEnv; the /14 example is checked only at the level of overload selection for the deleter parameter."
+  },
+  {
+   "label": "unique.ptr.single.dtor",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory02.Result",
+    "CppStd.Memory02.Result.noThrow",
+    "CppStd.Memory02.Result.noThrow_behavior_of_throws",
+    "CppStd.Memory02.UniquePtr.dispose",
+    "CppStd.Memory02.Single.destroy",
+    "CppStd.Memory02.Single.destroy_of_null",
+    "CppStd.Memory02.Single.destroy_of_owns",
+    "CppStd.Memory02.Single.destroy_throw_ub",
+    "CppStd.Memory02.Create.run_dispose"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.single.asgn",
+   "paragraphs": 13,
+   "formalized": 13,
+   "decls": [
+    "CppStd.Memory02.addRvalueReference",
+    "CppStd.Memory02.TypeEnv.isMoveAssignable",
+    "CppStd.Memory02.DeleterOp",
+    "CppStd.Memory02.Result.bind",
+    "CppStd.Memory02.Addr",
+    "CppStd.Memory02.Single.convertExpects",
+    "CppStd.Memory02.Single.assignMove",
+    "CppStd.Memory02.Single.assignConvert",
+    "CppStd.Memory02.Single.Conv",
+    "CppStd.Memory02.Single.moveAssign",
+    "CppStd.Memory02.Single.convertAssign",
+    "CppStd.Memory02.Single.nullptrAssign",
+    "CppStd.Memory02.Single.moveAssign_self",
+    "CppStd.Memory02.Single.moveAssign_post",
+    "CppStd.Memory02.Single.convertAssign_post",
+    "CppStd.Memory02.Single.nullptrAssign_post"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.single.observers",
+   "paragraphs": 10,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Memory02.referenceable",
+    "CppStd.Memory02.addLvalueReference",
+    "CppStd.Memory02.State.get",
+    "CppStd.Memory02.State.getDeleter",
+    "CppStd.Memory02.Single.opStar",
+    "CppStd.Memory02.Single.DerefExpects",
+    "CppStd.Memory02.Single.opStarValue",
+    "CppStd.Memory02.Single.opArrow",
+    "CppStd.Memory02.Single.get",
+    "CppStd.Memory02.Single.getDeleter",
+    "CppStd.Memory02.Single.opBool",
+    "CppStd.Memory02.Single.opBool_iff_owns",
+    "CppStd.Memory02.Single.derefBehavior",
+    "CppStd.Memory02.Special.opEqNull_iff"
+   ],
+   "gaps": "/7 is a note (operator-> typically requires complete T); no declaration. noexcept(noexcept(*declval<pointer>())) of operator* is a TypeEnv parameter."
+  },
+  {
+   "label": "unique.ptr.single.modifiers",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Memory02.DeleterOp",
+    "CppStd.Memory02.Result.noThrow",
+    "CppStd.Memory02.State.get",
+    "CppStd.Memory02.Sem.DeleterFrame",
+    "CppStd.Memory02.Single.swapMember",
+    "CppStd.Memory02.Single.release",
+    "CppStd.Memory02.Single.reset",
+    "CppStd.Memory02.Single.resetDefault",
+    "CppStd.Memory02.Single.swap",
+    "CppStd.Memory02.Single.release_post",
+    "CppStd.Memory02.Single.reset_post",
+    "CppStd.Memory02.Single.reset_of_null",
+    "CppStd.Memory02.Single.reset_of_owns",
+    "CppStd.Memory02.Single.reset_throw_ub",
+    "CppStd.Memory02.Single.swap_post",
+    "CppStd.Memory02.Single.swap_valueDeleter",
+    "CppStd.Memory02.Runtime.resetNullptr_post"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.runtime",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory02.arrayForm",
+    "CppStd.Memory02.Inst",
+    "CppStd.Memory02.Runtime.synopsis",
+    "CppStd.Memory02.Runtime.differsFromPrimary"
+   ],
+   "gaps": "No numbered paragraphs; content is in the nested subclauses."
+  },
+  {
+   "label": "unique.ptr.runtime.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Memory02.Inst",
+    "CppStd.Memory02.Inst.isArraySpec",
+    "CppStd.Memory02.Inst.elementType",
+    "CppStd.Memory02.Member",
+    "CppStd.Memory02.Runtime.synopsis",
+    "CppStd.Memory02.Runtime.defaultDeleteForm",
+    "CppStd.Memory02.Runtime.differsFromPrimary",
+    "CppStd.Memory02.Runtime.ClientRequirements",
+    "CppStd.Memory02.Runtime.no_conversion_between_forms",
+    "CppStd.Memory02.Create.run_dispose"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.runtime.ctor",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Memory02.qualTypeBeq",
+    "CppStd.Memory02.ptrToUnboundedArray",
+    "CppStd.Memory02.TypeEnv.arrayPtrConvertible",
+    "CppStd.Memory02.Single.deleterConvertible",
+    "CppStd.Memory02.Runtime.differsFromPrimary",
+    "CppStd.Memory02.Runtime.ptrArgOk",
+    "CppStd.Memory02.Runtime.ctorPtr",
+    "CppStd.Memory02.Runtime.ctorPtrDeleter",
+    "CppStd.Memory02.Runtime.arrayConvertible",
+    "CppStd.Memory02.Runtime.ctorConvert",
+    "CppStd.Memory02.Runtime.mkFromPtr",
+    "CppStd.Memory02.Runtime.mkFromPtrDeleter"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.runtime.asgn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory02.Runtime.arrayConvertible",
+    "CppStd.Memory02.Runtime.assignConvert"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.runtime.observers",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory02.Heap.arrayLength",
+    "CppStd.Memory02.Runtime.IndexExpects",
+    "CppStd.Memory02.Runtime.opIndex",
+    "CppStd.Memory02.Runtime.indexBehavior",
+    "CppStd.Memory02.Create.run_array_length"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.runtime.modifiers",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Memory02.Runtime.differsFromPrimary",
+    "CppStd.Memory02.Runtime.ptrArgOk",
+    "CppStd.Memory02.Runtime.resetNullptr",
+    "CppStd.Memory02.Runtime.resetSpec",
+    "CppStd.Memory02.Runtime.reset",
+    "CppStd.Memory02.Runtime.resetNullptr_post"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "unique.ptr.create",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Memory02.removeExtent",
+    "CppStd.Memory02.ArrayForm",
+    "CppStd.Memory02.arrayForm",
+    "CppStd.Memory02.Create.Overload",
+    "CppStd.Memory02.Create.constraints",
+    "CppStd.Memory02.Create.isDeleted",
+    "CppStd.Memory02.Create.spec",
+    "CppStd.Memory02.Create.exactly_one_viable",
+    "CppStd.Memory02.Create.knownBound_illFormed",
+    "CppStd.Memory02.Create.returnType",
+    "CppStd.Memory02.Create.Call",
+    "CppStd.Memory02.Create.Call.cell",
+    "CppStd.Memory02.Create.run",
+    "CppStd.Memory02.Create.run_eq_ctor",
+    "CppStd.Memory02.Create.run_owns",
+    "CppStd.Memory02.Create.run_array_length",
+    "CppStd.Memory02.Create.run_dispose"
+   ],
+   "gaps": "Failure of the new-expression (bad_alloc or a throwing initializer, [expr.new]) is not modeled; allocation always succeeds at an implementation-chosen fresh address."
+  },
+  {
+   "label": "unique.ptr.special",
+   "paragraphs": 18,
+   "formalized": 18,
+   "decls": [
+    "CppStd.Memory02.Special.swapSpec",
+    "CppStd.Memory02.Special.swap",
+    "CppStd.Memory02.Special.opEq",
+    "CppStd.Memory02.Special.commonPointerType",
+    "CppStd.Memory02.Special.StrictWeakOrder",
+    "CppStd.Memory02.Special.ltSpec",
+    "CppStd.Memory02.Special.Cmp",
+    "CppStd.Memory02.Special.Cmp.flip",
+    "CppStd.Memory02.Special.opLt",
+    "CppStd.Memory02.Special.opGt",
+    "CppStd.Memory02.Special.opLe",
+    "CppStd.Memory02.Special.opGe",
+    "CppStd.Memory02.Special.threeWaySpec",
+    "CppStd.Memory02.Special.threeWayResultType",
+    "CppStd.Memory02.Special.opThreeWay",
+    "CppStd.Memory02.Special.relational_defs",
+    "CppStd.Memory02.Special.lt_asymm",
+    "CppStd.Memory02.Special.opLt_strictWeakOrder",
+    "CppStd.Memory02.Special.opEqNull",
+    "CppStd.Memory02.Special.opEqNull_iff",
+    "CppStd.Memory02.Special.ltNullSpec",
+    "CppStd.Memory02.Special.opLtNull",
+    "CppStd.Memory02.Special.opNullLt",
+    "CppStd.Memory02.Special.opGtNull",
+    "CppStd.Memory02.Special.opNullGt",
+    "CppStd.Memory02.Special.opLeNull",
+    "CppStd.Memory02.Special.opNullLe",
+    "CppStd.Memory02.Special.opGeNull",
+    "CppStd.Memory02.Special.opNullGe",
+    "CppStd.Memory02.Special.threeWayNullSpec",
+    "CppStd.Memory02.Special.opThreeWayNull",
+    "CppStd.Memory02.Special.null_relational"
+   ],
+   "gaps": "The meaning of ==, less<CT> and compare_three_way on pointer values are parameters; 'less<CT> is a function object type' is checked through TypeEnv."
+  },
+  {
+   "label": "unique.ptr.io",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Memory02.IO.insertSpec",
+    "CppStd.Memory02.IO.insert",
+    "CppStd.Memory02.IO.insert_spec"
+   ],
+   "gaps": "basic_ostream is abstract: the stream state and the meaning of os << pointer are parameters."
+  }
+ ]
+}

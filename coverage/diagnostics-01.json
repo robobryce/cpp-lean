@@ -1,0 +1,931 @@
+{
+ "unit": "diagnostics-01",
+ "module": "CppStd.U.Diagnostics01",
+ "labels": [
+  {
+   "label": "diagnostics",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "diagnostics.general",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.Header",
+    "CppStd.Diagnostics01.Header.name",
+    "CppStd.Diagnostics01.SummaryRow",
+    "CppStd.Diagnostics01.summaryTable",
+    "CppStd.Diagnostics01.summaryTable_headers_nodup"
+   ],
+   "gaps": "Paragraph 1 is an introductory description of the clause with no formal content; the summary table of paragraph 2 is transcribed."
+  },
+  {
+   "label": "std.exceptions",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "std.exceptions.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorKind",
+    "CppStd.Diagnostics01.Detectability",
+    "CppStd.Diagnostics01.ErrorKind.detectability",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.StdExcept.detectability",
+    "CppStd.Diagnostics01.ExceptionClass.derivesFrom",
+    "CppStd.Diagnostics01.StdExcept.derivesFrom_exception"
+   ],
+   "gaps": "'Preventable in theory' / 'cannot be easily predicted' are rendered only as the detectability classification."
+  },
+  {
+   "label": "stdexcept.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.all",
+    "CppStd.Diagnostics01.StdExcept.mem_all",
+    "CppStd.Diagnostics01.StdExcept.name",
+    "CppStd.Diagnostics01.ExceptionClass",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.ExceptionClass.base",
+    "CppStd.Diagnostics01.ExceptionClass.ancestors",
+    "CppStd.Diagnostics01.ExceptionClass.derivesFrom_refl",
+    "CppStd.Diagnostics01.ExceptionClass.derivesFrom_trans",
+    "CppStd.Diagnostics01.ExceptionClass.derivesFrom_antisymm"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "logic.error",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq",
+    "CppStd.Diagnostics01.StdExcept.kind_eq_logic_iff",
+    "CppStd.Diagnostics01.logicError_detectability"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "domain.error",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq"
+   ],
+   "gaps": "What constitutes a 'domain error' is not defined by the draft; only the class, its base and its constructors are modeled."
+  },
+  {
+   "label": "invalid.argument",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq"
+   ],
+   "gaps": "What constitutes an 'invalid argument' is not defined by the draft; only the class, its base and its constructors are modeled."
+  },
+  {
+   "label": "length.error",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq",
+    "CppStd.Diagnostics01.LengthErrorCondition"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "out.of.range",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq",
+    "CppStd.Diagnostics01.OutOfRangeCondition"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "runtime.error",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq",
+    "CppStd.Diagnostics01.StdExcept.kind_eq_runtime_iff",
+    "CppStd.Diagnostics01.runtimeError_detectability"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.error",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq"
+   ],
+   "gaps": "'Range errors in internal computations' is not given a formal condition (the draft gives none)."
+  },
+  {
+   "label": "overflow.error",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq"
+   ],
+   "gaps": "'Arithmetic overflow error' is not given a formal condition (the draft gives none)."
+  },
+  {
+   "label": "underflow.error",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StdExcept",
+    "CppStd.Diagnostics01.StdExcept.base",
+    "CppStd.Diagnostics01.StdExcept.kind",
+    "CppStd.Diagnostics01.ExceptionObject",
+    "CppStd.Diagnostics01.EnsuresFromString",
+    "CppStd.Diagnostics01.EnsuresFromCStr",
+    "CppStd.Diagnostics01.StdExceptImpl",
+    "CppStd.Diagnostics01.StdExceptImpl.fromString_eq",
+    "CppStd.Diagnostics01.StdExceptImpl.fromCStr_eq"
+   ],
+   "gaps": "'Arithmetic underflow error' is not given a formal condition (the draft gives none)."
+  },
+  {
+   "label": "assertions",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "assertions.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.AssertDefinition",
+    "CppStd.Diagnostics01.AssertDefinition.atInclude",
+    "CppStd.Diagnostics01.PPState",
+    "CppStd.Diagnostics01.PPEvent"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cassert.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Diagnostics01.AssertDefinition",
+    "CppStd.Diagnostics01.disabledReplacementList",
+    "CppStd.Diagnostics01.AssertSite"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "assertions.assert",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Diagnostics01.AssertDefinition.atInclude",
+    "CppStd.Diagnostics01.disabledReplacementList",
+    "CppStd.Diagnostics01.PPState.step",
+    "CppStd.Diagnostics01.PPState.run",
+    "CppStd.Diagnostics01.PPState.run_include",
+    "CppStd.Diagnostics01.PPState.step_ndebug_assertDef",
+    "CppStd.Diagnostics01.AssertSite",
+    "CppStd.Diagnostics01.AssertImpl",
+    "CppStd.Diagnostics01.AssertEffect",
+    "CppStd.Diagnostics01.assertEffect",
+    "CppStd.Diagnostics01.assertEffect_disabled",
+    "CppStd.Diagnostics01.assertEffect_callsAbort",
+    "CppStd.Diagnostics01.assertEffect_diagnostic_contains_args",
+    "CppStd.Diagnostics01.AssertImpl.reference",
+    "CppStd.Diagnostics01.AssertArgument",
+    "CppStd.Diagnostics01.AssertArgument.conformance",
+    "CppStd.Diagnostics01.AssertArgument.requirement",
+    "CppStd.Diagnostics01.AssertArgument.conformance_wellFormed_iff",
+    "CppStd.Diagnostics01.ConstantCondition",
+    "CppStd.Diagnostics01.assertIsConstantSubexpression",
+    "CppStd.Diagnostics01.assertIsConstantSubexpressionAfter",
+    "CppStd.Diagnostics01.assert_constant_no_abort"
+   ],
+   "gaps": "Whether __VA_ARGS__ is a well-formed assignment-expression is an input (it belongs to [expr]); the diagnostic format is an implementation parameter."
+  },
+  {
+   "label": "errno",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "errno.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.PosixErrno",
+    "CppStd.Diagnostics01.ThreadId",
+    "CppStd.Diagnostics01.ErrnoState",
+    "CppStd.Diagnostics01.ErrnoState.read",
+    "CppStd.Diagnostics01.ErrnoState.write",
+    "CppStd.Diagnostics01.ErrnoState.read_write_self",
+    "CppStd.Diagnostics01.ErrnoState.read_write_other"
+   ],
+   "gaps": "The remaining contents of POSIX <errno.h> are delegated to POSIX (parameter PosixErrno)."
+  },
+  {
+   "label": "cerrno.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.ErrnoMacro",
+    "CppStd.Diagnostics01.ErrnoMacro.all",
+    "CppStd.Diagnostics01.ErrnoMacro.all_length",
+    "CppStd.Diagnostics01.ErrnoMacro.mem_all",
+    "CppStd.Diagnostics01.ErrnoMacro.name",
+    "CppStd.Diagnostics01.PosixErrno"
+   ],
+   "gaps": "The meaning of each macro is defined by POSIX and is a parameter."
+  },
+  {
+   "label": "syserr",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "syserr.general",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.PreservesErrno",
+    "CppStd.Diagnostics01.withErrno",
+    "CppStd.Diagnostics01.withErrno_preserves",
+    "CppStd.Diagnostics01.PreservesErrno.bind"
+   ],
+   "gaps": "Paragraph 1 is an introductory description. The recommended practice (leave error states of other libraries unchanged) attached to paragraph 2 is not formalized: other libraries' error states are not modeled."
+  },
+  {
+   "label": "system.error.syn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Diagnostics01.Errc",
+    "CppStd.Diagnostics01.Errc.all",
+    "CppStd.Diagnostics01.Errc.mem_all",
+    "CppStd.Diagnostics01.Errc.macro",
+    "CppStd.Diagnostics01.ErrnoMacro.errc",
+    "CppStd.Diagnostics01.Errc.errc_macro",
+    "CppStd.Diagnostics01.ErrnoMacro.macro_errc",
+    "CppStd.Diagnostics01.Errc.macro_injective",
+    "CppStd.Diagnostics01.Errc.macro_surjective",
+    "CppStd.Diagnostics01.Errc.toInt",
+    "CppStd.Diagnostics01.Errc.toInt_eq_iff",
+    "CppStd.Diagnostics01.SystemErrorHeaderImpl",
+    "CppStd.Diagnostics01.SystemErrorHeaderImpl.exposedMacros",
+    "CppStd.Diagnostics01.IsErrorCodeEnum",
+    "CppStd.Diagnostics01.IsErrorConditionEnum"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcat",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "syserr.errcat.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.CatAddr",
+    "CppStd.Diagnostics01.ErrorCategory",
+    "CppStd.Diagnostics01.ErrorCategory.derivedDefault",
+    "CppStd.Diagnostics01.ErrorCategory.derivedDefault_asBase",
+    "CppStd.Diagnostics01.CatAddr.eq_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcat.virtuals",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCategory",
+    "CppStd.Diagnostics01.ErrorCategory.baseDefaultErrorCondition",
+    "CppStd.Diagnostics01.ErrorCategory.baseDefaultErrorCondition_eq",
+    "CppStd.Diagnostics01.ErrorCategory.baseEquivalentCond",
+    "CppStd.Diagnostics01.ErrorCategory.baseEquivalentCode",
+    "CppStd.Diagnostics01.ErrorCategory.EquivalentAsBase",
+    "CppStd.Diagnostics01.ErrorCategory.DefaultConditionAsBase"
+   ],
+   "gaps": "The encodings of name() (ordinary literal encoding) and message() (multibyte, execution character set) are not modeled: strings are character sequences."
+  },
+  {
+   "label": "syserr.errcat.nonvirtuals",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Diagnostics01.CatAddr.eq",
+    "CppStd.Diagnostics01.CatAddr.cmp",
+    "CppStd.Diagnostics01.CatAddr.cmp_eq_iff",
+    "CppStd.Diagnostics01.CatAddr.eq_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcat.derived",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCategory"
+   ],
+   "gaps": "The requirements are the fields of ErrorCategory; 'corresponds to ev' and 'is considered equivalent' are left to the program-defined class, as in the draft."
+  },
+  {
+   "label": "syserr.errcat.objects",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Diagnostics01.SysErrEnv",
+    "CppStd.Diagnostics01.SysErrEnv.generic",
+    "CppStd.Diagnostics01.SysErrEnv.system",
+    "CppStd.Diagnostics01.SysErrEnv.generic_ne_system",
+    "CppStd.Diagnostics01.SysErrEnv.system_default_zero",
+    "CppStd.Diagnostics01.SysErrEnv.system_default_posix",
+    "CppStd.Diagnostics01.SysErrEnv.system_default_other"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcode",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "syserr.errcode.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCode"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcode.constructors",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCode.default",
+    "CppStd.Diagnostics01.ErrorCode.mk'",
+    "CppStd.Diagnostics01.ErrorCode.ofEnum",
+    "CppStd.Diagnostics01.ErrorCode.ofEnum_eq",
+    "CppStd.Diagnostics01.IsErrorCodeEnum"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcode.modifiers",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCode.assign",
+    "CppStd.Diagnostics01.ErrorCode.assign_ensures",
+    "CppStd.Diagnostics01.ErrorCode.assignEnum",
+    "CppStd.Diagnostics01.ErrorCode.clear",
+    "CppStd.Diagnostics01.ErrorCode.clear_ensures",
+    "CppStd.Diagnostics01.ErrorCode.clear_eq_default"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcode.observers",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCode.value",
+    "CppStd.Diagnostics01.ErrorCode.category",
+    "CppStd.Diagnostics01.ErrorCode.defaultErrorCondition",
+    "CppStd.Diagnostics01.ErrorCode.message",
+    "CppStd.Diagnostics01.ErrorCode.toBool",
+    "CppStd.Diagnostics01.ErrorCode.default_toBool"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcode.nonmembers",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Diagnostics01.makeErrorCode",
+    "CppStd.Diagnostics01.ErrorCode.streamInsert",
+    "CppStd.Diagnostics01.ErrorCode.streamInsert_generic"
+   ],
+   "gaps": "operator<< is modeled as the characters inserted with default stream formatting state; stream width/flags/failure states ([ostream.formatted]) and charT other than char are not modeled."
+  },
+  {
+   "label": "syserr.fmt",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Diagnostics01.FmtAlign",
+    "CppStd.Diagnostics01.FmtAlign.ofChar",
+    "CppStd.Diagnostics01.FmtWidth",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.WF",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.setDebugFormat",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.setDebugFormat_idem",
+    "CppStd.Diagnostics01.parseFillAndAlign",
+    "CppStd.Diagnostics01.parseWidth",
+    "CppStd.Diagnostics01.parseOptChar",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.parse",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.unparse",
+    "CppStd.Diagnostics01.ErrorCodeFormatEnv",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.msg",
+    "CppStd.Diagnostics01.FmtWidth.resolve",
+    "CppStd.Diagnostics01.fmtAdjust",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.format",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.format_default",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.format_no_width",
+    "CppStd.Diagnostics01.ErrorCodeFormatSpec.msg_infix_format",
+    "CppStd.Diagnostics01.fmtAdjust_length"
+   ],
+   "gaps": "Transcoding, escaping ([format.string.escaped]) and estimated width are parameters (Unicode / implementation-defined / other subclauses). No general parse/unparse round-trip theorem is proved (checked on examples only)."
+  },
+  {
+   "label": "syserr.errcondition",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "syserr.errcondition.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCondition"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcondition.constructors",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCondition.default",
+    "CppStd.Diagnostics01.ErrorCondition.mk'",
+    "CppStd.Diagnostics01.ErrorCondition.ofEnum",
+    "CppStd.Diagnostics01.ErrorCondition.ofEnum_errc",
+    "CppStd.Diagnostics01.IsErrorConditionEnum"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcondition.modifiers",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCondition.assign",
+    "CppStd.Diagnostics01.ErrorCondition.assign_ensures",
+    "CppStd.Diagnostics01.ErrorCondition.assignEnum",
+    "CppStd.Diagnostics01.ErrorCondition.clear",
+    "CppStd.Diagnostics01.ErrorCondition.clear_ensures"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcondition.observers",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCondition.value",
+    "CppStd.Diagnostics01.ErrorCondition.category",
+    "CppStd.Diagnostics01.ErrorCondition.message",
+    "CppStd.Diagnostics01.ErrorCondition.toBool"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.errcondition.nonmembers",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.makeErrorCondition"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.compare",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Diagnostics01.ErrorCode.eq",
+    "CppStd.Diagnostics01.ErrorCondition.eq",
+    "CppStd.Diagnostics01.ErrorCode.eq_iff",
+    "CppStd.Diagnostics01.ErrorCondition.eq_iff",
+    "CppStd.Diagnostics01.ErrorCode.eqCondition",
+    "CppStd.Diagnostics01.cmpCatVal",
+    "CppStd.Diagnostics01.ErrorCode.cmp",
+    "CppStd.Diagnostics01.ErrorCondition.cmp",
+    "CppStd.Diagnostics01.cmpCatVal_lt_iff",
+    "CppStd.Diagnostics01.cmpCatVal_eq_iff",
+    "CppStd.Diagnostics01.cmpCatVal_swap",
+    "CppStd.Diagnostics01.ErrorCode.cmp_eq_iff",
+    "CppStd.Diagnostics01.ErrorCondition.cmp_eq_iff",
+    "CppStd.Diagnostics01.ErrorCode.cmp_swap",
+    "CppStd.Diagnostics01.ErrorCondition.cmp_swap",
+    "CppStd.Diagnostics01.ErrorCode.cmp_lt_trans",
+    "CppStd.Diagnostics01.ErrorCondition.cmp_lt_trans",
+    "CppStd.Diagnostics01.ErrorCode.eqCondition_default",
+    "CppStd.Diagnostics01.ErrorCode.eqCondition_same",
+    "CppStd.Diagnostics01.makeErrorCode_eq_makeErrorCondition",
+    "CppStd.Diagnostics01.ErrorCode.system_eqCondition_posix",
+    "CppStd.Diagnostics01.ErrorCode.generic_eqCondition_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.hash",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.EnabledHash",
+    "CppStd.Diagnostics01.SysErrHash",
+    "CppStd.Diagnostics01.SysErrHash.reference"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syserr.syserr",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "syserr.syserr.overview",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.SystemError",
+    "CppStd.Diagnostics01.SystemError.base",
+    "CppStd.Diagnostics01.SystemError.base_derivesFrom_exception",
+    "CppStd.Diagnostics01.SystemErrorArgs"
+   ],
+   "gaps": "Paragraph 2 is a note (encouragement to throw bad_alloc for out-of-memory), non-normative and not formalized."
+  },
+  {
+   "label": "syserr.syserr.members",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Diagnostics01.SystemErrorArgs.code",
+    "CppStd.Diagnostics01.SystemErrorArgs.whatArg",
+    "CppStd.Diagnostics01.SystemErrorArgs.Ensures",
+    "CppStd.Diagnostics01.SystemErrorImpl",
+    "CppStd.Diagnostics01.SystemErrorImpl.code_eq",
+    "CppStd.Diagnostics01.SystemErrorImpl.what_contains",
+    "CppStd.Diagnostics01.IsNtbs.append",
+    "CppStd.Diagnostics01.SystemErrorImpl.reference"
+   ],
+   "gaps": "'Incorporating the arguments supplied in the constructor' (paragraph 8) is captured only as NTBS-ness plus the find postconditions."
+  },
+  {
+   "label": "stacktrace",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "stacktrace.general",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Diagnostics01.IsInvocationSequence",
+    "CppStd.Diagnostics01.IsInvocationSequence.head_eq",
+    "CppStd.Diagnostics01.IsInvocationSequence.tail",
+    "CppStd.Diagnostics01.StacktraceEntry",
+    "CppStd.Diagnostics01.Stacktrace",
+    "CppStd.Diagnostics01.Stacktrace.RepresentsExactly",
+    "CppStd.Diagnostics01.Stacktrace.RepresentsExactly.length_eq"
+   ],
+   "gaps": "Paragraph 1 is an introductory description. 'Approximate representation' (paragraph 3) has no formal criterion in the draft; only the exact-representation ideal is defined."
+  },
+  {
+   "label": "stacktrace.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Diagnostics01.StacktraceEntry",
+    "CppStd.Diagnostics01.BasicStacktrace",
+    "CppStd.Diagnostics01.swapStacktraces",
+    "CppStd.Diagnostics01.StacktraceText",
+    "CppStd.Diagnostics01.StacktraceEntry.streamInsert",
+    "CppStd.Diagnostics01.BasicStacktrace.streamInsert",
+    "CppStd.Diagnostics01.StacktraceEntryFormatSpec",
+    "CppStd.Diagnostics01.StacktraceHash"
+   ],
+   "gaps": "The typedef-names stacktrace and pmr::stacktrace are instances of BasicStacktrace at particular allocator types and have no separate declaration."
+  },
+  {
+   "label": "stacktrace.entry",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "stacktrace.entry.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.StacktraceEntry",
+    "CppStd.Diagnostics01.StacktraceEntryImpl",
+    "CppStd.Diagnostics01.StrongOrder",
+    "CppStd.Diagnostics01.StrongOrder.refl",
+    "CppStd.Diagnostics01.StrongOrder.gt_iff",
+    "CppStd.Diagnostics01.StacktraceEntry.key",
+    "CppStd.Diagnostics01.StacktraceEntry.key_injective",
+    "CppStd.Diagnostics01.StacktraceEntry.key_strongOrder"
+   ],
+   "gaps": "'models regular' is inherent in the value model (copies are equal) and not stated as a separate concept definition."
+  },
+  {
+   "label": "stacktrace.entry.cons",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.StacktraceEntry.empty",
+    "CppStd.Diagnostics01.StacktraceEntry.isEmpty",
+    "CppStd.Diagnostics01.StacktraceEntry.empty_isEmpty"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stacktrace.entry.obs",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Diagnostics01.StacktraceEntryImpl",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.nativeHandle_stable",
+    "CppStd.Diagnostics01.StacktraceEntry.toBool",
+    "CppStd.Diagnostics01.StacktraceEntry.toBool_eq_false_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stacktrace.entry.query",
+   "paragraphs": 7,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Diagnostics01.QueryResult",
+    "CppStd.Diagnostics01.SourceInfo",
+    "CppStd.Diagnostics01.SourceNameKind",
+    "CppStd.Diagnostics01.SourceInfo.file",
+    "CppStd.Diagnostics01.SourceInfo.line",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.descriptionOf",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.sourceFile",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.sourceLine",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.sourceLine_consistent",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.empty_source",
+    "CppStd.Diagnostics01.StacktraceEntryImpl.source_no_throw"
+   ],
+   "gaps": "Paragraph 1 is a note; it is reflected only in QueryResult having bad_alloc as the sole failure. The content of description() is unspecified and is an implementation parameter."
+  },
+  {
+   "label": "stacktrace.entry.cmp",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.StacktraceEntry.eq",
+    "CppStd.Diagnostics01.StacktraceEntry.eq_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stacktrace.basic",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Container heading only; its content is in the subclauses below."
+  },
+  {
+   "label": "stacktrace.basic.overview",
+   "paragraphs": 1,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Diagnostics01.BasicStacktrace",
+    "CppStd.Diagnostics01.AllocTraits",
+    "CppStd.Diagnostics01.AllocTraits.defaultCtorNoexcept",
+    "CppStd.Diagnostics01.AllocTraits.moveAssignNoexcept",
+    "CppStd.Diagnostics01.AllocTraits.swapNoexcept",
+    "CppStd.Diagnostics01.BasicStacktrace.move",
+    "CppStd.Diagnostics01.stacktraceCmp_shorter"
+   ],
+   "gaps": "Paragraph 1 (satisfies the reversible, allocator-aware and sequence container requirements, with exceptions) is not formalized: the container requirement tables live in [container.requirements] and are not available to this unit. Only the synopsis (abstract state, exception specifications) and the fact that comparison differs from container comparison are modeled."
+  },
+  {
+   "label": "stacktrace.basic.cons",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Diagnostics01.CaptureContext",
+    "CppStd.Diagnostics01.BasicStacktrace.current",
+    "CppStd.Diagnostics01.BasicStacktrace.currentSkip",
+    "CppStd.Diagnostics01.currentDepthPre",
+    "CppStd.Diagnostics01.currentDepthPre_iff",
+    "CppStd.Diagnostics01.BasicStacktrace.currentDepth",
+    "CppStd.Diagnostics01.BasicStacktrace.currentSkip_zero",
+    "CppStd.Diagnostics01.BasicStacktrace.currentSkip_length",
+    "CppStd.Diagnostics01.BasicStacktrace.currentDepth_length",
+    "CppStd.Diagnostics01.BasicStacktrace.currentDepth_violation",
+    "CppStd.Diagnostics01.BasicStacktrace.currentDepth_eq_take",
+    "CppStd.Diagnostics01.BasicStacktrace.default",
+    "CppStd.Diagnostics01.BasicStacktrace.ofAlloc",
+    "CppStd.Diagnostics01.BasicStacktrace.ofAlloc_empty",
+    "CppStd.Diagnostics01.CopyOutcome",
+    "CppStd.Diagnostics01.BasicStacktrace.copyWith",
+    "CppStd.Diagnostics01.BasicStacktrace.copyWith_strengthened"
+   ],
+   "gaps": "Allocator selection for the copy/move operations follows [container.alloc.reqmts] and is a parameter of copyWith."
+  },
+  {
+   "label": "stacktrace.basic.obs",
+   "paragraphs": 14,
+   "formalized": 13,
+   "decls": [
+    "CppStd.Diagnostics01.StIter",
+    "CppStd.Diagnostics01.BasicStacktrace.getAllocator",
+    "CppStd.Diagnostics01.BasicStacktrace.begin",
+    "CppStd.Diagnostics01.BasicStacktrace.end",
+    "CppStd.Diagnostics01.BasicStacktrace.empty",
+    "CppStd.Diagnostics01.BasicStacktrace.size",
+    "CppStd.Diagnostics01.BasicStacktrace.maxSize",
+    "CppStd.Diagnostics01.BasicStacktrace.begin_eq_end_of_empty",
+    "CppStd.Diagnostics01.BasicStacktrace.deref",
+    "CppStd.Diagnostics01.BasicStacktrace.deref_begin",
+    "CppStd.Diagnostics01.StRevIter",
+    "CppStd.Diagnostics01.BasicStacktrace.rbegin",
+    "CppStd.Diagnostics01.BasicStacktrace.rend",
+    "CppStd.Diagnostics01.BasicStacktrace.rderef",
+    "CppStd.Diagnostics01.BasicStacktrace.rderef_rbegin_add",
+    "CppStd.Diagnostics01.BasicStacktrace.index",
+    "CppStd.Diagnostics01.BasicStacktrace.index_error_iff",
+    "CppStd.Diagnostics01.AtResult",
+    "CppStd.Diagnostics01.BasicStacktrace.at",
+    "CppStd.Diagnostics01.AtResult.exceptionClass",
+    "CppStd.Diagnostics01.BasicStacktrace.at_throws_iff",
+    "CppStd.Diagnostics01.BasicStacktrace.index_eq_at"
+   ],
+   "gaps": "Paragraph 1 (const_iterator models random_access_iterator and meets Cpp17RandomAccessIterator) is not formalized: iterators are modeled as positions, and the iterator concepts of [iterator.requirements] are not available to this unit."
+  },
+  {
+   "label": "stacktrace.basic.cmp",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Diagnostics01.BasicStacktrace.eq",
+    "CppStd.Diagnostics01.lexCompareThreeWay",
+    "CppStd.Diagnostics01.stacktraceCmp",
+    "CppStd.Diagnostics01.BasicStacktrace.cmp",
+    "CppStd.Diagnostics01.lexCompareThreeWay_eq_iff",
+    "CppStd.Diagnostics01.lexCompareThreeWay_swap",
+    "CppStd.Diagnostics01.lexCompareThreeWay_lt_trans",
+    "CppStd.Diagnostics01.stacktraceCmp_lt_iff",
+    "CppStd.Diagnostics01.BasicStacktrace.cmp_eq_iff",
+    "CppStd.Diagnostics01.BasicStacktrace.cmp_swap",
+    "CppStd.Diagnostics01.BasicStacktrace.cmp_lt_trans",
+    "CppStd.Diagnostics01.stacktraceCmp_shorter"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stacktrace.basic.mod",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.BasicStacktrace.swap",
+    "CppStd.Diagnostics01.BasicStacktrace.swap_swap",
+    "CppStd.Diagnostics01.AllocTraits.swapNoexcept"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stacktrace.basic.nonmem",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Diagnostics01.swapStacktraces",
+    "CppStd.Diagnostics01.StacktraceText",
+    "CppStd.Diagnostics01.BasicStacktrace.toString",
+    "CppStd.Diagnostics01.StacktraceEntry.streamInsert",
+    "CppStd.Diagnostics01.BasicStacktrace.streamInsert",
+    "CppStd.Diagnostics01.BasicStacktrace.toString_congr"
+   ],
+   "gaps": "Paragraph 3 (recommended practice: the description should include source_file() and source_line()) is not formalized; the description text is an unspecified implementation parameter. Stream state is not modeled."
+  },
+  {
+   "label": "stacktrace.format",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Diagnostics01.StacktraceEntryFormatSpec",
+    "CppStd.Diagnostics01.StacktraceEntryFormatSpec.parse",
+    "CppStd.Diagnostics01.StacktraceEntryFormatSpec.format",
+    "CppStd.Diagnostics01.StacktraceEntryFormatSpec.format_default",
+    "CppStd.Diagnostics01.stacktraceFormatParse",
+    "CppStd.Diagnostics01.BasicStacktrace.format",
+    "CppStd.Diagnostics01.BasicStacktrace.format_eq_streamInsert"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stacktrace.basic.hash",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Diagnostics01.StacktraceHash",
+    "CppStd.Diagnostics01.StacktraceHash.reference"
+   ],
+   "gaps": ""
+  }
+ ]
+}

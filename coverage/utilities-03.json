@@ -1,0 +1,616 @@
+{
+ "unit": "utilities-03",
+ "module": "CppStd.U.Utilities03",
+ "labels": [
+  {
+   "label": "optional",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities03.Env",
+    "CppStd.Utilities03.Optional",
+    "CppStd.Utilities03.optional_state_roundtrip"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities03.Obj",
+    "CppStd.Utilities03.Optional",
+    "CppStd.Utilities03.optional_state_roundtrip"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities03.CmpDecl",
+    "CppStd.Utilities03.CmpName",
+    "CppStd.Utilities03.Env.isDerivedFromOptional",
+    "CppStd.Utilities03.Operand",
+    "CppStd.Utilities03.RangeFormat",
+    "CppStd.Utilities03.deductionGuide",
+    "CppStd.Utilities03.enableBorrowedRangeSpecialization",
+    "CppStd.Utilities03.enableViewSpecialization",
+    "CppStd.Utilities03.formatKindSpecialization",
+    "CppStd.Utilities03.synopsisComparisons"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.optional",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities03.MemberDecl",
+    "CppStd.Utilities03.declCount",
+    "CppStd.Utilities03.primarySynopsis"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.optional.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Utilities03.Env.containedTypeRequirement",
+    "CppStd.Utilities03.Env.instDecidableContainedTypeRequirement",
+    "CppStd.Utilities03.Env.instantiate",
+    "CppStd.Utilities03.Env.instantiationBehavior",
+    "CppStd.Utilities03.Env.not_valid_array",
+    "CppStd.Utilities03.Env.optionalIsStructural",
+    "CppStd.Utilities03.Env.validContainedType",
+    "CppStd.Utilities03.Env.valid_lref",
+    "CppStd.Utilities03.Member",
+    "CppStd.Utilities03.Optional",
+    "CppStd.Utilities03.containedValue",
+    "CppStd.Utilities03.deductionGuide",
+    "CppStd.Utilities03.hasValue",
+    "CppStd.Utilities03.hasValue_iff",
+    "CppStd.Utilities03.primarySynopsis",
+    "CppStd.Utilities03.templateArgumentEquivalent",
+    "CppStd.Utilities03.templateArgumentEquivalent_equivalence",
+    "CppStd.Utilities03.templateArgumentEquivalent_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.ctor",
+   "paragraphs": 37,
+   "formalized": 37,
+   "decls": [
+    "CppStd.Utilities03.Env.convertsFromAnyCvref",
+    "CppStd.Utilities03.Env.optionalIsTriviallyCopyable",
+    "CppStd.Utilities03.convertingCopyCtor",
+    "CppStd.Utilities03.convertingCopyCtorDecl",
+    "CppStd.Utilities03.convertingCtorDecl_bool",
+    "CppStd.Utilities03.convertingMoveCtor",
+    "CppStd.Utilities03.convertingMoveCtorDecl",
+    "CppStd.Utilities03.copyCtor",
+    "CppStd.Utilities03.copyCtorDecl",
+    "CppStd.Utilities03.copyCtor_ok",
+    "CppStd.Utilities03.copyCtor_rhs_unchanged",
+    "CppStd.Utilities03.ctorFromOptional",
+    "CppStd.Utilities03.ctorFromOptional_calls",
+    "CppStd.Utilities03.ctorFromOptional_ensures",
+    "CppStd.Utilities03.ctorFromOptional_rhs_hasValue",
+    "CppStd.Utilities03.ctorFromOptional_throws",
+    "CppStd.Utilities03.ctorValue",
+    "CppStd.Utilities03.ctorValue_ensures",
+    "CppStd.Utilities03.ctorValue_throws",
+    "CppStd.Utilities03.ctorValue_value",
+    "CppStd.Utilities03.defaultCtor",
+    "CppStd.Utilities03.defaultCtorDecl",
+    "CppStd.Utilities03.defaultCtor_calls",
+    "CppStd.Utilities03.defaultCtor_ensures",
+    "CppStd.Utilities03.inPlaceCtorDecl",
+    "CppStd.Utilities03.inPlaceInitListCtorDecl",
+    "CppStd.Utilities03.isCvBool",
+    "CppStd.Utilities03.makeOptionalInPlaceDecl",
+    "CppStd.Utilities03.moveCtor",
+    "CppStd.Utilities03.moveCtorDecl",
+    "CppStd.Utilities03.nulloptCtor_ensures",
+    "CppStd.Utilities03.valueCtorDecl",
+    "CppStd.Utilities03.valueCtorDecl_inPlace",
+    "CppStd.Utilities03.valueCtorDecl_self",
+    "CppStd.Utilities03.valueCtorDefaultArg"
+   ],
+   "gaps": "All paragraphs captured. Type traits, concepts and expression well-formedness owned by other clauses ([meta], [concepts], [cmp], [dcl.constexpr]) are parameters of Env. T's constructors are function parameters reporting result or exception."
+  },
+  {
+   "label": "optional.dtor",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities03.Env.optionalIsTriviallyCopyable",
+    "CppStd.Utilities03.destructorCalls",
+    "CppStd.Utilities03.destructorCalls_none",
+    "CppStd.Utilities03.destructorCalls_trivial",
+    "CppStd.Utilities03.dtorDecl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.assign",
+   "paragraphs": 40,
+   "formalized": 40,
+   "decls": [
+    "CppStd.Utilities03.Env.optionalIsTriviallyCopyable",
+    "CppStd.Utilities03.assignFrom",
+    "CppStd.Utilities03.assignFrom_assign_exception",
+    "CppStd.Utilities03.assignFrom_calls",
+    "CppStd.Utilities03.assignFrom_ctor_exception",
+    "CppStd.Utilities03.assignFrom_ensures",
+    "CppStd.Utilities03.assignFrom_exception_hasValue",
+    "CppStd.Utilities03.assignFrom_returns",
+    "CppStd.Utilities03.assignFrom_rhs_hasValue",
+    "CppStd.Utilities03.assignFrom_rhs_none",
+    "CppStd.Utilities03.assignFrom_throws",
+    "CppStd.Utilities03.assignNullopt",
+    "CppStd.Utilities03.assignNulloptDecl",
+    "CppStd.Utilities03.assignNullopt_ensures",
+    "CppStd.Utilities03.assignNullopt_returns",
+    "CppStd.Utilities03.assignValue",
+    "CppStd.Utilities03.assignValue_ensures",
+    "CppStd.Utilities03.assignValue_eq_assignFrom",
+    "CppStd.Utilities03.assignValue_exception_hasValue",
+    "CppStd.Utilities03.assignValue_states",
+    "CppStd.Utilities03.assignableFromAnyOptional",
+    "CppStd.Utilities03.convertingCopyAssign",
+    "CppStd.Utilities03.convertingCopyAssignDecl",
+    "CppStd.Utilities03.convertingMoveAssign",
+    "CppStd.Utilities03.convertingMoveAssignDecl",
+    "CppStd.Utilities03.copyAssign",
+    "CppStd.Utilities03.copyAssignDecl",
+    "CppStd.Utilities03.copyAssign_ctor_exception_no_effect",
+    "CppStd.Utilities03.copyAssign_rhs_unchanged",
+    "CppStd.Utilities03.emplace",
+    "CppStd.Utilities03.emplaceDecl",
+    "CppStd.Utilities03.emplaceInitListDecl",
+    "CppStd.Utilities03.emplace_calls",
+    "CppStd.Utilities03.emplace_ensures",
+    "CppStd.Utilities03.emplace_exception",
+    "CppStd.Utilities03.emplace_throws",
+    "CppStd.Utilities03.moveAssign",
+    "CppStd.Utilities03.moveAssignDecl",
+    "CppStd.Utilities03.resetCalls",
+    "CppStd.Utilities03.resetCalls_none",
+    "CppStd.Utilities03.valueAssignDecl"
+   ],
+   "gaps": "All paragraphs captured; T's constructors/assignments are parameters reporting result and post-states, which is how the 'exception safety guarantee of T' remarks are expressed."
+  },
+  {
+   "label": "optional.swap",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Utilities03.freeSwapDecl",
+    "CppStd.Utilities03.swap",
+    "CppStd.Utilities03.swapBehavior",
+    "CppStd.Utilities03.swapDecl",
+    "CppStd.Utilities03.swap_both",
+    "CppStd.Utilities03.swap_calls",
+    "CppStd.Utilities03.swap_ensures",
+    "CppStd.Utilities03.swap_exception_hasValue",
+    "CppStd.Utilities03.swap_exchanges",
+    "CppStd.Utilities03.swap_move_exception",
+    "CppStd.Utilities03.swap_throws"
+   ],
+   "gaps": "All paragraphs captured; the Cpp17Swappable precondition of /2 is an Env parameter (meetsSwappable)."
+  },
+  {
+   "label": "optional.iterators",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Utilities03.Iter",
+    "CppStd.Utilities03.IterStrength",
+    "CppStd.Utilities03.IteratorImpl",
+    "CppStd.Utilities03.IteratorType",
+    "CppStd.Utilities03.IteratorType.Valid",
+    "CppStd.Utilities03.assignFrom_invalidates",
+    "CppStd.Utilities03.beginEndDecl",
+    "CppStd.Utilities03.begin_",
+    "CppStd.Utilities03.begin_deref",
+    "CppStd.Utilities03.begin_pastTheEnd",
+    "CppStd.Utilities03.emplace_invalidates",
+    "CppStd.Utilities03.end_",
+    "CppStd.Utilities03.end_deref",
+    "CppStd.Utilities03.end_sub_begin",
+    "CppStd.Utilities03.invalidatesIterators",
+    "CppStd.Utilities03.optional_state_roundtrip",
+    "CppStd.Utilities03.rangeValues_eq",
+    "CppStd.Utilities03.reset_invalidates"
+   ],
+   "gaps": "All 5 paragraphs have content; the iterator concepts and container-iterator requirements of /1-/2 ([iterator.concept.contiguous], [random.access.iterators], [container.reqmts]) are owned by other clauses and appear as constrained fields of the implementation-defined IteratorType rather than being re-derived."
+  },
+  {
+   "label": "optional.observe",
+   "paragraphs": 18,
+   "formalized": 18,
+   "decls": [
+    "CppStd.Utilities03.arrowType",
+    "CppStd.Utilities03.deref",
+    "CppStd.Utilities03.derefDecl",
+    "CppStd.Utilities03.deref_value",
+    "CppStd.Utilities03.deref_violation",
+    "CppStd.Utilities03.hasValueDecl",
+    "CppStd.Utilities03.instDecidableObservePrecondition",
+    "CppStd.Utilities03.observePrecondition",
+    "CppStd.Utilities03.operatorBoolDecl",
+    "CppStd.Utilities03.starCategory",
+    "CppStd.Utilities03.starType",
+    "CppStd.Utilities03.toBool",
+    "CppStd.Utilities03.toBool_iff",
+    "CppStd.Utilities03.valExprType",
+    "CppStd.Utilities03.value",
+    "CppStd.Utilities03.valueDecl",
+    "CppStd.Utilities03.valueOr",
+    "CppStd.Utilities03.valueOrDecl",
+    "CppStd.Utilities03.valueOrDefaultArg",
+    "CppStd.Utilities03.valueOr_pure",
+    "CppStd.Utilities03.valueOr_some",
+    "CppStd.Utilities03.valueType",
+    "CppStd.Utilities03.value_some",
+    "CppStd.Utilities03.value_throws_iff"
+   ],
+   "gaps": "All paragraphs captured; references/pointers to the contained value are identified with the contained value (no address model)."
+  },
+  {
+   "label": "optional.monadic",
+   "paragraphs": 18,
+   "formalized": 18,
+   "decls": [
+    "CppStd.Utilities03.andThen",
+    "CppStd.Utilities03.andThenDecl",
+    "CppStd.Utilities03.andThenEmptyType",
+    "CppStd.Utilities03.andThenU",
+    "CppStd.Utilities03.andThen_none",
+    "CppStd.Utilities03.andThen_pure",
+    "CppStd.Utilities03.andThen_some",
+    "CppStd.Utilities03.orElse",
+    "CppStd.Utilities03.orElseDecl",
+    "CppStd.Utilities03.orElse_pure",
+    "CppStd.Utilities03.orElse_some",
+    "CppStd.Utilities03.transform",
+    "CppStd.Utilities03.transformDecl",
+    "CppStd.Utilities03.transformResultType",
+    "CppStd.Utilities03.transformU",
+    "CppStd.Utilities03.transform_eq_andThen",
+    "CppStd.Utilities03.transform_hasValue",
+    "CppStd.Utilities03.transform_pure",
+    "CppStd.Utilities03.valExprType"
+   ],
+   "gaps": "All paragraphs captured; invoke_result_t and well-formedness of the invented declaration are Env parameters."
+  },
+  {
+   "label": "optional.mod",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities03.assignNulloptDecl",
+    "CppStd.Utilities03.reset",
+    "CppStd.Utilities03.resetCalls",
+    "CppStd.Utilities03.resetCalls_none",
+    "CppStd.Utilities03.reset_ensures",
+    "CppStd.Utilities03.reset_eq_assignNullopt"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.optional.ref",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities03.OptionalRef",
+    "CppStd.Utilities03.refSynopsis"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.optional.ref.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Utilities03.Env.optionalIsStructural",
+    "CppStd.Utilities03.Env.optionalIsTriviallyCopyable",
+    "CppStd.Utilities03.Member",
+    "CppStd.Utilities03.OptionalRef",
+    "CppStd.Utilities03.OptionalRef.contained",
+    "CppStd.Utilities03.OptionalRef.copyAssign",
+    "CppStd.Utilities03.OptionalRef.hasValue",
+    "CppStd.Utilities03.OptionalRef.hasValue_iff",
+    "CppStd.Utilities03.OptionalRef.templateArgumentEquivalent",
+    "CppStd.Utilities03.OptionalRef.templateArgumentEquivalent_equivalence",
+    "CppStd.Utilities03.OptionalRef.templateArgumentEquivalent_iff",
+    "CppStd.Utilities03.OptionalRef.toBool_eq",
+    "CppStd.Utilities03.RefClassProperties",
+    "CppStd.Utilities03.isObjectNotUnboundedArray",
+    "CppStd.Utilities03.refClassProperties",
+    "CppStd.Utilities03.refClassProperties_structural",
+    "CppStd.Utilities03.refCopyCtor",
+    "CppStd.Utilities03.refDefaultCtor",
+    "CppStd.Utilities03.refSynopsis",
+    "CppStd.Utilities03.refTrivialMemberDecl",
+    "CppStd.Utilities03.refValueType"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.ref.ctor",
+   "paragraphs": 19,
+   "formalized": 19,
+   "decls": [
+    "CppStd.Utilities03.RefConvCtor",
+    "CppStd.Utilities03.RefConvCtor.sourceExpr",
+    "CppStd.Utilities03.RefConvCtor.sourceType",
+    "CppStd.Utilities03.refConvCtorDecl",
+    "CppStd.Utilities03.refConvCtorDecl_dangling",
+    "CppStd.Utilities03.refCtorFromOptional",
+    "CppStd.Utilities03.refCtorFromOptional_hasValue",
+    "CppStd.Utilities03.refCtorValue",
+    "CppStd.Utilities03.refCtorValue_ensures",
+    "CppStd.Utilities03.refInPlaceCtorDecl",
+    "CppStd.Utilities03.refInPlaceCtorDecl_dangling",
+    "CppStd.Utilities03.refValueCtorDecl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.ref.assign",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Utilities03.OptionalRef.emplace",
+    "CppStd.Utilities03.OptionalRef.emplace_eq_convert",
+    "CppStd.Utilities03.OptionalRef.emplace_returns",
+    "CppStd.Utilities03.OptionalRef.reset",
+    "CppStd.Utilities03.OptionalRef.reset_ensures",
+    "CppStd.Utilities03.refEmplaceDecl",
+    "CppStd.Utilities03.refNoexceptMemberDecl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.ref.swap",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities03.OptionalRef.swap",
+    "CppStd.Utilities03.OptionalRef.swap_eq",
+    "CppStd.Utilities03.OptionalRef.swap_swap",
+    "CppStd.Utilities03.freeSwapDecl",
+    "CppStd.Utilities03.refNoexceptMemberDecl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.ref.iterators",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Utilities03.OptionalRef.begin_",
+    "CppStd.Utilities03.OptionalRef.begin_deref",
+    "CppStd.Utilities03.OptionalRef.begin_eq_end_iff",
+    "CppStd.Utilities03.OptionalRef.end_",
+    "CppStd.Utilities03.OptionalRef.end_deref",
+    "CppStd.Utilities03.RefIteratorImpl",
+    "CppStd.Utilities03.isObjectNotUnboundedArray",
+    "CppStd.Utilities03.refBeginEndDecl",
+    "CppStd.Utilities03.refIteratorPresent",
+    "CppStd.Utilities03.refIterator_absent_unbounded"
+   ],
+   "gaps": "All paragraphs captured; iterator concept requirements appear as constrained fields of the implementation-defined type, as in [optional.iterators]."
+  },
+  {
+   "label": "optional.ref.observe",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Utilities03.OptionalRef.deref",
+    "CppStd.Utilities03.OptionalRef.deref_value",
+    "CppStd.Utilities03.OptionalRef.deref_violation",
+    "CppStd.Utilities03.OptionalRef.toBool",
+    "CppStd.Utilities03.OptionalRef.toBool_eq",
+    "CppStd.Utilities03.OptionalRef.value",
+    "CppStd.Utilities03.OptionalRef.valueOr",
+    "CppStd.Utilities03.OptionalRef.valueOr_some",
+    "CppStd.Utilities03.OptionalRef.value_throws_iff",
+    "CppStd.Utilities03.isNonArrayObject",
+    "CppStd.Utilities03.refArrowType",
+    "CppStd.Utilities03.refObserverDecl",
+    "CppStd.Utilities03.refStarType",
+    "CppStd.Utilities03.refValueOrDecl",
+    "CppStd.Utilities03.refValueOrReturnType",
+    "CppStd.Utilities03.refValueOrReturnTypeBehavior",
+    "CppStd.Utilities03.refValueOrX",
+    "CppStd.Utilities03.refValueOr_unspecified_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.ref.monadic",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Utilities03.OptionalRef.andThen",
+    "CppStd.Utilities03.OptionalRef.andThen_some",
+    "CppStd.Utilities03.OptionalRef.orElse",
+    "CppStd.Utilities03.OptionalRef.orElse_some",
+    "CppStd.Utilities03.OptionalRef.transform",
+    "CppStd.Utilities03.OptionalRef.transform_hasValue",
+    "CppStd.Utilities03.refAndThenDecl",
+    "CppStd.Utilities03.refAndThenU",
+    "CppStd.Utilities03.refOrElseDecl",
+    "CppStd.Utilities03.refTransformDecl",
+    "CppStd.Utilities03.refTransformResultType",
+    "CppStd.Utilities03.refTransformU"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.ref.mod",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities03.OptionalRef.reset",
+    "CppStd.Utilities03.OptionalRef.reset_ensures",
+    "CppStd.Utilities03.refNoexceptMemberDecl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.ref.expos",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities03.convertRefInitVal",
+    "CppStd.Utilities03.convertRefInitVal_ok"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.nullopt",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities03.ClassShape",
+    "CppStd.Utilities03.Env.nulloptId",
+    "CppStd.Utilities03.Env.nulloptT",
+    "CppStd.Utilities03.NulloptT",
+    "CppStd.Utilities03.NulloptT.unique",
+    "CppStd.Utilities03.instOrdNulloptT",
+    "CppStd.Utilities03.nulloptCtor",
+    "CppStd.Utilities03.nulloptCtor_ensures",
+    "CppStd.Utilities03.nulloptInitializerBehavior",
+    "CppStd.Utilities03.nulloptTShape",
+    "CppStd.Utilities03.nullopt_not_from_empty_braces",
+    "CppStd.Utilities03.refNulloptCtor"
+   ],
+   "gaps": "Both paragraphs captured; the class properties of /2 are recorded as data (ClassShape) with the list-initialization consequence derived, not derived from a class model."
+  },
+  {
+   "label": "optional.bad.access",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities03.BadOptionalAccess",
+    "CppStd.Utilities03.BadOptionalAccess.what",
+    "CppStd.Utilities03.BadOptionalAccessImpl",
+    "CppStd.Utilities03.Env.badOptionalAccessId",
+    "CppStd.Utilities03.badOptionalAccessBases",
+    "CppStd.Utilities03.badOptionalAccessWhatBehavior",
+    "CppStd.Utilities03.badOptionalAccessWhatDecl",
+    "CppStd.Utilities03.badOptionalAccess_reports",
+    "CppStd.Utilities03.badOptionalAccess_reports_ref"
+   ],
+   "gaps": "Both paragraphs captured; the special member functions deferred to [exception] by the synopsis comment are not modelled."
+  },
+  {
+   "label": "optional.relops",
+   "paragraphs": 20,
+   "formalized": 20,
+   "decls": [
+    "CppStd.Utilities03.RelOp",
+    "CppStd.Utilities03.nullops_eq_relops",
+    "CppStd.Utilities03.relop",
+    "CppStd.Utilities03.relopDecl",
+    "CppStd.Utilities03.relopValue_eq_relop",
+    "CppStd.Utilities03.relop_eq",
+    "CppStd.Utilities03.relop_eq_iff",
+    "CppStd.Utilities03.relop_ge_not_lt",
+    "CppStd.Utilities03.relop_gt_flip",
+    "CppStd.Utilities03.relop_le_not_gt",
+    "CppStd.Utilities03.relop_lt_irrefl",
+    "CppStd.Utilities03.relop_lt_none",
+    "CppStd.Utilities03.relop_lt_trans",
+    "CppStd.Utilities03.relop_ne_not_eq",
+    "CppStd.Utilities03.relop_of_spaceship",
+    "CppStd.Utilities03.spaceship",
+    "CppStd.Utilities03.spaceshipDecl",
+    "CppStd.Utilities03.spaceshipResultType",
+    "CppStd.Utilities03.spaceshipValue_eq_spaceship",
+    "CppStd.Utilities03.spaceship_none",
+    "CppStd.Utilities03.synopsisComparisons"
+   ],
+   "gaps": "All paragraphs captured; well-formedness/convertibility to bool and core-constant-expression status of *x op *y are Env parameters."
+  },
+  {
+   "label": "optional.nullops",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities03.eqNullopt",
+    "CppStd.Utilities03.eqNullopt_iff",
+    "CppStd.Utilities03.nullops_eq_relops",
+    "CppStd.Utilities03.nulloptCmpDecl",
+    "CppStd.Utilities03.spaceshipNullopt",
+    "CppStd.Utilities03.spaceshipNullopt_eq_iff",
+    "CppStd.Utilities03.spaceshipNullopt_ne_lt",
+    "CppStd.Utilities03.synopsisComparisons"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.comp.with.t",
+   "paragraphs": 25,
+   "formalized": 25,
+   "decls": [
+    "CppStd.Utilities03.RelOp",
+    "CppStd.Utilities03.emptyResult",
+    "CppStd.Utilities03.emptyResult_eq",
+    "CppStd.Utilities03.relopValue",
+    "CppStd.Utilities03.relopValueDecl",
+    "CppStd.Utilities03.relopValueDecl_optional",
+    "CppStd.Utilities03.relopValue_eq_relop",
+    "CppStd.Utilities03.spaceshipValue",
+    "CppStd.Utilities03.spaceshipValueDecl",
+    "CppStd.Utilities03.spaceshipValue_eq_spaceship",
+    "CppStd.Utilities03.synopsisComparisons",
+    "CppStd.Utilities03.valueRelop",
+    "CppStd.Utilities03.valueRelopDecl",
+    "CppStd.Utilities03.valueRelop_eq_relop"
+   ],
+   "gaps": "All paragraphs captured; expression well-formedness is an Env parameter as in [optional.relops]."
+  },
+  {
+   "label": "optional.specalg",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Utilities03.freeSwap",
+    "CppStd.Utilities03.freeSwapDecl",
+    "CppStd.Utilities03.freeSwapDecl_ref_noexcept",
+    "CppStd.Utilities03.freeSwapRef",
+    "CppStd.Utilities03.makeOptional",
+    "CppStd.Utilities03.makeOptionalDecl",
+    "CppStd.Utilities03.makeOptionalInPlace",
+    "CppStd.Utilities03.makeOptionalInPlaceDecl",
+    "CppStd.Utilities03.makeOptionalInitListDecl",
+    "CppStd.Utilities03.makeOptionalType",
+    "CppStd.Utilities03.makeOptional_ensures",
+    "CppStd.Utilities03.makeOptional_value"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "optional.hash",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities03.hashOptional",
+    "CppStd.Utilities03.hashOptionalBehavior",
+    "CppStd.Utilities03.hashOptionalDecl",
+    "CppStd.Utilities03.hashOptionalEnabled",
+    "CppStd.Utilities03.hashOptional_congr",
+    "CppStd.Utilities03.hashOptional_some"
+   ],
+   "gaps": "Captured; enabledness of hash<remove_const_t<T>> ([unord.hash]) is an Env parameter."
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "unit": "utilities-02",
+ "module": "CppStd.U.Utilities02",
+ "labels": [
+  {
+   "label": "tuple",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities02.Ty",
+    "CppStd.Utilities02.Header",
+    "CppStd.Utilities02.Traits",
+    "CppStd.Utilities02.Sem"
+   ],
+   "gaps": "No numbered paragraphs; the subclause is a container for the ones below."
+  },
+  {
+   "label": "tuple.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities02.SynopsisEntity.availableIn",
+    "CppStd.Utilities02.Tuple",
+    "CppStd.Utilities02.Tuple.empty",
+    "CppStd.Utilities02.Tuple.size_eq_tupleSize",
+    "CppStd.Utilities02.Sem.runInits_length",
+    "CppStd.Utilities02.assignAll_length"
+   ],
+   "gaps": "Paragraph 2 is a note (header availability of tuple_size/tuple_element); captured as SynopsisEntity.availableIn data."
+  },
+  {
+   "label": "tuple.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities02.Ty",
+    "CppStd.Utilities02.Ty.isPairLike",
+    "CppStd.Utilities02.SynopsisEntity",
+    "CppStd.Utilities02.SynopsisEntity.availableIn",
+    "CppStd.Utilities02.SynopsisEntity.tuple_mem_availableIn",
+    "CppStd.Utilities02.SynopsisEntity.expositionOnly",
+    "CppStd.Utilities02.SynopsisEntity.notDefined",
+    "CppStd.Utilities02.Sem.RespectsIgnore",
+    "CppStd.Utilities02.ignoreObjectType",
+    "CppStd.Utilities02.ignoreAssignSignature",
+    "CppStd.Utilities02.Signature",
+    "CppStd.Utilities02.makeTupleSig",
+    "CppStd.Utilities02.forwardAsTupleSig",
+    "CppStd.Utilities02.tieSig",
+    "CppStd.Utilities02.tupleCatSig",
+    "CppStd.Utilities02.tupleCatConstraints",
+    "CppStd.Utilities02.tieExampleAssign",
+    "CppStd.Utilities02.applyResultType",
+    "CppStd.Utilities02.applyNoexcept",
+    "CppStd.Utilities02.makeFromTupleSig",
+    "CppStd.Utilities02.applyConstraints",
+    "CppStd.Utilities02.RelRhs.headConstraint"
+   ],
+   "gaps": "No numbered paragraphs. Synopsis entities are modeled as data (SynopsisEntity) and as the signatures/specifications of the other labels; the tuple_size/tuple_element cv-forwarding declarations and get overload set are given as type-level functions rather than one declaration per overload."
+  },
+  {
+   "label": "tuple.like",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities02.Ty",
+    "CppStd.Utilities02.Ty.isTupleSpec",
+    "CppStd.Utilities02.Ty.isSubrangeSpec",
+    "CppStd.Utilities02.Ty.isTupleLike",
+    "CppStd.Utilities02.Ty.tupleSize_isSome_of_isTupleLike"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "tuple.tuple",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities02.Ty",
+    "CppStd.Utilities02.Ty.tup"
+   ],
+   "gaps": "No numbered paragraphs; container subclause."
+  },
+  {
+   "label": "tuple.tuple.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities02.specializationConformance",
+    "CppStd.Utilities02.isStructuralTuple",
+    "CppStd.Utilities02.TemplateArgEquivalent",
+    "CppStd.Utilities02.TemplateArgEquivalent.refl",
+    "CppStd.Utilities02.TemplateArgEquivalent.symm",
+    "CppStd.Utilities02.TemplateArgEquivalent.trans",
+    "CppStd.Utilities02.deductionGuide",
+    "CppStd.Utilities02.CtorKind",
+    "CppStd.Utilities02.AssignSrc"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "tuple.cnstr",
+   "paragraphs": 33,
+   "formalized": 33,
+   "decls": [
+    "CppStd.Utilities02.ParamForm",
+    "CppStd.Utilities02.ParamForm.apply",
+    "CppStd.Utilities02.Ctor",
+    "CppStd.Utilities02.Init",
+    "CppStd.Utilities02.CtorKind.sourceTypes",
+    "CppStd.Utilities02.CtorKind.inits",
+    "CppStd.Utilities02.CtorKind.disambiguatingConstraint",
+    "CppStd.Utilities02.CtorKind.constraints",
+    "CppStd.Utilities02.CtorKind.mandates",
+    "CppStd.Utilities02.CtorKind.isExplicit",
+    "CppStd.Utilities02.CtorKind.isDeleted",
+    "CppStd.Utilities02.CtorKind.noexceptSpec",
+    "CppStd.Utilities02.CtorKind.copyCtorIsConstexpr",
+    "CppStd.Utilities02.CtorKind.moveCtorIsConstexpr",
+    "CppStd.Utilities02.CtorKind.empty_copy_move_constexpr",
+    "CppStd.Utilities02.CtorKind.empty_no_elem_ctors",
+    "CppStd.Utilities02.CtorKind.convPair_size",
+    "CppStd.Utilities02.CtorKind.convElems_size",
+    "CppStd.Utilities02.CtorKind.convTuple_size",
+    "CppStd.Utilities02.TupleProperties",
+    "CppStd.Utilities02.TupleProperties.destructor_trivial_empty",
+    "CppStd.Utilities02.Ctor.constraints",
+    "CppStd.Utilities02.Ctor.isExplicit",
+    "CppStd.Utilities02.Ctor.isDeleted",
+    "CppStd.Utilities02.Ctor.precondition",
+    "CppStd.Utilities02.InitArg",
+    "CppStd.Utilities02.planInits",
+    "CppStd.Utilities02.Sem.elemInit",
+    "CppStd.Utilities02.Sem.runInits",
+    "CppStd.Utilities02.Sem.construct",
+    "CppStd.Utilities02.Sem.runInits_throws_only_if",
+    "CppStd.Utilities02.Sem.construct_throws_only_if",
+    "CppStd.Utilities02.Sem.runInits_alloc_of_all_ref",
+    "CppStd.Utilities02.Sem.construct_default_empty"
+   ],
+   "gaps": "Type traits (is_constructible, is_convertible, reference_constructs_from_temporary, ...) and element initialization are parameters (Traits, Sem) because they are owned by [meta] and [dcl.init]; constexpr-ness of the defaulted copy/move constructors (/33) is a Boolean over a constexpr-suitability parameter."
+  },
+  {
+   "label": "tuple.assign",
+   "paragraphs": 44,
+   "formalized": 44,
+   "decls": [
+    "CppStd.Utilities02.AssignOp",
+    "CppStd.Utilities02.AssignOp.targetTypes",
+    "CppStd.Utilities02.AssignOp.sourceTypes",
+    "CppStd.Utilities02.AssignOp.tupleLikeGuard",
+    "CppStd.Utilities02.AssignOp.constraints",
+    "CppStd.Utilities02.AssignOp.isDeleted",
+    "CppStd.Utilities02.AssignOp.noexceptSpec",
+    "CppStd.Utilities02.AssignOp.returnType",
+    "CppStd.Utilities02.AssignOp.tupleCopy_size",
+    "CppStd.Utilities02.AssignOp.tupleMove_size",
+    "CppStd.Utilities02.AssignOp.pairCopy_size",
+    "CppStd.Utilities02.AssignOp.pairMove_size",
+    "CppStd.Utilities02.Outcome",
+    "CppStd.Utilities02.assignAll",
+    "CppStd.Utilities02.assignAll_throws_only_if",
+    "CppStd.Utilities02.assignAll_of_store",
+    "CppStd.Utilities02.Sem.assignTuple",
+    "CppStd.Utilities02.Sem.assignTuple_throws_only_if",
+    "CppStd.Utilities02.Sem.assignTuple_length"
+   ],
+   "gaps": "The 44 paragraphs are specified generically over AssignOp (7 right-hand-side forms x const/non-const); element assignment and is_assignable are parameters. 'Returns: *this' is captured as the return type plus the post-state of *this, not as object identity."
+  },
+  {
+   "label": "tuple.swap",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Utilities02.SwapOp",
+    "CppStd.Utilities02.SwapOp.elemTypes",
+    "CppStd.Utilities02.SwapOp.mandates",
+    "CppStd.Utilities02.SwapOp.noexceptSpec",
+    "CppStd.Utilities02.SwapOp.precondition",
+    "CppStd.Utilities02.swapAll",
+    "CppStd.Utilities02.swapAll_throws_only_if",
+    "CppStd.Utilities02.swapAll_of_exchange",
+    "CppStd.Utilities02.SwapOutcome",
+    "CppStd.Utilities02.Sem.memberSwap",
+    "CppStd.Utilities02.Sem.memberSwap_throws_only_if",
+    "CppStd.Utilities02.Sem.memberSwap_of_exchange",
+    "CppStd.Utilities02.freeSwapConstraints",
+    "CppStd.Utilities02.freeSwap_mandates",
+    "CppStd.Utilities02.Sem.freeSwap_throws_only_if"
+   ],
+   "gaps": "Swappability ([swappable.requirements]) and the element-wise swap are parameters."
+  },
+  {
+   "label": "tuple.creation",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Utilities02.makeTupleTypes",
+    "CppStd.Utilities02.makeTupleSig",
+    "CppStd.Utilities02.forwardAsTupleSig",
+    "CppStd.Utilities02.tieSig",
+    "CppStd.Utilities02.ForwardAsTupleLifetimeRequirement",
+    "CppStd.Utilities02.tupleCatTypes",
+    "CppStd.Utilities02.tupleCatElemTypes",
+    "CppStd.Utilities02.tupleCatSig",
+    "CppStd.Utilities02.tupleCatMandates",
+    "CppStd.Utilities02.tupleCatTypes_nil",
+    "CppStd.Utilities02.tupleCatTypes_append",
+    "CppStd.Utilities02.tupleCatTypes_tuples",
+    "CppStd.Utilities02.tupleCatTypes_length",
+    "CppStd.Utilities02.Sem.makeTuple",
+    "CppStd.Utilities02.Sem.forwardAsTuple",
+    "CppStd.Utilities02.Sem.tie",
+    "CppStd.Utilities02.Sem.tupleCat",
+    "CppStd.Utilities02.tieExampleAssign"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "tuple.apply",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Utilities02.indexSequence",
+    "CppStd.Utilities02.applyArgTypes",
+    "CppStd.Utilities02.pairAt",
+    "CppStd.Utilities02.getPack",
+    "CppStd.Utilities02.applyImpl",
+    "CppStd.Utilities02.apply",
+    "CppStd.Utilities02.applyResultType",
+    "CppStd.Utilities02.applyNoexcept",
+    "CppStd.Utilities02.filterMap_range_zip",
+    "CppStd.Utilities02.apply_tuple_lvalue",
+    "CppStd.Utilities02.makeFromTupleMandates",
+    "CppStd.Utilities02.makeFromTupleImplConstraint",
+    "CppStd.Utilities02.makeFromTupleConformance",
+    "CppStd.Utilities02.Sem.makeFromTupleImpl",
+    "CppStd.Utilities02.Sem.makeFromTuple",
+    "CppStd.Utilities02.makeFromTupleSig",
+    "CppStd.Utilities02.Sem.makeFromTuple_tuple_lvalue"
+   ],
+   "gaps": "INVOKE ([func.require]) and direct-initialization of T are parameters."
+  },
+  {
+   "label": "tuple.helper",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Utilities02.Ty.elementTypes",
+    "CppStd.Utilities02.Ty.tupleSize",
+    "CppStd.Utilities02.Ty.tupleSizeV",
+    "CppStd.Utilities02.Ty.tupleElement",
+    "CppStd.Utilities02.Ty.tupleElementConformance",
+    "CppStd.Utilities02.Ty.tupleSize_eq_length",
+    "CppStd.Utilities02.Ty.tupleSize_tup",
+    "CppStd.Utilities02.Ty.tupleElement_tup",
+    "CppStd.Utilities02.Ty.tupleElement_tup_isSome",
+    "CppStd.Utilities02.Ty.tupleSize_const",
+    "CppStd.Utilities02.Ty.tupleElement_const",
+    "CppStd.Utilities02.Ty.tupleSize_isSome_of_isTupleLike",
+    "CppStd.Utilities02.SynopsisEntity.availableIn"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "tuple.elem",
+   "paragraphs": 8,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Utilities02.Ty.getTypes",
+    "CppStd.Utilities02.Ty.getType",
+    "CppStd.Utilities02.Ty.getIndexConformance",
+    "CppStd.Utilities02.Ty.getTypes_tup_lref",
+    "CppStd.Utilities02.Ty.getTypes_tup_rref",
+    "CppStd.Utilities02.Ty.getTypes_tup_constLref",
+    "CppStd.Utilities02.Ty.getTypes_tup_constRref",
+    "CppStd.Utilities02.Ty.getType_tup_isSome",
+    "CppStd.Utilities02.Ty.get_rvalue_of_lref_element",
+    "CppStd.Utilities02.Ty.get_rvalue_of_nonref_element",
+    "CppStd.Utilities02.Ty.get_const_of_lref_element",
+    "CppStd.Utilities02.Ty.get_const_of_plain_element",
+    "CppStd.Utilities02.Ty.getByTypeConformance",
+    "CppStd.Utilities02.Ty.getByTypeIndex",
+    "CppStd.Utilities02.Ty.getByTypeResult",
+    "CppStd.Utilities02.Ty.getByTypeIndex_spec",
+    "CppStd.Utilities02.Ty.exampleGetTypes",
+    "CppStd.Utilities02.Tuple.get",
+    "CppStd.Utilities02.Tuple.getByType",
+    "CppStd.Utilities02.Tuple.getByType_eq_get"
+   ],
+   "gaps": "Paragraph 8 is a note giving design rationale for get being a non-member (about the `template` keyword in dependent contexts); it has no content expressible in the model."
+  },
+  {
+   "label": "tuple.rel",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Utilities02.RelRhs",
+    "CppStd.Utilities02.RelRhs.uTuple",
+    "CppStd.Utilities02.RelRhs.elems",
+    "CppStd.Utilities02.RelRhs.adlOnly",
+    "CppStd.Utilities02.eqConstraints",
+    "CppStd.Utilities02.tupleEq",
+    "CppStd.Utilities02.tupleEq_nil",
+    "CppStd.Utilities02.tupleEq_eq_all",
+    "CppStd.Utilities02.tupleEq_refl",
+    "CppStd.Utilities02.tupleEqM",
+    "CppStd.Utilities02.tupleEqM_short_circuit",
+    "CppStd.Utilities02.tupleEqComparisons",
+    "CppStd.Utilities02.tupleEqComparisons_le",
+    "CppStd.Utilities02.tupleEq_false_stops",
+    "CppStd.Utilities02.CmpResult",
+    "CppStd.Utilities02.CmpCat.rank",
+    "CppStd.Utilities02.CmpCat.weaker",
+    "CppStd.Utilities02.commonComparisonCategory",
+    "CppStd.Utilities02.sequenceOpt",
+    "CppStd.Utilities02.threeWayResultType",
+    "CppStd.Utilities02.threeWay",
+    "CppStd.Utilities02.threeWay_nil",
+    "CppStd.Utilities02.threeWayResultType_nil",
+    "CppStd.Utilities02.threeWay_eq_equivalent_iff",
+    "CppStd.Utilities02.threeWay_first_difference",
+    "CppStd.Utilities02.threeWayM",
+    "CppStd.Utilities02.threeWayM_short_circuit",
+    "CppStd.Utilities02.natThreeWay"
+   ],
+   "gaps": "boolean-testable validity of the element comparison and synth-three-way are parameters (Traits.eqComparable, Traits.synthThreeWayResult, and the element comparison function). ADL-only lookup (/4, /7) is recorded as a Boolean attribute, since name lookup is outside this unit."
+  },
+  {
+   "label": "tuple.common.ref",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Utilities02.commonRefPack",
+    "CppStd.Utilities02.commonGuard",
+    "CppStd.Utilities02.basicCommonReference",
+    "CppStd.Utilities02.commonTypeSpec",
+    "CppStd.Utilities02.sequenceOpt_length",
+    "CppStd.Utilities02.basicCommonReference_isTuple",
+    "CppStd.Utilities02.commonTypeSpec_isTuple",
+    "CppStd.Utilities02.commonTypeSpec_elements"
+   ],
+   "gaps": "common_reference_t/common_type_t of the element types are parameters ([meta.trans.other])."
+  },
+  {
+   "label": "tuple.traits",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities02.usesAllocator",
+    "CppStd.Utilities02.usesAllocatorPrecondition",
+    "CppStd.Utilities02.usesAllocator_tuple"
+   ],
+   "gaps": "Cpp17Allocator requirements are a parameter (Traits.meetsAllocator)."
+  },
+  {
+   "label": "tuple.special",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Utilities02.Sem.freeSwap",
+    "CppStd.Utilities02.freeSwapConstraints",
+    "CppStd.Utilities02.freeSwapNoexcept",
+    "CppStd.Utilities02.freeSwap_mandates",
+    "CppStd.Utilities02.Sem.freeSwap_throws_only_if"
+   ],
+   "gaps": ""
+  }
+ ]
+}

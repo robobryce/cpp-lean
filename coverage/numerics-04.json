@@ -1,0 +1,707 @@
+{
+ "unit": "numerics-04",
+ "module": "CppStd.U.Numerics04",
+ "labels": [
+  {
+   "label": "numarray",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "valarray.syn",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Numerics04.BinaryOp",
+    "CppStd.Numerics04.BinaryOp.all",
+    "CppStd.Numerics04.EntityKind",
+    "CppStd.Numerics04.headerClasses",
+    "CppStd.Numerics04.Signature",
+    "CppStd.Numerics04.synopsis",
+    "CppStd.Numerics04.ReplacementType",
+    "CppStd.Numerics04.ReplacementType.applyConst",
+    "CppStd.Numerics04.ArgType",
+    "CppStd.Numerics04.requiredOverloads",
+    "CppStd.Numerics04.requiredOverloads_length",
+    "CppStd.Numerics04.mem_requiredOverloads",
+    "CppStd.Numerics04.liftUnary",
+    "CppStd.Numerics04.liftBinary",
+    "CppStd.Numerics04.Valarray.ofReplacement",
+    "CppStd.Numerics04.Completion",
+    "CppStd.Numerics04.Completion.Conforming",
+    "CppStd.Numerics04.Completion.returns_conforming",
+    "CppStd.Numerics04.Completion.eq_returns_of_sufficient",
+    "CppStd.Numerics04.Store.Addresses"
+   ],
+   "gaps": "/2 'free of certain forms of aliasing' is captured only as address disjointness (Store.Addresses.noAlias); /3 'all const member functions are applicable to the replacement type' is modelled by a conversion to Valarray rather than member-by-member; bad_alloc (/6) is modelled as a permitted completion, not as an exception object."
+  },
+  {
+   "label": "template.valarray",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics04.Valarray",
+    "CppStd.Numerics04.MemberTypes"
+   ],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "template.valarray.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray",
+    "CppStd.Numerics04.deductionGuide",
+    "CppStd.Numerics04.MemberTypes"
+   ],
+   "gaps": "The class synopsis is not reproduced as one table: each member is specified individually; the remark about computed-index idioms is informal."
+  },
+  {
+   "label": "valarray.cons",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Numerics04.Complexity",
+    "CppStd.Numerics04.Valarray.empty",
+    "CppStd.Numerics04.Valarray.size_empty",
+    "CppStd.Numerics04.Valarray.ofSize",
+    "CppStd.Numerics04.Valarray.ofValue",
+    "CppStd.Numerics04.Valarray.size_ofSize",
+    "CppStd.Numerics04.Valarray.size_ofValue",
+    "CppStd.Numerics04.Valarray.get?_ofValue",
+    "CppStd.Numerics04.Valarray.get?_ofSize",
+    "CppStd.Numerics04.Valarray.ofPointer",
+    "CppStd.Numerics04.Valarray.ofPointer_size",
+    "CppStd.Numerics04.Valarray.ofPointer_undefined",
+    "CppStd.Numerics04.Valarray.copy",
+    "CppStd.Numerics04.Valarray.copy_eq",
+    "CppStd.Numerics04.Valarray.MoveConstructs",
+    "CppStd.Numerics04.Valarray.MoveConstructs.eq",
+    "CppStd.Numerics04.Valarray.MoveConstructs.any_source",
+    "CppStd.Numerics04.Valarray.ofInitList",
+    "CppStd.Numerics04.Valarray.ofInitList_eq",
+    "CppStd.Numerics04.Store.construct",
+    "CppStd.Numerics04.Store.destroy",
+    "CppStd.Numerics04.Store.destroy_count",
+    "CppStd.Numerics04.Store.ofRef",
+    "CppStd.Numerics04.Store.ofRef_subscriptRef",
+    "CppStd.Numerics04.ValarrayCosts"
+   ],
+   "gaps": "The destructor's optional return of memory is not modelled; exceptions thrown by element constructors are not modelled."
+  },
+  {
+   "label": "valarray.assign",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Numerics04.Complexity",
+    "CppStd.Numerics04.Valarray.copyAssign",
+    "CppStd.Numerics04.Valarray.copyAssignResizes",
+    "CppStd.Numerics04.Valarray.size_copyAssign",
+    "CppStd.Numerics04.Valarray.MoveAssigns",
+    "CppStd.Numerics04.Valarray.MoveAssigns.any_source",
+    "CppStd.Numerics04.Valarray.assignInitList",
+    "CppStd.Numerics04.Valarray.assignInitList_eq",
+    "CppStd.Numerics04.Valarray.assignValue",
+    "CppStd.Numerics04.Valarray.size_assignValue",
+    "CppStd.Numerics04.Valarray.assignValue_eq",
+    "CppStd.Numerics04.Valarray.ElementwiseIndependent",
+    "CppStd.Numerics04.Store.copyAssign",
+    "CppStd.Numerics04.Store.value?_copyAssign",
+    "CppStd.Numerics04.Store.assignRef",
+    "CppStd.Numerics04.Store.assignRef_size_mismatch",
+    "CppStd.Numerics04.ValarrayCosts"
+   ],
+   "gaps": "Value of a moved-from array is left unconstrained as in the draft."
+  },
+  {
+   "label": "valarray.access",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics04.Valarray.elementwiseIndependent_const",
+    "CppStd.Numerics04.Position",
+    "CppStd.Numerics04.Store.Valid",
+    "CppStd.Numerics04.Store.subscript",
+    "CppStd.Numerics04.Store.subscript_valid",
+    "CppStd.Numerics04.Store.read_assignThrough",
+    "CppStd.Numerics04.Store.valid_write",
+    "CppStd.Numerics04.Store.not_valid_resize",
+    "CppStd.Numerics04.Store.not_valid_destroy",
+    "CppStd.Numerics04.Store.valid_resize_other",
+    "CppStd.Numerics04.Store.Addresses",
+    "CppStd.Numerics04.Store.Addresses.addr_eq",
+    "CppStd.Numerics04.Store.Addresses.injective",
+    "CppStd.Numerics04.Store.RefValid"
+   ],
+   "gaps": "Addresses are abstract natural numbers in units of sizeof(T)."
+  },
+  {
+   "label": "valarray.sub",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Numerics04.maskIndices",
+    "CppStd.Numerics04.indirectIndices",
+    "CppStd.Numerics04.Selector",
+    "CppStd.Numerics04.Valarray.HasAll",
+    "CppStd.Numerics04.Valarray.select",
+    "CppStd.Numerics04.Valarray.length_modifyList",
+    "CppStd.Numerics04.Valarray.modifyList_getElem?_of_not_mem",
+    "CppStd.Numerics04.Valarray.modifyList_getElem?",
+    "CppStd.Numerics04.Valarray.subscriptConst",
+    "CppStd.Numerics04.Valarray.subscriptConst_size",
+    "CppStd.Numerics04.Valarray.subscriptConst_undefined",
+    "CppStd.Numerics04.Valarray.ofString",
+    "CppStd.Numerics04.Valarray.v0",
+    "CppStd.Numerics04.Valarray.SubsetOk",
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.Selector.template",
+    "CppStd.Numerics04.Selector.template_holds",
+    "CppStd.Numerics04.Store.subscriptRef"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "valarray.unary",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.UnaryOp",
+    "CppStd.Numerics04.Valarray.unaryMandates",
+    "CppStd.Numerics04.Valarray.unary",
+    "CppStd.Numerics04.Valarray.lnotMandates",
+    "CppStd.Numerics04.Valarray.lnot",
+    "CppStd.Numerics04.Valarray.size_unary",
+    "CppStd.Numerics04.Valarray.size_lnot",
+    "CppStd.Numerics04.Valarray.unary_isSome_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "valarray.cassign",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Numerics04.BinaryOp",
+    "CppStd.Numerics04.BinaryOp.compoundSpelling",
+    "CppStd.Numerics04.Valarray.ElementwiseIndependent",
+    "CppStd.Numerics04.Valarray.compoundMandates",
+    "CppStd.Numerics04.Valarray.compoundAssign",
+    "CppStd.Numerics04.Valarray.CompoundAssignSpec",
+    "CppStd.Numerics04.Valarray.compoundAssignValue",
+    "CppStd.Numerics04.Valarray.size_compoundAssign",
+    "CppStd.Numerics04.Valarray.size_compoundAssignValue",
+    "CppStd.Numerics04.Store.compoundAssign",
+    "CppStd.Numerics04.Store.compoundAssign_valid"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "valarray.range",
+   "paragraphs": 4,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics04.MemberTypes",
+    "CppStd.Numerics04.Position",
+    "CppStd.Numerics04.Store.set_same",
+    "CppStd.Numerics04.Store.set_other",
+    "CppStd.Numerics04.Store.Valid",
+    "CppStd.Numerics04.Store.not_valid_resize",
+    "CppStd.Numerics04.Store.not_valid_destroy",
+    "CppStd.Numerics04.Store.begin",
+    "CppStd.Numerics04.Store.end",
+    "CppStd.Numerics04.Store.begin_valid",
+    "CppStd.Numerics04.Store.end_valid",
+    "CppStd.Numerics04.Position.advance",
+    "CppStd.Numerics04.Position.distance",
+    "CppStd.Numerics04.Position.advance_distance",
+    "CppStd.Numerics04.IteratorKind",
+    "CppStd.Numerics04.IteratorRequirements",
+    "CppStd.Numerics04.IteratorKind.requirements",
+    "CppStd.Numerics04.Store.begin_end_distance"
+   ],
+   "gaps": "/1: the Cpp17RandomAccessIterator and contiguous_iterator requirements are owned by [iterator.requirements]; they are only recorded as flags plus advance/distance on positions, not formalized in full, so /1 is not counted."
+  },
+  {
+   "label": "valarray.members",
+   "paragraphs": 16,
+   "formalized": 16,
+   "decls": [
+    "CppStd.Numerics04.Valarray.size",
+    "CppStd.Numerics04.Valarray.ext",
+    "CppStd.Numerics04.Valarray.size_map",
+    "CppStd.Numerics04.Valarray.size_zipWith",
+    "CppStd.Numerics04.Valarray.get?_map",
+    "CppStd.Numerics04.Valarray.get?_zipWith",
+    "CppStd.Numerics04.Complexity",
+    "CppStd.Numerics04.Valarray.copyAssignResizes",
+    "CppStd.Numerics04.Valarray.swap",
+    "CppStd.Numerics04.Valarray.sumMandates",
+    "CppStd.Numerics04.Valarray.IsSum",
+    "CppStd.Numerics04.Valarray.sum",
+    "CppStd.Numerics04.Valarray.IsSum.of_length_one",
+    "CppStd.Numerics04.Valarray.sum_empty",
+    "CppStd.Numerics04.Valarray.min",
+    "CppStd.Numerics04.Valarray.max",
+    "CppStd.Numerics04.Valarray.minWith_singleton",
+    "CppStd.Numerics04.Valarray.foldl_min_mem",
+    "CppStd.Numerics04.Valarray.minWith_mem",
+    "CppStd.Numerics04.Valarray.foldl_min_spec",
+    "CppStd.Numerics04.Valarray.minWith_le",
+    "CppStd.Numerics04.Valarray.maxWith_ge",
+    "CppStd.Numerics04.Valarray.shift",
+    "CppStd.Numerics04.Valarray.cshift",
+    "CppStd.Numerics04.Valarray.size_shift",
+    "CppStd.Numerics04.Valarray.get?_shift",
+    "CppStd.Numerics04.Valarray.shift_out",
+    "CppStd.Numerics04.Valarray.size_cshift",
+    "CppStd.Numerics04.Valarray.cshift_add_size",
+    "CppStd.Numerics04.Valarray.apply",
+    "CppStd.Numerics04.Valarray.size_apply",
+    "CppStd.Numerics04.Valarray.resize",
+    "CppStd.Numerics04.Valarray.resizeDefault",
+    "CppStd.Numerics04.Valarray.size_resize",
+    "CppStd.Numerics04.Valarray.get?_resize",
+    "CppStd.Numerics04.ArrayObject",
+    "CppStd.Numerics04.Store.resize",
+    "CppStd.Numerics04.Store.copyAssign",
+    "CppStd.Numerics04.Store.not_valid_resize",
+    "CppStd.Numerics04.Store.through_after_resize",
+    "CppStd.Numerics04.ValarrayCosts"
+   ],
+   "gaps": "sum() is specified as a relation over all orders (IsSum) plus one executable order; the int parameter of shift/cshift is an unbounded Int."
+  },
+  {
+   "label": "valarray.nonmembers",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics04.Valarray.binary",
+    "CppStd.Numerics04.Valarray.logical",
+    "CppStd.Numerics04.Valarray.applyUnaryFn",
+    "CppStd.Numerics04.Valarray.swapNonMember"
+   ],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "valarray.binary",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics04.BinaryOp",
+    "CppStd.Numerics04.Valarray.binaryMandates",
+    "CppStd.Numerics04.Valarray.binary",
+    "CppStd.Numerics04.Valarray.binaryArrayValue",
+    "CppStd.Numerics04.Valarray.binaryValueArray",
+    "CppStd.Numerics04.Valarray.size_binary",
+    "CppStd.Numerics04.Valarray.binary_undefined",
+    "CppStd.Numerics04.Valarray.binaryArrayValue_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "valarray.comparison",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Numerics04.LogicalOp",
+    "CppStd.Numerics04.LogicalOp.all",
+    "CppStd.Numerics04.Valarray.logicalMandates",
+    "CppStd.Numerics04.Valarray.logical",
+    "CppStd.Numerics04.Valarray.logicalArrayValue",
+    "CppStd.Numerics04.Valarray.logicalValueArray",
+    "CppStd.Numerics04.Valarray.size_logical",
+    "CppStd.Numerics04.Valarray.size_logicalArrayValue"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "valarray.transcend",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.UnaryFn",
+    "CppStd.Numerics04.BinaryFn",
+    "CppStd.Numerics04.Valarray.unaryFnMandates",
+    "CppStd.Numerics04.Valarray.binaryFnMandates",
+    "CppStd.Numerics04.Valarray.applyUnaryFn",
+    "CppStd.Numerics04.Valarray.applyBinaryFn",
+    "CppStd.Numerics04.Valarray.applyBinaryFnArrayValue",
+    "CppStd.Numerics04.Valarray.applyBinaryFnValueArray",
+    "CppStd.Numerics04.Valarray.applyUnaryFn_isSome_iff"
+   ],
+   "gaps": "The functions' own semantics ([c.math], user overloads) are parameters of ElementType."
+  },
+  {
+   "label": "valarray.special",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.swapNonMember",
+    "CppStd.Numerics04.Valarray.swapNonMember_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "class.slice",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics04.Slice"
+   ],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "class.slice.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Slice",
+    "CppStd.Numerics04.Slice.indices"
+   ],
+   "gaps": "The BLAS footnote is informal and not formalized."
+  },
+  {
+   "label": "cons.slice",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.Slice.ofArgs",
+    "CppStd.Numerics04.Slice.default",
+    "CppStd.Numerics04.Slice.indices"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "slice.access",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.Slice.access_ofArgs",
+    "CppStd.Numerics04.Complexity",
+    "CppStd.Numerics04.AccessCosts"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "slice.ops",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Slice",
+    "CppStd.Numerics04.Slice.eq",
+    "CppStd.Numerics04.Slice.eq_iff",
+    "CppStd.Numerics04.Slice.eq_refl",
+    "CppStd.Numerics04.Slice.eq_symm"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "template.slice.array",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics04.SliceArray",
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.RefTemplate",
+    "CppStd.Numerics04.RefMember",
+    "CppStd.Numerics04.RefMember.synopsis",
+    "CppStd.Numerics04.Store.through",
+    "CppStd.Numerics04.Store.through_value",
+    "CppStd.Numerics04.Store.through_other"
+   ],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "template.slice.array.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetAssign_unselected",
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.RefTemplate",
+    "CppStd.Numerics04.RefTemplate.Holds",
+    "CppStd.Numerics04.SliceArray",
+    "CppStd.Numerics04.RefMember",
+    "CppStd.Numerics04.Store.through"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "slice.arr.assign",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetAssign",
+    "CppStd.Numerics04.Valarray.subsetAssignFrom",
+    "CppStd.Numerics04.Store.refAssign",
+    "CppStd.Numerics04.Store.refCopyAssign"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "slice.arr.comp.assign",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetCompoundAssign",
+    "CppStd.Numerics04.Store.refCompoundAssign"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "slice.arr.fill",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetFill",
+    "CppStd.Numerics04.Store.refFill"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "class.gslice",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics04.Gslice"
+   ],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "class.gslice.overview",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Numerics04.Gslice",
+    "CppStd.Numerics04.Gslice.Valid",
+    "CppStd.Numerics04.Gslice.multiIndices",
+    "CppStd.Numerics04.Gslice.flatIndex",
+    "CppStd.Numerics04.Gslice.indices",
+    "CppStd.Numerics04.Gslice.indicesFrom_eq_map",
+    "CppStd.Numerics04.Gslice.indices_eq_map",
+    "CppStd.Numerics04.Gslice.Degenerate",
+    "CppStd.Numerics04.Gslice.example3",
+    "CppStd.Numerics04.Selector.Unambiguous",
+    "CppStd.Numerics04.Valarray.SubsetOk",
+    "CppStd.Numerics04.Valarray.subsetAssign_ambiguous",
+    "CppStd.Numerics04.Valarray.subsetCompoundAssign_ambiguous",
+    "CppStd.Numerics04.Store.subscriptRef",
+    "CppStd.Numerics04.Store.subscriptRef_degenerate"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "gslice.cons",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Gslice.ofArgs",
+    "CppStd.Numerics04.Gslice.default"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "gslice.access",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.Complexity",
+    "CppStd.Numerics04.Gslice.access_ofArgs",
+    "CppStd.Numerics04.AccessCosts"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "template.gslice.array",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics04.GsliceArray",
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.RefTemplate",
+    "CppStd.Numerics04.RefMember",
+    "CppStd.Numerics04.RefMember.synopsis",
+    "CppStd.Numerics04.Store.through",
+    "CppStd.Numerics04.Store.through_value",
+    "CppStd.Numerics04.Store.through_other"
+   ],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "template.gslice.array.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.RefTemplate",
+    "CppStd.Numerics04.RefTemplate.Holds",
+    "CppStd.Numerics04.GsliceArray",
+    "CppStd.Numerics04.RefMember"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "gslice.array.assign",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetAssign",
+    "CppStd.Numerics04.Store.refAssign",
+    "CppStd.Numerics04.Store.refCopyAssign"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "gslice.array.comp.assign",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetCompoundAssign",
+    "CppStd.Numerics04.Store.refCompoundAssign"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "gslice.array.fill",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetFill",
+    "CppStd.Numerics04.Store.refFill"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "template.mask.array",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics04.MaskArray",
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.RefTemplate",
+    "CppStd.Numerics04.RefMember",
+    "CppStd.Numerics04.RefMember.synopsis",
+    "CppStd.Numerics04.Store.through",
+    "CppStd.Numerics04.Store.through_value",
+    "CppStd.Numerics04.Store.through_other"
+   ],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "template.mask.array.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.maskIndices",
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.RefTemplate",
+    "CppStd.Numerics04.RefTemplate.Holds",
+    "CppStd.Numerics04.MaskArray",
+    "CppStd.Numerics04.RefMember"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mask.array.assign",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetAssign",
+    "CppStd.Numerics04.Store.refAssign",
+    "CppStd.Numerics04.Store.refCopyAssign"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "mask.array.comp.assign",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetCompoundAssign",
+    "CppStd.Numerics04.Store.refCompoundAssign"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "mask.array.fill",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetFill",
+    "CppStd.Numerics04.Store.refFill"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "template.indirect.array",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics04.IndirectArray",
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.RefTemplate",
+    "CppStd.Numerics04.RefMember",
+    "CppStd.Numerics04.RefMember.synopsis",
+    "CppStd.Numerics04.Store.through",
+    "CppStd.Numerics04.Store.through_value",
+    "CppStd.Numerics04.Store.through_other"
+   ],
+   "gaps": "Heading only (no paragraphs)."
+  },
+  {
+   "label": "template.indirect.array.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.indirectIndices",
+    "CppStd.Numerics04.SubsetRef",
+    "CppStd.Numerics04.RefTemplate",
+    "CppStd.Numerics04.RefTemplate.Holds",
+    "CppStd.Numerics04.IndirectArray",
+    "CppStd.Numerics04.RefMember"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "indirect.array.assign",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics04.Selector.Unambiguous",
+    "CppStd.Numerics04.Valarray.SubsetOk",
+    "CppStd.Numerics04.Valarray.subsetAssign",
+    "CppStd.Numerics04.Valarray.subsetAssign_ambiguous",
+    "CppStd.Numerics04.Store.refAssign",
+    "CppStd.Numerics04.Store.refCopyAssign"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "indirect.array.comp.assign",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics04.Selector.Unambiguous",
+    "CppStd.Numerics04.Valarray.SubsetOk",
+    "CppStd.Numerics04.Valarray.subsetCompoundAssign",
+    "CppStd.Numerics04.Valarray.subsetCompoundAssign_ambiguous",
+    "CppStd.Numerics04.Store.refCompoundAssign"
+   ],
+   "gaps": "The draft does not say what happens when the argument array has fewer elements than are selected; the model leaves surplus selected elements unchanged."
+  },
+  {
+   "label": "indirect.array.fill",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics04.Valarray.subsetFill",
+    "CppStd.Numerics04.Store.refFill"
+   ],
+   "gaps": ""
+  }
+ ]
+}

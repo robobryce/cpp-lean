@@ -1,0 +1,414 @@
+{
+ "unit": "containers-11",
+ "module": "CppStd.U.Containers11",
+ "labels": [
+  {
+   "label": "mdspan.layout.stride",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.stride.overview",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers11.extentsArgConformance",
+    "CppStd.Containers11.StrideMapping",
+    "CppStd.Containers11.StrideMapping.rank",
+    "CppStd.Containers11.StrideMapping.typeProperties",
+    "CppStd.Containers11.StrideMapping.Mandates",
+    "CppStd.Containers11.StrideMapping.conformance",
+    "CppStd.Containers11.StrideMapping.ConstantObservers",
+    "CppStd.Containers11.StrideMapping.stride",
+    "CppStd.Containers11.StrideMapping.Ctor",
+    "CppStd.Containers11.StrideMapping.Ctor.isNoexcept",
+    "CppStd.Containers11.StrideMapping.eq_toView_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.stride.expo",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers11.TypeArg",
+    "CppStd.Containers11.isExtents",
+    "CppStd.Containers11.requiredSpanSizeOf",
+    "CppStd.Containers11.offsetOf",
+    "CppStd.Containers11.layoutMappingAlike"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.stride.cons",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Containers11.perms",
+    "CppStd.Containers11.ExistsPerm",
+    "CppStd.Containers11.adjAll",
+    "CppStd.Containers11.StrideMapping.defaultCtorPre",
+    "CppStd.Containers11.StrideMapping.defaultCtor",
+    "CppStd.Containers11.StrideMapping.StridesNonOverlapping",
+    "CppStd.Containers11.StrideMapping.stridesCtorConstraints",
+    "CppStd.Containers11.StrideMapping.StridesCtorPre",
+    "CppStd.Containers11.StrideMapping.stridesCtor",
+    "CppStd.Containers11.StrideMapping.convCtorConstraints",
+    "CppStd.Containers11.StrideMapping.ConvCtorPre",
+    "CppStd.Containers11.StrideMapping.convCtor",
+    "CppStd.Containers11.StrideMapping.convCtorExplicit"
+   ],
+   "gaps": "The 'meets the layout mapping requirements' part of /7 ([mdspan.layout.reqmts], owned by another unit) is a Prop parameter of ConvCtorPre rather than a local definition."
+  },
+  {
+   "label": "mdspan.layout.stride.obs",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Containers11.dot",
+    "CppStd.Containers11.perms",
+    "CppStd.Containers11.ExistsPerm",
+    "CppStd.Containers11.adjAll",
+    "CppStd.Containers11.StrideMapping.requiredSpanSize",
+    "CppStd.Containers11.StrideMapping.applyConstraints",
+    "CppStd.Containers11.StrideMapping.ApplyPre",
+    "CppStd.Containers11.StrideMapping.apply",
+    "CppStd.Containers11.StrideMapping.isAlwaysExhaustive",
+    "CppStd.Containers11.StrideMapping.IsExhaustive",
+    "CppStd.Containers11.StrideMapping.eqConstraints",
+    "CppStd.Containers11.StrideMapping.eqBehavior",
+    "CppStd.Containers11.StrideMapping.eq",
+    "CppStd.Containers11.StrideMapping.offsetOf_toView",
+    "CppStd.Containers11.StrideMapping.eq_toView_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.leftpad",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers11.leastMultipleAtLeast",
+    "CppStd.Containers11.Side",
+    "CppStd.Containers11.LeftPaddedMapping"
+   ],
+   "gaps": "No paragraphs; the class template is specified generically with layout_right_padded over Padded.Side."
+  },
+  {
+   "label": "mdspan.layout.leftpad.overview",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Containers11.extentsArgConformance",
+    "CppStd.Containers11.Padded.padDim",
+    "CppStd.Containers11.Padded.strideDim",
+    "CppStd.Containers11.Padded.pRank",
+    "CppStd.Containers11.Padded.MappingType",
+    "CppStd.Containers11.Padded.edgeStaticExtent",
+    "CppStd.Containers11.Padded.Mandates",
+    "CppStd.Containers11.Padded.conformance",
+    "CppStd.Containers11.Padded.typeProperties",
+    "CppStd.Containers11.Padded.constantObservers",
+    "CppStd.Containers11.Padded.Mapping",
+    "CppStd.Containers11.Padded.Ctor",
+    "CppStd.Containers11.Padded.stride_left_eq_fwdProd",
+    "CppStd.Containers11.Padded.eq_refl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.leftpad.expo",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Containers11.Padded.staticPaddingStride",
+    "CppStd.Containers11.Padded.extCtor_padStride_eq_static"
+   ],
+   "gaps": "/2 is recommended practice (do not store stride-1 when static-padding-stride is static); captured only as the soundness theorem for the constructor from extents, not for every constructor."
+  },
+  {
+   "label": "mdspan.layout.leftpad.cons",
+   "paragraphs": 23,
+   "formalized": 23,
+   "decls": [
+    "CppStd.Containers11.Padded.padStrideFor",
+    "CppStd.Containers11.Padded.ExtCtorPre",
+    "CppStd.Containers11.Padded.extCtor",
+    "CppStd.Containers11.Padded.padCtorConstraints",
+    "CppStd.Containers11.Padded.PadCtorPre",
+    "CppStd.Containers11.Padded.padCtor",
+    "CppStd.Containers11.Padded.plainCtorConstraints",
+    "CppStd.Containers11.Padded.plainCtorMandates",
+    "CppStd.Containers11.Padded.PlainCtorPre",
+    "CppStd.Containers11.Padded.plainCtor",
+    "CppStd.Containers11.Padded.strideCtorConstraints",
+    "CppStd.Containers11.Padded.outerDims",
+    "CppStd.Containers11.Padded.StrideCtorPre",
+    "CppStd.Containers11.Padded.strideCtor",
+    "CppStd.Containers11.Padded.strideCtorExplicit",
+    "CppStd.Containers11.Padded.isOppositeLayout",
+    "CppStd.Containers11.Padded.samePaddedCtorConstraints",
+    "CppStd.Containers11.Padded.samePaddedCtorMandates",
+    "CppStd.Containers11.Padded.SamePaddedCtorPre",
+    "CppStd.Containers11.Padded.samePaddedCtor",
+    "CppStd.Containers11.Padded.samePaddedCtorExplicit",
+    "CppStd.Containers11.Padded.oppositeCtorConstraints",
+    "CppStd.Containers11.Padded.OppositeCtorPre",
+    "CppStd.Containers11.Padded.oppositeCtor",
+    "CppStd.Containers11.Padded.oppositeCtorExplicit"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.leftpad.obs",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Containers11.dot",
+    "CppStd.Containers11.Padded.StridePre",
+    "CppStd.Containers11.Padded.stride",
+    "CppStd.Containers11.Padded.strides",
+    "CppStd.Containers11.Padded.applyConstraints",
+    "CppStd.Containers11.Padded.ApplyPre",
+    "CppStd.Containers11.Padded.apply",
+    "CppStd.Containers11.Padded.requiredSpanSize",
+    "CppStd.Containers11.Padded.isAlwaysExhaustive",
+    "CppStd.Containers11.Padded.isExhaustive",
+    "CppStd.Containers11.Padded.eqConstraints",
+    "CppStd.Containers11.Padded.eq",
+    "CppStd.Containers11.Padded.eq_toView_iff",
+    "CppStd.Containers11.LeftPaddedMapping.stride",
+    "CppStd.Containers11.LeftPaddedMapping.apply",
+    "CppStd.Containers11.LeftPaddedMapping.requiredSpanSize",
+    "CppStd.Containers11.LeftPaddedMapping.isExhaustive"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.rightpad",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Containers11.leastMultipleAtLeast",
+    "CppStd.Containers11.Side",
+    "CppStd.Containers11.RightPaddedMapping"
+   ],
+   "gaps": "No paragraphs; the class template is specified generically with layout_left_padded over Padded.Side."
+  },
+  {
+   "label": "mdspan.layout.rightpad.overview",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Containers11.extentsArgConformance",
+    "CppStd.Containers11.Padded.padDim",
+    "CppStd.Containers11.Padded.strideDim",
+    "CppStd.Containers11.Padded.pRank",
+    "CppStd.Containers11.Padded.MappingType",
+    "CppStd.Containers11.Padded.edgeStaticExtent",
+    "CppStd.Containers11.Padded.Mandates",
+    "CppStd.Containers11.Padded.conformance",
+    "CppStd.Containers11.Padded.typeProperties",
+    "CppStd.Containers11.Padded.constantObservers",
+    "CppStd.Containers11.Padded.Mapping",
+    "CppStd.Containers11.Padded.Ctor",
+    "CppStd.Containers11.Padded.eq_refl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.rightpad.expo",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Containers11.Padded.staticPaddingStride",
+    "CppStd.Containers11.Padded.extCtor_padStride_eq_static"
+   ],
+   "gaps": "/2 is recommended practice (do not store stride-rm2 when static-padding-stride is static); captured only as the soundness theorem for the constructor from extents, not for every constructor."
+  },
+  {
+   "label": "mdspan.layout.rightpad.cons",
+   "paragraphs": 23,
+   "formalized": 23,
+   "decls": [
+    "CppStd.Containers11.Padded.padStrideFor",
+    "CppStd.Containers11.Padded.ExtCtorPre",
+    "CppStd.Containers11.Padded.extCtor",
+    "CppStd.Containers11.Padded.padCtorConstraints",
+    "CppStd.Containers11.Padded.PadCtorPre",
+    "CppStd.Containers11.Padded.padCtor",
+    "CppStd.Containers11.Padded.plainCtorConstraints",
+    "CppStd.Containers11.Padded.plainCtorMandates",
+    "CppStd.Containers11.Padded.PlainCtorPre",
+    "CppStd.Containers11.Padded.plainCtor",
+    "CppStd.Containers11.Padded.strideCtorConstraints",
+    "CppStd.Containers11.Padded.outerDims",
+    "CppStd.Containers11.Padded.StrideCtorPre",
+    "CppStd.Containers11.Padded.strideCtor",
+    "CppStd.Containers11.Padded.strideCtorExplicit",
+    "CppStd.Containers11.Padded.isOppositeLayout",
+    "CppStd.Containers11.Padded.samePaddedCtorConstraints",
+    "CppStd.Containers11.Padded.samePaddedCtorMandates",
+    "CppStd.Containers11.Padded.SamePaddedCtorPre",
+    "CppStd.Containers11.Padded.samePaddedCtor",
+    "CppStd.Containers11.Padded.samePaddedCtorExplicit",
+    "CppStd.Containers11.Padded.oppositeCtorConstraints",
+    "CppStd.Containers11.Padded.OppositeCtorPre",
+    "CppStd.Containers11.Padded.oppositeCtor",
+    "CppStd.Containers11.Padded.oppositeCtorExplicit"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.layout.rightpad.obs",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Containers11.dot",
+    "CppStd.Containers11.Padded.StridePre",
+    "CppStd.Containers11.Padded.stride",
+    "CppStd.Containers11.Padded.strides",
+    "CppStd.Containers11.Padded.applyConstraints",
+    "CppStd.Containers11.Padded.ApplyPre",
+    "CppStd.Containers11.Padded.apply",
+    "CppStd.Containers11.Padded.requiredSpanSize",
+    "CppStd.Containers11.Padded.isAlwaysExhaustive",
+    "CppStd.Containers11.Padded.isExhaustive",
+    "CppStd.Containers11.Padded.eqConstraints",
+    "CppStd.Containers11.Padded.eq",
+    "CppStd.Containers11.Padded.eq_toView_iff",
+    "CppStd.Containers11.RightPaddedMapping.stride",
+    "CppStd.Containers11.RightPaddedMapping.apply",
+    "CppStd.Containers11.RightPaddedMapping.requiredSpanSize",
+    "CppStd.Containers11.RightPaddedMapping.isExhaustive"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.accessor",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.accessor.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Containers11.AccessorPolicy",
+    "CppStd.Containers11.AccessorPolicy.Accessible",
+    "CppStd.Containers11.AccessorPolicy.Accessible.mono",
+    "CppStd.Containers11.AccessorPolicy.accessible_zero",
+    "CppStd.Containers11.AlignedAccessor.accessible_iff"
+   ],
+   "gaps": "/3 only introduces notation (A, a, p, n, i, j); it is reflected in the parameters of AccessorPolicy."
+  },
+  {
+   "label": "mdspan.accessor.reqmts",
+   "paragraphs": 11,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Containers11.AccessorPolicy",
+    "CppStd.Containers11.AccessorPolicy.OffsetSpec",
+    "CppStd.Containers11.NothrowMovable",
+    "CppStd.Containers11.ElementType.okForAccessor",
+    "CppStd.Containers11.AccessorMembers",
+    "CppStd.Containers11.AccessorType",
+    "CppStd.Containers11.AccessorMembers.ok",
+    "CppStd.Containers11.AccessorType.meetsRequirements",
+    "CppStd.Containers11.MeetsSemantics",
+    "CppStd.Containers11.DefaultAccessor.offsetSpec",
+    "CppStd.Containers11.AlignedAccessor.offsetSpec",
+    "CppStd.Containers11.wrappingAccessor",
+    "CppStd.Containers11.wrappingAccessor_accessible"
+   ],
+   "gaps": "/7 and /11 ('the expression is equality preserving') have no separate declaration: access and offset are modelled as mathematical functions, which makes the property hold by construction, so they are counted as not formalized. The concepts copyable/common_reference_with/constructible_from and the is_nothrow_* traits (owned by [concepts], [meta]) appear as Boolean inputs."
+  },
+  {
+   "label": "mdspan.accessor.default",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.accessor.default.overview",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Containers11.ElementType.okForStdAccessor",
+    "CppStd.Containers11.DefaultAccessor.type",
+    "CppStd.Containers11.DefaultAccessor.conformance",
+    "CppStd.Containers11.DefaultAccessor.meetsRequirements",
+    "CppStd.Containers11.DefaultAccessor.typeProperties",
+    "CppStd.Containers11.DefaultAccessor.members",
+    "CppStd.Containers11.DefaultAccessor.accessible_iff",
+    "CppStd.Containers11.DefaultAccessor.offsetSpec",
+    "CppStd.Containers11.DefaultAccessor.meetsSemantics"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.accessor.default.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Containers11.DefaultAccessor.convCtorConstraints",
+    "CppStd.Containers11.DefaultAccessor.access",
+    "CppStd.Containers11.DefaultAccessor.offset"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.accessor.aligned",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "mdspan.accessor.aligned.overview",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Containers11.ElementType.okForStdAccessor",
+    "CppStd.Containers11.AlignedAccessor.Spec",
+    "CppStd.Containers11.AlignedAccessor.mandates",
+    "CppStd.Containers11.AlignedAccessor.conformance",
+    "CppStd.Containers11.AlignedAccessor.type",
+    "CppStd.Containers11.AlignedAccessor.meetsRequirements",
+    "CppStd.Containers11.AlignedAccessor.typeProperties",
+    "CppStd.Containers11.AlignedAccessor.members",
+    "CppStd.Containers11.AlignedAccessor.AccessibleRange",
+    "CppStd.Containers11.AlignedAccessor.accessible_iff",
+    "CppStd.Containers11.AlignedAccessor.offsetSpec",
+    "CppStd.Containers11.AlignedAccessor.meetsSemantics"
+   ],
+   "gaps": "/6 (example) is covered only by #guard checks of the is_sufficiently_aligned dispatch condition, not by a model of mdspan or the compute functions."
+  },
+  {
+   "label": "mdspan.accessor.aligned.members",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Containers11.AlignedAccessor.convCtorConstraints",
+    "CppStd.Containers11.AlignedAccessor.fromDefaultCtorConstraints",
+    "CppStd.Containers11.AlignedAccessor.toDefaultConstraints",
+    "CppStd.Containers11.AlignedAccessor.Value",
+    "CppStd.Containers11.AlignedAccessor.convCtor",
+    "CppStd.Containers11.AlignedAccessor.convCtor_eq_default",
+    "CppStd.Containers11.AlignedAccessor.AccessPre",
+    "CppStd.Containers11.AlignedAccessor.preconditionViolation",
+    "CppStd.Containers11.AlignedAccessor.access",
+    "CppStd.Containers11.AlignedAccessor.offset?",
+    "CppStd.Containers11.AlignedAccessor.offset?_eq",
+    "CppStd.Containers11.AlignedAccessor.access_eq",
+    "CppStd.Containers11.AlignedAccessor.toDefault"
+   ],
+   "gaps": ""
+  }
+ ]
+}

@@ -1,0 +1,508 @@
+{
+ "unit": "concepts-01",
+ "module": "CppStd.U.Concepts01",
+ "labels": [
+  {
+   "label": "concepts",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Concepts01.ExprTy",
+    "CppStd.Concepts01.Lang",
+    "CppStd.Concepts01.Toy.A",
+    "CppStd.Concepts01.Toy.Proxy",
+    "CppStd.Concepts01.Toy.S",
+    "CppStd.Concepts01.Toy.arr",
+    "CppStd.Concepts01.Toy.bool",
+    "CppStd.Concepts01.Toy.compatible",
+    "CppStd.Concepts01.Toy.const",
+    "CppStd.Concepts01.Toy.conv",
+    "CppStd.Concepts01.Toy.double",
+    "CppStd.Concepts01.Toy.fnPtr",
+    "CppStd.Concepts01.Toy.int",
+    "CppStd.Concepts01.Toy.isLv",
+    "CppStd.Concepts01.Toy.long",
+    "CppStd.Concepts01.Toy.lref",
+    "CppStd.Concepts01.Toy.proxyArg",
+    "CppStd.Concepts01.Toy.rref",
+    "CppStd.Concepts01.Toy.void",
+    "CppStd.Concepts01.toyLang"
+   ],
+   "gaps": "Clause heading only. The listed declarations are shared infrastructure: `Lang` holds oracles for facts owned by other clauses (convertibility, common_reference_t/common_type_t, is_constructible, overload resolution for operators, swap and invoke); they are parameters, not derived from a core-language model."
+  },
+  {
+   "label": "concepts.general",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.SummaryRow",
+    "CppStd.Concepts01.conceptsSummary"
+   ],
+   "gaps": "/1 (purpose of the Clause: compile-time validation of template arguments and dispatch on type properties) is introductory prose with no content to state; /2 (summary table) is data."
+  },
+  {
+   "label": "concepts.equality",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Concepts01.DeclaredExpr",
+    "CppStd.Concepts01.DeclaredExpr.requiredEqualityPreserving",
+    "CppStd.Concepts01.Evaluation",
+    "CppStd.Concepts01.Evaluation.EqualityPreserving",
+    "CppStd.Concepts01.Evaluation.Modifies",
+    "CppStd.Concepts01.Evaluation.NonModifying",
+    "CppStd.Concepts01.Evaluation.RequiredEqualityPreserving",
+    "CppStd.Concepts01.Evaluation.Stable",
+    "CppStd.Concepts01.Evaluation.WellDefined",
+    "CppStd.Concepts01.Evaluation.equalityPreserving_of_functional",
+    "CppStd.Concepts01.Evaluation.nonModifying_iff_not_modifies",
+    "CppStd.Concepts01.Evaluation.stable_of_no_spontaneous_change",
+    "CppStd.Concepts01.Example7.asg",
+    "CppStd.Concepts01.Example7.e1",
+    "CppStd.Concepts01.Example7.e2",
+    "CppStd.Concepts01.Example7.e3",
+    "CppStd.Concepts01.Example7.eq",
+    "CppStd.Concepts01.Example7.expected1",
+    "CppStd.Concepts01.Example7.params",
+    "CppStd.Concepts01.Example7.twin1",
+    "CppStd.Concepts01.Example7.twin3",
+    "CppStd.Concepts01.Expr",
+    "CppStd.Concepts01.Expr.isOperandShaped",
+    "CppStd.Concepts01.Expr.operands",
+    "CppStd.Concepts01.Expr.operands_of_shaped",
+    "CppStd.Concepts01.Expr.operands_shaped",
+    "CppStd.Concepts01.OperandKind",
+    "CppStd.Concepts01.OperandKind.mayBeModified",
+    "CppStd.Concepts01.ParamDecl",
+    "CppStd.Concepts01.VariationValidation",
+    "CppStd.Concepts01.World",
+    "CppStd.Concepts01.World.Quiet",
+    "CppStd.Concepts01.allForms",
+    "CppStd.Concepts01.diagnoseRequirement",
+    "CppStd.Concepts01.eqSetoid",
+    "CppStd.Concepts01.implicitVariations",
+    "CppStd.Concepts01.intDivision",
+    "CppStd.Concepts01.modifiableOperands",
+    "CppStd.Concepts01.operandForms",
+    "CppStd.Concepts01.operandKind"
+   ],
+   "gaps": "Expressions are modeled abstractly (operand tree plus an input/output relation), not as C++ expressions with real evaluation; /6's 'unspecified extent of validation' is an implementation parameter."
+  },
+  {
+   "label": "concepts.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Concepts01.SynopsisEntry",
+    "CppStd.Concepts01.SynopsisEntry.freestanding",
+    "CppStd.Concepts01.SynopsisKind",
+    "CppStd.Concepts01.TemplateParam",
+    "CppStd.Concepts01.conceptGroup",
+    "CppStd.Concepts01.synopsis"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concepts.lang",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "concepts.lang.general",
+   "paragraphs": 1,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Concepts01.ConceptGroup"
+   ],
+   "gaps": "/1 is a one-sentence description of the subclause; only reflected by the `ConceptGroup` classification of synopsis entries, not counted as formalized."
+  },
+  {
+   "label": "concept.same",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.sameAs",
+    "CppStd.Concepts01.sameAsImpl",
+    "CppStd.Concepts01.sameAs_comm",
+    "CppStd.Concepts01.sameAs_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.derived",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.DerivedFacts",
+    "CppStd.Concepts01.derivedFrom",
+    "CppStd.Concepts01.derivedFromCharacterization",
+    "CppStd.Concepts01.derivedFrom_iff"
+   ],
+   "gaps": "The note's characterization is proved relative to `DerivedFacts`, an assumed interface to [class.derived]/[conv.ptr], not derived from a class model."
+  },
+  {
+   "label": "concept.convertible",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Concepts01.ConvertibleToModeled",
+    "CppStd.Concepts01.ConvertibleToModels",
+    "CppStd.Concepts01.ConvertibleToSem",
+    "CppStd.Concepts01.ConvertibleToSem.ofFunction",
+    "CppStd.Concepts01.FromRKind",
+    "CppStd.Concepts01.convertibleTo",
+    "CppStd.Concepts01.convertibleToModels_ofFunction",
+    "CppStd.Concepts01.convertibleTo_iff",
+    "CppStd.Concepts01.fromRKind",
+    "CppStd.Concepts01.isObjectOrRefToObject"
+   ],
+   "gaps": "The function `f`/`test` of /1 is modeled as two evaluations on abstract values; implicit vs explicit conversion validity are `Lang` oracles."
+  },
+  {
+   "label": "concept.commonref",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Concepts01.CommonReferenceWithModels",
+    "CppStd.Concepts01.ConversionsReflectEquality",
+    "CppStd.Concepts01.ShareCommonReference",
+    "CppStd.Concepts01.commonReferenceWith",
+    "CppStd.Concepts01.commonReferenceWith_comm",
+    "CppStd.Concepts01.commonReferenceWith_spec"
+   ],
+   "gaps": "/3 (note: users can customize common_reference_t via basic_common_reference) not formalized; common_reference_t itself is an oracle ([meta.trans.other])."
+  },
+  {
+   "label": "concept.common",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Concepts01.CommonWithModels",
+    "CppStd.Concepts01.ShareCommonType",
+    "CppStd.Concepts01.commonWith",
+    "CppStd.Concepts01.commonWith_shareCommonType"
+   ],
+   "gaps": "/3 (note: users can customize common_type_t via common_type specializations) not formalized; common_type_t itself is an oracle."
+  },
+  {
+   "label": "concepts.arithmetic",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Concepts01.arithmetic_examples",
+    "CppStd.Concepts01.floatingPoint",
+    "CppStd.Concepts01.integral",
+    "CppStd.Concepts01.integral_iff_signed_xor_unsigned",
+    "CppStd.Concepts01.signedIntegral",
+    "CppStd.Concepts01.signedIntegral_char",
+    "CppStd.Concepts01.unsignedIntegral",
+    "CppStd.Concepts01.unsignedIntegral_bool"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.assignable",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.AssignSem",
+    "CppStd.Concepts01.AssignTarget",
+    "CppStd.Concepts01.AssignableFromModels",
+    "CppStd.Concepts01.RhsKind",
+    "CppStd.Concepts01.assignableFrom",
+    "CppStd.Concepts01.constLRefOfRemoveRef",
+    "CppStd.Concepts01.rhsKind",
+    "CppStd.Concepts01.scalarAssign",
+    "CppStd.Concepts01.scalarAssign_models"
+   ],
+   "gaps": "/2 (note: assignment need not be a total function; consequences for self-move-assignment) not formalized beyond the domain mechanism of `Evaluation`."
+  },
+  {
+   "label": "concept.swappable",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Concepts01.ExchangesValues",
+    "CppStd.Concepts01.ExchangesValuesSame",
+    "CppStd.Concepts01.RangesSwapSpec",
+    "CppStd.Concepts01.SwapExpr",
+    "CppStd.Concepts01.SwapExpr.resultType",
+    "CppStd.Concepts01.SwapForm",
+    "CppStd.Concepts01.SwapState",
+    "CppStd.Concepts01.exchangesValuesSame_iff",
+    "CppStd.Concepts01.lv",
+    "CppStd.Concepts01.rangesSwap",
+    "CppStd.Concepts01.rangesSwapConformance",
+    "CppStd.Concepts01.swapLvalues",
+    "CppStd.Concepts01.swapLvaluesQ",
+    "CppStd.Concepts01.swapOp",
+    "CppStd.Concepts01.swapOp_exchanges",
+    "CppStd.Concepts01.swapStep",
+    "CppStd.Concepts01.swappable",
+    "CppStd.Concepts01.swappableWith",
+    "CppStd.Concepts01.swappable_iff"
+   ],
+   "gaps": "Overload resolution for bullet 2.1 is the oracle `Lang.adlSwap`; `ranges::swap_ranges` semantics ([alg.swap]) are not modeled, only its selection and noexcept; the /5 example is checked on a hand-written toy program, not on parsed C++."
+  },
+  {
+   "label": "concept.destructible",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Concepts01.DestructorFacts",
+    "CppStd.Concepts01.DestructorFacts.cpp17Destructible",
+    "CppStd.Concepts01.DestructorFacts.nothrowDestructible",
+    "CppStd.Concepts01.destructible"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.constructible",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.constructibleFrom"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.default.init",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.InitCheckContext",
+    "CppStd.Concepts01.defaultInitializable",
+    "CppStd.Concepts01.isDefaultInitializable"
+   ],
+   "gaps": "Well-formedness of `T t;` and `T{}` are oracles."
+  },
+  {
+   "label": "concept.moveconstructible",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.MoveConstructSem",
+    "CppStd.Concepts01.MoveConstructibleModels",
+    "CppStd.Concepts01.moveConstructible"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.copyconstructible",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.CopyConstructSem",
+    "CppStd.Concepts01.CopyConstructibleModels",
+    "CppStd.Concepts01.CopySource",
+    "CppStd.Concepts01.copyConstructible",
+    "CppStd.Concepts01.moveConstructible_of_copyConstructible",
+    "CppStd.Concepts01.moveModels_of_copyModels_const"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concepts.compare",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "concepts.compare.general",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.ConvertToLvalueForm",
+    "CppStd.Concepts01.convertToLvalue",
+    "CppStd.Concepts01.convertToLvalue_asConst_iff"
+   ],
+   "gaps": "/1 is a one-sentence description of the subclause, not formalized; /2 (CONVERT_TO_LVALUE) is."
+  },
+  {
+   "label": "concept.booleantestable",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Concepts01.BooleanTestableModels",
+    "CppStd.Concepts01.LogicalOpLookup",
+    "CppStd.Concepts01.LogicalOpLookup.models",
+    "CppStd.Concepts01.OpDecl",
+    "CppStd.Concepts01.OpDecl.disqualifying",
+    "CppStd.Concepts01.OpDecl.isKeyParam",
+    "CppStd.Concepts01.OpDecl.keyParams",
+    "CppStd.Concepts01.OpParam",
+    "CppStd.Concepts01.OpParam.disqualifying",
+    "CppStd.Concepts01.booleanTestable",
+    "CppStd.Concepts01.booleanTestableImpl",
+    "CppStd.Concepts01.exampleZAnd",
+    "CppStd.Concepts01.exampleZOr",
+    "CppStd.Concepts01.no_viable_nontemplate_candidate"
+   ],
+   "gaps": "Name lookup results and per-parameter facts (conversion sequence exists, deduction succeeds) are inputs of the model rather than computed; the /6 note is proved only for non-template candidates; /8 is checked for bool and pointer-like values, not for true_type or bitset<N>::reference."
+  },
+  {
+   "label": "concept.comparisoncommontype",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.ComparisonCommonTypeWithModels",
+    "CppStd.Concepts01.comparisonCommonTypeWith",
+    "CppStd.Concepts01.comparisonCommonTypeWithImpl",
+    "CppStd.Concepts01.comparisonCommonTypeWith_removeCVRef"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.equalitycomparable",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Concepts01.EqOps",
+    "CppStd.Concepts01.EqOps.ofSame",
+    "CppStd.Concepts01.EqualityComparableModels",
+    "CppStd.Concepts01.EqualityComparableModels.symm_trans",
+    "CppStd.Concepts01.EqualityComparableWithModels",
+    "CppStd.Concepts01.WeaklyEqualityComparableWithModels",
+    "CppStd.Concepts01.binopBothWays",
+    "CppStd.Concepts01.equalityComparable",
+    "CppStd.Concepts01.equalityComparableWith",
+    "CppStd.Concepts01.intEqualityComparable",
+    "CppStd.Concepts01.weaklyEqualityComparableWith"
+   ],
+   "gaps": "`t2`/`u2` (distinct equal objects) are identified with `t`/`u` at the level of abstract values."
+  },
+  {
+   "label": "concept.totallyordered",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Concepts01.OrderOps",
+    "CppStd.Concepts01.TotallyOrderedModels",
+    "CppStd.Concepts01.TotallyOrderedModels.consequences",
+    "CppStd.Concepts01.TotallyOrderedWithModels",
+    "CppStd.Concepts01.intOrderOps",
+    "CppStd.Concepts01.intTotallyOrdered",
+    "CppStd.Concepts01.partiallyOrderedWith",
+    "CppStd.Concepts01.totallyOrdered",
+    "CppStd.Concepts01.totallyOrderedWith",
+    "CppStd.Concepts01.totallyOrdered_subsumes"
+   ],
+   "gaps": "The semantic requirements of partially-ordered-with live in [cmp.concept] (outside this unit); only its syntactic definition is included. Operators are total functions on the domain values."
+  },
+  {
+   "label": "concepts.object",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Concepts01.copyable",
+    "CppStd.Concepts01.movable",
+    "CppStd.Concepts01.object_concepts_chain",
+    "CppStd.Concepts01.regular",
+    "CppStd.Concepts01.semiregular"
+   ],
+   "gaps": "/2-/3 are notes; they are illustrated by checks on the toy program only."
+  },
+  {
+   "label": "concepts.callable",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "concepts.callable.general",
+   "paragraphs": 1,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Concepts01.ConceptGroup"
+   ],
+   "gaps": "/1 is a one-sentence description of the subclause; only reflected by `ConceptGroup`, not counted as formalized."
+  },
+  {
+   "label": "concept.invocable",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Concepts01.InvokeSem",
+    "CppStd.Concepts01.invocable",
+    "CppStd.Concepts01.rng"
+   ],
+   "gaps": "`invoke` validity is the oracle `Lang.invokeResult` ([func.require])."
+  },
+  {
+   "label": "concept.regularinvocable",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Concepts01.RegularInvocableModels",
+    "CppStd.Concepts01.pure_regularInvocable",
+    "CppStd.Concepts01.regularInvocable",
+    "CppStd.Concepts01.regularInvocable_eq_invocable",
+    "CppStd.Concepts01.rng_not_regularInvocable"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.predicate",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Concepts01.cmpInt",
+    "CppStd.Concepts01.predicate",
+    "CppStd.Concepts01.predicate_invocable"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.relation",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Concepts01.RelationSem",
+    "CppStd.Concepts01.relation",
+    "CppStd.Concepts01.relation_comm"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "concept.equiv",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Concepts01.EquivalenceRelationModels",
+    "CppStd.Concepts01.IsEquivalence",
+    "CppStd.Concepts01.RelationSem.onArgs",
+    "CppStd.Concepts01.equivalenceRelation"
+   ],
+   "gaps": "'Imposes an equivalence relation on its arguments' is read as: on the disjoint union of the value sets of T and U."
+  },
+  {
+   "label": "concept.strictweakorder",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Concepts01.IsStrictWeakOrdering",
+    "CppStd.Concepts01.IsStrictWeakOrdering.Classes",
+    "CppStd.Concepts01.IsStrictWeakOrdering.asymm",
+    "CppStd.Concepts01.IsStrictWeakOrdering.comp_congr",
+    "CppStd.Concepts01.IsStrictWeakOrdering.comp_left",
+    "CppStd.Concepts01.IsStrictWeakOrdering.comp_right",
+    "CppStd.Concepts01.IsStrictWeakOrdering.equiv_isEquivalence",
+    "CppStd.Concepts01.IsStrictWeakOrdering.induced",
+    "CppStd.Concepts01.IsStrictWeakOrdering.induced_asymm",
+    "CppStd.Concepts01.IsStrictWeakOrdering.induced_strict_total",
+    "CppStd.Concepts01.IsStrictWeakOrdering.setoid",
+    "CppStd.Concepts01.StrictWeakOrderModels",
+    "CppStd.Concepts01.equivOf",
+    "CppStd.Concepts01.equivOf_iff",
+    "CppStd.Concepts01.fst_lt_strictWeakOrdering",
+    "CppStd.Concepts01.int_lt_strictWeakOrdering",
+    "CppStd.Concepts01.strictWeakOrder"
+   ],
+   "gaps": "Same reading of 'its arguments' as for [concept.equiv]; the /3 note is fully proved (quotient construction)."
+  }
+ ]
+}

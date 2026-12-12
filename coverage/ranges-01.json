@@ -1,0 +1,383 @@
+{
+ "unit": "ranges-01",
+ "module": "CppStd.U.Ranges01",
+ "labels": [
+  {
+   "label": "ranges",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "ranges.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Ranges01.ComponentKind",
+    "CppStd.Ranges01.Subclause",
+    "CppStd.Ranges01.Subclause.describes",
+    "CppStd.Ranges01.Header",
+    "CppStd.Ranges01.SummaryRow",
+    "CppStd.Ranges01.rangeSummary",
+    "CppStd.Ranges01.summary_covers"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ranges.syn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Ranges01.IntegerModel",
+    "CppStd.Ranges01.IntegerModel.isIntegerLike",
+    "CppStd.Ranges01.IntegerModel.makeUnsignedLike",
+    "CppStd.Ranges01.IntegerModel.makeSignedLike",
+    "CppStd.Ranges01.IntegerModel.makeUnsignedLike_spec",
+    "CppStd.Ranges01.IntegerModel.makeSignedLike_spec",
+    "CppStd.Ranges01.convertValue",
+    "CppStd.Ranges01.toUnsignedLike",
+    "CppStd.Ranges01.toUnsignedLike_representable",
+    "CppStd.Ranges01.toUnsignedLike_congr",
+    "CppStd.Ranges01.toUnsignedLike_id",
+    "CppStd.Ranges01.toUnsignedLike_unique",
+    "CppStd.Ranges01.CPO",
+    "CppStd.Ranges01.CPO.all",
+    "CppStd.Ranges01.CPO.spelling",
+    "CppStd.Ranges01.iteratorT",
+    "CppStd.Ranges01.sentinelT",
+    "CppStd.Ranges01.constIteratorT",
+    "CppStd.Ranges01.constSentinelT",
+    "CppStd.Ranges01.rangeDifferenceT",
+    "CppStd.Ranges01.rangeSizeT",
+    "CppStd.Ranges01.rangeValueT",
+    "CppStd.Ranges01.rangeReferenceT",
+    "CppStd.Ranges01.rangeConstReferenceT",
+    "CppStd.Ranges01.rangeRvalueReferenceT",
+    "CppStd.Ranges01.rangeCommonReferenceT",
+    "CppStd.Ranges01.maybeConst",
+    "CppStd.Ranges01.possiblyConstRange",
+    "CppStd.Ranges01.BorrowedRule",
+    "CppStd.Ranges01.borrowedSpecializations",
+    "CppStd.Ranges01.BorrowedRule.value"
+   ],
+   "gaps": "Both numbered paragraphs are formalized. Of the synopsis, the entities specified in this unit (customization point objects, range concepts, associated type aliases, maybe-const, possibly-const-range, enable_borrowed_range specializations) are modelled; the declarations of view_interface, subrange, dangling, elements_of, ranges::to, the view classes and views:: adaptor objects, tuple_size/tuple_element specializations and from_range_t are specified in later subclauses owned by other units and have no declarations here."
+  },
+  {
+   "label": "range.access",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "range.access.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Ranges01.CPO.availableIn",
+    "CppStd.Ranges01.CPO.available_iterator",
+    "CppStd.Ranges01.Subexpr",
+    "CppStd.Ranges01.ReifiedObject",
+    "CppStd.Ranges01.Subexpr.reified",
+    "CppStd.Ranges01.Subexpr.t",
+    "CppStd.Ranges01.Subexpr.reified_materialized_iff",
+    "CppStd.Ranges01.Subexpr.t_reified"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.access.begin",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Ranges01.Env",
+    "CppStd.Ranges01.Expr",
+    "CppStd.Ranges01.Outcome",
+    "CppStd.Ranges01.Outcome.conformance",
+    "CppStd.Ranges01.Outcome.substitutionFailure",
+    "CppStd.Ranges01.Outcome.substitutionFailure_iff",
+    "CppStd.Ranges01.rvalueGuard",
+    "CppStd.Ranges01.incompleteArray",
+    "CppStd.Ranges01.memberThenAdl",
+    "CppStd.Ranges01.beginCore",
+    "CppStd.Ranges01.begin",
+    "CppStd.Ranges01.CPO.resolve",
+    "CppStd.Ranges01.CPO.rvalue_illFormed",
+    "CppStd.Ranges01.begin_lvalue",
+    "CppStd.Ranges01.begin_array",
+    "CppStd.Ranges01.incompleteArray_ifndr",
+    "CppStd.Ranges01.begin_models_iterator"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.access.end",
+   "paragraphs": 4,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Ranges01.endCore",
+    "CppStd.Ranges01.end_",
+    "CppStd.Ranges01.end_lvalue",
+    "CppStd.Ranges01.CPO.resolve",
+    "CppStd.Ranges01.Outcome.substitutionFailure_iff"
+   ],
+   "gaps": "/4 (note: the types of ranges::end(E) and ranges::begin(E) model sentinel_for) is not proved: for the array bullets it needs sentinel_for facts about pointers that are not among the Env.Lawful assumptions."
+  },
+  {
+   "label": "range.access.cbegin",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Ranges01.possiblyConstRange",
+    "CppStd.Ranges01.constIteratorType",
+    "CppStd.Ranges01.viaPossiblyConst",
+    "CppStd.Ranges01.cbegin"
+   ],
+   "gaps": "/2 (note: the type models input_or_output_iterator and constant-iterator) is not proved."
+  },
+  {
+   "label": "range.access.cend",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Ranges01.constSentinelType",
+    "CppStd.Ranges01.cend"
+   ],
+   "gaps": "/2 (note: the types of cend/cbegin model sentinel_for) is not proved."
+  },
+  {
+   "label": "range.access.rbegin",
+   "paragraphs": 4,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Ranges01.commonBidirectional",
+    "CppStd.Ranges01.rbeginCore",
+    "CppStd.Ranges01.rbegin",
+    "CppStd.Ranges01.Outcome.substitutionFailure_iff"
+   ],
+   "gaps": "/4 (note: the type models input_or_output_iterator) is not proved."
+  },
+  {
+   "label": "range.access.rend",
+   "paragraphs": 4,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Ranges01.rendCore",
+    "CppStd.Ranges01.rend",
+    "CppStd.Ranges01.Outcome.substitutionFailure_iff"
+   ],
+   "gaps": "/4 (note: sentinel_for relation between rend and rbegin types) is not proved."
+  },
+  {
+   "label": "range.access.crbegin",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Ranges01.crbegin"
+   ],
+   "gaps": "/2 (note: the type models input_or_output_iterator and constant-iterator) is not proved."
+  },
+  {
+   "label": "range.access.crend",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Ranges01.crend"
+   ],
+   "gaps": "/2 (note: sentinel_for relation between crend and crbegin types) is not proved."
+  },
+  {
+   "label": "range.prim.size",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Ranges01.sizeCore",
+    "CppStd.Ranges01.size",
+    "CppStd.Ranges01.CPO.valueCategory_irrelevant",
+    "CppStd.Ranges01.sizeT_integerLike",
+    "CppStd.Ranges01.size_integerLike",
+    "CppStd.Ranges01.Outcome.substitutionFailure_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.prim.ssize",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Ranges01.ssizeType",
+    "CppStd.Ranges01.ssize",
+    "CppStd.Ranges01.ssizeValue",
+    "CppStd.Ranges01.ssizeType_width",
+    "CppStd.Ranges01.ssize_valid_iff",
+    "CppStd.Ranges01.convertValue_signed_representable",
+    "CppStd.Ranges01.convertValue_signed_id"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.prim.size.hint",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Ranges01.reserveHint",
+    "CppStd.Ranges01.reserveHint_of_size"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.prim.empty",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Ranges01.boolType",
+    "CppStd.Ranges01.empty",
+    "CppStd.Ranges01.empty_of_size",
+    "CppStd.Ranges01.empty_type"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.prim.data",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Ranges01.dataCore",
+    "CppStd.Ranges01.data",
+    "CppStd.Ranges01.data_pointerToObject"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.prim.cdata",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Ranges01.asConstPointerType",
+    "CppStd.Ranges01.cdata",
+    "CppStd.Ranges01.asConstPointer_const"
+   ],
+   "gaps": "The /2 note is proved for the as-const-pointer result type (pointer to const); that the pointee is an object type is not proved separately."
+  },
+  {
+   "label": "range.req",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "range.req.general",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Ranges01.begin_models_iterator",
+    "CppStd.Ranges01.range",
+    "CppStd.Ranges01.sizedRange",
+    "CppStd.Ranges01.view",
+    "CppStd.Ranges01.commonRange",
+    "CppStd.Ranges01.randomAccessRange",
+    "CppStd.Ranges01.viewableRange",
+    "CppStd.Ranges01.refinement_chain",
+    "CppStd.Ranges01.refines_range"
+   ],
+   "gaps": "/1: that the type of ranges::end models sentinel_for<S, I> is built into endCore for classes but not proved as a theorem for arrays; the sentence about the library's purpose has no formal content. /2 and /3 are overviews realized by the concept definitions."
+  },
+  {
+   "label": "range.range",
+   "paragraphs": 7,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Ranges01.rangeObj",
+    "CppStd.Ranges01.range",
+    "CppStd.Ranges01.range_iff",
+    "CppStd.Ranges01.RangeBehavior",
+    "CppStd.Ranges01.RangeBehavior.models",
+    "CppStd.Ranges01.RangeBehavior.multipass",
+    "CppStd.Ranges01.borrowedRange",
+    "CppStd.Ranges01.borrowedVariableType",
+    "CppStd.Ranges01.modelsBorrowed",
+    "CppStd.Ranges01.borrowed_no_dangling",
+    "CppStd.Ranges01.borrowedRange_lvalueRef",
+    "CppStd.Ranges01.TraitSpecialization",
+    "CppStd.Ranges01.TraitSpecialization.permitted",
+    "CppStd.Ranges01.TraitSpecialization.behavior"
+   ],
+   "gaps": "/7 (example: every subrange specialization models borrowed_range) is not expressed; subrange belongs to [range.subrange] in another unit (only its enable_borrowed_range specialization is recorded in borrowedSpecializations). Iterator validity after end of lifetime in /4 is an abstract predicate parameter."
+  },
+  {
+   "label": "range.approximately.sized",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Ranges01.approximatelySizedRange",
+    "CppStd.Ranges01.QueryBehavior",
+    "CppStd.Ranges01.QueryBehavior.modelsApproximatelySized",
+    "CppStd.Ranges01.QueryBehavior.sized_approximately"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.sized",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Ranges01.sizedRange",
+    "CppStd.Ranges01.sizedRange_iff",
+    "CppStd.Ranges01.QueryBehavior.modelsSized",
+    "CppStd.Ranges01.RangeBehavior.modelsSized",
+    "CppStd.Ranges01.QueryBehavior.size_forward",
+    "CppStd.Ranges01.TraitSpecialization.permitted",
+    "CppStd.Ranges01.candidates_false",
+    "CppStd.Ranges01.size_disabled"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.view",
+   "paragraphs": 7,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Ranges01.view",
+    "CppStd.Ranges01.ViewCosts",
+    "CppStd.Ranges01.isConstantTime",
+    "CppStd.Ranges01.noMoreComplex",
+    "CppStd.Ranges01.ViewCosts.models",
+    "CppStd.Ranges01.container_not_view",
+    "CppStd.Ranges01.isDerivedFromViewInterface",
+    "CppStd.Ranges01.isDerivedFromViewInterface_single",
+    "CppStd.Ranges01.isDerivedFromViewInterface_none",
+    "CppStd.Ranges01.enableView",
+    "CppStd.Ranges01.TraitSpecialization.permittedEnableView"
+   ],
+   "gaps": "/3 (note: a moved-from object has O(1) destruction) is not derived; the cost model does not track moved-from states. Of the /4 examples, the iterator-pair view and the container counterexample are checked; the shared_ptr and generator examples are not."
+  },
+  {
+   "label": "range.refinements",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Ranges01.iteratorModels",
+    "CppStd.Ranges01.outputRange",
+    "CppStd.Ranges01.inputRange",
+    "CppStd.Ranges01.inputRange_eq",
+    "CppStd.Ranges01.forwardRange",
+    "CppStd.Ranges01.bidirectionalRange",
+    "CppStd.Ranges01.randomAccessRange",
+    "CppStd.Ranges01.contiguousRange",
+    "CppStd.Ranges01.modelsContiguous",
+    "CppStd.Ranges01.commonRange",
+    "CppStd.Ranges01.isInitializerList",
+    "CppStd.Ranges01.viewableRange",
+    "CppStd.Ranges01.constantRange",
+    "CppStd.Ranges01.sizedRandomAccessRange",
+    "CppStd.Ranges01.refinement_chain",
+    "CppStd.Ranges01.refines_range",
+    "CppStd.Ranges01.viewableRange_lvalue",
+    "CppStd.Ranges01.viewableRange_initializerList"
+   ],
+   "gaps": "The /4 example (standard containers model common_range) is not expressed; containers are outside this unit."
+  }
+ ]
+}

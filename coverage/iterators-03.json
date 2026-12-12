@@ -1,0 +1,594 @@
+{
+ "unit": "iterators-03",
+ "module": "CppStd.U.Iterators03",
+ "labels": [
+  {
+   "label": "iterator.primitives",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "iterator.primitives.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators03.iteratorPrimitives",
+    "CppStd.Iterators03.iteratorPrimitives_count"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "std.iterator.tags",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators03.IteratorTag",
+    "CppStd.Iterators03.IteratorTag.all",
+    "CppStd.Iterators03.IteratorTag.baseChain",
+    "CppStd.Iterators03.IteratorTag.chain_total",
+    "CppStd.Iterators03.IteratorTag.derivedFrom",
+    "CppStd.Iterators03.IteratorTag.derivedFrom_antisymm",
+    "CppStd.Iterators03.IteratorTag.derivedFrom_iff",
+    "CppStd.Iterators03.IteratorTag.derivedFrom_refl",
+    "CppStd.Iterators03.IteratorTag.derivedFrom_trans",
+    "CppStd.Iterators03.IteratorTag.directBase",
+    "CppStd.Iterators03.IteratorTag.mem_all",
+    "CppStd.Iterators03.IteratorTag.name",
+    "CppStd.Iterators03.IteratorTag.output_unrelated",
+    "CppStd.Iterators03.IteratorTraits.CategoryIs",
+    "CppStd.Iterators03.IteratorTraits.CategoryIs.unique",
+    "CppStd.Iterators03.IteratorTraits.CategoryIsTag",
+    "CppStd.Iterators03.IteratorTraits.ConceptIs",
+    "CppStd.Iterators03.TagEntities",
+    "CppStd.Iterators03.TagEntities.type",
+    "CppStd.Iterators03.binaryTreeIteratorTraits",
+    "CppStd.Iterators03.binaryTreeIteratorTraits_category",
+    "CppStd.Iterators03.selectByTag",
+    "CppStd.Iterators03.selectByTag_viable"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "iterator.operations",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iterators03.ReachesAt.unique",
+    "CppStd.Iterators03.Std.DistanceSpec",
+    "CppStd.Iterators03.Std.DistanceSpec.nonneg",
+    "CppStd.Iterators03.Std.DistanceSpec.unique",
+    "CppStd.Iterators03.Std.advance",
+    "CppStd.Iterators03.Std.advanceCost",
+    "CppStd.Iterators03.Std.advanceCost_randomAccess",
+    "CppStd.Iterators03.Std.advancePre",
+    "CppStd.Iterators03.Std.advance_eq_steps",
+    "CppStd.Iterators03.Std.advance_pre_violated",
+    "CppStd.Iterators03.Std.advance_zero",
+    "CppStd.Iterators03.Std.distance",
+    "CppStd.Iterators03.Std.distancePre",
+    "CppStd.Iterators03.Std.distance_complete",
+    "CppStd.Iterators03.Std.distance_sound",
+    "CppStd.Iterators03.Std.instDecidableAdvancePre",
+    "CppStd.Iterators03.Std.next",
+    "CppStd.Iterators03.Std.prev",
+    "CppStd.Iterators03.Std.prev_eq_next_neg",
+    "CppStd.Iterators03.Std.prev_next",
+    "CppStd.Iterators03.stdIteratorOperations"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.iter.ops",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "range.iter.ops.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators03.CallableKind",
+    "CppStd.Iterators03.Ranges.advanceCost",
+    "CppStd.Iterators03.rangeIteratorOperations",
+    "CppStd.Iterators03.rangeIteratorOperations_afo"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.iter.op.advance",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iterators03.Ranges.AdvanceToSpec",
+    "CppStd.Iterators03.Ranges.AdvanceToSpec.unique",
+    "CppStd.Iterators03.Ranges.advance",
+    "CppStd.Iterators03.Ranges.advanceBounded",
+    "CppStd.Iterators03.Ranges.advanceBoundedPre",
+    "CppStd.Iterators03.Ranges.advanceBounded_backward",
+    "CppStd.Iterators03.Ranges.advanceBounded_forward",
+    "CppStd.Iterators03.Ranges.advanceBounded_sized_clamped",
+    "CppStd.Iterators03.Ranges.advanceBounded_sized_unclamped",
+    "CppStd.Iterators03.Ranges.advancePre",
+    "CppStd.Iterators03.Ranges.advanceTo",
+    "CppStd.Iterators03.Ranges.advanceToPre",
+    "CppStd.Iterators03.Ranges.advanceTo_exists",
+    "CppStd.Iterators03.Ranges.advanceTo_fuel_irrelevant",
+    "CppStd.Iterators03.Ranges.advanceTo_sound",
+    "CppStd.Iterators03.Ranges.advance_eq_steps",
+    "CppStd.Iterators03.Ranges.advance_pre_violated",
+    "CppStd.Iterators03.Ranges.instDecidableAdvancePre"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.iter.op.distance",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iterators03.Ranges.DistanceSpec",
+    "CppStd.Iterators03.Ranges.DistanceSpec.unique",
+    "CppStd.Iterators03.Ranges.distance",
+    "CppStd.Iterators03.Ranges.distancePre",
+    "CppStd.Iterators03.Ranges.distanceRange",
+    "CppStd.Iterators03.Ranges.distanceSized",
+    "CppStd.Iterators03.Ranges.distance_exists",
+    "CppStd.Iterators03.Ranges.distance_sound"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.iter.op.next",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iterators03.Ranges.next",
+    "CppStd.Iterators03.Ranges.nextBounded",
+    "CppStd.Iterators03.Ranges.nextN",
+    "CppStd.Iterators03.Ranges.nextTo",
+    "CppStd.Iterators03.Ranges.next_eq_nextN_one",
+    "CppStd.Iterators03.Ranges.prevN_nextN"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.iter.op.prev",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators03.Ranges.prev",
+    "CppStd.Iterators03.Ranges.prevBounded",
+    "CppStd.Iterators03.Ranges.prevConstraint",
+    "CppStd.Iterators03.Ranges.prevN",
+    "CppStd.Iterators03.Ranges.prev_eq_prevN_one"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "predef.iterators",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "reverse.iterators",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "reverse.iterators.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator.ops",
+    "CppStd.Iterators03.ReverseIterator.ops_lawful"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "reverse.iterator",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator",
+    "CppStd.Iterators03.ReverseIterator.iteratorCategory",
+    "CppStd.Iterators03.ReverseIterator.iteratorCategoryType",
+    "CppStd.Iterators03.ReverseIterator.iteratorCategory_eq",
+    "CppStd.Iterators03.ReverseIterator.iteratorCategory_idem",
+    "CppStd.Iterators03.ReverseIterator.iteratorConcept",
+    "CppStd.Iterators03.ReverseIterator.memberTypes",
+    "CppStd.Iterators03.ReverseMember",
+    "CppStd.Iterators03.ReverseMemberTypes"
+   ],
+   "gaps": "constexpr-ness of members is not modeled."
+  },
+  {
+   "label": "reverse.iter.requirements",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator.BaseRequirement",
+    "CppStd.Iterators03.ReverseIterator.RandomAccessRequirement",
+    "CppStd.Iterators03.ReverseIterator.RequirementsMet",
+    "CppStd.Iterators03.ReverseIterator.RequirementsMet.mono",
+    "CppStd.Iterators03.ReverseIterator.instantiationBehavior",
+    "CppStd.Iterators03.ReverseMember.needsRandomAccess",
+    "CppStd.Iterators03.instDecidableBaseRequirement",
+    "CppStd.Iterators03.instDecidableRandomAccessRequirement",
+    "CppStd.Iterators03.instDecidableRequirementsMet"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "reverse.iter.cons",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator.ConvFacts",
+    "CppStd.Iterators03.ReverseIterator.assignReverse",
+    "CppStd.Iterators03.ReverseIterator.assignReverse_isSome",
+    "CppStd.Iterators03.ReverseIterator.base_ofIter",
+    "CppStd.Iterators03.ReverseIterator.convAssignConstraint",
+    "CppStd.Iterators03.ReverseIterator.convAssign_imp_convCtor",
+    "CppStd.Iterators03.ReverseIterator.convCtorConstraint",
+    "CppStd.Iterators03.ReverseIterator.default",
+    "CppStd.Iterators03.ReverseIterator.double_reverse_inc",
+    "CppStd.Iterators03.ReverseIterator.ofIter",
+    "CppStd.Iterators03.ReverseIterator.ofReverse",
+    "CppStd.Iterators03.ReverseIterator.ofReverse_isSome"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "reverse.iter.conv",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator.base"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "reverse.iter.elem",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator.ElemOps",
+    "CppStd.Iterators03.ReverseIterator.arrow",
+    "CppStd.Iterators03.ReverseIterator.arrowConstraint",
+    "CppStd.Iterators03.ReverseIterator.arrow_isSome",
+    "CppStd.Iterators03.ReverseIterator.deref",
+    "CppStd.Iterators03.ReverseIterator.index"
+   ],
+   "gaps": "The unspecified return type of operator[] is modeled as the underlying subscript's result type."
+  },
+  {
+   "label": "reverse.iter.nav",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator.iterate_dec",
+    "CppStd.Iterators03.ReverseIterator.iterate_inc",
+    "CppStd.Iterators03.ReverseIterator.minus",
+    "CppStd.Iterators03.ReverseIterator.minusAssign",
+    "CppStd.Iterators03.ReverseIterator.plus",
+    "CppStd.Iterators03.ReverseIterator.plusAssign",
+    "CppStd.Iterators03.ReverseIterator.plusAssign_eq_plus",
+    "CppStd.Iterators03.ReverseIterator.plusNonMember_eq_plus",
+    "CppStd.Iterators03.ReverseIterator.postDec",
+    "CppStd.Iterators03.ReverseIterator.postDec_eq",
+    "CppStd.Iterators03.ReverseIterator.postInc",
+    "CppStd.Iterators03.ReverseIterator.postInc_eq",
+    "CppStd.Iterators03.ReverseIterator.preDec",
+    "CppStd.Iterators03.ReverseIterator.preInc"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "reverse.iter.cmp",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator.CmpOps",
+    "CppStd.Iterators03.ReverseIterator.CmpOps.ofCompare",
+    "CppStd.Iterators03.ReverseIterator.cmp_consistent",
+    "CppStd.Iterators03.ReverseIterator.opEq",
+    "CppStd.Iterators03.ReverseIterator.opGe",
+    "CppStd.Iterators03.ReverseIterator.opGt",
+    "CppStd.Iterators03.ReverseIterator.opLe",
+    "CppStd.Iterators03.ReverseIterator.opLt",
+    "CppStd.Iterators03.ReverseIterator.opNe",
+    "CppStd.Iterators03.ReverseIterator.opSpaceship"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "reverse.iter.nonmember",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iterators03.ReverseIterator.difference",
+    "CppStd.Iterators03.ReverseIterator.iterMove",
+    "CppStd.Iterators03.ReverseIterator.iterMoveNoexcept",
+    "CppStd.Iterators03.ReverseIterator.iterSwap",
+    "CppStd.Iterators03.ReverseIterator.iterSwapNoexcept",
+    "CppStd.Iterators03.ReverseIterator.makeReverseIterator",
+    "CppStd.Iterators03.ReverseIterator.plusNonMember"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "insert.iterators",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "insert.iterators.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators03.ContainerOps",
+    "CppStd.Iterators03.InsertKind",
+    "CppStd.Iterators03.InsertKind.className",
+    "CppStd.Iterators03.InsertKind.makerName",
+    "CppStd.Iterators03.InsertKind.takesIterator",
+    "CppStd.Iterators03.backWrite",
+    "CppStd.Iterators03.copyLoop",
+    "CppStd.Iterators03.copy_back",
+    "CppStd.Iterators03.copy_front",
+    "CppStd.Iterators03.copy_general",
+    "CppStd.Iterators03.copy_overwrite_length",
+    "CppStd.Iterators03.frontWrite",
+    "CppStd.Iterators03.generalWrite",
+    "CppStd.Iterators03.insert_category_output_only",
+    "CppStd.Iterators03.insert_noop_members",
+    "CppStd.Iterators03.overwriteWrite"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "back.insert.iterator",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "back.insert.iter.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iterators03.BackInsertIterator",
+    "CppStd.Iterators03.InsertMemberTypes",
+    "CppStd.Iterators03.insertMemberTypes"
+   ],
+   "gaps": "Subclause has no numbered paragraph; the synopsis is modeled by BackInsertIterator and insertMemberTypes."
+  },
+  {
+   "label": "back.insert.iter.ops",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iterators03.BackInsertIterator.assign",
+    "CppStd.Iterators03.BackInsertIterator.assignMove",
+    "CppStd.Iterators03.BackInsertIterator.deref",
+    "CppStd.Iterators03.BackInsertIterator.ofContainer",
+    "CppStd.Iterators03.BackInsertIterator.postInc",
+    "CppStd.Iterators03.BackInsertIterator.preInc"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "back.inserter",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators03.backInserter"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "front.insert.iterator",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "front.insert.iter.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iterators03.FrontInsertIterator"
+   ],
+   "gaps": "Subclause has no numbered paragraph; the synopsis is modeled by FrontInsertIterator and insertMemberTypes."
+  },
+  {
+   "label": "front.insert.iter.ops",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iterators03.FrontInsertIterator.assign",
+    "CppStd.Iterators03.FrontInsertIterator.assignMove",
+    "CppStd.Iterators03.FrontInsertIterator.deref",
+    "CppStd.Iterators03.FrontInsertIterator.ofContainer",
+    "CppStd.Iterators03.FrontInsertIterator.postInc",
+    "CppStd.Iterators03.FrontInsertIterator.preInc"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "front.inserter",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators03.frontInserter"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "insert.iterator",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "insert.iter.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iterators03.InsertIterator"
+   ],
+   "gaps": "Subclause has no numbered paragraph; the synopsis is modeled by InsertIterator and insertMemberTypes."
+  },
+  {
+   "label": "insert.iter.ops",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iterators03.InsertIterator.assign",
+    "CppStd.Iterators03.InsertIterator.assignMove",
+    "CppStd.Iterators03.InsertIterator.deref",
+    "CppStd.Iterators03.InsertIterator.ofContainer",
+    "CppStd.Iterators03.InsertIterator.postInc",
+    "CppStd.Iterators03.InsertIterator.preInc"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "inserter",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators03.inserter"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "const.iterators",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only: no numbered paragraphs or entities of its own; content is in its subclauses."
+  },
+  {
+   "label": "const.iterators.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators03.BasicConstIterator.deref_eq",
+    "CppStd.Iterators03.BasicConstIterator.ops",
+    "CppStd.Iterators03.BasicConstIterator.ops_lawful",
+    "CppStd.Iterators03.ConstTypeEnv.basicConst_constant"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "const.iterators.alias",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators03.ConstTypeEnv",
+    "CppStd.Iterators03.ConstTypeEnv.constIterator",
+    "CppStd.Iterators03.ConstTypeEnv.constIterator_constant",
+    "CppStd.Iterators03.ConstTypeEnv.constIterator_of_constant",
+    "CppStd.Iterators03.ConstTypeEnv.constSentinel",
+    "CppStd.Iterators03.ConstTypeEnv.constSentinel_of_input",
+    "CppStd.Iterators03.ConstTypeEnv.constSentinel_of_not_input",
+    "CppStd.Iterators03.ConstTypeEnv.constantIterator",
+    "CppStd.Iterators03.ConstTypeEnv.iterConstReference"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "const.iterators.iterator",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iterators03.BasicConstIterator",
+    "CppStd.Iterators03.BasicConstIterator.default",
+    "CppStd.Iterators03.BasicConstIterator.iterMove",
+    "CppStd.Iterators03.BasicConstIterator.iterMoveNoexcept",
+    "CppStd.Iterators03.BasicConstIterator.memberTypes",
+    "CppStd.Iterators03.BasicConstIterator.postDec",
+    "CppStd.Iterators03.ConstMemberTypes",
+    "CppStd.Iterators03.ConstTypeEnv.iterConstRvalueReference",
+    "CppStd.Iterators03.ConstTypeEnv.notAConstIterator",
+    "CppStd.Iterators03.ConstTypeEnv.notAConstIterator_basicConst"
+   ],
+   "gaps": "constexpr-ness of members is not modeled; member constraints are given as separate Boolean constraint definitions."
+  },
+  {
+   "label": "const.iterators.types",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iterators03.BasicConstIterator.iteratorCategory",
+    "CppStd.Iterators03.BasicConstIterator.iteratorCategory_isSome",
+    "CppStd.Iterators03.BasicConstIterator.iteratorConcept",
+    "CppStd.Iterators03.BasicConstIterator.iteratorConcept_table"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "const.iterators.ops",
+   "paragraphs": 26,
+   "formalized": 26,
+   "decls": [
+    "CppStd.Iterators03.BasicConstIterator.CompoundOp",
+    "CppStd.Iterators03.BasicConstIterator.ConstCmpOps",
+    "CppStd.Iterators03.BasicConstIterator.ConstElemOps",
+    "CppStd.Iterators03.BasicConstIterator.RelOp",
+    "CppStd.Iterators03.BasicConstIterator.arrow",
+    "CppStd.Iterators03.BasicConstIterator.arrowConstraint",
+    "CppStd.Iterators03.BasicConstIterator.base",
+    "CppStd.Iterators03.BasicConstIterator.baseMove",
+    "CppStd.Iterators03.BasicConstIterator.base_ofIter",
+    "CppStd.Iterators03.BasicConstIterator.compoundAssign",
+    "CppStd.Iterators03.BasicConstIterator.compoundAssign_eq",
+    "CppStd.Iterators03.BasicConstIterator.convConstraint",
+    "CppStd.Iterators03.BasicConstIterator.decConstraint",
+    "CppStd.Iterators03.BasicConstIterator.deref",
+    "CppStd.Iterators03.BasicConstIterator.diffFriend",
+    "CppStd.Iterators03.BasicConstIterator.diffFriendConstraint",
+    "CppStd.Iterators03.BasicConstIterator.diffSentinel",
+    "CppStd.Iterators03.BasicConstIterator.eqSentinel",
+    "CppStd.Iterators03.BasicConstIterator.index",
+    "CppStd.Iterators03.BasicConstIterator.iterate_dec",
+    "CppStd.Iterators03.BasicConstIterator.iterate_inc",
+    "CppStd.Iterators03.BasicConstIterator.minus",
+    "CppStd.Iterators03.BasicConstIterator.ofConst",
+    "CppStd.Iterators03.BasicConstIterator.ofConvertible",
+    "CppStd.Iterators03.BasicConstIterator.ofIter",
+    "CppStd.Iterators03.BasicConstIterator.plus",
+    "CppStd.Iterators03.BasicConstIterator.plusLeft",
+    "CppStd.Iterators03.BasicConstIterator.postInc",
+    "CppStd.Iterators03.BasicConstIterator.preDec",
+    "CppStd.Iterators03.BasicConstIterator.preInc",
+    "CppStd.Iterators03.BasicConstIterator.randomAccessConstraint",
+    "CppStd.Iterators03.BasicConstIterator.relFriend",
+    "CppStd.Iterators03.BasicConstIterator.relFriendConstraint",
+    "CppStd.Iterators03.BasicConstIterator.relOther",
+    "CppStd.Iterators03.BasicConstIterator.relOtherConstraint",
+    "CppStd.Iterators03.BasicConstIterator.relSelf",
+    "CppStd.Iterators03.BasicConstIterator.relSelfConstraint",
+    "CppStd.Iterators03.BasicConstIterator.spaceshipOther",
+    "CppStd.Iterators03.BasicConstIterator.spaceshipSelf",
+    "CppStd.Iterators03.BasicConstIterator.toConstantIterator",
+    "CppStd.Iterators03.BasicConstIterator.toConstantIteratorMove",
+    "CppStd.Iterators03.BasicConstIterator.toConstantIterator_basicConst",
+    "CppStd.Iterators03.BasicConstIterator.toConstantIterator_isSome"
+   ],
+   "gaps": ""
+  }
+ ]
+}

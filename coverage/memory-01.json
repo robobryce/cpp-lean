@@ -1,0 +1,634 @@
+{
+ "unit": "memory-01",
+ "module": "CppStd.U.Memory01",
+ "labels": [
+  {
+   "label": "mem",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "mem.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory01.SummaryRow",
+    "CppStd.Memory01.memSummary",
+    "CppStd.Memory01.memHeaders"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "memory",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "memory.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.HeaderExtent",
+    "CppStd.Memory01.memoryDescribes",
+    "CppStd.Memory01.cstdlibFunctionsDescribed",
+    "CppStd.Memory01.memoryDescribes_matches_summary"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "memory.syn",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Memory01.addressofCallConformance",
+    "CppStd.Memory01.pointerOf",
+    "CppStd.Memory01.pointerOfOr",
+    "CppStd.Memory01.pointerOf_of_pointer",
+    "CppStd.Memory01.pointerOf_raw",
+    "CppStd.Memory01.pointerOfOr_eq_fallback",
+    "CppStd.Memory01.bitsAvailable",
+    "CppStd.Memory01.elementOf",
+    "CppStd.Memory01.PointerTagPair.tupleSize",
+    "CppStd.Memory01.PointerTagPair.tupleElement",
+    "CppStd.Memory01.Freestanding",
+    "CppStd.Memory01.DeclKind",
+    "CppStd.Memory01.SynopsisEntry",
+    "CppStd.Memory01.synopsisA",
+    "CppStd.Memory01.synopsisB",
+    "CppStd.Memory01.synopsis",
+    "CppStd.Memory01.overloads",
+    "CppStd.Memory01.synopsisSections",
+    "CppStd.Memory01.summaryNamedTemplates",
+    "CppStd.Memory01.summaryFacilitySections"
+   ],
+   "gaps": "Synopsis declarations are recorded as data (section, namespace, name, kind, template-ness, freestanding status, exposition-only) rather than with full C++ parameter/return types; the signatures of entities in this unit appear in their specifications."
+  },
+  {
+   "label": "pointer.traits",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "pointer.traits.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.ptrTo",
+    "CppStd.Memory01.pointee?",
+    "CppStd.Memory01.pointee?_ptrTo",
+    "CppStd.Memory01.PointerTraits",
+    "CppStd.Memory01.pointerTraitsRaw",
+    "CppStd.Memory01.pointerTraits",
+    "CppStd.Memory01.pointerTraits_raw"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "pointer.traits.types",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Memory01.TemplateId",
+    "CppStd.Memory01.MemberName",
+    "CppStd.Memory01.TypeEnv",
+    "CppStd.Memory01.TypeEnv.member",
+    "CppStd.Memory01.TypeEnv.memberApply",
+    "CppStd.Memory01.TypeEnv.templateForm",
+    "CppStd.Memory01.TypeEnv.replaceFirstArg",
+    "CppStd.Memory01.ptrTraitsElem",
+    "CppStd.Memory01.hasElemType",
+    "CppStd.Memory01.primaryDifferenceType",
+    "CppStd.Memory01.primaryRebind",
+    "CppStd.Memory01.pointerTraitsPrimary",
+    "CppStd.Memory01.pointerTraitsPrimary_isSome",
+    "CppStd.Memory01.pointerTraitsPrimary_pointer",
+    "CppStd.Memory01.pointerTraitsPrimary_elementType",
+    "CppStd.Memory01.pointerTraitsPrimary_fundamental",
+    "CppStd.Memory01.Example.int",
+    "CppStd.Memory01.Example.long",
+    "CppStd.Memory01.Example.constInt",
+    "CppStd.Memory01.Example.env",
+    "CppStd.Memory01.Example.spInt",
+    "CppStd.Memory01.Example.spLong",
+    "CppStd.Memory01.Example.p",
+    "CppStd.Memory01.Example.plain"
+   ],
+   "gaps": "Validity of qualified-ids ([temp.deduct]) is a parameter (TypeEnv); only type template arguments are modelled for the SomePointer<T, Args> form, as the draft requires."
+  },
+  {
+   "label": "pointer.traits.functions",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Memory01.pointerToParamType",
+    "CppStd.Memory01.pointerToMandates",
+    "CppStd.Memory01.pointerToPre",
+    "CppStd.Memory01.pointerTo",
+    "CppStd.Memory01.pointerToRaw",
+    "CppStd.Memory01.pointerTo_deref",
+    "CppStd.Memory01.pointerToMandates_wellFormed_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "pointer.traits.optmem",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Memory01.OptionalToAddress",
+    "CppStd.Memory01.primaryToAddress",
+    "CppStd.Memory01.ToAddressMemberSpec",
+    "CppStd.Memory01.toAddress_pointerTo_inverse"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "pointer.conversion",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Memory01.toAddressRawMandates",
+    "CppStd.Memory01.toAddressRaw",
+    "CppStd.Memory01.PtrLike",
+    "CppStd.Memory01.toAddress",
+    "CppStd.Memory01.PtrLike.arrowDepth",
+    "CppStd.Memory01.toAddress_raw",
+    "CppStd.Memory01.toAddress_custom",
+    "CppStd.Memory01.toAddress_arrow"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ptr.align",
+   "paragraphs": 13,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Memory01.IsPowerOfTwo",
+    "CppStd.Memory01.isPowerOfTwo",
+    "CppStd.Memory01.isPowerOfTwo_iff",
+    "CppStd.Memory01.IsPowerOfTwo.pos",
+    "CppStd.Memory01.alignUp",
+    "CppStd.Memory01.alignUp_mod",
+    "CppStd.Memory01.le_alignUp",
+    "CppStd.Memory01.alignUp_le",
+    "CppStd.Memory01.alignUp_sub_lt",
+    "CppStd.Memory01.AlignArgs",
+    "CppStd.Memory01.AlignPre",
+    "CppStd.Memory01.CanFit",
+    "CppStd.Memory01.align",
+    "CppStd.Memory01.align_fits_iff",
+    "CppStd.Memory01.align_null_iff",
+    "CppStd.Memory01.align_unchanged_of_not_fit",
+    "CppStd.Memory01.align_eq_of_fit",
+    "CppStd.Memory01.align_success",
+    "CppStd.Memory01.align_pre_preserved",
+    "CppStd.Memory01.PointedObject",
+    "CppStd.Memory01.PointedObject.hasAlignment",
+    "CppStd.Memory01.AssumeAligned",
+    "CppStd.Memory01.AssumeAligned.Pre",
+    "CppStd.Memory01.AssumeAligned.behavior",
+    "CppStd.Memory01.AssumeAligned.returns",
+    "CppStd.Memory01.AssumeAligned.throws",
+    "CppStd.Memory01.AssumeAligned.returns_aligned",
+    "CppStd.Memory01.isSufficientlyAlignedMandates",
+    "CppStd.Memory01.IsSufficientlyAlignedPre",
+    "CppStd.Memory01.isSufficientlyAligned",
+    "CppStd.Memory01.assumeAligned_pre_iff",
+    "CppStd.Memory01.isSufficientlyAligned_mono"
+   ],
+   "gaps": "Paragraph 9 (note on assume_aligned enabling optimizations without verification) is non-normative and has no declaration. The \"similar types\" relation of [conv.qual] is a parameter."
+  },
+  {
+   "label": "obj.lifetime",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Memory01.TypeProps",
+    "CppStd.Memory01.TypeProps.complete",
+    "CppStd.Memory01.startLifetimeMandates",
+    "CppStd.Memory01.startLifetime",
+    "CppStd.Memory01.startLifetime_alive",
+    "CppStd.Memory01.startLifetime_of_alive",
+    "CppStd.Memory01.startLifetime_other",
+    "CppStd.Memory01.startLifetime_idem",
+    "CppStd.Memory01.startLifetimeUnionMember",
+    "CppStd.Memory01.CreatedValue",
+    "CppStd.Memory01.StoredObject",
+    "CppStd.Memory01.Memory",
+    "CppStd.Memory01.Memory.contents",
+    "CppStd.Memory01.RegionOk",
+    "CppStd.Memory01.startLifetimeAsMandates",
+    "CppStd.Memory01.StartLifetimeAsPre",
+    "CppStd.Memory01.StartLifetimeAsPost",
+    "CppStd.Memory01.StartLifetimeAsPost.objectRepresentation",
+    "CppStd.Memory01.startLifetimeAsArrayMandates",
+    "CppStd.Memory01.arrayOf",
+    "CppStd.Memory01.StartLifetimeAsArrayPre",
+    "CppStd.Memory01.StartLifetimeAsArrayPost",
+    "CppStd.Memory01.startLifetimeAsArrayPre_imp",
+    "CppStd.Memory01.startLifetimeAsMandates_array",
+    "CppStd.Memory01.StartLifetimeAsArrayPost.ret_eq"
+   ],
+   "gaps": "The object model is abstract (objects as address/type/value records); bit_cast value determination and reachability ([basic.compound]) are parameters; cv-overloads are specified once."
+  },
+  {
+   "label": "allocator.tag",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.AllocatorArgT",
+    "CppStd.Memory01.allocatorArg",
+    "CppStd.Memory01.allocatorArgT_subsingleton",
+    "CppStd.Memory01.ParamKind",
+    "CppStd.Memory01.isAllocatorArgConstructor"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "allocator.uses",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "allocator.uses.trait",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.isTrailingAllocatorConstructor",
+    "CppStd.Memory01.usesAllocatorDefault",
+    "CppStd.Memory01.UsesAllocatorSpecializationAllowed",
+    "CppStd.Memory01.usesAllocatorV",
+    "CppStd.Memory01.usesAllocatorDefault_iff",
+    "CppStd.Memory01.usesAllocatorV_of_no_member"
+   ],
+   "gaps": "Cpp17BinaryTypeTrait requirements ([meta.rqmts]) are not restated; is_convertible_v is a parameter."
+  },
+  {
+   "label": "allocator.uses.construction",
+   "paragraphs": 24,
+   "formalized": 24,
+   "decls": [
+    "CppStd.Memory01.CArg",
+    "CppStd.Memory01.Target",
+    "CppStd.Memory01.ArgClass",
+    "CppStd.Memory01.UsesAllocOracle",
+    "CppStd.Memory01.CtorArgs",
+    "CppStd.Memory01.Convention",
+    "CppStd.Memory01.convention",
+    "CppStd.Memory01.Convention.apply",
+    "CppStd.Memory01.ucaNonPair",
+    "CppStd.Memory01.usesAllocatorConstructionArgs",
+    "CppStd.Memory01.Built",
+    "CppStd.Memory01.construct",
+    "CppStd.Memory01.makeObjUsingAllocator",
+    "CppStd.Memory01.UsesAllocatorConstruction",
+    "CppStd.Memory01.uninitializedConstructUsingAllocator",
+    "CppStd.Memory01.uninitializedConstruct_eq_makeObj",
+    "CppStd.Memory01.convention_of_not_uses",
+    "CppStd.Memory01.convention_leading",
+    "CppStd.Memory01.convention_trailing",
+    "CppStd.Memory01.alloc_passed_of_uses",
+    "CppStd.Memory01.convention_constructible",
+    "CppStd.Memory01.uca_pair_nil",
+    "CppStd.Memory01.uca_pair_two",
+    "CppStd.Memory01.uca_pair_pairLike",
+    "CppStd.Memory01.uca_pair_other",
+    "CppStd.Memory01.construct_pairConstructor",
+    "CppStd.Memory01.Example.Val",
+    "CppStd.Memory01.Example.oracle",
+    "CppStd.Memory01.Example.vec",
+    "CppStd.Memory01.Example.both"
+   ],
+   "gaps": "Value categories/perfect forwarding and noexcept are abstracted (arguments are opaque values classified by an oracle); is_constructible_v and uses_allocator_v are parameters; tuples of references are modelled as argument lists."
+  },
+  {
+   "label": "allocator.traits",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "allocator.traits.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.allocatorTypeOk",
+    "CppStd.Memory01.allocatorTraitsSpecializationConformance",
+    "CppStd.Memory01.AllocatorTraits",
+    "CppStd.Memory01.allocatorTraits",
+    "CppStd.Memory01.rebindTraits"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "allocator.traits.types",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Memory01.BoolTraitType",
+    "CppStd.Memory01.boolTraitOr",
+    "CppStd.Memory01.makeUnsigned",
+    "CppStd.Memory01.constOf",
+    "CppStd.Memory01.voidT",
+    "CppStd.Memory01.atPointer",
+    "CppStd.Memory01.atReboundPointer",
+    "CppStd.Memory01.atDifferenceType",
+    "CppStd.Memory01.atSizeType",
+    "CppStd.Memory01.atRebindAlloc",
+    "CppStd.Memory01.allocatorTraits_minimal",
+    "CppStd.Memory01.boolTraitOr_default"
+   ],
+   "gaps": "make_unsigned_t is modelled only for integer fundamental types (not enumerations); propagate_*/is_always_equal are symbolic true_type/false_type/named types."
+  },
+  {
+   "label": "allocator.traits.members",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Memory01.Eff",
+    "CppStd.Memory01.NoThrow",
+    "CppStd.Memory01.AllocatorMembers",
+    "CppStd.Memory01.TraitsFallbacks",
+    "CppStd.Memory01.AllocatorMembers.traitsAllocate",
+    "CppStd.Memory01.AllocatorMembers.traitsAllocateHint",
+    "CppStd.Memory01.AllocatorMembers.traitsAllocateAtLeast",
+    "CppStd.Memory01.AllocatorMembers.traitsDeallocate",
+    "CppStd.Memory01.AllocatorMembers.traitsConstruct",
+    "CppStd.Memory01.AllocatorMembers.traitsDestroy",
+    "CppStd.Memory01.AllocatorMembers.traitsMaxSize",
+    "CppStd.Memory01.AllocatorMembers.traitsSelectOnContainerCopyConstruction",
+    "CppStd.Memory01.AllocatorMembers.traitsDeallocate_noThrow",
+    "CppStd.Memory01.AllocatorMembers.traitsAllocateAtLeast_fallback",
+    "CppStd.Memory01.AllocatorMembers.traitsAllocateAtLeast_fallback_throws",
+    "CppStd.Memory01.DefaultAllocatorTypes"
+   ],
+   "gaps": "constexpr-ness is not modelled; \"well-formed expression\" tests are Option-valued members."
+  },
+  {
+   "label": "allocator.traits.other",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.AllocationResult",
+    "CppStd.Memory01.AllocationResult.eq_of"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "default.allocator",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "default.allocator.general",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.defaultAllocatorTypes",
+    "CppStd.Memory01.IsDefaultAllocator",
+    "CppStd.Memory01.defaultAllocator_isAlwaysEqual",
+    "CppStd.Memory01.defaultAllocator_rebind"
+   ],
+   "gaps": "Paragraph 1 (all specializations meet the allocator completeness requirements of [allocator.requirements.completeness]) is not formalized: those requirements are defined outside this unit. Constructors/assignment of the synopsis are stateless and only listed (DefaultAllocatorMember)."
+  },
+  {
+   "label": "allocator.members",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Memory01.Block",
+    "CppStd.Memory01.HeapState",
+    "CppStd.Memory01.allocateMandates",
+    "CppStd.Memory01.AllocOutcome",
+    "CppStd.Memory01.Disjoint",
+    "CppStd.Memory01.AllocateSpec",
+    "CppStd.Memory01.DeallocatePre",
+    "CppStd.Memory01.deallocateBehavior",
+    "CppStd.Memory01.DeallocateSpec",
+    "CppStd.Memory01.allocate_then_deallocatePre",
+    "CppStd.Memory01.allocateAtLeast_then_deallocatePre",
+    "CppStd.Memory01.allocate_badArrayNewLength_iff",
+    "CppStd.Memory01.StorageEvent",
+    "CppStd.Memory01.storageHistoryOk",
+    "CppStd.Memory01.storageHistoryOk_count",
+    "CppStd.Memory01.DefaultAllocatorMember",
+    "CppStd.Memory01.mustNotIntroduceDataRaces"
+   ],
+   "gaps": "Paragraph 1: freedom from data races is recorded only as the set of member functions it applies to (no thread model); the single-total-order rule is formalized as storageHistoryOk. ::operator new/delete are modelled as call counters."
+  },
+  {
+   "label": "allocator.globals",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.allocatorEq",
+    "CppStd.Memory01.allocatorEq_true"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "specialized.addressof",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory01.Addressable",
+    "CppStd.Memory01.ampersand",
+    "CppStd.Memory01.addressof",
+    "CppStd.Memory01.addressof_ignores_overload",
+    "CppStd.Memory01.ampersand_eq_addressof",
+    "CppStd.Memory01.AddrExpr",
+    "CppStd.Memory01.AddrExpr.isConstantSubexpression",
+    "CppStd.Memory01.FancyPointerOps"
+   ],
+   "gaps": "\"Constant subexpression\" is modelled on a minimal expression type."
+  },
+  {
+   "label": "c.malloc",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Memory01.CEvent",
+    "CppStd.Memory01.CAllocFn",
+    "CppStd.Memory01.CLibrary",
+    "CppStd.Memory01.CAllocFn.regionSize",
+    "CppStd.Memory01.Before",
+    "CppStd.Memory01.CMallocRequirements",
+    "CppStd.Memory01.ReallocPre",
+    "CppStd.Memory01.reallocBehavior",
+    "CppStd.Memory01.realloc",
+    "CppStd.Memory01.cAlloc",
+    "CppStd.Memory01.realloc_eq_c",
+    "CppStd.Memory01.calloc_creates_objects"
+   ],
+   "gaps": "ISO C semantics are a parameter (CLibrary), with the C++ additions as constraints; \"suitable created object\" is captured only as objects created in the returned region at the returned address."
+  },
+  {
+   "label": "ptrtag",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "ptrtag.bits",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Memory01.countrZeroAux",
+    "CppStd.Memory01.countrZero",
+    "CppStd.Memory01.countrZeroAux_two_pow",
+    "CppStd.Memory01.countrZero_two_pow",
+    "CppStd.Memory01.PtrTagImpl",
+    "CppStd.Memory01.constantWhen",
+    "CppStd.Memory01.pointerBitsAvailableBehavior",
+    "CppStd.Memory01.pointerBitsAvailableIsConstant",
+    "CppStd.Memory01.PtrTagImpl.FollowsRecommendedPractice",
+    "CppStd.Memory01.PtrTagImpl.PreservesTags",
+    "CppStd.Memory01.typicalImpl",
+    "CppStd.Memory01.typicalImpl_recommended",
+    "CppStd.Memory01.typicalImpl_preservesTags",
+    "CppStd.Memory01.PointerTagPair.fromTagged_after_ops"
+   ],
+   "gaps": "Pointers are modelled as addresses; invalid-pointer operations are an abstract parameter."
+  },
+  {
+   "label": "ptrtag.pair",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "ptrtag.pair.general",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Memory01.bitWidth",
+    "CppStd.Memory01.bitWidth_le_iff",
+    "CppStd.Memory01.PointeeTraits",
+    "CppStd.Memory01.taggingCompatiblePointee",
+    "CppStd.Memory01.tagBitWidth",
+    "CppStd.Memory01.PointerTagPair",
+    "CppStd.Memory01.PointerTagPair.bitsRequested",
+    "CppStd.Memory01.PointerTagPairTypes",
+    "CppStd.Memory01.pointerTagPairTypes",
+    "CppStd.Memory01.LayoutRequirement",
+    "CppStd.Memory01.isUnsignedV",
+    "CppStd.Memory01.pointerTagPairMandateList",
+    "CppStd.Memory01.pointerTagPairMandates",
+    "CppStd.Memory01.deducedArguments",
+    "CppStd.Memory01.PointerTagPair.ext_accessors"
+   ],
+   "gaps": "The `copyable` concept is a Boolean parameter in the layout requirement."
+  },
+  {
+   "label": "ptrtag.pair.cons",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Memory01.PointerTagPair.default",
+    "CppStd.Memory01.PointerTagPair.default_post",
+    "CppStd.Memory01.PointerTagPair.MkPre",
+    "CppStd.Memory01.PointerTagPair.mk'",
+    "CppStd.Memory01.PointerTagPair.mk'_post",
+    "CppStd.Memory01.PointerTagPair.mkBehavior",
+    "CppStd.Memory01.PointerTagPair.default_tag_fits"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ptrtag.pair.overalign",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Memory01.PointerTagPair.FromOveralignedPre",
+    "CppStd.Memory01.PointerTagPair.fromOveraligned",
+    "CppStd.Memory01.PointerTagPair.fromOveraligned_post",
+    "CppStd.Memory01.PointerTagPair.fromOveralignedBehavior",
+    "CppStd.Memory01.PointerTagPair.fromOveraligned_recoverable"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ptrtag.pair.tagops",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Memory01.Recoverable",
+    "CppStd.Memory01.PtrTagImpl.RoundTrips",
+    "CppStd.Memory01.typicalImpl_roundTrips",
+    "CppStd.Memory01.taggedPointerType",
+    "CppStd.Memory01.PointerTagPair.taggedPointer",
+    "CppStd.Memory01.PointerTagPair.fromTagged",
+    "CppStd.Memory01.PointerTagPair.fromTagged_taggedPointer",
+    "CppStd.Memory01.PointerTagPair.fromTagged_taggedPointer_self"
+   ],
+   "gaps": "reinterpret_cast/static_cast between pointer/tag types of different specializations are identities on the address/underlying-value model."
+  },
+  {
+   "label": "ptrtag.pair.accessors",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory01.PointerTagPair.pointer",
+    "CppStd.Memory01.PointerTagPair.tag"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ptrtag.pair.swap",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory01.PointerTagPair.swap",
+    "CppStd.Memory01.PointerTagPair.swap_swap"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ptrtag.pair.comp",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Memory01.PointerTagPair.compare3",
+    "CppStd.Memory01.PointerTagPair.beq",
+    "CppStd.Memory01.PointerTagPair.beq_iff",
+    "CppStd.Memory01.PointerTagPair.compare3_eq_iff",
+    "CppStd.Memory01.PointerTagPair.beqRepresentation",
+    "CppStd.Memory01.PointerTagPair.beqRepresentation_eq_beq",
+    "CppStd.Memory01.PointerTagPair.compare3Representation"
+   ],
+   "gaps": "The recommended practice for <=> (compare bit representations) is checked on examples of the typical implementation rather than proved in general; the comparison category type is Lean Ordering."
+  },
+  {
+   "label": "ptrtag.pair.get",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory01.PointerTagPair.getMandates",
+    "CppStd.Memory01.PointerTagPair.get",
+    "CppStd.Memory01.PointerTagPair.getMandates_iff",
+    "CppStd.Memory01.PointerTagPair.get_determines"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "smartptr",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  }
+ ]
+}

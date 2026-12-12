@@ -1,0 +1,724 @@
+{
+ "unit": "numerics-05",
+ "module": "CppStd.U.Numerics05",
+ "labels": [
+  {
+   "label": "c.math",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics05.unitLabels",
+    "CppStd.Numerics05.RealAnalysis",
+    "CppStd.Numerics05.FpFormat"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmath.syn",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics05.MacroKind",
+    "CppStd.Numerics05.macros",
+    "CppStd.Numerics05.FpClass",
+    "CppStd.Numerics05.FpClass.macroName",
+    "CppStd.Numerics05.CMathImpl",
+    "CppStd.Numerics05.mathErrno",
+    "CppStd.Numerics05.mathErrexcept",
+    "CppStd.Numerics05.CMathImpl.reportsViaErrno",
+    "CppStd.Numerics05.CMathImpl.reportsViaExcept",
+    "CppStd.Numerics05.CMathImpl.reports_some",
+    "CppStd.Numerics05.ParamTy",
+    "CppStd.Numerics05.Freestanding",
+    "CppStd.Numerics05.Decl",
+    "CppStd.Numerics05.synopsis",
+    "CppStd.Numerics05.typedefNames",
+    "CppStd.Numerics05.Decl.isCppAddition",
+    "CppStd.Numerics05.fromC",
+    "CppStd.Numerics05.cppAdditions",
+    "CppStd.Numerics05.PresentDeclarations",
+    "CppStd.Numerics05.Decl.hasFpParam",
+    "CppStd.Numerics05.ParamTy.subst",
+    "CppStd.Numerics05.Decl.instantiate",
+    "CppStd.Numerics05.Decl.overloads",
+    "CppStd.Numerics05.overloadSet",
+    "CppStd.Numerics05.ParamTy.subst_mentionsFp",
+    "CppStd.Numerics05.Decl.instantiate_concrete",
+    "CppStd.Numerics05.Decl.overloads_length",
+    "CppStd.Numerics05.standardFpTypes",
+    "CppStd.Numerics05.FpRank",
+    "CppStd.Numerics05.rankType",
+    "CppStd.Numerics05.FpRank.dominates",
+    "CppStd.Numerics05.FpRank.greatest",
+    "CppStd.Numerics05.FpRank.greatest_dominates",
+    "CppStd.Numerics05.FpRank.greatest_mem",
+    "CppStd.Numerics05.FpRank.dominates_antisymm",
+    "CppStd.Numerics05.CallResolution",
+    "CppStd.Numerics05.Decl.fpArgs",
+    "CppStd.Numerics05.Decl.resolve",
+    "CppStd.Numerics05.Decl.resolve_selected",
+    "CppStd.Numerics05.exampleRank",
+    "CppStd.Numerics05.findDecl",
+    "CppStd.Numerics05.isExtendedFp",
+    "CppStd.Numerics05.nexttowardInvocation"
+   ],
+   "gaps": "All 262 function declarations, 18 macros and 2 typedefs of the synopsis are data, and paragraphs 2-4 are executable. Paragraph 1 delegates the meaning of the C functions to ISO C <math.h>: their individual numeric semantics (acos, pow, fma, rounding functions, ...) are not modelled, only their signatures and the implementation parameters of CMathImpl. Paragraph 3 models overload selection among the generated overloads by rank only, not full [over.match] resolution."
+  },
+  {
+   "label": "c.math.abs",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics05.absHeaders",
+    "CppStd.Numerics05.absIntOverloads",
+    "CppStd.Numerics05.AbsResult",
+    "CppStd.Numerics05.absInt",
+    "CppStd.Numerics05.AbsResult.behavior",
+    "CppStd.Numerics05.absInt_value",
+    "CppStd.Numerics05.absInt_undefined_iff",
+    "CppStd.Numerics05.rankLessThanInt",
+    "CppStd.Numerics05.promotesToInt",
+    "CppStd.Numerics05.isUnsignedV",
+    "CppStd.Numerics05.absCallConformance",
+    "CppStd.Numerics05.abs_unsigned_illFormed",
+    "CppStd.Numerics05.abs_signed_wellFormed",
+    "CppStd.Numerics05.abs_unsigned_small",
+    "CppStd.Numerics05.FabsSpec",
+    "CppStd.Numerics05.FabsSpec.idem_classify"
+   ],
+   "gaps": "Integral promotion and is_unsigned_v are minimal local definitions over CppStd.Fundamental (owned by [conv.prom], [meta.unary.comp]); unscoped enumeration and bit-field arguments are not modelled."
+  },
+  {
+   "label": "c.math.hypot3",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics05.hypot3Exact",
+    "CppStd.Numerics05.Hypot3Spec",
+    "CppStd.Numerics05.hypot3Exact_nonneg",
+    "CppStd.Numerics05.hypot3Exact_sq",
+    "CppStd.Numerics05.hypot3Sq"
+   ],
+   "gaps": "Stated for finite arguments; the draft gives no accuracy bound, so the result is related to the exact value by the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "c.math.lerp",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics05.lerpExact",
+    "CppStd.Numerics05.cmpSign",
+    "CppStd.Numerics05.FpFormat.CMP",
+    "CppStd.Numerics05.LerpSpec",
+    "CppStd.Numerics05.LerpSpec.at_zero_value",
+    "CppStd.Numerics05.lerpQ",
+    "CppStd.Numerics05.cmpQ",
+    "CppStd.Numerics05.lerpQ_zero",
+    "CppStd.Numerics05.lerpQ_one",
+    "CppStd.Numerics05.lerpQ_same",
+    "CppStd.Numerics05.lerpQ_sub",
+    "CppStd.Numerics05.lerpQ_monotone"
+   ],
+   "gaps": "The remarks are a specification structure over an abstract floating-point format; that the exact formula satisfies them is proved over Rat, not for a concrete rounding floating-point arithmetic."
+  },
+  {
+   "label": "c.math.fpclass",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics05.FpFormat.fpclassify",
+    "CppStd.Numerics05.FpFormat.isfinite",
+    "CppStd.Numerics05.FpFormat.isinf",
+    "CppStd.Numerics05.FpFormat.isnan",
+    "CppStd.Numerics05.FpFormat.isnormal",
+    "CppStd.Numerics05.FpFormat.isgreater",
+    "CppStd.Numerics05.FpFormat.isgreaterequal",
+    "CppStd.Numerics05.FpFormat.isless",
+    "CppStd.Numerics05.FpFormat.islessequal",
+    "CppStd.Numerics05.FpFormat.islessgreater",
+    "CppStd.Numerics05.FpFormat.isunordered",
+    "CppStd.Numerics05.FpFormat.eq",
+    "CppStd.Numerics05.FpFormat.fpclassify_inj",
+    "CppStd.Numerics05.FpFormat.isfinite_iff",
+    "CppStd.Numerics05.FpFormat.isnormal_isfinite",
+    "CppStd.Numerics05.FpFormat.isunordered_iff",
+    "CppStd.Numerics05.FpFormat.comparison_exclusive",
+    "CppStd.Numerics05.FpFormat.comparison_compose",
+    "CppStd.Numerics05.fpclassFunctions"
+   ],
+   "gaps": "signbit is a primitive field of FpFormat. The C requirement that the comparison macros do not raise the invalid floating-point exception is mentioned but floating-point exception state is not modelled."
+  },
+  {
+   "label": "sf.cmath",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics05.SfId",
+    "CppStd.Numerics05.SfId.all",
+    "CppStd.Numerics05.SfId.mem_all",
+    "CppStd.Numerics05.SfId.name",
+    "CppStd.Numerics05.SfId.label",
+    "CppStd.Numerics05.SfId.unsignedParams",
+    "CppStd.Numerics05.SfId.fpParams",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.Poly",
+    "CppStd.Numerics05.polyAdd",
+    "CppStd.Numerics05.polyScale",
+    "CppStd.Numerics05.polyMul",
+    "CppStd.Numerics05.polyPow",
+    "CppStd.Numerics05.polyDeriv",
+    "CppStd.Numerics05.polyNorm",
+    "CppStd.Numerics05.polyEval",
+    "CppStd.Numerics05.polyEvalR",
+    "CppStd.Numerics05.iter",
+    "CppStd.Numerics05.fact"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "sf.cmath.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics05.ExtReal",
+    "CppStd.Numerics05.ExtReal.geC",
+    "CppStd.Numerics05.ExtReal.gtC",
+    "CppStd.Numerics05.ExtReal.absLeC",
+    "CppStd.Numerics05.SfMathFacts",
+    "CppStd.Numerics05.SfMathFacts.mustReportDomainError",
+    "CppStd.Numerics05.FpFormat.ext",
+    "CppStd.Numerics05.SfOutcome",
+    "CppStd.Numerics05.FpFormat.approxExt",
+    "CppStd.Numerics05.SfConforms",
+    "CppStd.Numerics05.SfConforms.nan_no_domain_error",
+    "CppStd.Numerics05.SfConforms.domain_error_of_outside"
+   ],
+   "gaps": "Where the mathematical function has a nonzero imaginary component or is not mathematically defined (footnote) are parameters (SfMathFacts), not derived from the formulas. How a domain error is reported (errno / FE_INVALID, C 7.12.2) is abstracted to a Boolean."
+  },
+  {
+   "label": "sf.cmath.assoc.laguerre",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.assocLaguerrePoly",
+    "CppStd.Numerics05.assocLaguerreFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "Computed exactly as rational polynomials from the draft's formula and checked on small orders; equality of the symbolic derivative recurrence with an analytic derivative is documented, not proved (no analysis library). Accuracy of the returned floating-point value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.assoc.legendre",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.assocLegendrePoly",
+    "CppStd.Numerics05.assocLegendreFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "Computed exactly as rational polynomials from the draft's formula and checked on small orders; equality of the symbolic derivative recurrence with an analytic derivative is documented, not proved (no analysis library). Accuracy of the returned floating-point value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.beta",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics05.betaFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.comp.ellint.1",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.compEllint1Fn",
+    "CppStd.Numerics05.halfPi",
+    "CppStd.Numerics05.compEllint_eq",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.comp.ellint.2",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.compEllint2Fn",
+    "CppStd.Numerics05.compEllint_eq",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.comp.ellint.3",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.compEllint3Fn",
+    "CppStd.Numerics05.compEllint_eq",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.cyl.bessel.i",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics05.cylBesselIFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.cyl.bessel.j",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.cylBesselJFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.cyl.bessel.k",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics05.cylBesselKQuot",
+    "CppStd.Numerics05.cylBesselKFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.cyl.neumann",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics05.cylNeumannQuot",
+    "CppStd.Numerics05.cylNeumannFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.ellint.1",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics05.ellint1Fn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.ellint.2",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics05.ellint2Fn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.ellint.3",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics05.ellint3Fn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.expint",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics05.expintFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.hermite",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.hermitePoly",
+    "CppStd.Numerics05.hermiteFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "Computed exactly as rational polynomials from the draft's formula and checked on small orders; equality of the symbolic derivative recurrence with an analytic derivative is documented, not proved (no analysis library). Accuracy of the returned floating-point value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.laguerre",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.laguerrePoly",
+    "CppStd.Numerics05.laguerreFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "Computed exactly as rational polynomials from the draft's formula and checked on small orders; equality of the symbolic derivative recurrence with an analytic derivative is documented, not proved (no analysis library). Accuracy of the returned floating-point value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.legendre",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.legendrePoly",
+    "CppStd.Numerics05.legendreFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "Computed exactly as rational polynomials from the draft's formula and checked on small orders; equality of the symbolic derivative recurrence with an analytic derivative is documented, not proved (no analysis library). Accuracy of the returned floating-point value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.riemann.zeta",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Numerics05.zetaSeries",
+    "CppStd.Numerics05.zetaAlternating",
+    "CppStd.Numerics05.riemannZetaFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.sph.bessel",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics05.sphBesselFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.sph.legendre",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics05.sphLegendreFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "sf.cmath.sph.neumann",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Numerics05.sphNeumannFn",
+    "CppStd.Numerics05.SfId.decls",
+    "CppStd.Numerics05.SfId.inDomain",
+    "CppStd.Numerics05.SfId.implDefinedArgs",
+    "CppStd.Numerics05.SfId.behavior",
+    "CppStd.Numerics05.SfId.value",
+    "CppStd.Numerics05.SfId.seeAlso",
+    "CppStd.Numerics05.SfConforms"
+   ],
+   "gaps": "The formula is stated over the abstract RealAnalysis parameter (integrals, series, limits, Gamma are parameters, not constructed; the project has no real-number library), so no numeric values are checked for the transcendental functions; accuracy of the returned value is the unspecified FpFormat.approx relation."
+  },
+  {
+   "label": "numbers",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics05.MathConstant",
+    "CppStd.Numerics05.MathConstant.all",
+    "CppStd.Numerics05.MathConstant.mem_all"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "numbers.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics05.MathConstant.name",
+    "CppStd.Numerics05.MathConstant.templateName",
+    "CppStd.Numerics05.NumbersDeclKind",
+    "CppStd.Numerics05.NumbersDecl",
+    "CppStd.Numerics05.NumbersDecl.declName",
+    "CppStd.Numerics05.numbersSynopsis",
+    "CppStd.Numerics05.NumbersSpecializations.doubleVariable"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "math.constants",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Numerics05.MathConstant.exact",
+    "CppStd.Numerics05.FpFormat.IsNearest",
+    "CppStd.Numerics05.NumbersSpecializations",
+    "CppStd.Numerics05.NumbersSpecializations.finite",
+    "CppStd.Numerics05.ConstantArg",
+    "CppStd.Numerics05.ConstantArg.isFloatingPoint",
+    "CppStd.Numerics05.ProgramSpecialization",
+    "CppStd.Numerics05.ProgramSpecialization.behavior",
+    "CppStd.Numerics05.ConstantTemplateUse",
+    "CppStd.Numerics05.selectConstantTemplate",
+    "CppStd.Numerics05.constantInstantiation",
+    "CppStd.Numerics05.constantInstantiation_nil",
+    "CppStd.Numerics05.constantInstantiation_spec"
+   ],
+   "gaps": "Exact values are expressions over the abstract RealAnalysis parameter (no numeric digits are checked). Template specialization matching is a Boolean predicate supplied per program specialization, not a model of partial ordering of specializations."
+  },
+  {
+   "label": "linalg",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics05.linalgSynopsisSize",
+    "CppStd.Numerics05.linalgFunctionNames"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "linalg.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Numerics05.MdspanView",
+    "CppStd.Numerics05.TConstraint.viewsThroughMdspan",
+    "CppStd.Numerics05.LFn.arrayParams"
+   ],
+   "gaps": "The statement is descriptive; it is captured as the mdspan view model and a check that every algorithm's array parameters are mdspan-based. mdspan itself is owned by [views.multidim]."
+  },
+  {
+   "label": "linalg.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Numerics05.StorageOrder",
+    "CppStd.Numerics05.Triangle",
+    "CppStd.Numerics05.DiagonalStorage",
+    "CppStd.Numerics05.TagDecl",
+    "CppStd.Numerics05.StorageOrder.objectName",
+    "CppStd.Numerics05.Triangle.objectName",
+    "CppStd.Numerics05.DiagonalStorage.objectName",
+    "CppStd.Numerics05.tagDecls",
+    "CppStd.Numerics05.ClassTemplateDecl",
+    "CppStd.Numerics05.classTemplates",
+    "CppStd.Numerics05.TConstraint",
+    "CppStd.Numerics05.TConstraint.conceptName",
+    "CppStd.Numerics05.TConstraint.concepts",
+    "CppStd.Numerics05.ExposKind",
+    "CppStd.Numerics05.exposHelpers",
+    "CppStd.Numerics05.TConstraint.isOutput",
+    "CppStd.Numerics05.TConstraint.isMatrix",
+    "CppStd.Numerics05.SetupGivensRotationResult",
+    "CppStd.Numerics05.givensResultMembers",
+    "CppStd.Numerics05.TParam",
+    "CppStd.Numerics05.LType",
+    "CppStd.Numerics05.LParam",
+    "CppStd.Numerics05.LFn",
+    "CppStd.Numerics05.linalgFunctions",
+    "CppStd.Numerics05.LType.mentions",
+    "CppStd.Numerics05.LFn.wellScoped",
+    "CppStd.Numerics05.LFn.hasExecutionPolicy",
+    "CppStd.Numerics05.LFn.withoutExecutionPolicy",
+    "CppStd.Numerics05.LFn.constraintOf"
+   ],
+   "gaps": "The synopsis is data (192 declarations). The definitions of the exposition-only concepts and of each algorithm are in later subclauses outside this unit."
+  },
+  {
+   "label": "linalg.general",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Numerics05.Matrix",
+    "CppStd.Numerics05.Matrix.inExtents",
+    "CppStd.Numerics05.Matrix.indices",
+    "CppStd.Numerics05.Matrix.row",
+    "CppStd.Numerics05.Matrix.column",
+    "CppStd.Numerics05.Matrix.diagonal",
+    "CppStd.Numerics05.Triangle.contains",
+    "CppStd.Numerics05.Matrix.triangle",
+    "CppStd.Numerics05.Matrix.mem_indices",
+    "CppStd.Numerics05.Matrix.mem_row",
+    "CppStd.Numerics05.Matrix.mem_column",
+    "CppStd.Numerics05.Matrix.mem_diagonal",
+    "CppStd.Numerics05.Matrix.mem_triangle",
+    "CppStd.Numerics05.Matrix.diagonal_subset_triangle",
+    "CppStd.Numerics05.Matrix.triangle_inter",
+    "CppStd.Numerics05.Matrix.triangle_cover",
+    "CppStd.Numerics05.Matrix.transpose",
+    "CppStd.Numerics05.Matrix.conjTranspose",
+    "CppStd.Numerics05.Matrix.transpose_transpose",
+    "CppStd.Numerics05.Matrix.conjTranspose_conjTranspose",
+    "CppStd.Numerics05.Matrix.conjTranspose_id",
+    "CppStd.Numerics05.Matrix.transpose_row",
+    "CppStd.Numerics05.Matrix.Computes",
+    "CppStd.Numerics05.nameHasOut",
+    "CppStd.Numerics05.LFn.outParams",
+    "CppStd.Numerics05.MatrixKind",
+    "CppStd.Numerics05.MatrixKind.ofName",
+    "CppStd.Numerics05.LFn.tIndex",
+    "CppStd.Numerics05.LFn.dIndex",
+    "CppStd.Numerics05.LFn.triangleModified",
+    "CppStd.Numerics05.LFn.diagonalModified",
+    "CppStd.Numerics05.ElementOps",
+    "CppStd.Numerics05.Entry",
+    "CppStd.Numerics05.Entry.mulLeft",
+    "CppStd.Numerics05.Entry.mulRight",
+    "CppStd.Numerics05.Entry.unit_two_sided",
+    "CppStd.Numerics05.accessed",
+    "CppStd.Numerics05.effectiveEntry",
+    "CppStd.Numerics05.accessed_diagonal",
+    "CppStd.Numerics05.accessed_in_triangle",
+    "CppStd.Numerics05.effectiveEntry_congr",
+    "CppStd.Numerics05.effectiveEntry_symmetric",
+    "CppStd.Numerics05.triangularMatrixVector2x2Product",
+    "CppStd.Numerics05.intOps",
+    "CppStd.Numerics05.effectiveMatVec",
+    "CppStd.Numerics05.mat2",
+    "CppStd.Numerics05.triangular2x2_spec",
+    "CppStd.Numerics05.unqualifiedCallNames",
+    "CppStd.Numerics05.CallForm",
+    "CppStd.Numerics05.LibCall",
+    "CppStd.Numerics05.unqualifiedCallsRule",
+    "CppStd.Numerics05.unqualifiedCallsRule_append",
+    "CppStd.Numerics05.isIndexIn",
+    "CppStd.Numerics05.Alias",
+    "CppStd.Numerics05.Overlap",
+    "CppStd.Numerics05.Alias.refl",
+    "CppStd.Numerics05.Alias.symm",
+    "CppStd.Numerics05.Alias.trans",
+    "CppStd.Numerics05.Overlap.symm",
+    "CppStd.Numerics05.zero_isIndexIn",
+    "CppStd.Numerics05.Alias.overlap",
+    "CppStd.Numerics05.not_alias_of_not_overlap",
+    "CppStd.Numerics05.spanView"
+   ],
+   "gaps": "Paragraph 1's 'E has the conventional mathematical meaning as written' is captured only for transpose / conjugate transpose and the write-to-output relation; there is no general semantics of mathematical expressions. Paragraph 6 is a predicate on an abstract list of calls made by an implementation. The note 'aliasing is a special case of overlapping' is proved for non-empty views only (it is false for empty ones under the literal definitions)."
+  }
+ ]
+}

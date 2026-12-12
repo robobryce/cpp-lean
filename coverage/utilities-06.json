@@ -1,0 +1,720 @@
+{
+ "unit": "utilities-06",
+ "module": "CppStd.U.Utilities06",
+ "labels": [
+  {
+   "label": "bitset",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "bitset.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities06.SynopsisDecl",
+    "CppStd.Utilities06.bitsetHeaderFunctions"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "template.bitset",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities06.Result"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "template.bitset.general",
+   "paragraphs": 13,
+   "formalized": 13,
+   "decls": [
+    "CppStd.Utilities06.BitsetError",
+    "CppStd.Utilities06.BitsetError.exception",
+    "CppStd.Utilities06.BitsetError.exception_injective",
+    "CppStd.Utilities06.Bitset",
+    "CppStd.Utilities06.Bitset.get",
+    "CppStd.Utilities06.Bitset.ofFn",
+    "CppStd.Utilities06.Bitset.get_ofFn",
+    "CppStd.Utilities06.Bitset.get_of_ge",
+    "CppStd.Utilities06.Bitset.ext",
+    "CppStd.Utilities06.Bitset.toggle",
+    "CppStd.Utilities06.Bitset.toggle_toggle",
+    "CppStd.Utilities06.Bitset.bitValue",
+    "CppStd.Utilities06.Bitset.bitValue_eq",
+    "CppStd.Utilities06.Bitset.bitSum",
+    "CppStd.Utilities06.Bitset.toNat",
+    "CppStd.Utilities06.Bitset.bitSum_lt",
+    "CppStd.Utilities06.Bitset.testBit_bitSum",
+    "CppStd.Utilities06.Bitset.toNat_lt",
+    "CppStd.Utilities06.Bitset.testBit_toNat",
+    "CppStd.Utilities06.Bitset.toNat_injective",
+    "CppStd.Utilities06.Bitset.Reference",
+    "CppStd.Utilities06.Bitset.Store",
+    "CppStd.Utilities06.Bitset.Reference.copy",
+    "CppStd.Utilities06.Bitset.Reference.read",
+    "CppStd.Utilities06.Bitset.Reference.read_copy",
+    "CppStd.Utilities06.Bitset.Reference.destroy",
+    "CppStd.Utilities06.Bitset.Reference.assign",
+    "CppStd.Utilities06.Bitset.Reference.assignRef",
+    "CppStd.Utilities06.Bitset.Reference.not",
+    "CppStd.Utilities06.Bitset.Reference.flip",
+    "CppStd.Utilities06.Bitset.Reference.swap",
+    "CppStd.Utilities06.Bitset.Reference.swapBool",
+    "CppStd.Utilities06.Bitset.Reference.boolSwap",
+    "CppStd.Utilities06.Bitset.Reference.read_assign",
+    "CppStd.Utilities06.Bitset.Reference.read_swap_left",
+    "CppStd.Utilities06.Bitset.Reference.read_swap_right",
+    "CppStd.Utilities06.Bitset.Reference.read_swap_other",
+    "CppStd.Utilities06.Bitset.Reference.read_flip",
+    "CppStd.Utilities06.Bitset.BitLocation",
+    "CppStd.Utilities06.bitsetMembers",
+    "CppStd.Utilities06.bitsetReferenceMembers",
+    "CppStd.Utilities06.StdException",
+    "CppStd.Utilities06.Bitset.PreconditionViolation",
+    "CppStd.Utilities06.Bitset.AccessKind"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "bitset.cons",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Utilities06.Bitset.zero",
+    "CppStd.Utilities06.Bitset.get_zero",
+    "CppStd.Utilities06.Bitset.ofULLong",
+    "CppStd.Utilities06.Bitset.ofULLongImpl",
+    "CppStd.Utilities06.Bitset.toNat_ofULLong",
+    "CppStd.Utilities06.Bitset.ofULLong_toNat",
+    "CppStd.Utilities06.Bitset.ofString",
+    "CppStd.Utilities06.Bitset.CharTypeTraits",
+    "CppStd.Utilities06.Bitset.CharTypeTraits.ptrCtorConstraints",
+    "CppStd.Utilities06.Bitset.ofCStr",
+    "CppStd.Utilities06.Bitset.ofChars"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "bitset.members",
+   "paragraphs": 50,
+   "formalized": 50,
+   "decls": [
+    "CppStd.Utilities06.Bitset.setBit",
+    "CppStd.Utilities06.Bitset.get_setBit",
+    "CppStd.Utilities06.Bitset.and",
+    "CppStd.Utilities06.Bitset.or",
+    "CppStd.Utilities06.Bitset.xor",
+    "CppStd.Utilities06.Bitset.shiftLeft",
+    "CppStd.Utilities06.Bitset.shiftRight",
+    "CppStd.Utilities06.Bitset.shl",
+    "CppStd.Utilities06.Bitset.shr",
+    "CppStd.Utilities06.Bitset.setAll",
+    "CppStd.Utilities06.Bitset.set",
+    "CppStd.Utilities06.Bitset.resetAll",
+    "CppStd.Utilities06.Bitset.reset",
+    "CppStd.Utilities06.Bitset.flipAll",
+    "CppStd.Utilities06.Bitset.not",
+    "CppStd.Utilities06.Bitset.flip",
+    "CppStd.Utilities06.Bitset.size",
+    "CppStd.Utilities06.Bitset.subscriptPrecondition",
+    "CppStd.Utilities06.Bitset.subscriptViolation",
+    "CppStd.Utilities06.Bitset.subscript",
+    "CppStd.Utilities06.Bitset.test",
+    "CppStd.Utilities06.Bitset.subscriptRef",
+    "CppStd.Utilities06.Bitset.read_subscriptRef",
+    "CppStd.Utilities06.Bitset.assign_subscriptRef",
+    "CppStd.Utilities06.Bitset.assign_subscriptRef_other",
+    "CppStd.Utilities06.Bitset.Reference.footprint",
+    "CppStd.Utilities06.Bitset.Reference.conflict",
+    "CppStd.Utilities06.Bitset.Reference.conflict_same_object",
+    "CppStd.Utilities06.Bitset.Reference.not_conflict_of_ne",
+    "CppStd.Utilities06.Bitset.toUnsigned",
+    "CppStd.Utilities06.Bitset.toULong",
+    "CppStd.Utilities06.Bitset.toULLong",
+    "CppStd.Utilities06.Bitset.toUnsigned_of_le",
+    "CppStd.Utilities06.Bitset.toUnsigned_throws_iff",
+    "CppStd.Utilities06.Bitset.toString",
+    "CppStd.Utilities06.Bitset.length_toString",
+    "CppStd.Utilities06.Bitset.getElem?_toString",
+    "CppStd.Utilities06.Bitset.count",
+    "CppStd.Utilities06.Bitset.eq",
+    "CppStd.Utilities06.Bitset.eq_iff",
+    "CppStd.Utilities06.Bitset.all",
+    "CppStd.Utilities06.Bitset.any",
+    "CppStd.Utilities06.Bitset.none",
+    "CppStd.Utilities06.Bitset.count_le",
+    "CppStd.Utilities06.Bitset.all_iff",
+    "CppStd.Utilities06.Bitset.none_iff",
+    "CppStd.Utilities06.Bitset.any_eq_not_none",
+    "CppStd.Utilities06.Bitset.any_iff",
+    "CppStd.Utilities06.Bitset.get_and",
+    "CppStd.Utilities06.Bitset.get_or",
+    "CppStd.Utilities06.Bitset.get_xor",
+    "CppStd.Utilities06.Bitset.get_flipAll",
+    "CppStd.Utilities06.Bitset.not_not",
+    "CppStd.Utilities06.Bitset.toNat_shiftLeft",
+    "CppStd.Utilities06.Bitset.toNat_shiftRight",
+    "CppStd.Utilities06.Bitset.all_setAll",
+    "CppStd.Utilities06.Bitset.none_resetAll",
+    "CppStd.Utilities06.Bitset.test_set",
+    "CppStd.Utilities06.Bitset.throws_iff_invalid_pos",
+    "CppStd.Utilities06.Bitset.ofString_toString"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "bitset.hash",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities06.Bitset.EnabledHash",
+    "CppStd.Utilities06.Bitset.BitsetHash",
+    "CppStd.Utilities06.Bitset.BitsetHash.witness"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "bitset.operators",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Utilities06.Bitset.opAnd",
+    "CppStd.Utilities06.Bitset.opOr",
+    "CppStd.Utilities06.Bitset.opXor",
+    "CppStd.Utilities06.Bitset.opAnd_comm",
+    "CppStd.Utilities06.Bitset.opOr_comm",
+    "CppStd.Utilities06.Bitset.opXor_comm",
+    "CppStd.Utilities06.Bitset.opXor_self",
+    "CppStd.Utilities06.Bitset.not_opAnd",
+    "CppStd.Utilities06.Bitset.extractChars",
+    "CppStd.Utilities06.Bitset.extractChars_append",
+    "CppStd.Utilities06.Bitset.extractChars_length_le",
+    "CppStd.Utilities06.Bitset.extractChars_all",
+    "CppStd.Utilities06.Bitset.ExtractResult",
+    "CppStd.Utilities06.Bitset.extract",
+    "CppStd.Utilities06.Bitset.extract_assigned_ok",
+    "CppStd.Utilities06.Bitset.insert",
+    "CppStd.Utilities06.Bitset.noSkip",
+    "CppStd.Utilities06.Bitset.skipBlanks"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "function.objects",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "function.objects.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities06.ClassCallEnv",
+    "CppStd.Utilities06.isFunctionObjectType",
+    "CppStd.Utilities06.isObjectType_of_isFunctionObjectType",
+    "CppStd.Utilities06.TypedObject.isFunctionObject",
+    "CppStd.Utilities06.exampleFunctionPointer",
+    "CppStd.Utilities06.exampleCallEnv",
+    "CppStd.Utilities06.TypedObject"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "functional.syn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.SynKind",
+    "CppStd.Utilities06.FunctionalEntry",
+    "CppStd.Utilities06.functionalSynopsis",
+    "CppStd.Utilities06.functionalIncludes",
+    "CppStd.Utilities06.PlaceholderImpl",
+    "CppStd.Utilities06.PlaceholderImpl.names",
+    "CppStd.Utilities06.callable",
+    "CppStd.Utilities06.nothrowCallable",
+    "CppStd.Utilities06.callResultT",
+    "CppStd.Utilities06.callable_of_nothrowCallable",
+    "CppStd.Utilities06.callResultT_isSome",
+    "CppStd.Utilities06.decayedTypeof",
+    "CppStd.Utilities06.transformBinary",
+    "CppStd.Utilities06.transformUnary",
+    "CppStd.Utilities06.refCallConformance",
+    "CppStd.Utilities06.CallTyping"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "func.def",
+   "paragraphs": 8,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Utilities06.CallSignature",
+    "CppStd.Utilities06.CallSignature.toType",
+    "CppStd.Utilities06.isCallableType",
+    "CppStd.Utilities06.TypedObject.isCallableObject",
+    "CppStd.Utilities06.TypedObject.isCallableObject_of_isFunctionObject",
+    "CppStd.Utilities06.TargetObject",
+    "CppStd.Utilities06.TargetObject.callableObject",
+    "CppStd.Utilities06.TargetObject.held",
+    "CppStd.Utilities06.BoundArgumentEntity",
+    "CppStd.Utilities06.StateEntity",
+    "CppStd.Utilities06.CallWrapper",
+    "CppStd.Utilities06.CallWrapper.stateEntities",
+    "CppStd.Utilities06.CallWrapper.stateEntities_length"
+   ],
+   "gaps": "Paragraph 1 ('The following definitions apply to this Clause') only introduces the definitions and has no content of its own to formalize."
+  },
+  {
+   "label": "func.require",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Utilities06.InvokeForm",
+    "CppStd.Utilities06.ObjectArgKind",
+    "CppStd.Utilities06.objectArgKind",
+    "CppStd.Utilities06.invokeForm",
+    "CppStd.Utilities06.invokeForm_of_not_memberPointer",
+    "CppStd.Utilities06.invokeForm_nil",
+    "CppStd.Utilities06.invokeForm_memData_length",
+    "CppStd.Utilities06.InvokeOps",
+    "CppStd.Utilities06.INVOKE",
+    "CppStd.Utilities06.InvokeRForm",
+    "CppStd.Utilities06.invokeRForm",
+    "CppStd.Utilities06.InvokeRForm.conformance",
+    "CppStd.Utilities06.INVOKE_R",
+    "CppStd.Utilities06.invokeRForm_illFormed_iff",
+    "CppStd.Utilities06.ExVal",
+    "CppStd.Utilities06.exOps",
+    "CppStd.Utilities06.exEnv",
+    "CppStd.Utilities06.exPmfType",
+    "CppStd.Utilities06.exPmdType",
+    "CppStd.Utilities06.exArgTypes",
+    "CppStd.Utilities06.SpecialMemberProps.meetsCallWrapperRequirements",
+    "CppStd.Utilities06.forwardArgument",
+    "CppStd.Utilities06.forwardArgument_eq_rvalue_iff",
+    "CppStd.Utilities06.ArgumentForwardingCallWrapper",
+    "CppStd.Utilities06.ArgumentForwardingCallWrapper.callWith",
+    "CppStd.Utilities06.forwardStateEntity",
+    "CppStd.Utilities06.perfectForwardingCvRequirement",
+    "CppStd.Utilities06.forwardStateEntity_isSome_iff",
+    "CppStd.Utilities06.forwardStateEntity_lvalue",
+    "CppStd.Utilities06.CallPattern",
+    "CppStd.Utilities06.perfectForwardingCall",
+    "CppStd.Utilities06.perfectForwardingCall_volatile",
+    "CppStd.Utilities06.perfectForwardingCall_isSome",
+    "CppStd.Utilities06.SpecialMemberProps.isSimpleCallWrapper",
+    "CppStd.Utilities06.SpecialMemberProps.callWrapper_of_simple",
+    "CppStd.Utilities06.memberwiseCopy",
+    "CppStd.Utilities06.memberwiseCopyNoexcept",
+    "CppStd.Utilities06.memberwiseCopyConstexpr",
+    "CppStd.Utilities06.memberwiseCopy_length",
+    "CppStd.Utilities06.ReturnedWrapper",
+    "CppStd.Utilities06.SameWrapperTypeRule",
+    "CppStd.Utilities06.sameWrapperTypeRule_of_factor",
+    "CppStd.Utilities06.InvokeTyping.isInvocableR",
+    "CppStd.Utilities06.InvokeEnv",
+    "CppStd.Utilities06.removeCVRef",
+    "CppStd.Utilities06.SpecialMemberProps",
+    "CppStd.Utilities06.EntityCopy"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "func.invoke",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Utilities06.InvokeCallSpec",
+    "CppStd.Utilities06.invokeSpec",
+    "CppStd.Utilities06.invokeRSpec",
+    "CppStd.Utilities06.invoke",
+    "CppStd.Utilities06.invokeR",
+    "CppStd.Utilities06.invokeR_eq_INVOKE_R",
+    "CppStd.Utilities06.invokeSpec_participates_of_noexcept",
+    "CppStd.Utilities06.InvokeTyping",
+    "CppStd.Utilities06.InvokeTyping.isInvocable",
+    "CppStd.Utilities06.InvokeTyping.isNothrowInvocable",
+    "CppStd.Utilities06.InvokeTyping.isNothrowInvocableR",
+    "CppStd.Utilities06.InvokeTyping.isInvocable_of_isInvocableR"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities06.RefWrapMember"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Utilities06.ReferenceWrapper",
+    "CppStd.Utilities06.RefWrapMember.isNoexcept",
+    "CppStd.Utilities06.RefWrapMember.incompleteT",
+    "CppStd.Utilities06.referenceWrapperProps",
+    "CppStd.Utilities06.referenceWrapperProps_simple",
+    "CppStd.Utilities06.ReferenceWrapper.copy_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap.const",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Utilities06.ReferenceWrapper.FunArgument",
+    "CppStd.Utilities06.ReferenceWrapper.FunArgument.funWellFormed",
+    "CppStd.Utilities06.ReferenceWrapper.FunArgument.constraints",
+    "CppStd.Utilities06.ReferenceWrapper.FunArgument.ctorNoexcept",
+    "CppStd.Utilities06.ReferenceWrapper.construct",
+    "CppStd.Utilities06.ReferenceWrapper.construct_rvalue",
+    "CppStd.Utilities06.ReferenceWrapper.construct_lvalue",
+    "CppStd.Utilities06.ReferenceWrapper.copy",
+    "CppStd.Utilities06.ReferenceWrapper.get_copy"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap.assign",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities06.ReferenceWrapper.assign",
+    "CppStd.Utilities06.ReferenceWrapper.get_assign"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap.access",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.ReferenceWrapper.get",
+    "CppStd.Utilities06.ReferenceWrapper.toRef",
+    "CppStd.Utilities06.ReferenceWrapper.toRef_eq_get"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap.invoke",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.ReferenceWrapper.callMandates",
+    "CppStd.Utilities06.ReferenceWrapper.callSpec",
+    "CppStd.Utilities06.ReferenceWrapper.call",
+    "CppStd.Utilities06.ReferenceWrapper.call_eq_invoke"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap.comparisons",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Utilities06.ReferenceWrapper.eqWrapWrap",
+    "CppStd.Utilities06.ReferenceWrapper.eqWrapValue",
+    "CppStd.Utilities06.ReferenceWrapper.eqWrapConstWrap",
+    "CppStd.Utilities06.ReferenceWrapper.cmpWrapWrap",
+    "CppStd.Utilities06.ReferenceWrapper.cmpWrapValue",
+    "CppStd.Utilities06.ReferenceWrapper.cmpWrapConstWrap",
+    "CppStd.Utilities06.ReferenceWrapper.eqWrapWrap_eq_eqWrapValue",
+    "CppStd.Utilities06.ReferenceWrapper.eqWrapConstWrap_eq",
+    "CppStd.Utilities06.ReferenceWrapper.eqWrapWrap_self",
+    "CppStd.Utilities06.ReferenceWrapper.cmpWrapWrap_isSome_of_lt",
+    "CppStd.Utilities06.ReferenceWrapper.intOps",
+    "CppStd.Utilities06.ReferenceWrapper.ltOnlyOps",
+    "CppStd.Utilities06.ReferenceWrapper.exStore",
+    "CppStd.Utilities06.ReferenceWrapper.ThreeWay",
+    "CppStd.Utilities06.ReferenceWrapper.CompareOps",
+    "CppStd.Utilities06.ReferenceWrapper.synthThreeWay"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap.helpers",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Utilities06.ref",
+    "CppStd.Utilities06.refOfWrapper",
+    "CppStd.Utilities06.cref",
+    "CppStd.Utilities06.crefOfWrapper",
+    "CppStd.Utilities06.refOfWrapper_ref",
+    "CppStd.Utilities06.crefOfWrapper_ref",
+    "CppStd.Utilities06.get_ref"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "refwrap.common.ref",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Utilities06.CommonRefEnv",
+    "CppStd.Utilities06.CommonRefEnv.isRefWrapper",
+    "CppStd.Utilities06.CommonRefEnv.wrappedCommonReference",
+    "CppStd.Utilities06.CommonRefEnv.existsWith",
+    "CppStd.Utilities06.CommonRefEnv.basicCommonReference",
+    "CppStd.Utilities06.CommonRefEnv.specializations_exclusive",
+    "CppStd.Utilities06.CommonRefEnv.basicCommonReference_comm",
+    "CppStd.Utilities06.CommonRefEnv.basicCommonReference_isSome",
+    "CppStd.Utilities06.CommonRefEnv.basicCommonReference_ambiguous",
+    "CppStd.Utilities06.ExTy",
+    "CppStd.Utilities06.exCommonRefEnv"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "arithmetic.operations",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "arithmetic.operations.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Utilities06.ArithmeticOp",
+    "CppStd.Utilities06.ArithmeticOp.all",
+    "CppStd.Utilities06.ArithmeticOp.arity",
+    "CppStd.Utilities06.ArithmeticOp.className",
+    "CppStd.Utilities06.ArithmeticOp.mem_all"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "arithmetic.operations.plus",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.ArithmeticOp.token",
+    "CppStd.Utilities06.Specialization",
+    "CppStd.Utilities06.Specialization.hasIsTransparent",
+    "CppStd.Utilities06.plus",
+    "CppStd.Utilities06.plusVoid",
+    "CppStd.Utilities06.plusVoid_eq_plus",
+    "CppStd.Utilities06.ArithmeticOp.apply"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "arithmetic.operations.minus",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.minus",
+    "CppStd.Utilities06.minusVoid",
+    "CppStd.Utilities06.minusVoid_eq_minus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "arithmetic.operations.multiplies",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.multiplies",
+    "CppStd.Utilities06.multipliesVoid",
+    "CppStd.Utilities06.multipliesVoid_eq_multiplies"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "arithmetic.operations.divides",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.divides",
+    "CppStd.Utilities06.dividesVoid",
+    "CppStd.Utilities06.dividesVoid_eq_divides",
+    "CppStd.Utilities06.divides_modulus",
+    "CppStd.Utilities06.CppInt"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "arithmetic.operations.modulus",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.modulus",
+    "CppStd.Utilities06.modulusVoid",
+    "CppStd.Utilities06.modulusVoid_eq_modulus"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "arithmetic.operations.negate",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.negate",
+    "CppStd.Utilities06.negateVoid",
+    "CppStd.Utilities06.negateVoid_eq_negate"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.ComparisonOp",
+    "CppStd.Utilities06.ComparisonOp.all",
+    "CppStd.Utilities06.ComparisonOp.isRelational",
+    "CppStd.Utilities06.ComparisonOp.mem_all",
+    "CppStd.Utilities06.PointerOrder.less",
+    "CppStd.Utilities06.PointerOrder.greater",
+    "CppStd.Utilities06.PointerOrder.lessEqual",
+    "CppStd.Utilities06.PointerOrder.greaterEqual",
+    "CppStd.Utilities06.PointerOrder.less_eq_builtin",
+    "CppStd.Utilities06.PointerOrder.greater_eq_builtin",
+    "CppStd.Utilities06.PointerOrder.greaterEqual_eq_builtin",
+    "CppStd.Utilities06.PointerOrder.less_irrefl",
+    "CppStd.Utilities06.PointerOrder.less_trans",
+    "CppStd.Utilities06.PointerOrder.less_xor_greater",
+    "CppStd.Utilities06.PointerOrder.lessEqual_iff",
+    "CppStd.Utilities06.PointerOrder.greaterEqual_eq_lessEqual",
+    "CppStd.Utilities06.flatPointerOrder",
+    "CppStd.Utilities06.relationalVoid",
+    "CppStd.Utilities06.PointerOrder",
+    "CppStd.Utilities06.PointerOrder.asymm",
+    "CppStd.Utilities06.CmpDispatch"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons.equal.to",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.ComparisonOp.token",
+    "CppStd.Utilities06.equalTo",
+    "CppStd.Utilities06.equalToVoid",
+    "CppStd.Utilities06.notEqualTo_eq_not_equalTo",
+    "CppStd.Utilities06.ComparisonOp.apply"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons.not.equal.to",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.notEqualTo",
+    "CppStd.Utilities06.notEqualToVoid"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons.greater",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.greater",
+    "CppStd.Utilities06.greaterVoid",
+    "CppStd.Utilities06.greater_eq_less_swap"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons.less",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.less",
+    "CppStd.Utilities06.lessVoid",
+    "CppStd.Utilities06.lessVoid_builtin"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons.greater.equal",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.greaterEqual",
+    "CppStd.Utilities06.greaterEqualVoid",
+    "CppStd.Utilities06.greaterEqual_eq_lessEqual_swap"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons.less.equal",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Utilities06.lessEqual",
+    "CppStd.Utilities06.lessEqualVoid"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "comparisons.three.way",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Utilities06.CmpDispatch.Preconditions",
+    "CppStd.Utilities06.compareThreeWay",
+    "CppStd.Utilities06.compareThreeWay_pointer_eq_iff",
+    "CppStd.Utilities06.compareThreeWay_pointer_lt_iff",
+    "CppStd.Utilities06.compareThreeWay_pointer_swap",
+    "CppStd.Utilities06.EqualityPreserving"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "range.cmp",
+   "paragraphs": 14,
+   "formalized": 14,
+   "decls": [
+    "CppStd.Utilities06.Ranges.Dispatch",
+    "CppStd.Utilities06.Ranges.constrained",
+    "CppStd.Utilities06.Ranges.equalTo",
+    "CppStd.Utilities06.Ranges.notEqualTo",
+    "CppStd.Utilities06.Ranges.less",
+    "CppStd.Utilities06.Ranges.greater",
+    "CppStd.Utilities06.Ranges.greaterEqual",
+    "CppStd.Utilities06.Ranges.lessEqual",
+    "CppStd.Utilities06.Ranges.call",
+    "CppStd.Utilities06.Ranges.EqualToPreconditions",
+    "CppStd.Utilities06.Ranges.exactlyOne",
+    "CppStd.Utilities06.Ranges.Trichotomy",
+    "CppStd.Utilities06.Ranges.LessPreconditions",
+    "CppStd.Utilities06.Ranges.pointerDispatch",
+    "CppStd.Utilities06.Ranges.equalTo_pointer_iff",
+    "CppStd.Utilities06.Ranges.trichotomy_pointer",
+    "CppStd.Utilities06.Ranges.lessPreconditions_pointer",
+    "CppStd.Utilities06.Ranges.notEqualTo_ne_equalTo",
+    "CppStd.Utilities06.Ranges.lessEqual_eq_not_greater",
+    "CppStd.Utilities06.Ranges.lessEqual_iff",
+    "CppStd.Utilities06.Ranges.greaterEqual_iff",
+    "CppStd.Utilities06.Ranges.not_less_and_greater",
+    "CppStd.Utilities06.Ranges.intDispatch"
+   ],
+   "gaps": ""
+  }
+ ]
+}

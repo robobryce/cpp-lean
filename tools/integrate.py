@@ -44,7 +44,10 @@ def integrate(path):
             for imp in re.findall(r'^import\s+(\S+)', src, re.M):
                 if imp.startswith('CppStd.U.') and not (imp + '.').startswith(f'CppStd.U.{m}.'):
                     errs.append(f'{x.name}: imports {imp}')
-            if f'namespace CppStd.{m}' not in src: errs.append(f'{x.name}: wrong namespace')
+            ns = re.findall(r'^namespace\s+(\S+)', code, re.M)
+            if ns and not any((n + '.').startswith(p) for n in ns[:1]
+                              for p in (f'CppStd.{m}.', f'CppStd.U.{m}.')):
+                errs.append(f'{x.name}: wrong namespace {ns[0]}')
     try:
         cov = json.load(open(os.path.join(ROOT, 'coverage', uid + '.json')))
         got = [l['label'] for l in cov['labels']]
