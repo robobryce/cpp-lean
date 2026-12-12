@@ -1,0 +1,351 @@
+{
+ "unit": "iostreams-03",
+ "module": "CppStd.U.Iostreams03",
+ "labels": [
+  {
+   "label": "stream.buffers",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "streambuf.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iostreams03.SynopsisDecl",
+    "CppStd.Iostreams03.DeclKind",
+    "CppStd.Iostreams03.streambufSynopsis"
+   ],
+   "gaps": "The `<streambuf>` synopsis and the /1 prose (types controlling input from and output to character sequences) are recorded as a declaration list; the prose is in the docstring."
+  },
+  {
+   "label": "streambuf.reqts",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams03.Ptr",
+    "CppStd.Iostreams03.Ptr.isSome",
+    "CppStd.Iostreams03.Ptr.sameArray",
+    "CppStd.Iostreams03.Ptr.lt",
+    "CppStd.Iostreams03.Ptr.le",
+    "CppStd.Iostreams03.Ptr.ValidRange",
+    "CppStd.Iostreams03.Sequence",
+    "CppStd.Iostreams03.Sequence.wellFormed",
+    "CppStd.Iostreams03.Sequence.ordered",
+    "CppStd.Iostreams03.Sequence.Valid",
+    "CppStd.Iostreams03.Store",
+    "CppStd.Iostreams03.Store.coversSeq",
+    "CppStd.Iostreams03.SequenceConstraints",
+    "CppStd.Iostreams03.sequenceConstraintsRequirement",
+    "CppStd.Iostreams03.constraints_of_covers"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams03.BufState"
+   ],
+   "gaps": "Heading only; the input/output sequence pair is `BufState`."
+  },
+  {
+   "label": "streambuf.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iostreams03.ClassMember",
+    "CppStd.Iostreams03.MemberAccess",
+    "CppStd.Iostreams03.basicStreambufMemberTypes",
+    "CppStd.Iostreams03.basicStreambufPublicMembers",
+    "CppStd.Iostreams03.basicStreambufProtectedMembers",
+    "CppStd.Iostreams03.basicStreambufVirtualMembers",
+    "CppStd.Iostreams03.basicStreambuf_controls_two_sequences"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.cons",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams03.Members.defaultMembers",
+    "CppStd.Iostreams03.Members.defaultMembers_post",
+    "CppStd.Iostreams03.Members.defaultMembers_valid",
+    "CppStd.Iostreams03.Members.CopyPost",
+    "CppStd.Iostreams03.Members.copyMembers",
+    "CppStd.Iostreams03.Members.copyMembers_post",
+    "CppStd.Iostreams03.Members.destruct"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.members",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "streambuf.locales",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams03.pubimbue",
+    "CppStd.Iostreams03.pubimbue_getloc",
+    "CppStd.Iostreams03.pubimbue_imbue",
+    "CppStd.Iostreams03.getloc",
+    "CppStd.Iostreams03.getloc_defaultMembers",
+    "CppStd.Iostreams03.getloc_after_pubimbue"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.buffer",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams03.pubsetbuf",
+    "CppStd.Iostreams03.pubseekoff",
+    "CppStd.Iostreams03.pubseekpos",
+    "CppStd.Iostreams03.pubsync",
+    "CppStd.Iostreams03.inOrOutMode"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.pub.get",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams03.in_avail",
+    "CppStd.Iostreams03.sbumpc",
+    "CppStd.Iostreams03.sgetc",
+    "CppStd.Iostreams03.snextc",
+    "CppStd.Iostreams03.sgetn",
+    "CppStd.Iostreams03.sbumpc_of_available",
+    "CppStd.Iostreams03.sgetc_of_available",
+    "CppStd.Iostreams03.snextc_eof",
+    "CppStd.Iostreams03.snextc_next"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.pub.pback",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams03.putbackOk",
+    "CppStd.Iostreams03.sputbackc",
+    "CppStd.Iostreams03.sungetc",
+    "CppStd.Iostreams03.sputbackc_of_ok",
+    "CppStd.Iostreams03.sputbackc_fail_of_ne",
+    "CppStd.Iostreams03.sungetc_of_fail"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.pub.put",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams03.sputc",
+    "CppStd.Iostreams03.sputn",
+    "CppStd.Iostreams03.sputc_of_available",
+    "CppStd.Iostreams03.sputc_pptr",
+    "CppStd.Iostreams03.sputc_stores"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.protected",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "streambuf.assign",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams03.Members.assign",
+    "CppStd.Iostreams03.Members.assign_post",
+    "CppStd.Iostreams03.Members.swap",
+    "CppStd.Iostreams03.Members.swap_swap",
+    "CppStd.Iostreams03.Members.copy_swap"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.get.area",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams03.Members.eback",
+    "CppStd.Iostreams03.Members.gptr",
+    "CppStd.Iostreams03.Members.egptr",
+    "CppStd.Iostreams03.Members.gbump",
+    "CppStd.Iostreams03.Members.setg",
+    "CppStd.Iostreams03.Members.setg_post",
+    "CppStd.Iostreams03.Members.SetgPre",
+    "CppStd.Iostreams03.Members.setg_valid"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.put.area",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams03.Members.pbase",
+    "CppStd.Iostreams03.Members.pptr",
+    "CppStd.Iostreams03.Members.epptr",
+    "CppStd.Iostreams03.Members.pbump",
+    "CppStd.Iostreams03.Members.setp",
+    "CppStd.Iostreams03.Members.setp_post",
+    "CppStd.Iostreams03.Members.SetpPre",
+    "CppStd.Iostreams03.Members.setp_valid"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.virtuals",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams03.Virtuals"
+   ],
+   "gaps": "Heading only; the record of virtual functions is `Virtuals`."
+  },
+  {
+   "label": "streambuf.virt.locales",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams03.Virtuals.defaultImbue",
+    "CppStd.Iostreams03.defaultImbue_id",
+    "CppStd.Iostreams03.imbue_sees_previous_locale"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.virt.buffer",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Iostreams03.Virtuals.defaultSetbuf",
+    "CppStd.Iostreams03.defaultSetbuf_spec",
+    "CppStd.Iostreams03.Virtuals.defaultSeekoff",
+    "CppStd.Iostreams03.defaultSeekoff_eq",
+    "CppStd.Iostreams03.Virtuals.defaultSeekpos",
+    "CppStd.Iostreams03.defaultSeekpos_eq",
+    "CppStd.Iostreams03.Virtuals.defaultSync",
+    "CppStd.Iostreams03.defaultSync_eq",
+    "CppStd.Iostreams03.defaultSync_not_failed",
+    "CppStd.Iostreams03.SyncEffect",
+    "CppStd.Iostreams03.SyncSpec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.virt.get",
+   "paragraphs": 17,
+   "formalized": 17,
+   "decls": [
+    "CppStd.Iostreams03.Virtuals.defaultShowmanyc",
+    "CppStd.Iostreams03.defaultShowmanyc_spec",
+    "CppStd.Iostreams03.defaultXsgetn",
+    "CppStd.Iostreams03.defaultXsgetn_le",
+    "CppStd.Iostreams03.PendingSequence",
+    "CppStd.Iostreams03.ResultCharacter",
+    "CppStd.Iostreams03.BackupSequence",
+    "CppStd.Iostreams03.UnderflowEffect",
+    "CppStd.Iostreams03.UnderflowReturns",
+    "CppStd.Iostreams03.Virtuals.defaultUnderflow",
+    "CppStd.Iostreams03.defaultUnderflow_eq",
+    "CppStd.Iostreams03.Virtuals.defaultUflow",
+    "CppStd.Iostreams03.defaultUflow_spec"
+   ],
+   "gaps": "The conditions under which `underflow()`/`uflow()`/`xsgetn()` may be called (the `gptr()` null or `gptr() >= egptr()` remarks) are stated as the hypotheses of the `*_spec` theorems rather than as separate predicates."
+  },
+  {
+   "label": "streambuf.virt.pback",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams03.Virtuals.defaultPbackfail",
+    "CppStd.Iostreams03.PbackfailCondition",
+    "CppStd.Iostreams03.UsualBackupCondition"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "streambuf.virt.put",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iostreams03.defaultXsputn",
+    "CppStd.Iostreams03.defaultXsputn_le",
+    "CppStd.Iostreams03.PutPendingSequence",
+    "CppStd.Iostreams03.putPendingSequence_of_eof",
+    "CppStd.Iostreams03.Virtuals.defaultOverflow",
+    "CppStd.Iostreams03.defaultOverflow_eq",
+    "CppStd.Iostreams03.OverflowConstraint",
+    "CppStd.Iostreams03.defaultOverflow_no_consume"
+   ],
+   "gaps": "The /4 'effect of consuming a character on the associated output sequence is specified' is a requirement on derived classes and is recorded only in the docstring of `OverflowConstraint`."
+  },
+  {
+   "label": "iostream.format",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only."
+  },
+  {
+   "label": "istream.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams03.SynopsisDecl",
+    "CppStd.Iostreams03.istreamSynopsis"
+   ],
+   "gaps": "Synopsis has no \\pnum; the declarations are listed in order with the subclause that specifies each."
+  },
+  {
+   "label": "ostream.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams03.SynopsisDecl",
+    "CppStd.Iostreams03.ostreamSynopsis"
+   ],
+   "gaps": "Synopsis has no \\pnum."
+  },
+  {
+   "label": "iomanip.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams03.SynopsisDecl",
+    "CppStd.Iostreams03.DeclKind.unspecifiedManipulator",
+    "CppStd.Iostreams03.iomanipSynopsis"
+   ],
+   "gaps": "Synopsis has no \\pnum; unspecified return types are recorded with `DeclKind.unspecifiedManipulator`."
+  },
+  {
+   "label": "print.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams03.SynopsisDecl",
+    "CppStd.Iostreams03.printSynopsis"
+   ],
+   "gaps": "Synopsis has no \\pnum."
+  }
+ ]
+}

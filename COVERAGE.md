@@ -2,10 +2,10 @@
 
 Self-reported by each unit's author; see `coverage/*.json`.
 
-- Units integrated: 137/146
-- Subclauses: 2642 full, 226 partial, 635 none (of 3503)
-- Numbered paragraphs captured: 15599/15958
-- Units not integrated: exceptions-01, support-03, numerics-09, time-02, time-03, iostreams-02, iostreams-03, iostreams-11, ub-01
+- Units integrated: 145/146
+- Subclauses: 2838 full, 241 partial, 424 none (of 3503)
+- Numbered paragraphs captured: 16644/17023
+- Units not integrated: time-03
 
 | Subclause | Unit | Paragraphs | Status | Gaps |
 |---|---|---|---|---|
@@ -493,6 +493,15 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | temp.deduct.type | templates-05 | 21/24 | partial | Paragraphs /3 and /4 describe the composition of P from types, templates and constant arguments and the cases in which those components are used; this is modelled structurally by Ty rather than by a separate rule. /22 (no deduction from the type of a function default argument) holds by construction, as function types carry no default arguments. /16-/19 are notes and examples. |
 | temp.deduct.decl | templates-05 | 2/2 | full |  |
 | temp.over | templates-05 | 5/5 | full | Overload resolution among the candidates ([over.match]) is outside this unit; the candidate set is the function types of the synthesized specializations and the non-template functions. |
+| except | exceptions-01 | 0/0 | none |  |
+| except.pre | exceptions-01 | 5/5 | full |  |
+| except.throw | exceptions-01 | 9/9 | full |  |
+| except.ctor | exceptions-01 | 5/5 | full |  |
+| except.handle | exceptions-01 | 16/16 | full |  |
+| except.spec | exceptions-01 | 13/13 | full |  |
+| except.special | exceptions-01 | 0/0 | none |  |
+| except.special.general | exceptions-01 | 1/1 | full |  |
+| except.terminate | exceptions-01 | 2/2 | full |  |
 | cpp | preprocessor-01 | 0/0 | full | Section heading only: no numbered paragraphs of its own; its content is the subclauses below, tied together by `preprocess`. |
 | cpp.pre | preprocessor-01 | 8/8 | full | Paragraph 3's conditionally-supported-directive notion is modelled as the `conditionallySupported` line kind (implementation-defined semantics left to the environment). The directive-introducing `import`/`module` forms are recognized by `introducesDirective`; phase 1–3 (line splicing, comment removal) are taken from the Lex unit. |
 | cpp.cond | preprocessor-01 | 15/15 | full | The examples of paragraphs 13 and 15 are run as checks with the headers and the library feature-test macros supplied by the environment. The evaluation of the controlling expression (paragraph 10) follows [expr.const] only for integer operators, `?:`, unary `- + ! ~`, character and integer literals, and `defined`; floating literals, `sizeof`, casts and C++ value categories are not modelled (`PExpr`). |
@@ -684,6 +693,59 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | initializer.list.syn | support-02 | 2/2 | full | Paragraph 1's note on representations is reflected in the model (base address plus shared backing list); copying shares the backing array. |
 | support.initlist.cons | support-02 | 1/1 | full |  |
 | support.initlist.access | support-02 | 6/6 | full |  |
+| cmp | support-03 | 0/0 | none |  |
+| compare.syn | support-03 | 1/1 | full |  |
+| cmp.categories | support-03 | 0/0 | none |  |
+| cmp.categories.pre | support-03 | 4/4 | full |  |
+| cmp.partialord | support-03 | 5/5 | full |  |
+| cmp.weakord | support-03 | 6/6 | full |  |
+| cmp.strongord | support-03 | 7/7 | full |  |
+| cmp.common | support-03 | 2/2 | full |  |
+| cmp.concept | support-03 | 3/3 | full |  |
+| cmp.result | support-03 | 2/2 | full |  |
+| cmp.alg | support-03 | 6/6 | full |  |
+| compare.type | support-03 | 4/4 | full |  |
+| support.coroutine | support-03 | 0/0 | none |  |
+| support.coroutine.general | support-03 | 1/1 | full |  |
+| coroutine.syn | support-03 | 0/0 | none |  |
+| coroutine.traits | support-03 | 0/0 | none |  |
+| coroutine.traits.general | support-03 | 1/1 | full |  |
+| coroutine.traits.primary | support-03 | 2/2 | full |  |
+| coroutine.handle | support-03 | 0/0 | full |  |
+| coroutine.handle.general | support-03 | 2/2 | full |  |
+| coroutine.handle.con | support-03 | 6/6 | full |  |
+| coroutine.handle.conv | support-03 | 1/1 | full |  |
+| coroutine.handle.export.import | support-03 | 5/5 | full |  |
+| coroutine.handle.observers | support-03 | 3/3 | full |  |
+| coroutine.handle.resumption | support-03 | 4/5 | partial | Undefined behavior when resuming a coroutine that is not suspended at a non-final suspend point, and the full multi-step execution of the body, are not modeled. |
+| coroutine.handle.promise | support-03 | 2/2 | full |  |
+| coroutine.handle.compare | support-03 | 2/2 | full |  |
+| coroutine.handle.hash | support-03 | 1/1 | full |  |
+| coroutine.noop | support-03 | 0/0 | none |  |
+| coroutine.promise.noop | support-03 | 1/1 | full |  |
+| coroutine.handle.noop | support-03 | 0/0 | none |  |
+| coroutine.handle.noop.general | support-03 | 0/0 | full |  |
+| coroutine.handle.noop.conv | support-03 | 1/1 | full |  |
+| coroutine.handle.noop.observers | support-03 | 2/2 | full |  |
+| coroutine.handle.noop.resumption | support-03 | 2/2 | full |  |
+| coroutine.handle.noop.promise | support-03 | 1/1 | full |  |
+| coroutine.handle.noop.address | support-03 | 1/2 | partial | The remark that the address remains valid for the duration of the program is not modeled. |
+| coroutine.noop.coroutine | support-03 | 2/2 | full |  |
+| coroutine.trivial.awaitables | support-03 | 1/1 | full |  |
+| support.runtime | support-03 | 0/0 | none |  |
+| support.runtime.general | support-03 | 3/3 | full |  |
+| cstdarg.syn | support-03 | 1/1 | full |  |
+| csetjmp.syn | support-03 | 2/2 | full |  |
+| csignal.syn | support-03 | 1/1 | full |  |
+| support.signal | support-03 | 4/4 | full |  |
+| support.c.headers | support-03 | 0/0 | none |  |
+| support.c.headers.general | support-03 | 1/1 | full |  |
+| complex.h.syn | support-03 | 2/2 | full |  |
+| iso646.h.syn | support-03 | 1/1 | full |  |
+| stdalign.h.syn | support-03 | 1/1 | full |  |
+| stdbool.h.syn | support-03 | 1/1 | full |  |
+| tgmath.h.syn | support-03 | 3/3 | full |  |
+| support.c.headers.other | support-03 | 2/2 | full |  |
 | concepts | concepts-01 | 0/0 | full | Clause heading only. The listed declarations are shared infrastructure: `Lang` holds oracles for facts owned by other clauses (convertibility, common_reference_t/common_type_t, is_constructible, overload resolution for operators, swap and invoke); they are parameters, not derived from a core-language model. |
 | concepts.general | concepts-01 | 1/2 | partial | /1 (purpose of the Clause: compile-time validation of template arguments and dispatch on type properties) is introductory prose with no content to state; /2 (summary table) is data. |
 | concepts.equality | concepts-01 | 8/8 | full | Expressions are modeled abstractly (operand tree plus an input/output relation), not as C++ expressions with real evaluation; /6's 'unspecified extent of validation' is an implementation parameter. |
@@ -2473,6 +2535,22 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | simd.subscr | numerics-08 | 4/4 | full | operator[] on simd-size-type is total on Fin n (precondition carried by the type); the simd-integral overload is specified as the dynamic permute of [simd.permute.dynamic] locally. |
 | simd.complex.access | numerics-08 | 4/4 | full |  |
 | simd.unary | numerics-08 | 21/21 | full | The requires-clauses on value_type are Bool fields paired with the operation; 'increments by one' is the operation inc of the record (checked to be +1 for int) rather than derived from arithmetic. |
+| simd.nonmembers | numerics-09 | 0/0 | full | The intro subclause has no \pnum. The SimdVec/SimdMask model (basic_vec/basic_mask as lists of elements with element access, map/map2, ofFn, selectedIndices) and the exposition concepts (vectorizable, integral, arithmetic, floating-point, explicitly-convertible, value-preserving) that the subclauses rely on are formalized in Basic.lean. |
+| simd.binary | numerics-09 | 6/6 | full |  |
+| simd.cassign | numerics-09 | 7/7 | full |  |
+| simd.comparison | numerics-09 | 3/3 | full |  |
+| simd.cond | numerics-09 | 1/1 | full |  |
+| simd.reductions | numerics-09 | 25/25 | full | Generalized sums take the scalar binary operation, identity element and left-identity requirement as explicit parameters ([simd.reductions]/1); the error condition of reduce is an arbitrary StrictWeakOrdering model. |
+| simd.loadstore | numerics-09 | 19/19 | full | Memory, alignment and conversion are parameterized: flags are Booleans, conversion permission is `conversionOk`, a load reads from a `List` of elements with padding elements (convert_flag::indirect may yield uninitialized values, modelled as a default element). |
+| simd.permute.static | numerics-09 | 5/5 | full |  |
+| simd.permute.dynamic | numerics-09 | 2/2 | full |  |
+| simd.permute.mask | numerics-09 | 6/6 | full |  |
+| simd.permute.memory | numerics-09 | 18/18 | full | Memory is modelled as lists; the const volatile qualification of the source/destination types and the aliasing requirement are not modelled. |
+| simd.creation | numerics-09 | 8/8 | full | chunk/cat are formalized on SimdVec with the target width as a parameter; `resize_t` and the `T::size() > 0` constraint appear as the explicit width hypothesis and `IotaMandates`. |
+| simd.alg | numerics-09 | 10/10 | full | The `simd-select-impl` ADL customization point is modelled by `simdSelectImpl` (the exposition-only fallback); a user-provided implementation is not modelled. |
+| simd.math | numerics-09 | 24/25 | partial | Not captured: the `sincos` overload returning a pair of vectors and the Effects paragraphs of frexp/modf (which are stated only through FreqpSpec/ModfSpec predicates). The scalar <cmath> functions are parameters since they are not defined in the draft. |
+| simd.bit | numerics-09 | 30/30 | full | Captured: all Returns paragraphs (vector, scalar-mask and scalar-shift overloads) with element lemmas, the `Constraints: T is unsigned integer` paragraphs (IsUnsignedIntegerType/IntRepr), the Expects width constraints (GShlConstraints, GRepeatPositive, GBitCeilRepresentable) and the Remarks paragraphs on non-core-constant preconditions (CoreConstantPreconditions). Not captured: the exact wording of implementation-defined non-core-constant status, which depends on the implementation. |
+| simd.complex.math | numerics-09 | 4/4 | full | All four paragraphs captured: Returns of the unary/binary functions with element lemmas, the Remarks that abs(v) equals hypot(real(v), imag(v)), and the unspecified errno access / domain error of proj (ProjErrnoCall, ProjDomainError). The scalar <complex> functions are parameters (ComplexScalars). |
 | simd.mask.class | numerics-10 | 0/0 | none | Heading only; no paragraphs. |
 | simd.mask.overview | numerics-10 | 2/2 | full | Synopsis is data (MemberDecl rows); parameter/return types of each member are carried by the per-member specifications rather than the table. /2 is recommended practice: modelled as a predicate over an implementation-defined set of native vector types. |
 | simd.mask.ctor | numerics-10 | 8/8 | full |  |
@@ -2509,6 +2587,58 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | time.duration.literals | time-01 | 11/11 | full | The floating-point representation of a floating literal is left unspecified (BehaviorClass.unspecified). |
 | time.duration.alg | time-01 | 2/2 | full |  |
 | time.duration.io | time-01 | 4/4 | full | The unit-suffix table is computed for the SI prefixes, ratio<60>, ratio<3600>, ratio<86400> and the general [num/den]s form (micro is implementation-defined). The conversion of d.count() to text under the stream's flags, locale and precision, and the [time.parse] decoding performed by from_stream, are parameters (OStreamState.countText, StreamDecoder); only their effects on the stream state, d, *abbrev and *offset are formalized. |
+| time.point | time-02 | 0/0 | none |  |
+| time.point.general | time-02 | 1/1 | full |  |
+| time.point.cons | time-02 | 3/4 | partial | /1 (ill-formed unless Duration2 is a duration) is a static type constraint; a TimePoint carries its Dur directly, so no ill-formed case is modelled. |
+| time.point.observer | time-02 | 1/1 | full |  |
+| time.point.arithmetic | time-02 | 10/10 | full |  |
+| time.point.special | time-02 | 2/2 | full |  |
+| time.point.nonmember | time-02 | 4/4 | full |  |
+| time.point.comparisons | time-02 | 6/6 | full |  |
+| time.point.cast | time-02 | 8/8 | full | The tie-breaking of round<ToDuration> (/7) is delegated to the durRound model of [time.duration.cast]. |
+| time.clock | time-02 | 0/0 | none |  |
+| time.clock.general | time-02 | 1/1 | full |  |
+| time.clock.system | time-02 | 0/0 | none |  |
+| time.clock.system.overview | time-02 | 1/1 | full | The representation (signed, at least 23 bits) and the period ratio<unspecified, 1> are modelled by longLong and an arbitrary valid period with positive denominator. |
+| time.clock.system.members | time-02 | 3/3 | full |  |
+| time.clock.system.nonmembers | time-02 | 5/7 | partial | /1 (treat_as_floating_point_v<rep> is false) and the /3 example are not modelled. |
+| time.clock.utc | time-02 | 0/0 | none |  |
+| time.clock.utc.overview | time-02 | 2/2 | full |  |
+| time.clock.utc.members | time-02 | 3/3 | full |  |
+| time.clock.utc.nonmembers | time-02 | 5/6 | partial | /2 (the operator<< example printing a leap second) is illustrated by a #guard on the model's table only. |
+| time.clock.tai | time-02 | 0/0 | none |  |
+| time.clock.tai.overview | time-02 | 1/2 | partial | /2 (tai_clock is not a TrivialClock unless now() is noexcept) has no separate tai_clock record; tai_clock::now is derived from the UtcClock model, which does not throw. |
+| time.clock.tai.members | time-02 | 3/3 | full |  |
+| time.clock.tai.nonmembers | time-02 | 3/4 | partial | /2 (example) is not modelled. |
+| time.clock.gps | time-02 | 0/0 | none |  |
+| time.clock.gps.overview | time-02 | 1/2 | partial | /2 (gps_clock is not a TrivialClock unless now() is noexcept) has no separate gps_clock record. |
+| time.clock.gps.members | time-02 | 3/3 | full |  |
+| time.clock.gps.nonmembers | time-02 | 3/4 | partial | /2 (example) is not modelled. |
+| time.clock.file | time-02 | 0/0 | none |  |
+| time.clock.file.overview | time-02 | 1/1 | full |  |
+| time.clock.file.members | time-02 | 1/1 | full |  |
+| time.clock.file.nonmembers | time-02 | 3/3 | full |  |
+| time.clock.steady | time-02 | 1/1 | full |  |
+| time.clock.hires | time-02 | 1/1 | full |  |
+| time.clock.local | time-02 | 2/6 | partial | /2-/6 (operator<< with the sys_time constraint, and from_stream with the time-zone abbreviation argument) use the generic Parse streamOut/fromStream without a local_time-specific wrapper. |
+| time.clock.cast | time-02 | 0/0 | none |  |
+| time.clock.conv | time-02 | 2/2 | full |  |
+| time.clock.cast.id | time-02 | 3/3 | full |  |
+| time.clock.cast.sys.utc | time-02 | 2/2 | full |  |
+| time.clock.cast.sys | time-02 | 6/6 | full |  |
+| time.clock.cast.utc | time-02 | 6/6 | full |  |
+| time.clock.cast.fn | time-02 | 3/3 | full | The 'best' well-formed conversion of /2 is the first `some` in the listed order; the example of /3 is checked by #guard. |
+| time.cal | time-02 | 0/0 | none |  |
+| time.cal.general | time-02 | 1/1 | full |  |
+| time.cal.last | time-02 | 1/1 | full |  |
+| time.cal.day | time-02 | 0/0 | none |  |
+| time.cal.day.overview | time-02 | 2/2 | full |  |
+| time.cal.day.members | time-02 | 15/15 | full |  |
+| time.cal.day.nonmembers | time-02 | 10/10 | full | Commutativity /4 (y + x) holds by definition of Day.addDays but is not a separate theorem. |
+| time.cal.month | time-02 | 0/0 | none |  |
+| time.cal.month.overview | time-02 | 2/2 | full |  |
+| time.cal.month.members | time-02 | 15/15 | full |  |
+| time.cal.month.nonmembers | time-02 | 9/9 | full | The overflow caveat of the /3 note is not modelled beyond the toUnsigned32 conversion of the signed sum. |
 | time.cal.ymdlast | time-04 | 0/0 | none | Section heading only: no numbered paragraphs of its own; its content is the three subclauses below. |
 | time.cal.ymdlast.overview | time-04 | 2/2 | full |  |
 | time.cal.ymdlast.members | time-04 | 19/19 | full | operator sys_days / operator local_days for an object with !ok() is unspecified: captured as BehaviorClass .unspecified (toSysDaysBehavior), not as a value. |
@@ -2577,6 +2707,65 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | iostream.objects.overview | iostreams-01 | 7/7 | full | /6: the C standard library semantics of mixing wide and narrow operations on a FILE is a parameter (MixingSemantics / CMixing), not derived from the C standard. /7: 'synchronized' and the formatted/unformatted input and output functions of [istream]/[ostream] are parameters of StandardStreamConcurrency. |
 | narrow.stream.objects | iostreams-01 | 6/6 | full | The 'otherwise the same as required for basic_ios<char>::init' clause is modelled by taking the state established by init as a parameter (InitSpec). |
 | wide.stream.objects | iostreams-01 | 6/6 | full | As for the narrow objects, the basic_ios<wchar_t>::init state is a parameter (InitSpec). |
+| iostreams.base | iostreams-02 | 0/0 | full | Section heading with no numbered paragraphs; the clause summary is data (baseClauseSummary). |
+| ios.syn | iostreams-02 | 0/0 | full | Header synopsis (no numbered paragraphs): captured as the index table iosSynopsis; the manipulators are proved to be exactly the 24 formalized manipulators. |
+| ios.base | iostreams-02 | 0/0 | full | Section heading only (0 paragraphs); the shared static data of ios_base (index, init count) is modeled by IosGlobal. |
+| ios.base.general | iostreams-02 | 3/3 | full | The synopsis is an index table (iosBaseSynopsis) naming the Lean declaration of each member; /1 (list of member types) is captured by iosBaseTypes. |
+| ios.types | iostreams-02 | 0/0 | none | Heading only (0 paragraphs); its content is [ios.failure]–[ios.init], each formalized under its own label (see iosBaseTypes). |
+| ios.failure | iostreams-02 | 4/4 | full |  |
+| ios.fmtflags | iostreams-02 | 2/2 | full | Unspecified constant values are modeled by a Bitmask with distinct bits. |
+| ios.iostate | iostreams-02 | 2/2 | full | Unspecified constant values are modeled by a Bitmask with distinct bits. |
+| ios.openmode | iostreams-02 | 1/1 | full | Unspecified constant values are modeled by a Bitmask with distinct bits. |
+| ios.seekdir | iostreams-02 | 1/1 | full | The constants beg, cur, end are an enumeration; their unspecified values are not modeled. |
+| ios.init | iostreams-02 | 3/3 | full | The constructed standard stream objects are abstract (standardStreams); construction of std::cin etc. is not modeled. |
+| fmtflags.state | iostreams-02 | 14/14 | full |  |
+| ios.base.locales | iostreams-02 | 4/4 | full |  |
+| ios.members.static | iostreams-02 | 3/3 | full |  |
+| ios.base.storage | iostreams-02 | 9/9 | full | iarray/parray are modeled as finite lists extended with zeros; the "allocated array" and its lifetime are abstract. |
+| ios.base.callback | iostreams-02 | 3/3 | full | Callbacks are modeled as pure functions IosBase L → IosBase L invoked in reverse order of registration; the requirement that fn does not throw is not modeled as a property (no exceptions in the model). |
+| ios.base.cons | iostreams-02 | 2/2 | full |  |
+| fpos | iostreams-02 | 0/0 | none | Section heading only (0 paragraphs); the class is modeled by Fpos under [fpos.general]. |
+| fpos.general | iostreams-02 | 0/0 | full |  |
+| fpos.members | iostreams-02 | 2/2 | full |  |
+| fpos.operations | iostreams-02 | 2/2 | full | The EqualityComparable remark is modeled with offset equality; the exact meaning of stateT equality, the "trivial" special members (modeled by the three Booleans of StateT mirrored by specialMembers) and the undefined behavior for the invalid value (posArgBehavior) are modeled abstractly, not as C++ type traits. |
+| ios | iostreams-02 | 0/0 | none | Section heading only (0 paragraphs); the class template is modeled by BasicIos under [ios.overview]. |
+| ios.overview | iostreams-02 | 0/0 | full | Synopsis captured as the index table basicIosSynopsis; the five member typedefs (char_type, int_type, pos_type, off_type, traits_type) are parameters of BasicIos (charT) and of the stream-buffer model (SB), not derived from a char_traits model. |
+| basic.ios.cons | iostreams-02 | 4/4 | full |  |
+| basic.ios.members | iostreams-02 | 25/25 | full | copyfmt: the postcondition table (copyfmt_table) is derivable only under CallbacksKeepControl (callbacks that do not alter the copied control information), since copyfmt_event callbacks may legitimately change flags()/width()/etc.; the deep-copy of pword referents is a parameter (deepCopy/external); move/swap leave the moved-from state "valid but unspecified", modeled as rdbuf unchanged and tie = null. |
+| iostate.flags | iostreams-02 | 13/13 | full | clear()/setstate()/exceptions() throwing behavior is modeled via a Failure value and Except; the basic_ios::failure object constructed by throw is not modeled as a C++ exception object. |
+| std.ios.manip | iostreams-02 | 0/0 | full | Heading only (0 paragraphs); the manipulators are formalized under the four subclauses. |
+| fmtflags.manip | iostreams-02 | 29/29 | full |  |
+| adjustfield.manip | iostreams-02 | 7/7 | full |  |
+| basefield.manip | iostreams-02 | 7/7 | full |  |
+| floatfield.manip | iostreams-02 | 10/10 | full |  |
+| error.reporting | iostreams-02 | 4/4 | full | /4 (the referenced object is of a type derived from error_category) is captured by the ErrorCategory structure and BehavesAsErrorCategory; the is_error_code_enum specialization is a Boolean predicate on IoErrc, not a class template. |
+| stream.buffers | iostreams-03 | 0/0 | none | Heading only; no paragraphs. |
+| streambuf.syn | iostreams-03 | 1/1 | full | The `<streambuf>` synopsis and the /1 prose (types controlling input from and output to character sequences) are recorded as a declaration list; the prose is in the docstring. |
+| streambuf.reqts | iostreams-03 | 3/3 | full |  |
+| streambuf | iostreams-03 | 0/0 | full | Heading only; the input/output sequence pair is `BufState`. |
+| streambuf.general | iostreams-03 | 1/1 | full |  |
+| streambuf.cons | iostreams-03 | 4/4 | full |  |
+| streambuf.members | iostreams-03 | 0/0 | none | Heading only. |
+| streambuf.locales | iostreams-03 | 4/4 | full |  |
+| streambuf.buffer | iostreams-03 | 4/4 | full |  |
+| streambuf.pub.get | iostreams-03 | 6/6 | full |  |
+| streambuf.pub.pback | iostreams-03 | 2/2 | full |  |
+| streambuf.pub.put | iostreams-03 | 2/2 | full |  |
+| streambuf.protected | iostreams-03 | 0/0 | none | Heading only. |
+| streambuf.assign | iostreams-03 | 3/3 | full |  |
+| streambuf.get.area | iostreams-03 | 6/6 | full |  |
+| streambuf.put.area | iostreams-03 | 6/6 | full |  |
+| streambuf.virtuals | iostreams-03 | 0/0 | full | Heading only; the record of virtual functions is `Virtuals`. |
+| streambuf.virt.locales | iostreams-03 | 3/3 | full |  |
+| streambuf.virt.buffer | iostreams-03 | 9/9 | full |  |
+| streambuf.virt.get | iostreams-03 | 17/17 | full | The conditions under which `underflow()`/`uflow()`/`xsgetn()` may be called (the `gptr()` null or `gptr() >= egptr()` remarks) are stated as the hypotheses of the `*_spec` theorems rather than as separate predicates. |
+| streambuf.virt.pback | iostreams-03 | 6/6 | full |  |
+| streambuf.virt.put | iostreams-03 | 7/7 | full | The /4 'effect of consuming a character on the associated output sequence is specified' is a requirement on derived classes and is recorded only in the docstring of `OverflowConstraint`. |
+| iostream.format | iostreams-03 | 0/0 | none | Heading only. |
+| istream.syn | iostreams-03 | 0/0 | full | Synopsis has no \pnum; the declarations are listed in order with the subclause that specifies each. |
+| ostream.syn | iostreams-03 | 0/0 | full | Synopsis has no \pnum. |
+| iomanip.syn | iostreams-03 | 0/0 | full | Synopsis has no \pnum; unspecified return types are recorded with `DeclKind.unspecifiedManipulator`. |
+| print.syn | iostreams-03 | 0/0 | full | Synopsis has no \pnum. |
 | input.streams | iostreams-04 | 0/0 | full | Section heading only (no numbered paragraphs); the basic_streambuf/char_traits/basic_istream vocabulary it introduces is modelled by the abstract `Traits`, `Streambuf` and `Istream` structures in Model.lean. |
 | input.streams.general | iostreams-04 | 1/1 | full |  |
 | istream | iostreams-04 | 0/0 | full | Section heading only (no numbered paragraphs); the class template is `basic_istream`. |
@@ -2766,6 +2955,50 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | fs.class.rec.dir.itr.general | iostreams-10 | 2/4 | partial | /2 (undefined behavior when `options`, `depth`, `recursion_pending`, `pop` or `disable_recursion_pending` is called on a non-dereferenceable iterator) is not modeled as a precondition: the functions are total on the model and only their values on dereferenceable iterators are specified. /4 (note: cycles make the end iterator unreachable) is non-normative and not modeled. |
 | fs.rec.dir.itr.members | iostreams-10 | 25/28 | partial | /5, /6 (notes) and /29 (note) are non-normative. /26 (remarks: copies of the previous value of *this need no longer be dereferenceable or comparable) is a library fact about iterator invalidation that the functional model does not express. The copy/move constructors have no paragraphs of their own (synopsis only) and are modeled by `copy`. `follow_directory_symlink` is stored in `options` but no example directory cycle is exercised. |
 | fs.rec.dir.itr.nonmembers | iostreams-10 | 2/3 | partial | /1 only states that these functions enable range-based for; it has no separate requirement beyond `begin`/`end`. |
+| fs.op.funcs | iostreams-11 | 0/0 | none | Section heading only ([fs.op.funcs] has no numbered paragraphs); the operation functions are recorded in CppStd.Iostreams11.operationFunctions under fs.op.funcs.general. |
+| fs.op.funcs.general | iostreams-11 | 2/2 | full |  |
+| fs.op.absolute | iostreams-11 | 6/7 | partial | /5 (note pointing to canonical) is a cross-reference without formal content. |
+| fs.op.canonical | iostreams-11 | 4/4 | full | /4 is formalized by canonicalCore_not_exists (!exists(p) is an error). |
+| fs.op.copy | iostreams-11 | 6/7 | partial | /7 (remarks: library functions called with an error_code if applicable) is an implementation constraint without an observable model counterpart. |
+| fs.op.copy.file | iostreams-11 | 6/7 | partial | /7 (complexity: at most one status(to)) is a complexity bound; the model resolves `to` once but the bound is not stated as a theorem. |
+| fs.op.copy.symlink | iostreams-11 | 2/2 | full |  |
+| fs.op.create.directories | iostreams-11 | 4/4 | full | /4 (O(n) complexity) is captured by the fuel of createDirectoriesCoreFuel being p.entries.length. |
+| fs.op.create.directory | iostreams-11 | 6/6 | full |  |
+| fs.op.create.dir.symlk | iostreams-11 | 5/5 | full |  |
+| fs.op.create.hard.lk | iostreams-11 | 4/4 | full |  |
+| fs.op.create.symlink | iostreams-11 | 4/4 | full |  |
+| fs.op.current.path | iostreams-11 | 6/8 | partial | /8 (note: the current path is dangerous global state) has no formal counterpart beyond the FS.cwd field. |
+| fs.op.equivalent | iostreams-11 | 4/4 | full |  |
+| fs.op.exists | iostreams-11 | 5/5 | full |  |
+| fs.op.file.size | iostreams-11 | 3/3 | full |  |
+| fs.op.hard.lk.ct | iostreams-11 | 2/2 | full |  |
+| fs.op.is.block.file | iostreams-11 | 3/3 | full |  |
+| fs.op.is.char.file | iostreams-11 | 3/3 | full |  |
+| fs.op.is.directory | iostreams-11 | 3/3 | full |  |
+| fs.op.is.empty | iostreams-11 | 2/2 | full |  |
+| fs.op.is.fifo | iostreams-11 | 3/3 | full |  |
+| fs.op.is.other | iostreams-11 | 3/3 | full |  |
+| fs.op.is.regular.file | iostreams-11 | 5/5 | full |  |
+| fs.op.is.socket | iostreams-11 | 3/3 | full |  |
+| fs.op.is.symlink | iostreams-11 | 3/3 | full |  |
+| fs.op.last.write.time | iostreams-11 | 5/5 | full |  |
+| fs.op.permissions | iostreams-11 | 5/5 | full |  |
+| fs.op.proximate | iostreams-11 | 4/4 | full |  |
+| fs.op.read.symlink | iostreams-11 | 2/2 | full |  |
+| fs.op.relative | iostreams-11 | 4/4 | full |  |
+| fs.op.remove | iostreams-11 | 4/4 | full |  |
+| fs.op.remove.all | iostreams-11 | 4/4 | full |  |
+| fs.op.rename | iostreams-11 | 2/2 | full |  |
+| fs.op.resize.file | iostreams-11 | 2/2 | full |  |
+| fs.op.space | iostreams-11 | 3/3 | full |  |
+| fs.op.status | iostreams-11 | 7/7 | full |  |
+| fs.op.status.known | iostreams-11 | 1/1 | full |  |
+| fs.op.symlink.status | iostreams-11 | 5/5 | full |  |
+| fs.op.temp.dir.path | iostreams-11 | 5/5 | full |  |
+| fs.op.weakly.canonical | iostreams-11 | 4/4 | full |  |
+| c.files | iostreams-11 | 0/0 | none | Section heading only; the subclauses cstdio.syn and cinttypes.syn are formalized in CStdio.lean and CFiles.lean. |
+| cstdio.syn | iostreams-11 | 4/4 | full |  |
+| cinttypes.syn | iostreams-11 | 2/2 | full | The vfprintf-style variadic and wide-character details of strtoimax are simplified (leading decimal digits only). |
 | thread | threads-01 | 0/0 | none |  |
 | thread.general | threads-01 | 1/1 | full |  |
 | thread.req | threads-01 | 0/0 | none |  |
@@ -3220,6 +3453,15 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | uaxid.filter | uax31-01 | 2/2 | full |  |
 | uaxid.filterci | uax31-01 | 1/1 | full |  |
 | uaxid.hashtag | uax31-01 | 1/1 | full | hashtagProfile omits the Extended_Pictographic and Emoji_Component properties of UAX31-R8-1; the absence of '#' from C++ identifiers is proved under the Unicode fact that U+0023 has none of the four identifier properties. |
+| ub | ub-01 | 0/0 | full | The annex heading itself ([ub]) has no paragraphs; its entries are distributed over the subclause entries below. Every \ubdescription (84) is represented by a CppStd.Ub01.UBEntry whose circumstance is a predicate over the shared model, and each entry's code example is shown to satisfy the predicate. |
+| ub.general | ub-01 | 1/1 | full | /1 is captured by coreChapters, ubPhrases, ExplicitlyCalledOut, HasExample and Documented: the list of phrases and chapters is data, the 'title, cross-reference, summary, examples' structure of an entry is the UBEntry structure. That the examples are not exhaustive is prose without normative content. |
+| ub.basic | ub-01 | 46/46 | full | Each entry's circumstance is a predicate over the Common/Model object, lifetime, pointer and execution model and is instantiated with the draft's example (basicEntries, 23 entries, basicEntries_documented). Notions owned by other subclauses (implicit-lifetime types, type-accessibility, allocation functions, std::exit) are modelled locally with minimal definitions citing the owning subclause; the examples are evaluated on the model, not on parsed C++. |
+| ub.expr | ub-01 | 75/75 | full | 37 entries (exprEntries). Arithmetic/representability uses Implementation.representable of CppStd.Core with the impl32 implementation; floating-point, enumeration ranges, class hierarchies, member pointers and allocation results are modelled locally in Common/Model/Expr. Overload resolution, conversion sequence ranking and the exact value computations of the examples are abstracted to predicates instantiated with the example's input values. |
+| ub.stmt | ub-01 | 6/6 | full | 3 entries (stmtEntries): flow-off-end, coroutine flow-off with return_void viability, and recursive initialization modelled with InitState. |
+| ub.dcl | ub-01 | 18/18 | full | 9 entries (dclEntries): const/volatile access, reference binding (CallCompatible, TypeAccessible), uninitialized references (RefInitState), coroutine resume/destroy on non-suspended coroutines (CoroutineState of Model), [[assume]] and [[noreturn]]. |
+| ub.class | ub-01 | 20/20 | full | 10 entries (classEntries) over the Phase model of construction/destruction and the example hierarchy hierV (V virtual base of A and B, D : A, B). |
+| ub.temp | ub-01 | 2/2 | full | 1 entry: infinite recursion of instantiation is the existence of an infinite dependency chain (infiniteRecursion), shown for X<T> requiring X<T*>. |
+| ub.except | ub-01 | 2/2 | full | 1 entry: reference to members in the handler of a function-try-block of a constructor/destructor; the handler's phase is derived from the Phase model. |
 | ifndr | ifndr-01 | 0/0 | none | Annex preamble (title only, no numbered paragraphs); the entries are formalized under their subclause labels. |
 | ifndr.general | ifndr-01 | 2/2 | full |  |
 | ifndr.lex | ifndr-01 | 2/2 | full |  |

@@ -1,0 +1,640 @@
+{
+ "unit": "time-02",
+ "module": "CppStd.U.Time02",
+ "labels": [
+  {
+   "label": "time.point",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.point.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.TimePoint",
+    "CppStd.Time02.ClockId",
+    "CppStd.Time02.TimePoint.duration",
+    "CppStd.Time02.TimePoint.ofType"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.point.cons",
+   "paragraphs": 4,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.TimePoint.epoch",
+    "CppStd.Time02.TimePoint.ofDur",
+    "CppStd.Time02.TimePoint.convertConstraint",
+    "CppStd.Time02.TimePoint.convert"
+   ],
+   "gaps": "/1 (ill-formed unless Duration2 is a duration) is a static type constraint; a TimePoint carries its Dur directly, so no ill-formed case is modelled."
+  },
+  {
+   "label": "time.point.observer",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.TimePoint.timeSinceEpoch",
+    "CppStd.Time02.TimePoint.timeSinceEpoch_ofType"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.point.arithmetic",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Time02.TimePoint.oneTick",
+    "CppStd.Time02.TimePoint.inc",
+    "CppStd.Time02.TimePoint.postinc",
+    "CppStd.Time02.TimePoint.dec",
+    "CppStd.Time02.TimePoint.postdec",
+    "CppStd.Time02.TimePoint.addDur",
+    "CppStd.Time02.TimePoint.subDur",
+    "CppStd.Time02.TimePoint.postinc_spec",
+    "CppStd.Time02.TimePoint.inc_dec",
+    "CppStd.Time02.TimePoint.dec_inc",
+    "CppStd.Time02.TimePoint.addSubDur",
+    "CppStd.Time02.TimePoint.subAddDur"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.point.special",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time02.TimePoint.min",
+    "CppStd.Time02.TimePoint.max",
+    "CppStd.Time02.TimePoint.min_time_since_epoch",
+    "CppStd.Time02.TimePoint.max_time_since_epoch",
+    "CppStd.Time02.TimePoint.min_le_max"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.point.nonmember",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Time02.TimePoint.addLeft",
+    "CppStd.Time02.TimePoint.addRight",
+    "CppStd.Time02.TimePoint.subLeft",
+    "CppStd.Time02.TimePoint.diff",
+    "CppStd.Time02.TimePoint.addRight_eq",
+    "CppStd.Time02.TimePoint.addLeft_subLeft",
+    "CppStd.Time02.TimePoint.subLeft_addLeft",
+    "CppStd.Time02.TimePoint.diff_sameType"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.point.comparisons",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Time02.TimePoint.eqTP",
+    "CppStd.Time02.TimePoint.ltTP",
+    "CppStd.Time02.TimePoint.gtTP",
+    "CppStd.Time02.TimePoint.leTP",
+    "CppStd.Time02.TimePoint.geTP",
+    "CppStd.Time02.TimePoint.compareTP",
+    "CppStd.Time02.TimePoint.eqTP_iff_counts",
+    "CppStd.Time02.TimePoint.ltTP_iff_counts",
+    "CppStd.Time02.TimePoint.compareTP_eq_lt",
+    "CppStd.Time02.TimePoint.compareTP_lt_iff",
+    "CppStd.Time02.TimePoint.compareTP_eq_iff",
+    "CppStd.Time02.TimePoint.ltTP_trichotomy",
+    "CppStd.Time02.TimePoint.ltTP_irrefl",
+    "CppStd.Time02.TimePoint.ltTP_trans",
+    "CppStd.Time02.TimePoint.eqTP_refl",
+    "CppStd.Time02.TimePoint.eqTP_symm",
+    "CppStd.Time02.TimePoint.eqTP_trans",
+    "CppStd.Time02.TimePoint.leTP_iff",
+    "CppStd.Time02.TimePoint.geTP_iff_leTP",
+    "CppStd.Time02.TimePoint.ltTP_false_iff_geTP"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.point.cast",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Time02.TimePoint.timePointCast",
+    "CppStd.Time02.TimePoint.timePointCast_time_since_epoch",
+    "CppStd.Time02.TimePoint.floorTP",
+    "CppStd.Time02.TimePoint.floorTP_time_since_epoch",
+    "CppStd.Time02.TimePoint.ceilTP",
+    "CppStd.Time02.TimePoint.ceilTP_time_since_epoch",
+    "CppStd.Time02.TimePoint.roundConstraint",
+    "CppStd.Time02.TimePoint.roundTP",
+    "CppStd.Time02.TimePoint.roundTP_time_since_epoch",
+    "CppStd.Time02.TimePoint.timePointCast_comp"
+   ],
+   "gaps": "The tie-breaking of round<ToDuration> (/7) is delegated to the durRound model of [time.duration.cast]."
+  },
+  {
+   "label": "time.clock",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.Clock",
+    "CppStd.Time02.Clock.nowNoexcept",
+    "CppStd.Time02.Clock.MeetsTrivialClock",
+    "CppStd.Time02.Clock.meetsClock",
+    "CppStd.Time02.Clock.steady_mono",
+    "CppStd.Time02.Clock.steady_le",
+    "CppStd.Time02.provided_meetsTrivialClock"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.system",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.system.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.SystemClock",
+    "CppStd.Time02.SystemClock.clock",
+    "CppStd.Time02.SystemClock.period_den_pos"
+   ],
+   "gaps": "The representation (signed, at least 23 bits) and the period ratio<unspecified, 1> are modelled by longLong and an arbitrary valid period with positive denominator."
+  },
+  {
+   "label": "time.clock.system.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.toTimeT",
+    "CppStd.Time02.fromTimeT",
+    "CppStd.Time02.toTimeT_whole",
+    "CppStd.Time02.fromTimeT_toTimeT",
+    "CppStd.Time02.TimePoint.min_lt_zero_signed"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.system.nonmembers",
+   "paragraphs": 7,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Time02.streamOutSys",
+    "CppStd.Time02.fromStreamSys",
+    "CppStd.Time02.formatSysDateTime",
+    "CppStd.Time02.formatDate",
+    "CppStd.Time02.formatTime"
+   ],
+   "gaps": "/1 (treat_as_floating_point_v<rep> is false) and the /3 example are not modelled."
+  },
+  {
+   "label": "time.clock.utc",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.utc.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time02.UtcClock",
+    "CppStd.Time02.UtcClock.clock",
+    "CppStd.Time02.leapDates",
+    "CppStd.Time02.leapInstants",
+    "CppStd.Time02.leapTable",
+    "CppStd.Time02.cnt_mono"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.utc.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.UtcClock_now",
+    "CppStd.Time02.UtcClock.toSys",
+    "CppStd.Time02.UtcClock.fromSys",
+    "CppStd.Time02.UtcClock.fromSys_toSys",
+    "CppStd.Time02.fromSys",
+    "CppStd.Time02.toSys",
+    "CppStd.Time02.toSys_fromSys",
+    "CppStd.Time02.fromSys_toSys",
+    "CppStd.Time02.toSys_gap",
+    "CppStd.Time02.not_inGap_fromSys",
+    "CppStd.Time02.utcCount_fromSys",
+    "CppStd.Time02.inGap_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.utc.nonmembers",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Time02.streamOutUtc",
+    "CppStd.Time02.fromStreamUtc",
+    "CppStd.Time02.LeapSecondInfo",
+    "CppStd.Time02.getLeapSecondInfo'",
+    "CppStd.Time02.getLeapSecondInfo'_fromSys",
+    "CppStd.Time02.getLeapSecondInfo",
+    "CppStd.Time02.getLeapSecondInfo_fromSys",
+    "CppStd.Time02.getLeapSecondInfo_gap"
+   ],
+   "gaps": "/2 (the operator<< example printing a leap second) is illustrated by a #guard on the model's table only."
+  },
+  {
+   "label": "time.clock.tai",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.tai.overview",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.taiToUtc",
+    "CppStd.Time02.utcToTai",
+    "CppStd.Time02.utcToTai_taiToUtc",
+    "CppStd.Time02.taiToUtc_utcToTai",
+    "CppStd.Time02.taiToUtc_utcToTai'"
+   ],
+   "gaps": "/2 (tai_clock is not a TrivialClock unless now() is noexcept) has no separate tai_clock record; tai_clock::now is derived from the UtcClock model, which does not throw."
+  },
+  {
+   "label": "time.clock.tai.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.taiNow",
+    "CppStd.Time02.taiToUtc",
+    "CppStd.Time02.utcToTai",
+    "CppStd.Time02.utcToTai_taiToUtc",
+    "CppStd.Time02.taiToUtc_utcToTai",
+    "CppStd.Time02.taiToUtc_utcToTai'"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.tai.nonmembers",
+   "paragraphs": 4,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.streamOutTai",
+    "CppStd.Time02.fromStreamTai"
+   ],
+   "gaps": "/2 (example) is not modelled."
+  },
+  {
+   "label": "time.clock.gps",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.gps.overview",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.gpsToUtc",
+    "CppStd.Time02.utcToGps",
+    "CppStd.Time02.utcToGps_gpsToUtc"
+   ],
+   "gaps": "/2 (gps_clock is not a TrivialClock unless now() is noexcept) has no separate gps_clock record."
+  },
+  {
+   "label": "time.clock.gps.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.gpsNow",
+    "CppStd.Time02.gpsToUtc",
+    "CppStd.Time02.utcToGps",
+    "CppStd.Time02.utcToGps_gpsToUtc"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.gps.nonmembers",
+   "paragraphs": 4,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.streamOutGps",
+    "CppStd.Time02.fromStreamGps"
+   ],
+   "gaps": "/2 (example) is not modelled."
+  },
+  {
+   "label": "time.clock.file",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.file.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.FileClockBase",
+    "CppStd.Time02.FileClock",
+    "CppStd.Time02.FileClock.clock",
+    "CppStd.Time02.FileClock.meetsTrivialClock"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.file.members",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.FileClock.toBase",
+    "CppStd.Time02.FileClock.fromBase",
+    "CppStd.Time02.FileClock.fromBase_toBase",
+    "CppStd.Time02.FileClock.toBase_fromBase"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.file.nonmembers",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.streamOutFile",
+    "CppStd.Time02.fromStreamFile"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.steady",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.SteadyClock",
+    "CppStd.Time02.SteadyClock.clock",
+    "CppStd.Time02.SteadyClock.le"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.hires",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.HighResolutionClock",
+    "CppStd.Time02.providedClocks"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.local",
+   "paragraphs": 6,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time02.localSeconds",
+    "CppStd.Time02.localDays",
+    "CppStd.Time02.localTime",
+    "CppStd.Time02.localTime_clock"
+   ],
+   "gaps": "/2-/6 (operator<< with the sys_time constraint, and from_stream with the time-zone abbreviation argument) use the generic Parse streamOut/fromStream without a local_time-specific wrapper."
+  },
+  {
+   "label": "time.clock.cast",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.conv",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time02.ClockConv",
+    "CppStd.Time02.ClockConv.comp",
+    "CppStd.Time02.ClockConv.comp_clock",
+    "CppStd.Time02.mayUserSpecialize"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.cast.id",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.ctcId",
+    "CppStd.Time02.ctcId_conv"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.cast.sys.utc",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time02.ctcUtcSys",
+    "CppStd.Time02.ctcSysUtc",
+    "CppStd.Time02.ctcSysUtc_ctcUtcSys"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.cast.sys",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Time02.ctcToSys",
+    "CppStd.Time02.ctcFromSys"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.cast.utc",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Time02.ctcFromUtc",
+    "CppStd.Time02.ctcToUtc"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.clock.cast.fn",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Time02.firstSome",
+    "CppStd.Time02.firstSome_mem",
+    "CppStd.Time02.clockCast",
+    "CppStd.Time02.clockCast_clock"
+   ],
+   "gaps": "The 'best' well-formed conversion of /2 is the first `some` in the listed order; the example of /3 is checked by #guard."
+  },
+  {
+   "label": "time.cal",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.CivilDate",
+    "CppStd.Time02.daysFromCivil",
+    "CppStd.Time02.civilFromDays",
+    "CppStd.Time02.civilFromDays_daysFromCivil",
+    "CppStd.Time02.isLeapYear",
+    "CppStd.Time02.daysInMonth"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.last",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Time02.LastSpec",
+    "CppStd.Time02.lastSpec",
+    "CppStd.Time02.lastDayOfMonth",
+    "CppStd.Time02.lastWeekdayOfMonth"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.day",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.day.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time02.Day",
+    "CppStd.Time02.ByteStore",
+    "CppStd.Time02.ByteStore.store_le",
+    "CppStd.Time02.modStore",
+    "CppStd.Time02.Day.ofUnsigned",
+    "CppStd.Time02.Day.ofUnsigned_small"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.day.members",
+   "paragraphs": 15,
+   "formalized": 15,
+   "decls": [
+    "CppStd.Time02.Day.inc",
+    "CppStd.Time02.Day.postinc",
+    "CppStd.Time02.Day.dec",
+    "CppStd.Time02.Day.postdec",
+    "CppStd.Time02.Day.addDays",
+    "CppStd.Time02.Day.subDays",
+    "CppStd.Time02.Day.toUnsigned",
+    "CppStd.Time02.Day.toUnsigned32",
+    "CppStd.Time02.Day.ok"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.day.nonmembers",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Time02.Day.eq",
+    "CppStd.Time02.Day.compare",
+    "CppStd.Time02.Day.diff",
+    "CppStd.Time02.Day.addDays",
+    "CppStd.Time02.Day.subDays",
+    "CppStd.Time02.Day.literal",
+    "CppStd.Time02.Day.streamOut",
+    "CppStd.Time02.Day.fromStream",
+    "CppStd.Time02.compareNat"
+   ],
+   "gaps": "Commutativity /4 (y + x) holds by definition of Day.addDays but is not a separate theorem."
+  },
+  {
+   "label": "time.cal.month",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.month.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Time02.Month",
+    "CppStd.Time02.ByteStore",
+    "CppStd.Time02.Month.ofUnsigned",
+    "CppStd.Time02.Month.ofUnsigned_small"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.month.members",
+   "paragraphs": 15,
+   "formalized": 15,
+   "decls": [
+    "CppStd.Time02.Month.inc",
+    "CppStd.Time02.Month.postinc",
+    "CppStd.Time02.Month.dec",
+    "CppStd.Time02.Month.postdec",
+    "CppStd.Time02.Month.addMonths",
+    "CppStd.Time02.Month.subMonths",
+    "CppStd.Time02.Month.modulo12",
+    "CppStd.Time02.Month.modulo12_nonneg",
+    "CppStd.Time02.Month.modulo12_lt",
+    "CppStd.Time02.Month.toUnsigned",
+    "CppStd.Time02.Month.ok"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "time.cal.month.nonmembers",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Time02.Month.addMonths",
+    "CppStd.Time02.Month.subMonths",
+    "CppStd.Time02.Month.addMonths_ok",
+    "CppStd.Time02.Month.addMonths_toUnsigned",
+    "CppStd.Time02.Month.diff",
+    "CppStd.Time02.Month.diff_spec",
+    "CppStd.Time02.Month.diff_unique",
+    "CppStd.Time02.Month.eq",
+    "CppStd.Time02.Month.compare",
+    "CppStd.Time02.Month.streamOut",
+    "CppStd.Time02.Month.fromStream"
+   ],
+   "gaps": "The overflow caveat of the /3 note is not modelled beyond the toUnsigned32 conversion of the signed sum."
+  }
+ ]
+}

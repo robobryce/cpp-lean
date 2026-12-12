@@ -1,0 +1,689 @@
+{
+ "unit": "iostreams-11",
+ "module": "CppStd.U.Iostreams11",
+ "labels": [
+  {
+   "label": "fs.op.funcs",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only ([fs.op.funcs] has no numbered paragraphs); the operation functions are recorded in CppStd.Iostreams11.operationFunctions under fs.op.funcs.general."
+  },
+  {
+   "label": "fs.op.funcs.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams11.operationFunctions",
+    "CppStd.Iostreams11.nonexistentPath",
+    "CppStd.Iostreams11.resolve_nonexistentPath",
+    "CppStd.Iostreams11.resolveNoFollow_nonexistentPath",
+    "CppStd.Iostreams11.anyOperationCanFail"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.absolute",
+   "paragraphs": 7,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams11.absoluteCore",
+    "CppStd.Iostreams11.absoluteEc",
+    "CppStd.Iostreams11.absolute",
+    "CppStd.Iostreams11.append_isAbsolute_of_isAbsolute",
+    "CppStd.Iostreams11.absoluteCore_ok",
+    "CppStd.Iostreams11.absoluteCore_relative",
+    "CppStd.Iostreams11.absoluteEc_never_errors",
+    "CppStd.Iostreams11.absolute_never_errors",
+    "CppStd.Iostreams11.absoluteCore_noStorage",
+    "CppStd.Iostreams11.absoluteCore_posix_relative"
+   ],
+   "gaps": "/5 (note pointing to canonical) is a cross-reference without formal content."
+  },
+  {
+   "label": "fs.op.canonical",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.canonicalCore",
+    "CppStd.Iostreams11.canonicalEc",
+    "CppStd.Iostreams11.canonical",
+    "CppStd.Iostreams11.canonicalCore_ok",
+    "CppStd.Iostreams11.canonicalCore_not_exists",
+    "CppStd.Iostreams11.canonicalCore_err_iff",
+    "CppStd.Iostreams11.canonicalCore_isAbsolute"
+   ],
+   "gaps": "/4 is formalized by canonicalCore_not_exists (!exists(p) is an error)."
+  },
+  {
+   "label": "fs.op.copy",
+   "paragraphs": 7,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams11.copyCore",
+    "CppStd.Iostreams11.copyOptionsEc",
+    "CppStd.Iostreams11.copyOptions",
+    "CppStd.Iostreams11.copyEc",
+    "CppStd.Iostreams11.copy",
+    "CppStd.Iostreams11.copyCore_not_exists",
+    "CppStd.Iostreams11.copyCore_dir_to_file",
+    "CppStd.Iostreams11.copyCore_skip_symlink",
+    "CppStd.Iostreams11.copyCore_regular_file",
+    "CppStd.Iostreams11.copyCore_directories_only",
+    "CppStd.Iostreams11.CopyOptions.countInGroup",
+    "CppStd.Iostreams11.CopyOptions.hasExistingGroup",
+    "CppStd.Iostreams11.copy_throws_iff"
+   ],
+   "gaps": "/7 (remarks: library functions called with an error_code if applicable) is an implementation constraint without an observable model counterpart."
+  },
+  {
+   "label": "fs.op.copy.file",
+   "paragraphs": 7,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams11.copyFileCore",
+    "CppStd.Iostreams11.copyFileOptionsEc",
+    "CppStd.Iostreams11.copyFileOptions",
+    "CppStd.Iostreams11.copyFileEc",
+    "CppStd.Iostreams11.copyFile",
+    "CppStd.Iostreams11.copyFileCore_exists_none",
+    "CppStd.Iostreams11.copyFileCore_skip_existing",
+    "CppStd.Iostreams11.copyFileCore_overwrite_existing",
+    "CppStd.Iostreams11.copyFileCore_update_existing_older",
+    "CppStd.Iostreams11.copyFileCore_update_existing_newer",
+    "CppStd.Iostreams11.copyFileCore_to_dir",
+    "CppStd.Iostreams11.copyFileCore_from_dir",
+    "CppStd.Iostreams11.copyFileCore_new_file"
+   ],
+   "gaps": "/7 (complexity: at most one status(to)) is a complexity bound; the model resolves `to` once but the bound is not stated as a theorem."
+  },
+  {
+   "label": "fs.op.copy.symlink",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams11.copySymlinkCore",
+    "CppStd.Iostreams11.copySymlinkEc",
+    "CppStd.Iostreams11.copySymlink",
+    "CppStd.Iostreams11.copySymlinkCore_ok",
+    "CppStd.Iostreams11.copySymlinkCore_dir_ok",
+    "CppStd.Iostreams11.copySymlinkCore_not_symlink"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.create.directories",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.createDirectoriesCore",
+    "CppStd.Iostreams11.createDirectoriesCoreFuel",
+    "CppStd.Iostreams11.createDirectoriesEc",
+    "CppStd.Iostreams11.createDirectories",
+    "CppStd.Iostreams11.createDirectoriesCore_ok",
+    "CppStd.Iostreams11.createDirectoriesCore_exists_dir",
+    "CppStd.Iostreams11.createDirectoriesCore_parent_err",
+    "CppStd.Iostreams11.createDirectoriesParent_length",
+    "CppStd.Iostreams11.createDirectoriesCore_fuel"
+   ],
+   "gaps": "/4 (O(n) complexity) is captured by the fuel of createDirectoriesCoreFuel being p.entries.length."
+  },
+  {
+   "label": "fs.op.create.directory",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams11.createDirectoryCore",
+    "CppStd.Iostreams11.createDirectoryEc",
+    "CppStd.Iostreams11.createDirectory",
+    "CppStd.Iostreams11.createDirectoryCore_ok",
+    "CppStd.Iostreams11.createDirectoryCore_exists_dir",
+    "CppStd.Iostreams11.createDirectoryCore_exists_file",
+    "CppStd.Iostreams11.createDirectoryCore_parent_err"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.create.dir.symlk",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iostreams11.createDirectorySymlinkCore",
+    "CppStd.Iostreams11.createDirectorySymlinkEc",
+    "CppStd.Iostreams11.createDirectorySymlink",
+    "CppStd.Iostreams11.createDirectorySymlinkCore_ensures",
+    "CppStd.Iostreams11.Impl.symlinkToDirReliable_iff",
+    "CppStd.Iostreams11.createDirectorySymlinkCore_unsupported"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.create.hard.lk",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.createHardLinkCore",
+    "CppStd.Iostreams11.createHardLinkEc",
+    "CppStd.Iostreams11.createHardLink",
+    "CppStd.Iostreams11.createHardLinkCore_ensures",
+    "CppStd.Iostreams11.createHardLinkCore_dir",
+    "CppStd.Iostreams11.createHardLinkCore_unsupported",
+    "CppStd.Iostreams11.createHardLinkCore_tooManyLinks"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.create.symlink",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.createSymlinkCore",
+    "CppStd.Iostreams11.createSymlinkEc",
+    "CppStd.Iostreams11.createSymlink",
+    "CppStd.Iostreams11.createSymlinkCore_ensures",
+    "CppStd.Iostreams11.createSymlinkCore_exists",
+    "CppStd.Iostreams11.createSymlinkCore_unsupported"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.current.path",
+   "paragraphs": 8,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams11.currentPathEc",
+    "CppStd.Iostreams11.currentPath",
+    "CppStd.Iostreams11.currentPathSetCore",
+    "CppStd.Iostreams11.currentPathSetEc",
+    "CppStd.Iostreams11.currentPathSet",
+    "CppStd.Iostreams11.CurrentPathEnsures",
+    "CppStd.Iostreams11.currentPathSet_ensures",
+    "CppStd.Iostreams11.currentPath_ok",
+    "CppStd.Iostreams11.currentPathSet_throws_iff"
+   ],
+   "gaps": "/8 (note: the current path is dangerous global state) has no formal counterpart beyond the FS.cwd field."
+  },
+  {
+   "label": "fs.op.equivalent",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.Location.sameEntity",
+    "CppStd.Iostreams11.equivalentCore",
+    "CppStd.Iostreams11.equivalentCore_err_iff",
+    "CppStd.Iostreams11.equivalentCore_not_exists_error",
+    "CppStd.Iostreams11.Location.sameEntity_refl",
+    "CppStd.Iostreams11.equivalentCore_not_exists",
+    "CppStd.Iostreams11.equivalentCore_not_exists2"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.exists",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iostreams11.existsStatus",
+    "CppStd.Iostreams11.existsStatus_iff",
+    "CppStd.Iostreams11.existsStatus_iff_realType",
+    "CppStd.Iostreams11.existsCore",
+    "CppStd.Iostreams11.existsCore_true",
+    "CppStd.Iostreams11.existsCore_true_sound",
+    "CppStd.Iostreams11.not_exists_of_resolve_error",
+    "CppStd.Iostreams11.exists_of_resolve_error_unknown"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.file.size",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.fileSizeCore",
+    "CppStd.Iostreams11.fileSizeCore_regular"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.hard.lk.ct",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams11.hardLinkCountCore"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.block.file",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.isBlockFileStatus",
+    "CppStd.Iostreams11.isBlockFileEc",
+    "CppStd.Iostreams11.isBlockFile"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.char.file",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.isCharacterFileStatus",
+    "CppStd.Iostreams11.isCharacterFileEc",
+    "CppStd.Iostreams11.isCharacterFile"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.directory",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.isDirectoryStatus",
+    "CppStd.Iostreams11.isDirectoryEc",
+    "CppStd.Iostreams11.isDirectory"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.empty",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams11.isEmptyCore",
+    "CppStd.Iostreams11.isEmptyEc",
+    "CppStd.Iostreams11.isEmpty",
+    "CppStd.Iostreams11.isEmptyCore_dir",
+    "CppStd.Iostreams11.isEmptyCore_file",
+    "CppStd.Iostreams11.isEmptyCore_err"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.fifo",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.isFifoStatus",
+    "CppStd.Iostreams11.isFifoEc",
+    "CppStd.Iostreams11.isFifo"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.other",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.isOtherStatus",
+    "CppStd.Iostreams11.isOtherStatus_iff",
+    "CppStd.Iostreams11.isOtherStatus_eq",
+    "CppStd.Iostreams11.isX_partition",
+    "CppStd.Iostreams11.isOtherEc",
+    "CppStd.Iostreams11.isOther"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.regular.file",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iostreams11.isRegularFileStatus",
+    "CppStd.Iostreams11.isRegularFileStatus_not_dir_or_symlink",
+    "CppStd.Iostreams11.isRegularFileEc",
+    "CppStd.Iostreams11.isRegularFile",
+    "CppStd.Iostreams11.isXCore"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.socket",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.isSocketStatus",
+    "CppStd.Iostreams11.isSocketEc",
+    "CppStd.Iostreams11.isSocket"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.is.symlink",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.isSymlinkStatus",
+    "CppStd.Iostreams11.isSymlinkEc",
+    "CppStd.Iostreams11.isSymlink"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.last.write.time",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iostreams11.lastWriteTimeCore",
+    "CppStd.Iostreams11.lastWriteTimeEc",
+    "CppStd.Iostreams11.lastWriteTime",
+    "CppStd.Iostreams11.setLastWriteTimeCore",
+    "CppStd.Iostreams11.setLastWriteTimeEc",
+    "CppStd.Iostreams11.setLastWriteTime",
+    "CppStd.Iostreams11.lastWriteTimeCore_ok",
+    "CppStd.Iostreams11.setLastWriteTimeCore_regular",
+    "CppStd.Iostreams11.setLastWriteTimeCore_regular_unit",
+    "CppStd.Iostreams11.Impl.roundTime"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.permissions",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iostreams11.permissionsCore",
+    "CppStd.Iostreams11.permissionsOptsEc",
+    "CppStd.Iostreams11.permissionsOpts",
+    "CppStd.Iostreams11.permissionsEc",
+    "CppStd.Iostreams11.permissions",
+    "CppStd.Iostreams11.permissionsCore_replace",
+    "CppStd.Iostreams11.permissionsCore_bad_opts",
+    "CppStd.Iostreams11.PermOptions.resultingPerms",
+    "CppStd.Iostreams11.PermOptions.exactlyOne",
+    "CppStd.Iostreams11.permissions_throws_iff",
+    "CppStd.Iostreams11.permissions_is_replace",
+    "CppStd.Iostreams11.permissionsCore_is_replace"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.proximate",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.proximateCore",
+    "CppStd.Iostreams11.proximateEc",
+    "CppStd.Iostreams11.proximate",
+    "CppStd.Iostreams11.proximateCore_ok",
+    "CppStd.Iostreams11.proximateCore_err"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.read.symlink",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams11.readSymlinkCore",
+    "CppStd.Iostreams11.readSymlinkEc",
+    "CppStd.Iostreams11.readSymlink",
+    "CppStd.Iostreams11.readSymlinkCore_ok",
+    "CppStd.Iostreams11.readSymlinkCore_not_symlink"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.relative",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.relativeCore",
+    "CppStd.Iostreams11.relativeEc",
+    "CppStd.Iostreams11.relative",
+    "CppStd.Iostreams11.relativeCore_ok",
+    "CppStd.Iostreams11.relativeCore_err"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.remove",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.removeCore",
+    "CppStd.Iostreams11.removeEc",
+    "CppStd.Iostreams11.remove",
+    "CppStd.Iostreams11.FS.unlinkPrim",
+    "CppStd.Iostreams11.FS.entryAt?_removeChild",
+    "CppStd.Iostreams11.removeCore_absent_false",
+    "CppStd.Iostreams11.removeCore_symlink",
+    "CppStd.Iostreams11.removeCore_ensures",
+    "CppStd.Iostreams11.removeCore_ensures_exists"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.remove.all",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.removeAllCore",
+    "CppStd.Iostreams11.removeAllEc",
+    "CppStd.Iostreams11.removeAll",
+    "CppStd.Iostreams11.removeAllCount",
+    "CppStd.Iostreams11.removeAllCountList",
+    "CppStd.Iostreams11.removeAllCore_not_exists",
+    "CppStd.Iostreams11.removeAllCore_file",
+    "CppStd.Iostreams11.removeAllCore_ensures",
+    "CppStd.Iostreams11.removeAllCore_symlink",
+    "CppStd.Iostreams11.removeAll_throws_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.rename",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams11.renameCore",
+    "CppStd.Iostreams11.renameEc",
+    "CppStd.Iostreams11.rename",
+    "CppStd.Iostreams11.renameCore_not_exists",
+    "CppStd.Iostreams11.renameCore_same_entity",
+    "CppStd.Iostreams11.FS.renamePrim"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.resize.file",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams11.resizeFileCore",
+    "CppStd.Iostreams11.resizeFileEc",
+    "CppStd.Iostreams11.resizeFile",
+    "CppStd.Iostreams11.resizeFileCore_regular",
+    "CppStd.Iostreams11.resizeFileCore_dir"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.space",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams11.spaceCore",
+    "CppStd.Iostreams11.spaceEc",
+    "CppStd.Iostreams11.space",
+    "CppStd.Iostreams11.spaceCore_ok",
+    "CppStd.Iostreams11.spaceCore_err",
+    "CppStd.Iostreams11.SpaceInfo",
+    "CppStd.Iostreams11.Statvfs",
+    "CppStd.Iostreams11.spaceCore_available_free_independent"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.status",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Iostreams11.statusOfNode",
+    "CppStd.Iostreams11.statusEc",
+    "CppStd.Iostreams11.statusThrowing",
+    "CppStd.Iostreams11.statusEc_ok",
+    "CppStd.Iostreams11.statusEc_err",
+    "CppStd.Iostreams11.statusEc_cases",
+    "CppStd.Iostreams11.statusEc_realType",
+    "CppStd.Iostreams11.FileStatus",
+    "CppStd.Iostreams11.FS.nodePerms",
+    "CppStd.Iostreams11.FS.nodeType",
+    "CppStd.Iostreams11.statusOfNode_perms_masked",
+    "CppStd.Iostreams11.statusEc_err_notFound",
+    "CppStd.Iostreams11.statusEc_err_unknown",
+    "CppStd.Iostreams11.statusEc_err_none",
+    "CppStd.Iostreams11.FS.walk_follows_symlink"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.status.known",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iostreams11.statusKnown",
+    "CppStd.Iostreams11.statusKnown_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.symlink.status",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iostreams11.symlinkStatusEc",
+    "CppStd.Iostreams11.symlinkStatusThrowing",
+    "CppStd.Iostreams11.errorFileType",
+    "CppStd.Iostreams11.nodeType_isRealType",
+    "CppStd.Iostreams11.FS.resolveNoFollow",
+    "CppStd.Iostreams11.FS.resolveNoFollow_symlink",
+    "CppStd.Iostreams11.walk_append_last"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.temp.dir.path",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iostreams11.tempDirectoryPathCore",
+    "CppStd.Iostreams11.tempDirectoryPathEc",
+    "CppStd.Iostreams11.tempDirectoryPath",
+    "CppStd.Iostreams11.tempDirectoryPathCore_ok",
+    "CppStd.Iostreams11.FS",
+    "CppStd.Iostreams11.posixTempDirectory"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fs.op.weakly.canonical",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.weaklyCanonicalCore",
+    "CppStd.Iostreams11.weaklyCanonicalEc",
+    "CppStd.Iostreams11.weaklyCanonical",
+    "CppStd.Iostreams11.weaklyCanonicalCore_normal",
+    "CppStd.Iostreams11.weaklyCanonicalCore_of_resolves",
+    "CppStd.Iostreams11.FS.leadingExisting"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "c.files",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only; the subclauses cstdio.syn and cinttypes.syn are formalized in CStdio.lean and CFiles.lean."
+  },
+  {
+   "label": "cstdio.syn",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams11.FILE",
+    "CppStd.Iostreams11.fpos_t",
+    "CppStd.Iostreams11.OpenMode",
+    "CppStd.Iostreams11.Buffering",
+    "CppStd.Iostreams11.CstdioImpl",
+    "CppStd.Iostreams11.SeekWhence",
+    "CppStd.Iostreams11.STDC_VERSION_STDIO_H",
+    "CppStd.Iostreams11.fgetc",
+    "CppStd.Iostreams11.getc",
+    "CppStd.Iostreams11.getchar",
+    "CppStd.Iostreams11.ungetc",
+    "CppStd.Iostreams11.fgets",
+    "CppStd.Iostreams11.fputc",
+    "CppStd.Iostreams11.putc",
+    "CppStd.Iostreams11.putchar",
+    "CppStd.Iostreams11.fputs",
+    "CppStd.Iostreams11.puts",
+    "CppStd.Iostreams11.fread",
+    "CppStd.Iostreams11.fwrite",
+    "CppStd.Iostreams11.fgetpos",
+    "CppStd.Iostreams11.fsetpos",
+    "CppStd.Iostreams11.fseek",
+    "CppStd.Iostreams11.ftell",
+    "CppStd.Iostreams11.rewind",
+    "CppStd.Iostreams11.FILE.clearerr",
+    "CppStd.Iostreams11.feof",
+    "CppStd.Iostreams11.ferror",
+    "CppStd.Iostreams11.fclose",
+    "CppStd.Iostreams11.fflush",
+    "CppStd.Iostreams11.setbuf",
+    "CppStd.Iostreams11.setvbuf",
+    "CppStd.Iostreams11.fopen",
+    "CppStd.Iostreams11.freopen",
+    "CppStd.Iostreams11.cRemove",
+    "CppStd.Iostreams11.cRename",
+    "CppStd.Iostreams11.tmpfile",
+    "CppStd.Iostreams11.tmpnam",
+    "CppStd.Iostreams11.FormatSpec",
+    "CppStd.Iostreams11.FmtArg",
+    "CppStd.Iostreams11.printfOutput",
+    "CppStd.Iostreams11.Converts",
+    "CppStd.Iostreams11.printfFormat",
+    "CppStd.Iostreams11.printfWrite",
+    "CppStd.Iostreams11.ScanResult",
+    "CppStd.Iostreams11.ConvertsIn",
+    "CppStd.Iostreams11.scanfCount",
+    "CppStd.Iostreams11.ptrScanChoice",
+    "CppStd.Iostreams11.ptrScanUndefined",
+    "CppStd.Iostreams11.ptrScanBehavior",
+    "CppStd.Iostreams11.isObservableCheckpoint",
+    "CppStd.Iostreams11.TmpnamState",
+    "CppStd.Iostreams11.tmpnamNone",
+    "CppStd.Iostreams11.tmpnamNone_sequential",
+    "CppStd.Iostreams11.tmpnamNone_raced"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cinttypes.syn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams11.ImaxdivT",
+    "CppStd.Iostreams11.imaxabs",
+    "CppStd.Iostreams11.imaxdiv",
+    "CppStd.Iostreams11.leadingDigits",
+    "CppStd.Iostreams11.strtoimax",
+    "CppStd.Iostreams11.strtoumax",
+    "CppStd.Iostreams11.wcstoimax",
+    "CppStd.Iostreams11.wcstoumax",
+    "CppStd.Iostreams11.cinttypesIncludes",
+    "CppStd.Iostreams11.intmaxIsExtended",
+    "CppStd.Iostreams11.intmaxAbs",
+    "CppStd.Iostreams11.intmaxDiv",
+    "CppStd.Iostreams11.priMacros",
+    "CppStd.Iostreams11.imaxdiv_eq",
+    "CppStd.Iostreams11.imaxabs_nonneg",
+    "CppStd.Iostreams11.imaxabs_of_nonneg",
+    "CppStd.Iostreams11.imaxabs_of_neg"
+   ],
+   "gaps": "The vfprintf-style variadic and wide-character details of strtoimax are simplified (leading decimal digits only)."
+  }
+ ]
+}

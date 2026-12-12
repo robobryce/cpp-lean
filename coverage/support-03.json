@@ -1,0 +1,958 @@
+{
+ "unit": "support-03",
+ "module": "CppStd.U.Support03",
+ "labels": [
+  {
+   "label": "cmp",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "compare.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.CompareEntity",
+    "CppStd.Support03.compareSynopsis",
+    "CppStd.Support03.is_eq",
+    "CppStd.Support03.is_neq",
+    "CppStd.Support03.is_lt",
+    "CppStd.Support03.is_lteq",
+    "CppStd.Support03.is_gt",
+    "CppStd.Support03.is_gteq",
+    "CppStd.Support03.is_neq_eq",
+    "CppStd.Support03.is_lt_not_gteq",
+    "CppStd.Support03.is_lteq_not_gt",
+    "CppStd.Support03.is_lt_eq_or_gt"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.categories",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.categories.pre",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Support03.ComparisonCategory",
+    "CppStd.Support03.Ord",
+    "CppStd.Support03.Ord.int",
+    "CppStd.Support03.Ord.toOrdering",
+    "CppStd.Support03.Ord.ofSign",
+    "CppStd.Support03.Ord.ofSign_int",
+    "CppStd.Support03.Ord.ofSign_lt_iff",
+    "CppStd.Support03.Ord.ofSign_eq_iff",
+    "CppStd.Support03.Ord.ofSign_gt_iff",
+    "CppStd.Support03.Ord.ofSign_lt",
+    "CppStd.Support03.Ord.ofSign_eq",
+    "CppStd.Support03.Ord.ofSign_gt",
+    "CppStd.Support03.Ord.swap",
+    "CppStd.Support03.Ord.swap_swap",
+    "CppStd.Support03.ncmpUnordered",
+    "CppStd.Support03.CmpParam",
+    "CppStd.Support03.CmpParamChoice",
+    "CppStd.Support03.nonLiteralZeroBehavior",
+    "CppStd.Support03.Substitutable",
+    "CppStd.Support03.substitutable_of_key",
+    "CppStd.Support03.StrongOrdering.cmp",
+    "CppStd.Support03.StrongOrdering.cmp_trichotomy",
+    "CppStd.Support03.StrongOrdering.cmp_eq_iff",
+    "CppStd.Support03.StrongOrdering.cmp_lt_iff",
+    "CppStd.Support03.StrongOrdering.cmp_trans",
+    "CppStd.Support03.StrongOrdering.cmp_eq_eq0_iff"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.partialord",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Support03.PartialOrdering",
+    "CppStd.Support03.PartialOrdering.ofOrd",
+    "CppStd.Support03.PartialOrdering.ofNcmp",
+    "CppStd.Support03.PartialOrdering.less",
+    "CppStd.Support03.PartialOrdering.equivalent",
+    "CppStd.Support03.PartialOrdering.greater",
+    "CppStd.Support03.PartialOrdering.unordered",
+    "CppStd.Support03.PartialOrdering.Valid",
+    "CppStd.Support03.PartialOrdering.valid_ofOrd",
+    "CppStd.Support03.PartialOrdering.valid_unordered",
+    "CppStd.Support03.PartialOrdering.valid_iff",
+    "CppStd.Support03.PartialOrdering.classify",
+    "CppStd.Support03.PartialOrdering.classify_ofOrd",
+    "CppStd.Support03.PartialOrdering.classify_unordered",
+    "CppStd.Support03.PartialOrdering.eq0",
+    "CppStd.Support03.PartialOrdering.lt0",
+    "CppStd.Support03.PartialOrdering.gt0",
+    "CppStd.Support03.PartialOrdering.le0",
+    "CppStd.Support03.PartialOrdering.ge0",
+    "CppStd.Support03.PartialOrdering.ltR",
+    "CppStd.Support03.PartialOrdering.gtR",
+    "CppStd.Support03.PartialOrdering.leR",
+    "CppStd.Support03.PartialOrdering.geR",
+    "CppStd.Support03.PartialOrdering.spaceshipLeft",
+    "CppStd.Support03.PartialOrdering.spaceshipRight",
+    "CppStd.Support03.PartialOrdering.eq",
+    "CppStd.Support03.PartialOrdering.ne",
+    "CppStd.Support03.PartialOrdering.ltR_eq_gt0",
+    "CppStd.Support03.PartialOrdering.gtR_eq_lt0",
+    "CppStd.Support03.PartialOrdering.leR_eq_ge0",
+    "CppStd.Support03.PartialOrdering.geR_eq_le0",
+    "CppStd.Support03.PartialOrdering.lt0_iff",
+    "CppStd.Support03.PartialOrdering.eq0_iff",
+    "CppStd.Support03.PartialOrdering.gt0_iff",
+    "CppStd.Support03.PartialOrdering.le0_eq_lt_or_eq",
+    "CppStd.Support03.PartialOrdering.ge0_eq_gt_or_eq",
+    "CppStd.Support03.PartialOrdering.le0_iff",
+    "CppStd.Support03.PartialOrdering.ge0_iff",
+    "CppStd.Support03.PartialOrdering.classify_eq",
+    "CppStd.Support03.PartialOrdering.lt0_not_ge0_of_ordered",
+    "CppStd.Support03.PartialOrdering.le0_not_gt0_of_ordered",
+    "CppStd.Support03.PartialOrdering.valid_cases",
+    "CppStd.Support03.PartialOrdering.valid_ordered_classify",
+    "CppStd.Support03.PartialOrdering.less_ne_unordered",
+    "CppStd.Support03.PartialOrdering.spaceshipRight_ofOrd",
+    "CppStd.Support03.PartialOrdering.spaceshipRight_unordered",
+    "CppStd.Support03.PartialOrdering.spaceshipRight_involution",
+    "CppStd.Support03.PartialOrdering.spaceshipRight_eq_left_iff",
+    "CppStd.Support03.PartialOrdering.toOption"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.weakord",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Support03.WeakOrdering",
+    "CppStd.Support03.WeakOrdering.ofOrd",
+    "CppStd.Support03.WeakOrdering.less",
+    "CppStd.Support03.WeakOrdering.equivalent",
+    "CppStd.Support03.WeakOrdering.greater",
+    "CppStd.Support03.WeakOrdering.Valid",
+    "CppStd.Support03.WeakOrdering.valid_ofOrd",
+    "CppStd.Support03.WeakOrdering.valid_iff",
+    "CppStd.Support03.WeakOrdering.classify",
+    "CppStd.Support03.WeakOrdering.classify_ofOrd",
+    "CppStd.Support03.WeakOrdering.eq0",
+    "CppStd.Support03.WeakOrdering.lt0",
+    "CppStd.Support03.WeakOrdering.gt0",
+    "CppStd.Support03.WeakOrdering.le0",
+    "CppStd.Support03.WeakOrdering.ge0",
+    "CppStd.Support03.WeakOrdering.ltR",
+    "CppStd.Support03.WeakOrdering.gtR",
+    "CppStd.Support03.WeakOrdering.leR",
+    "CppStd.Support03.WeakOrdering.geR",
+    "CppStd.Support03.WeakOrdering.spaceshipLeft",
+    "CppStd.Support03.WeakOrdering.spaceshipRight",
+    "CppStd.Support03.WeakOrdering.eq",
+    "CppStd.Support03.WeakOrdering.ne",
+    "CppStd.Support03.WeakOrdering.toPartial",
+    "CppStd.Support03.WeakOrdering.ltR_eq_gt0",
+    "CppStd.Support03.WeakOrdering.gtR_eq_lt0",
+    "CppStd.Support03.WeakOrdering.leR_eq_ge0",
+    "CppStd.Support03.WeakOrdering.geR_eq_le0",
+    "CppStd.Support03.WeakOrdering.lt0_not_ge0",
+    "CppStd.Support03.WeakOrdering.gt0_not_le0",
+    "CppStd.Support03.WeakOrdering.le0_not_gt0",
+    "CppStd.Support03.WeakOrdering.ge0_not_lt0",
+    "CppStd.Support03.WeakOrdering.le0_eq_lt_or_eq",
+    "CppStd.Support03.WeakOrdering.ge0_eq_gt_or_eq",
+    "CppStd.Support03.WeakOrdering.lt0_iff",
+    "CppStd.Support03.WeakOrdering.eq0_iff",
+    "CppStd.Support03.WeakOrdering.gt0_iff",
+    "CppStd.Support03.WeakOrdering.valid_cases",
+    "CppStd.Support03.WeakOrdering.eq_of_valid",
+    "CppStd.Support03.WeakOrdering.spaceshipRight_ofOrd",
+    "CppStd.Support03.WeakOrdering.spaceshipRight_involution",
+    "CppStd.Support03.WeakOrdering.spaceshipRight_eq_self_iff",
+    "CppStd.Support03.WeakOrdering.cmp",
+    "CppStd.Support03.WeakOrdering.cmp_trichotomy",
+    "CppStd.Support03.WeakOrdering.cmp_antisymm",
+    "CppStd.Support03.WeakOrdering.cmp_refl",
+    "CppStd.Support03.WeakOrdering.toPartial_eq_ofOrd",
+    "CppStd.Support03.WeakOrdering.toPartial_eq0",
+    "CppStd.Support03.WeakOrdering.toPartial_lt0",
+    "CppStd.Support03.WeakOrdering.toPartial_gt0",
+    "CppStd.Support03.WeakOrdering.toPartial_le0",
+    "CppStd.Support03.WeakOrdering.toPartial_ge0",
+    "CppStd.Support03.WeakOrdering.spaceshipRight_classify",
+    "CppStd.Support03.WeakOrdering.toPartial_spaceshipRight",
+    "CppStd.Support03.WeakOrdering.toPartial_ne_unordered"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.strongord",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Support03.StrongOrdering",
+    "CppStd.Support03.StrongOrdering.ofOrd",
+    "CppStd.Support03.StrongOrdering.less",
+    "CppStd.Support03.StrongOrdering.equal",
+    "CppStd.Support03.StrongOrdering.equivalent",
+    "CppStd.Support03.StrongOrdering.greater",
+    "CppStd.Support03.StrongOrdering.equal_equiv",
+    "CppStd.Support03.StrongOrdering.Valid",
+    "CppStd.Support03.StrongOrdering.valid_ofOrd",
+    "CppStd.Support03.StrongOrdering.valid_iff",
+    "CppStd.Support03.StrongOrdering.classify",
+    "CppStd.Support03.StrongOrdering.classify_ofOrd",
+    "CppStd.Support03.StrongOrdering.eq0",
+    "CppStd.Support03.StrongOrdering.lt0",
+    "CppStd.Support03.StrongOrdering.gt0",
+    "CppStd.Support03.StrongOrdering.le0",
+    "CppStd.Support03.StrongOrdering.ge0",
+    "CppStd.Support03.StrongOrdering.ltR",
+    "CppStd.Support03.StrongOrdering.gtR",
+    "CppStd.Support03.StrongOrdering.leR",
+    "CppStd.Support03.StrongOrdering.geR",
+    "CppStd.Support03.StrongOrdering.spaceshipLeft",
+    "CppStd.Support03.StrongOrdering.spaceshipRight",
+    "CppStd.Support03.StrongOrdering.eq",
+    "CppStd.Support03.StrongOrdering.ne",
+    "CppStd.Support03.StrongOrdering.toWeak",
+    "CppStd.Support03.StrongOrdering.toPartial",
+    "CppStd.Support03.StrongOrdering.ltR_eq_gt0",
+    "CppStd.Support03.StrongOrdering.gtR_eq_lt0",
+    "CppStd.Support03.StrongOrdering.leR_eq_ge0",
+    "CppStd.Support03.StrongOrdering.geR_eq_le0",
+    "CppStd.Support03.StrongOrdering.lt0_not_ge0",
+    "CppStd.Support03.StrongOrdering.gt0_not_le0",
+    "CppStd.Support03.StrongOrdering.le0_not_gt0",
+    "CppStd.Support03.StrongOrdering.ge0_not_lt0",
+    "CppStd.Support03.StrongOrdering.le0_eq_lt_or_eq",
+    "CppStd.Support03.StrongOrdering.ge0_eq_gt_or_eq",
+    "CppStd.Support03.StrongOrdering.lt0_iff",
+    "CppStd.Support03.StrongOrdering.eq0_iff",
+    "CppStd.Support03.StrongOrdering.gt0_iff",
+    "CppStd.Support03.StrongOrdering.valid_cases",
+    "CppStd.Support03.StrongOrdering.eq_of_valid",
+    "CppStd.Support03.StrongOrdering.spaceshipRight_ofOrd",
+    "CppStd.Support03.StrongOrdering.spaceshipRight_involution",
+    "CppStd.Support03.StrongOrdering.spaceshipRight_eq_self_iff",
+    "CppStd.Support03.StrongOrdering.toWeak_eq_ofOrd",
+    "CppStd.Support03.StrongOrdering.toPartial_eq_ofOrd",
+    "CppStd.Support03.StrongOrdering.toPartial_eq_toWeak_toPartial",
+    "CppStd.Support03.StrongOrdering.toWeak_lt0",
+    "CppStd.Support03.StrongOrdering.toWeak_eq0",
+    "CppStd.Support03.StrongOrdering.toWeak_gt0",
+    "CppStd.Support03.StrongOrdering.toWeak_le0",
+    "CppStd.Support03.StrongOrdering.toWeak_ge0",
+    "CppStd.Support03.StrongOrdering.toPartial_lt0",
+    "CppStd.Support03.StrongOrdering.toPartial_eq0",
+    "CppStd.Support03.StrongOrdering.toPartial_gt0",
+    "CppStd.Support03.StrongOrdering.toPartial_le0",
+    "CppStd.Support03.StrongOrdering.toPartial_ge0"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.common",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.ComparisonCategory.convertsTo",
+    "CppStd.Support03.CommonComparisonCategory",
+    "CppStd.Support03.ComparisonCategory.common",
+    "CppStd.Support03.CommonComparisonCategory.concat",
+    "CppStd.Support03.commonComparisonCategory",
+    "CppStd.Support03.CommonComparisonCategory.concat_eq_categoryType",
+    "CppStd.Support03.commonComparisonCategory_nil",
+    "CppStd.Support03.commonComparisonCategory_of_none",
+    "CppStd.Support03.commonComparisonCategory_converts",
+    "CppStd.Support03.ComparisonCategory.common_converts"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.concept",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support03.TwoWay",
+    "CppStd.Support03.PartiallyOrderedWith",
+    "CppStd.Support03.PartiallyOrderedWith.domain_symm",
+    "CppStd.Support03.ThreeWayExprs",
+    "CppStd.Support03.ThreeWayComparableWith",
+    "CppStd.Support03.TotallyOrdered",
+    "CppStd.Support03.ConvertsToStrongOrdering",
+    "CppStd.Support03.ThreeWayComparable",
+    "CppStd.Support03.ThreeWayComparable.totally_ordered'",
+    "CppStd.Support03.CmpCatTotal",
+    "CppStd.Support03.CmpCatTotal_strong_ordering",
+    "CppStd.Support03.CmpCatTotal_weak_ordering",
+    "CppStd.Support03.ThreeWayComparableWith.trichotomy",
+    "CppStd.Support03.RevLaws",
+    "CppStd.Support03.ThreeWayComparableWith.partiallyOrderedWith",
+    "CppStd.Support03.ordExprs",
+    "CppStd.Support03.Ord.int_inj",
+    "CppStd.Support03.ordExprs_totallyOrdered",
+    "CppStd.Support03.ord_spaceship_total",
+    "CppStd.Support03.ordComparable",
+    "CppStd.Support03.ord_trichotomy",
+    "CppStd.Support03.strongOrderingRevLaws",
+    "CppStd.Support03.ord_partiallyOrderedWith"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.result",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.compareThreeWayResultSpecialization",
+    "CppStd.Support03.ThreeWayResult",
+    "CppStd.Support03.compareThreeWayResult",
+    "CppStd.Support03.compareThreeWayResult_type_iff",
+    "CppStd.Support03.compareThreeWayResult_eq_none_iff",
+    "CppStd.Support03.compareThreeWayResultT",
+    "CppStd.Support03.compareThreeWayResultT_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cmp.alg",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Support03.compareThreeWayCpo",
+    "CppStd.Support03.compareThreeWay_adl",
+    "CppStd.Support03.compareThreeWay_spaceship",
+    "CppStd.Support03.compareThreeWay_eq_none_iff",
+    "CppStd.Support03.strongOrder",
+    "CppStd.Support03.strongOrder_of_ne",
+    "CppStd.Support03.strongOrder_adl",
+    "CppStd.Support03.strongOrder_float",
+    "CppStd.Support03.strongOrder_ctw",
+    "CppStd.Support03.strongOrder_eq_none_iff",
+    "CppStd.Support03.weakOrder",
+    "CppStd.Support03.weakOrder_of_ne",
+    "CppStd.Support03.weakOrder_adl",
+    "CppStd.Support03.weakOrder_strong",
+    "CppStd.Support03.partialOrder",
+    "CppStd.Support03.partialOrder_of_ne",
+    "CppStd.Support03.partialOrder_adl",
+    "CppStd.Support03.partialOrder_weak",
+    "CppStd.Support03.partialOrder_strong_chain",
+    "CppStd.Support03.CmpOrd",
+    "CppStd.Support03.fallbackOrder",
+    "CppStd.Support03.compareStrongOrderFallback",
+    "CppStd.Support03.compareWeakOrderFallback",
+    "CppStd.Support03.fallbackPartialOrder",
+    "CppStd.Support03.comparePartialOrderFallback",
+    "CppStd.Support03.compareStrongOrderFallback_of_ne",
+    "CppStd.Support03.compareStrongOrderFallback_strong",
+    "CppStd.Support03.compareStrongOrderFallback_fallback",
+    "CppStd.Support03.fallbackOrder_eq",
+    "CppStd.Support03.fallbackOrder_lt",
+    "CppStd.Support03.fallbackOrder_gt",
+    "CppStd.Support03.fallbackPartialOrder_unordered",
+    "CppStd.Support03.fallbackPartialOrder_gt",
+    "CppStd.Support03.fallbackOrder_valid",
+    "CppStd.Support03.fallbackPartialOrder_valid",
+    "CppStd.Support03.compareStrongOrderFallback_apply",
+    "CppStd.Support03.FloatClass",
+    "CppStd.Support03.FloatClass.rank",
+    "CppStd.Support03.IEEEValue",
+    "CppStd.Support03.IEEEValue.isNaN",
+    "CppStd.Support03.IEEEValue.signedKey",
+    "CppStd.Support03.IEEEValue.WF",
+    "CppStd.Support03.ieeeLt",
+    "CppStd.Support03.ieeeEq",
+    "CppStd.Support03.IEEEValue.totalKey",
+    "CppStd.Support03.intOrd",
+    "CppStd.Support03.intOrd_lt_iff",
+    "CppStd.Support03.intOrd_eq_iff",
+    "CppStd.Support03.intOrd_gt_iff",
+    "CppStd.Support03.keyOrd",
+    "CppStd.Support03.keyOrd_trichotomy",
+    "CppStd.Support03.keyOrd_refl",
+    "CppStd.Support03.keyOrd_antisymm",
+    "CppStd.Support03.ieeeTotalOrder",
+    "CppStd.Support03.ieeeTotalOrder_trichotomy",
+    "CppStd.Support03.ieeeTotalOrder_refl",
+    "CppStd.Support03.ieeeTotalOrder_antisymm",
+    "CppStd.Support03.ieeeTotalOrder_consistent",
+    "CppStd.Support03.ieeeLt_consistent",
+    "CppStd.Support03.ieeeEq_consistent",
+    "CppStd.Support03.ieeeWeakOrder",
+    "CppStd.Support03.ieeeWeakOrder_of_total_lt",
+    "CppStd.Support03.ieeeWeakOrder_of_total_eq",
+    "CppStd.Support03.ieeeWeakOrder_trichotomy",
+    "CppStd.Support03.Iec559Type",
+    "CppStd.Support03.iec559StrongOrder",
+    "CppStd.Support03.iec559StrongOrder_trichotomy",
+    "CppStd.Support03.strongOrder_substitution_failure",
+    "CppStd.Support03.weakOrder_substitution_failure",
+    "CppStd.Support03.partialOrder_substitution_failure"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "compare.type",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Support03.typeOrderBehavior",
+    "CppStd.Support03.typeOrderRank",
+    "CppStd.Support03.typeOrderOrd",
+    "CppStd.Support03.typeOrderV",
+    "CppStd.Support03.typeOrderV_eq_of_ranked",
+    "CppStd.Support03.typeOrderV_of_unranked",
+    "CppStd.Support03.typeOrderOrd_eq_none_iff",
+    "CppStd.Support03.typeOrderOrd_of_ranked",
+    "CppStd.Support03.StrongOrdering.ofOrd_inj",
+    "CppStd.Support03.typeOrderV_refl",
+    "CppStd.Support03.typeOrderV_exists",
+    "CppStd.Support03.typeOrderV_trichotomy",
+    "CppStd.Support03.typeOrderV_antisymm",
+    "CppStd.Support03.typeOrderV_trans",
+    "CppStd.Support03.typeOrderV_irrefl",
+    "CppStd.Support03.TypeOrder",
+    "CppStd.Support03.TypeOrder.valueType",
+    "CppStd.Support03.TypeOrder.toValueType",
+    "CppStd.Support03.TypeOrder.call",
+    "CppStd.Support03.TypeOrder.toValueType_eq",
+    "CppStd.Support03.TypeOrder.call_eq",
+    "CppStd.Support03.typeOrderV'",
+    "CppStd.Support03.typeOrderSpecialization",
+    "CppStd.Support03.Declaration",
+    "CppStd.Support03.specializesTypeOrder",
+    "CppStd.Support03.typeOrder_specialization_illFormed",
+    "CppStd.Support03.specializesTypeOrder_self",
+    "CppStd.Support03.specializesTypeOrder_not_specialization",
+    "CppStd.Support03.specializesTypeOrder_other_name",
+    "CppStd.Support03.CppType",
+    "CppStd.Support03.typeOrderInstantiable",
+    "CppStd.Support03.typeOrderInstantiable_incomplete",
+    "CppStd.Support03.cppTypeOrder",
+    "CppStd.Support03.cppTypeOrder_indep_of_completeness",
+    "CppStd.Support03.rankList",
+    "CppStd.Support03.listLex",
+    "CppStd.Support03.listLex_refl",
+    "CppStd.Support03.listLex_antisymm",
+    "CppStd.Support03.listLex_trichotomy",
+    "CppStd.Support03.lexicographicTypeOrder",
+    "CppStd.Support03.lexicographicTypeOrder_refl",
+    "CppStd.Support03.lexicographicRecommendation"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.coroutine",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "support.coroutine.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.coroutineHeader"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.traits",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.traits.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.CoroutineTraits"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.traits.primary",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.HasPromiseType",
+    "CppStd.Support03.coroutineTraits",
+    "CppStd.Support03.coroutineTraits_eq_some_iff",
+    "CppStd.Support03.coroutineTraits_promise_type"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support03.CorState",
+    "CppStd.Support03.CorState.map",
+    "CppStd.Support03.Coroutine",
+    "CppStd.Support03.Coroutine.erase",
+    "CppStd.Support03.CoroutineHandle"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.refersToSame",
+    "CppStd.Support03.CoroutineHandle.refersTo",
+    "CppStd.Support03.CoroutineHandle.refersToSame_iff",
+    "CppStd.Support03.CoroutineHandle.refersTo_of_same",
+    "CppStd.Support03.CoroutineHandle.coroutineHandleSpecialization"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.con",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.toVoid",
+    "CppStd.Support03.CoroutineHandle.default",
+    "CppStd.Support03.CoroutineHandle.address_default",
+    "CppStd.Support03.CoroutineHandle.assignNullptr",
+    "CppStd.Support03.CoroutineHandle.assignNullptr_address",
+    "CppStd.Support03.CoroutineHandle.default_eq",
+    "CppStd.Support03.CoroutineHandle.default_toVoid",
+    "CppStd.Support03.CoroutineHandle.beq_default",
+    "CppStd.Support03.CoroutineHandle.fromPromise",
+    "CppStd.Support03.CoroutineHandle.fromPromise_promise",
+    "CppStd.Support03.CoroutineHandle.fromPromise_refersTo"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.conv",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.address_toVoid",
+    "CppStd.Support03.CoroutineHandle.toVoid_eq_fromAddress"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.export.import",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.address",
+    "CppStd.Support03.CoroutineHandle.fromAddress",
+    "CppStd.Support03.CoroutineHandle.fromAddress_address",
+    "CppStd.Support03.CoroutineHandle.fromAddress_of_foreign",
+    "CppStd.Support03.CoroutineHandle.fromAddress_toVoid",
+    "CppStd.Support03.CoroutineHandle.fromAddress_toVoid_address"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.observers",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.toBool",
+    "CppStd.Support03.CoroutineHandle.toBool_iff",
+    "CppStd.Support03.CoroutineHandle.done"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.resumption",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.resume",
+    "CppStd.Support03.CoroutineHandle.resume_of_suspended",
+    "CppStd.Support03.CoroutineHandle.destroy",
+    "CppStd.Support03.CoroutineHandle.destroy_destroys",
+    "CppStd.Support03.CoroutineHandle.ExecutionAgent",
+    "CppStd.Support03.CoroutineHandle.resumptionBehavior",
+    "CppStd.Support03.CoroutineHandle.resumptionBehavior_same",
+    "CppStd.Support03.CoroutineHandle.resumptionBehavior_threads",
+    "CppStd.Support03.CoroutineHandle.resumptionBehavior_other",
+    "CppStd.Support03.CoroutineHandle.resumptionBehavior_other_same",
+    "CppStd.Support03.CoroutineHandle.ResumptionConflict",
+    "CppStd.Support03.CoroutineHandle.resume_preserves_address",
+    "CppStd.Support03.CoroutineHandle.resume_preserves_address'",
+    "CppStd.Support03.CoroutineHandle.destroy_preserves_address",
+    "CppStd.Support03.CoroutineHandle.done_of_nonFinal"
+   ],
+   "gaps": "Undefined behavior when resuming a coroutine that is not suspended at a non-final suspend point, and the full multi-step execution of the body, are not modeled."
+  },
+  {
+   "label": "coroutine.handle.promise",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.promise",
+    "CppStd.Support03.CoroutineHandle.promise_of_none",
+    "CppStd.Support03.CoroutineHandle.promise_of_suspended",
+    "CppStd.Support03.CoroutineHandle.promise_of_done"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.compare",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.beq",
+    "CppStd.Support03.CoroutineHandle.cmp"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.hash",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.CoroutineHandle.hash",
+    "CppStd.Support03.CoroutineHandle.hash_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.noop",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.promise.noop",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.noopCoroutinePromise"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.noop",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.noop.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Support03.noopCoroutineHandle"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.noop.conv",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.noopCoroutine_toVoid"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.noop.observers",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.noopCoroutine_done",
+    "CppStd.Support03.noopCoroutine_toBool"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.noop.resumption",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.noopCoroutine_resume",
+    "CppStd.Support03.noopCoroutine_destroy",
+    "CppStd.Support03.noopCoroutine_toVoid_resume",
+    "CppStd.Support03.noopCoroutine_toVoid_destroy"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.noop.promise",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.noopCoroutine_promise"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.handle.noop.address",
+   "paragraphs": 2,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.noopCoroutineEquality",
+    "CppStd.Support03.noopCoroutine_invocations_equal",
+    "CppStd.Support03.noopCoroutine_address_ne_none"
+   ],
+   "gaps": "The remark that the address remains valid for the duration of the program is not modeled."
+  },
+  {
+   "label": "coroutine.noop.coroutine",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.noopCoroutineBody",
+    "CppStd.Support03.noopCoroutine",
+    "CppStd.Support03.noopCoroutine_invariant"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "coroutine.trivial.awaitables",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.Awaitable",
+    "CppStd.Support03.suspendNever",
+    "CppStd.Support03.suspendAlways",
+    "CppStd.Support03.trivialAwaitable_noValue",
+    "CppStd.Support03.suspendNever_ready",
+    "CppStd.Support03.suspendAlways_not_ready"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.runtime",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "support.runtime.general",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support03.runtimeHeaders",
+    "CppStd.Support03.getenvNoDataRace",
+    "CppStd.Support03.modifiesEnvironment",
+    "CppStd.Support03.setlocaleCallers",
+    "CppStd.Support03.setlocaleCallers_only_global",
+    "CppStd.Support03.EnvOp",
+    "CppStd.Support03.EnvOp.isWrite",
+    "CppStd.Support03.EnvOp.conflicts",
+    "CppStd.Support03.EnvOp.getenv_not_write",
+    "CppStd.Support03.EnvOp.setenv_write",
+    "CppStd.Support03.EnvOp.putenv_write",
+    "CppStd.Support03.getenv_getenv_no_conflict",
+    "CppStd.Support03.getenv_setenv_conflict",
+    "CppStd.Support03.getenv_putenv_conflict",
+    "CppStd.Support03.setenv_in_modifiesEnvironment",
+    "CppStd.Support03.putenv_in_modifiesEnvironment",
+    "CppStd.Support03.LocaleOp",
+    "CppStd.Support03.LocaleOp.conflicts",
+    "CppStd.Support03.setlocale_setlocale_conflict",
+    "CppStd.Support03.setlocale_dependent_conflict",
+    "CppStd.Support03.dependent_setlocale_conflict",
+    "CppStd.Support03.dependent_dependent_no_conflict",
+    "CppStd.Support03.callsSetlocale",
+    "CppStd.Support03.callsSetlocale_only_global",
+    "CppStd.Support03.callsSetlocale_global",
+    "CppStd.Support03.callsSetlocale_other"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "cstdarg.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.va_list",
+    "CppStd.Support03.va_start",
+    "CppStd.Support03.va_copy",
+    "CppStd.Support03.va_arg",
+    "CppStd.Support03.va_end",
+    "CppStd.Support03.va_copy_independent",
+    "CppStd.Support03.va_arg_cons",
+    "CppStd.Support03.va_arg_nil",
+    "CppStd.Support03.va_start_nil",
+    "CppStd.Support03.va_end_noop"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "csetjmp.syn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.jmp_buf",
+    "CppStd.Support03.setjmp",
+    "CppStd.Support03.longjmpReturn",
+    "CppStd.Support03.setjmp_direct",
+    "CppStd.Support03.longjmpReturn_of_ne_zero",
+    "CppStd.Support03.longjmpReturn_zero",
+    "CppStd.Support03.longjmpReturn_ne_zero",
+    "CppStd.Support03.longjmpUndefined"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "csignal.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.sig_atomic_t",
+    "CppStd.Support03.signalHandler",
+    "CppStd.Support03.Signal",
+    "CppStd.Support03.Handler",
+    "CppStd.Support03.signal",
+    "CppStd.Support03.raise",
+    "CppStd.Support03.signal_installs",
+    "CppStd.Support03.signal_other",
+    "CppStd.Support03.signal_returns_previous",
+    "CppStd.Support03.csignalSameAsC"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.signal",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Support03.SignalAction",
+    "CppStd.Support03.synchronizesWith",
+    "CppStd.Support03.HappensBefore",
+    "CppStd.Support03.signal_synchronizesWith",
+    "CppStd.Support03.handlerInvocation_happensAfter",
+    "CppStd.Support03.synchronizesWith_other",
+    "CppStd.Support03.AtomicCall",
+    "CppStd.Support03.AtomicCall.plainLockFree",
+    "CppStd.Support03.NonSignalSafeEval",
+    "CppStd.Support03.SignalSafe",
+    "CppStd.Support03.handlerInvocationBehavior",
+    "CppStd.Support03.handlerInvocationBehavior_safe",
+    "CppStd.Support03.handlerInvocationBehavior_nonSignalSafe",
+    "CppStd.Support03.plainLockFree_is_safe",
+    "CppStd.Support03.signalInHandlerEvals",
+    "CppStd.Support03.signalInHandler_signalSafe"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.c.headers",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": ""
+  },
+  {
+   "label": "support.c.headers.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.cHeadersPurpose",
+    "CppStd.Support03.cHeaders"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "complex.h.syn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.complexH",
+    "CppStd.Support03.complexHStdNames",
+    "CppStd.Support03.globalNamesOf",
+    "CppStd.Support03.complexH_global_empty",
+    "CppStd.Support03.complexH_names_not_global"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "iso646.h.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.iso646H",
+    "CppStd.Support03.iso646Keywords",
+    "CppStd.Support03.iso646Keywords_in_alternativeTokens",
+    "CppStd.Support03.iso646Keywords_not_keywords",
+    "CppStd.Support03.iso646Keywords_length"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stdalign.h.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.stdalignH",
+    "CppStd.Support03.stdalignH_keywords"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "stdbool.h.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Support03.stdboolH",
+    "CppStd.Support03.stdboolH_keywords"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "tgmath.h.syn",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Support03.tgmathH",
+    "CppStd.Support03.tgmathH_eq",
+    "CppStd.Support03.tgmathMacros",
+    "CppStd.Support03.tgmathOverload",
+    "CppStd.Support03.tgmath_overloads_provided",
+    "CppStd.Support03.tgmathH_global_empty",
+    "CppStd.Support03.tgmathH_names_not_global"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "support.c.headers.other",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Support03.cHeadersExcludedNames",
+    "CppStd.Support03.cHeaderInjectionOrder",
+    "CppStd.Support03.InjectionStyle",
+    "CppStd.Support03.cHeaderInjectionStyle",
+    "CppStd.Support03.globalVisibleNames",
+    "CppStd.Support03.globalVisibleNames_indep",
+    "CppStd.Support03.cHeaderToCname",
+    "CppStd.Support03.cHeaderToCname_stdlib",
+    "CppStd.Support03.cHeaderToCname_stdio"
+   ],
+   "gaps": ""
+  }
+ ]
+}
