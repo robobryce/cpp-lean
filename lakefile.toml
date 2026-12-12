@@ -1,0 +1,5 @@
+name = "CppStd"
+defaultTargets = ["CppStd"]
+
+[[lean_lib]]
+name = "CppStd"
