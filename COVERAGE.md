@@ -2,13 +2,153 @@
 
 Self-reported by each unit's author; see `coverage/*.json`.
 
-- Units integrated: 42/146
-- Subclauses: 783 full, 59 partial, 2661 none (of 3503)
-- Numbered paragraphs captured: 4748/4812
-- Units not integrated: intro-01, lex-01, basic-01, basic-02, basic-03, basic-04, basic-05, expressions-01, expressions-02, expressions-03, expressions-04, expressions-05, statements-01, declarations-01, declarations-02, declarations-03, declarations-04, modules-01, classes-01, classes-02, classes-03, overloading-01, overloading-02, templates-01, templates-02, templates-03, templates-05, exceptions-01, preprocessor-01, preprocessor-02, lib-intro-01, lib-intro-02, support-01, support-02, support-03, memory-03, memory-05, meta-02, meta-03, meta-04, utilities-07, containers-02, containers-03, containers-04, containers-05, containers-06, containers-08, containers-09, containers-10, containers-12, iterators-02, ranges-02, ranges-05, algorithms-03, algorithms-04, algorithms-05, algorithms-06, strings-01, strings-03, text-01, text-02, text-03, text-04, text-06, numerics-03, numerics-06, numerics-08, numerics-09, time-01, time-02, time-03, time-04, time-05, time-06, iostreams-01, iostreams-02, iostreams-03, iostreams-04, iostreams-05, iostreams-06, iostreams-07, iostreams-08, iostreams-09, iostreams-10, iostreams-11, threads-01, threads-02, threads-03, threads-04, threads-05, threads-06, threads-07, threads-08, exec-01, exec-02, exec-03, exec-04, limits-01, compatibility-01, compatibility-02, future-01, uax31-01, ub-01, ifndr-01
+- Units integrated: 81/146
+- Subclauses: 1477 full, 129 partial, 1897 none (of 3503)
+- Numbered paragraphs captured: 8600/8779
+- Units not integrated: lex-01, basic-05, expressions-04, expressions-05, statements-01, declarations-01, declarations-02, declarations-03, classes-01, classes-02, classes-03, overloading-01, templates-02, templates-05, exceptions-01, preprocessor-01, lib-intro-02, support-01, support-02, support-03, memory-03, meta-03, meta-04, containers-02, containers-03, containers-05, containers-06, containers-09, containers-10, containers-12, iterators-02, algorithms-03, algorithms-04, algorithms-05, algorithms-06, strings-01, strings-03, text-01, text-03, text-04, numerics-03, numerics-06, numerics-08, numerics-09, time-01, time-02, time-03, time-04, time-05, iostreams-02, iostreams-03, iostreams-04, iostreams-05, iostreams-06, iostreams-09, iostreams-11, threads-02, threads-03, threads-04, threads-05, exec-03, compatibility-01, compatibility-02, future-01, ub-01
 
 | Subclause | Unit | Paragraphs | Status | Gaps |
 |---|---|---|---|---|
+| intro.scope | intro-01 | 1/1 | full |  |
+| intro.refs | intro-01 | 1/1 | full | The editions are recorded as dated/undated bibliographic entries with #guards on the list of ten references; the content of the referenced standards is outside this unit. |
+| intro.defs | intro-01 | 2/2 | full | All 68 definitions are modelled as inductive/structural encodings with at least one theorem each; signatures, template heads and the nine signature contexts are modelled over an abstract expression and declaration model rather than the full grammar. |
+| intro | intro-01 | 0/0 | full | Clause heading only ([intro.compliance] and [intro.abstract] carry the content). |
+| intro.compliance | intro-01 | 0/0 | full | Clause heading with index entries only; conformance of programs and implementations is captured in [intro.compliance.general]. |
+| intro.compliance.general | intro-01 | 12/12 | full | Correct execution, limitations and the (1.8) documentation of limits are stated as predicates over the program-facts and reaction model; the library Clauses' partial definitions are modelled per entity, not per Clause. |
+| intro.abstract | intro-01 | 8/8 | full | Happens-before is modelled as the order of operations within one execution; the data-race note (undefined behavior on all participating threads) is not formalised. |
+| intro.structure | intro-01 | 5/5 | full |  |
+| syntax | intro-01 | 2/2 | full |  |
+| basic | basic-01 | 0/0 | full | Clause heading only; its content is the subclauses below. |
+| basic.pre | basic-01 | 10/10 | full | The grammar nonterminals of [basic.pre]/5 are named by `DeclarationForm`; the interpretation of a for-range-declaration and the note that a declaration is not the grammar nonterminal `declaration` are captured as data. The lookup of names denoting types or templates ([basic.pre]/4 note) is a parameter owned by [basic.lookup]. |
+| basic.def | basic-01 | 5/5 | full | Reachability of declarations ([module.reach]) is a parameter of `TranslationUnit` with a decidability witness. [basic.def]/3 and /4 are notes/examples captured as data. [basic.def]/5's object type requirement is parameterized by `TypeFacts` (incomplete/abstract/array-of-bound types, const-qualified types), not derived from a declaration model. |
+| basic.def.odr | basic-01 | 20/20 | full | Expressions are modelled by a minimal `Expr` grammar sufficient for the set of potential results. Whether a variable is usable in constant expressions, whether an expression is discarded or converted, linkage, language linkage, token sequences of definitions, and the identity of corresponding entities are parameters (Bool facts or Prop oracles) rather than computed. Odr-usability is decided by `odrUsableB` on the scope graph of `Scope.lean`; the lambda's block/contract scopes are recorded as scope fields. Diagnostic requirements of /14, /15 and /19 are stated as functions of the attachment/reachability facts. |
+| basic.scope | basic-01 | 0/0 | full | Section heading only. |
+| basic.scope.scope | basic-01 | 8/8 | full | Correspondence of declarations (/3, /4) is parameterized by type equivalence, template-parameter equivalence and the denotes function; overload resolution and the matching of partial template specializations are not modelled. The example checks of /4, /6 and /7 are data-level (#guard) checks, not parsed C++. |
+| basic.scope.pdecl | basic-01 | 17/17 | full | The locus of each declaration form is an enumerated position relative to the declaring construct (`Locus`); the examples are checked on a positional lookup model (`lookupAt`) rather than on parsed C++. /14 and /16 are notes captured as data. |
+| basic.scope.block | basic-01 | 2/2 | full | Potentially conflicting declarations and name independence are the parameters of `BlockParentConflictFree` (from [basic.scope.scope]/5-6). |
+| basic.scope.param | basic-01 | 1/1 | full | The extent of a parameter scope is enumerated per owner (`ParamScopeExtent`); the inclusion of the locus of the associated declarator is not computed. |
+| basic.scope.lambda | basic-01 | 0/0 | full | The paragraph has no \pnum; its single rule is formalized by `LambdaScope`. |
+| basic.scope.namespace | basic-01 | 1/1 | full | The inline namespace set and friend-ness of redeclarations are parameters. |
+| basic.scope.class | basic-01 | 1/1 | full | The note's example is a data-level check (`exampleC`). |
+| basic.scope.enum | basic-01 | 1/1 | full |  |
+| basic.scope.temp | basic-01 | 2/2 | full | The parent rule is stated as `nonTemplateParameterScopeParent` and related to the skipping search `parentSkippingTemplateParameterScopes` only through the theorem `templateParameterScope_onlyParent`. |
+| basic.scope.contract | basic-01 | 2/2 | full | Association of a postcondition with a function and the nearest enclosing lambda scope are parameters. |
+| basic.lookup | basic-02 | 0/0 | full | Section heading only. The shared program model (declarations, scopes, translation units, class graphs, lookup points) that all lookup subclauses use lives in Model.lean; declarations are an abstract record of facts (kind, linkage attributes, naming information) rather than a parsed syntax tree. |
+| basic.lookup.general | basic-02 | 4/4 | full | /1: declarations denoting functions or function templates and the hidden-type rule of /4 are facts of declarations (`Decl.isFunction`, kind) rather than results of overload resolution; name-independent declarations and declarations of (partial specializations of) class templates are modelled by kind. /2: the ordering of declarations (token order, import order, class-scope completions, the module/unit ordering of [module.reach]) is computed by `Program.precedes` over the scope graph; reachability within a translation unit is a parameter of `Program`. /3: the restriction to type-only declarations is computed by `discardHiddenTypes`/`discardAliasWithUnderlying` with type identity as a parameter (no structural CppType equality). The examples are checked as data-level programs. |
+| class.member.lookup | basic-02 | 11/11 | full | Lookup sets are merged along the base-class subobject graph (virtual bases shared, dominance, hiding, ambiguity, invalid lookup sets); the examples of /4-/5, /6-/7 and /9 (D/E/F, V/W/B/C/D, A/V, B1/B2 using-declarations) are checked. Ambiguity of a lookup set is decided by subobject identity (`isBaseOf` designating functions), not by a full expression-value identity; the conversion-function-id replacement of /7 (dependent conversion to non-dependent) is modelled on `Name`; /10 and /11 (defaulted/inherited constructors and the note) are captured by the kind of the declarations in the lookup set. |
+| basic.lookup.unqual | basic-02 | 6/6 | full | The scope-by-scope search (/1), class-member search with using-declarators (/2), the block-scope hiding rule (/3), the friend-declaration rule (/4) and the conversion-type-id rule (/5) are computed on the scope graph; /6 is a note whose example is a data-level check. The `nominated` namespaces of active using-directives are a fixed point computed with fuel. Declarations are not parsed, so 'name hiding' is by name identity. |
+| basic.lookup.argdep | basic-02 | 5/6 | partial | /2 is a note on parsing (name followed by `<` treated as a template-name) and is not formalized. Otherwise: the application condition (/1), associated entities (/3), associated namespaces (/4), the three-translation-unit module example (/5) and the note (/6) are captured; type template arguments and template template arguments of the arguments are parameters of `AdlContext`. |
+| basic.lookup.qual | basic-02 | 0/0 | full | Section heading only. |
+| basic.lookup.qual.general | basic-02 | 4/4 | full | Qualified lookup (/1), ignored non-type/non-template hidden declarations (/2), the `::` restriction (/3) and the type-only name rule before `~` (/4) are computed; dependence on a template parameter is a parameter of the lookup context. |
+| class.qual | basic-02 | 1/1 | full | Lookup in a class context (members, nested names, basing on the injected-class-name or a `class-key` elaborated specifier), the destructor-name rules and the restriction of a name to denote a constructor are functions over the lookup context; whether a name is a typedef-name is a declaration fact. |
+| namespace.qual | basic-02 | 4/4 | full | The search of a namespace, its inline namespace set (/1), the nomination by using-directives (/2, proved not to hide across namespaces), the `::` and nested-name-specifier rules (/3) and the alias rule (/4) are computed; the examples are data-level checks. |
+| basic.lookup.elab | basic-02 | 3/3 | full | The three outcomes of an elaborated-type-specifier lookup (nothing found, a type introduced, a non-type found) are an enumerated result; 'the name is declared to be a class' in the enclosing scope is a consequence on the program model. |
+| basic.lookup.udir | basic-02 | 1/1 | full | Nomination of namespaces by using-directives appearing before the point of lookup (and, during unqualified lookup, those in the enclosing scopes searched) is computed by `usingDirectivesPreceding`/`activeUsingDirectives`; the equivalence of a using-directive with many using-declarations is only stated in the docstring. |
+| basic.splice | basic-02 | 3/3 | full | The grammar is checked against `CppStd.Grammar.rules`; the validity conditions (/1: constant-expression designates an entity, no `.` or `->` in a member designation, value-dependent splice-specializations), the `<` disambiguation (/2) and the identity of the designated construct (/3) are predicates with the example's constructs as checks. |
+| basic.link | basic-02 | 19/19 | full | Linkage of names (/1-/7) is computed from declaration attributes (`LinkAttrs`: static, const, inline, exported, friend-of, module attachment, prior declarations) with reachability as a parameter; language linkage and the entity-identity of /1 are not modelled beyond `nameLinkage`. /8-/11: correspondence of declarations, type equality after adjustments and template-head equivalence are parameters of `LinkRules`; consistency of declarations is decided on an enumerated `EntityDescription`. /13-/19: naming an entity, exposures and TU-local entities/values are computed with fuel over `EntityFacts` (an oracle of entity facts: kinds, closure types, specializations, subobjects, reflections); whether a declaration's parts are ignored follows /14 exactly, and the /19 example is checked. The 'names an entity' relation for expressions is a record of named entities per declaration part, not a syntactic analysis. |
+| basic.memobj | basic-03 | 0/0 | full | Section heading only; the unit index (subclauses, moduleOf) and the [intro.object] examples live in the top-level module. |
+| intro.memory | basic-03 | 5/5 | full |  |
+| intro.object | basic-03 | 16/16 | full | Executable 'provides storage'/'nested within' are fuel-bounded approximations with one-directional soundness (ProvidesStorageFueled); candidate aliveness is taken at the created object's construction start. |
+| basic.align | basic-03 | 8/9 | partial | /7 is a note pointing to the library runtime pointer alignment function and dcl.align; not restated. |
+| basic.life | basic-03 | 11/12 | partial | /1 (the 'happens before' terminology) is only reflected by the totally ordered Moment model, not by a happens-before relation. |
+| basic.indet | basic-03 | 2/2 | full |  |
+| basic.stc | basic-03 | 0/0 | full | Heading only (StorageDuration.names). |
+| basic.stc.general | basic-03 | 4/4 | full |  |
+| basic.stc.static | basic-03 | 3/3 | full | /2 and /3 are notes; captured as NotEliminatedIfSideEffects and the block-static/static-data-member theorems. |
+| basic.stc.thread | basic-03 | 2/2 | full |  |
+| basic.stc.auto | basic-03 | 2/2 | full |  |
+| basic.stc.dynamic | basic-03 | 0/0 | full | Heading only. |
+| basic.stc.dynamic.general | basic-03 | 3/3 | full |  |
+| basic.stc.dynamic.allocation | basic-03 | 5/5 | full |  |
+| basic.stc.dynamic.deallocation | basic-03 | 5/5 | full |  |
+| class.temporary | basic-03 | 12/12 | full |  |
+| basic.types | basic-04 | 0/0 | full | Section heading only ([basic.types]/intro has no \pnum); the umbrella module ties the subclause models together into TypeModel. |
+| basic.types.general | basic-04 | 8/10 | partial | /1 and /6 are notes (trivially copyable types need not have unique value representations; size constancy restated) with no separate normative content; the remaining 8 paragraphs are formalized. |
+| basic.types.trivial | basic-04 | 4/4 | full |  |
+| basic.fundamental | basic-04 | 18/19 | partial | /18 is a recommendation about what implementations should not represent as std::meta::info reflections; captured only as RecommendedReflectionRepr. /4 padding-bit requirements (unspecified value, no traps) and the reference to ISO C 5.3.5.3.2 are not formalized beyond the width table. |
+| basic.extended.fp | basic-04 | 6/7 | partial | /6 is a note explaining p and the ISO/IEC 60559 naming, captured by table_storage_partition and isoName; /7 is a recommendation, captured by RecommendedExtFPNames. Literal suffix support ([lex.fcon]) and macro definition ([cpp.predefined]) are parameters. |
+| basic.compound | basic-04 | 9/9 | full | Objects, evaluations, storage durations, happens-before, reinterpret_cast and subobject structure are parameters (ClassFacts, PointerModel, PointerLifetime); pointer arithmetic itself ([expr.add]) is not modelled. |
+| basic.type.qualifier | basic-04 | 6/6 | full | /4 is a note referring to [dcl.fct] and [over.match.funcs]; function type cv-qualifiers are only named (functionTypeCv). |
+| conv.rank | basic-04 | 4/4 | full | Sets of values of floating-point types and their ordering are parameters (FloatValueSets, FloatOrder); the usual arithmetic conversions themselves belong to [expr.arith.conv]. |
+| expr | expressions-01 | 4/4 | full | Paragraphs 1-4 are covered by the Expr/Operator model, overloading note, built-in operator selection and the arithmetic-expression UB predicate; the ISO/IEC 60559 note is only summarised. |
+| expr.pre | expressions-01 | 2/2 | full | The precedence table is represented as an ordered list of levels with a derived `bindsTighter` relation; the grammar itself lives in [expr.compound] (unit expressions-02). |
+| expr.prop | expressions-01 | 0/0 | none | Section heading only: its content is the nested [basic.lval] subclause, which is recorded separately. |
+| basic.lval | expressions-01 | 11/11 | full | Paragraphs 1-11 are covered (categories, xvalue rule, prvalue temporary materialization, glvalue/prvalue result rules, modifiable lvalue, union default member, aliasing). The type-accessibility test of [basic.lval]/11 and the 'denotes U' condition of [basic.lval]/12 are taken as hypotheses/Bools rather than derived from an object model; the function-call rvalue rules of paragraph 6 are stated through `Expr.result` only for the atom/operator model. |
+| expr.type | expressions-01 | 3/3 | full | The composite pointer type (paragraph 3) is implemented for all bullets; class relationships are a `Hierarchy` parameter, pointer-to-member-of-function bullets use the same reference-relatedness predicate, and the nullptr/void cases are decided structurally. |
+| expr.context | expressions-01 | 2/2 | full | Both paragraphs are covered; the list of forms for volatile discarded-value expressions is a syntactic predicate on the `Expr` model and the `std::terminate` note is not modelled. |
+| conv | expressions-01 | 0/0 | full | Section heading only ([conv] has no \pnum of its own); its content is the subclauses [conv.general] through [conv.bool], recorded separately. The standard conversion sequence structure that the heading introduces is listed here. |
+| conv.general | expressions-01 | 8/8 | full | All 8 paragraphs covered at the level of the unit's expression/type model: the well-formedness of `T t = E;` / `bool t(E);` is a parameter (copy-initialization belongs to [dcl.init], unit declarations-04). |
+| conv.lval | expressions-01 | 4/4 | full | Paragraphs 1-4 covered; odr-use and 'potentially evaluated' are Booleans, the object model (bits validity, contained value) is abstract, and the reinterpret_cast-through-uintptr_t case for invalid volatile pointer values is a predicate `lvalueToRvaluePointerResult`. |
+| conv.array | expressions-01 | 1/1 | full | Covered; 'similar to the type of E' of the result object is a Bool parameter. |
+| conv.func | expressions-01 | 1/1 | full | Covered; function types carry no cv-qualifier/noexcept distinction in the conversion itself. |
+| conv.rval | expressions-01 | 1/1 | full | Covered; completeness is a parameter and the destructor requirement is a note only. |
+| conv.qual | expressions-01 | 5/5 | full | Paragraphs 1-5 fully covered with the cv decomposition machinery (similarity, qualification-combined type, qualification conversion relation and its `isCanonical` proof obligations); the example guards are evaluated with `#guard`. |
+| conv.prom | expressions-01 | 8/8 | full | Paragraphs 1-8 covered: ranks are an `IntRanks` parameter, enumeration promotions use an `EnumInfo` parameter (values, fixed underlying type, extended types), bit-fields a `ConvertedBitField` structure. |
+| conv.fpprom | expressions-01 | 2/2 | full | Covered (float to double, value unchanged); floating values are modelled as exact rationals in this unit. |
+| conv.integral | expressions-01 | 4/4 | full | Paragraphs 1-4 covered by `convertIntegral` (existence, congruence mod 2^N, uniqueness) with the promotion exclusion. |
+| conv.double | expressions-01 | 3/3 | full | Paragraphs 1-3 covered; exactness, range and adjacency of the floating-point destination are parameters (no IEEE-754 value model in Core). |
+| conv.fpint | expressions-01 | 2/2 | full | Paragraphs 1-2 covered; truncation uses `Rat.floor` on the rational value model, representability of the destination is the implementation's `representable`. |
+| conv.ptr | expressions-01 | 3/3 | full | Paragraphs 1-3 covered; class hierarchy, accessibility, ambiguity and virtual-base conditions are a `Hierarchy` parameter, and the 'points to a similar live object' condition is a Bool. |
+| conv.mem | expressions-01 | 2/2 | full | Paragraphs 1-2 covered with the same hierarchy parameter; 'contains the original member' is the hierarchy's `containsMember`. |
+| conv.fctptr | expressions-01 | 1/1 | full | Covered for both pointer to function and pointer to member of function type; the two ill-formed examples are captured by a guard (`functionPointerConversion` is `none`). |
+| conv.bool | expressions-01 | 1/1 | full | Covered. |
+| expr.arith.conv | expressions-01 | 1/1 | full | Covered: lvalue-to-rvalue applied first, scoped/unscoped enumeration ill-formedness cases, floating-point rank/subrank rules and integral promotion/rank rules for the common type, with integral ranks, floating-point ranks and enumeration info as parameters. |
+| expr.prim | expressions-02 | 0/0 | none | Section heading only: no numbered paragraphs of its own; its content is the subclauses below. Shared vocabulary for the unit (reference/pointer builders, ExprInfo, type adjustment, decltype rules, scopes) lives in CppStd/U/Expressions02/Basic.lean. |
+| expr.prim.grammar | expressions-02 | 0/0 | full | The grammar block is the primary-expression rule (rule_expressions_0); its alternatives are covered by the PrimaryExpr AST with a CoversRule proof. Terminals and nonterminals owned by other units (literal, this, lambda-expression, requires-expression, ...) are opaque symbols. |
+| expr.prim.literal | expressions-02 | 1/1 | full |  |
+| expr.prim.this | expressions-02 | 6/6 | full |  |
+| expr.prim.paren | expressions-02 | 1/1 | full |  |
+| expr.prim.id | expressions-02 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| expr.prim.id.general | expressions-02 | 6/6 | full |  |
+| expr.prim.id.unqual | expressions-02 | 14/15 | partial | Paragraph 10 is an example block illustrating decltype and lambda parameter deduction; its checks are expressed only through decltypeOf/lambdaParameterType on small synthetic inputs, not as a full transcription, so it is not counted as formalized. |
+| expr.prim.id.qual | expressions-02 | 8/9 | partial | Paragraph 8 is an example block (decltype((x)) in lambdas); not separately transcribed, so not counted. |
+| expr.prim.pack.index | expressions-02 | 4/4 | full |  |
+| expr.prim.id.dtor | expressions-02 | 3/3 | full |  |
+| expr.prim.lambda | expressions-02 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| expr.prim.lambda.general | expressions-02 | 6/6 | full |  |
+| expr.prim.lambda.closure | expressions-02 | 19/19 | full |  |
+| expr.prim.lambda.capture | expressions-02 | 18/18 | full |  |
+| expr.prim.fold | expressions-02 | 4/4 | full |  |
+| expr.prim.req | expressions-02 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| expr.prim.req.general | expressions-02 | 4/5 | partial | Paragraph 3 is an example block (concepts and requires-clauses); not separately transcribed. Substitution of template arguments and semantic-constraint checking are parameters (RequirementOutcome per requirement); evaluation order (lexical, short-circuit) and the resulting value are computed. |
+| expr.prim.req.simple | expressions-02 | 2/2 | full |  |
+| expr.prim.req.type | expressions-02 | 2/2 | full |  |
+| expr.prim.req.compound | expressions-02 | 2/2 | full | Substitution validity, the noexcept constant-expression value, potentially-throwing status and constraint satisfaction are Boolean parameters; the order of checks and the overall result are computed. |
+| expr.prim.req.nested | expressions-02 | 1/1 | full |  |
+| expr.prim.splice | expressions-02 | 4/4 | full |  |
+| expr.compound | expressions-02 | 0/0 | full | Section heading only: no numbered paragraphs in range; the subclause list of [expr.compound] and the coverage of every [expr.prim] grammar rule are recorded in Compound.lean. |
+| expr.post | expressions-03 | 0/0 | none | Section heading only ([expr.post] has no numbered paragraphs); the postfix-expression grammar is formalized under expr.post.general. |
+| expr.post.general | expressions-03 | 1/1 | full | The grammar of postfix-expression (12 alternatives) and expression-list is checked against CppStd.Grammar.rules; the nonterminals defined by the following subclauses are formalized in their own modules. |
+| expr.sub | expressions-03 | 3/3 | full | The comma operator sequencing of E1[E2] and the built-in subscript rules (/2, /3) are captured; the overloaded-operator rewriting of /1 and the dynamic-type rule for polymorphic class operands (/2) are parameters of the environment rather than computed. |
+| expr.call | expressions-03 | 14/15 | partial | /3 is a note (no function is implicitly declared by a call when name lookup finds nothing); it has no rule to state beyond name lookup, which is a parameter. Overload resolution (/1), the implicit object argument and the [dcl.init.ref] reference binding rules (/9, /13) enter as environment facts rather than being computed from declarations. |
+| expr.type.conv | expressions-03 | 1/1 | full | The placeholder-for-a-deduced-class-type replacement of /1 is modelled by a deduceAuto function for the example only; overload resolution in the example is modelled by a selection function on value categories. |
+| expr.ref | expressions-03 | 8/10 | partial | /3 (the note on the dot syntax being rewritten to arrow for overloaded operator->) and the paragraph on the built-in -> on pointer-to-member / the pseudo-destructor spelling are not modelled: overloaded operator->, pack-index-expressions and pseudo-destructors are parameters. Member lookup (/6), ambiguity (/7), the direct-base-class splice designation (/8) and the ambiguous-base ill-formedness/undefined behavior (/9, /10) are captured. |
+| expr.post.incr | expressions-03 | 1/1 | full | The deprecation of volatile-qualified operands ([depr.volatile.type]) is not separately formalized. |
+| expr.dynamic.cast | expressions-03 | 9/10 | partial | The note in /1 about the '>' token and the note after the example (casts during construction/destruction, [class.cdtor]) are not modelled; the runtime check (/9) is computed over a class graph with subobject paths, and /8 (lifetime undefined behavior) is stated as a DynOutcome alternative rather than derived from an object model. |
+| expr.typeid | expressions-03 | 8/9 | partial | /6 (static type, no lvalue-to-rvalue/array-to-pointer/function-to-pointer conversions, temporary materialization) is captured by representedType; /8 (std::type_info not predefined) is captured by the typeInfoDeclared parameter. The notes about destruction at end of program (/1) and [class.cdtor] (/10, unnumbered note) are not modelled. |
+| expr.static.cast | expressions-03 | 11/12 | partial | /5 (implicit conversion sequences, viable functions, aggregate first element) is an environment predicate hasImplicitConv covering class-to-class and floating/integral conversions only; the bit-field case of /3 and the array-of-unknown-bound note of /5 are not modelled. |
+| expr.reinterpret.cast | expressions-03 | 10/11 | partial | The implementation-defined mapping of pointer to integer (/3) and integer to pointer (/4), alignment, and the round-trip guarantees of /6 and /9 are not derived from a memory model; /10 (glvalue cast to reference) is captured as a kind only. |
+| expr.const.cast | expressions-03 | 7/8 | partial | CastsAwayConstness (/6) is defined in Common.lean and /7 is captured by constCastPointerOk; /8 (note on pointers to functions and member functions) is captured by the data-pointer restriction. Whether a write is undefined (/5 note) depends on the const-ness of the original object, which is a parameter. |
+| dcl.fct.def | declarations-04 | 0/0 | full | Section heading with the function-definition grammar but no numbered paragraphs; the grammar (function-definition, function-body, deleted-function-body) and its soundness/completeness with respect to Derives/DerivesSeq live in CppStd.U.Declarations04.FunctionDef.General; defaulted-function-body tokens in CppStd.U.Declarations04.FunctionDef.Default. |
+| dcl.fct.def.general | declarations-04 | 8/8 | full |  |
+| dcl.fct.def.default | declarations-04 | 6/6 | full | The tables of [dcl.fct.def.default]/3 (allowed differences for each special member kind) are modelled as SpecialMemberShape/AllowedDiff comparisons rather than as literal table data. |
+| dcl.fct.def.delete | declarations-04 | 4/4 | full |  |
+| dcl.fct.def.coroutine | declarations-04 | 15/15 | full | The replacement body, promise interactions, parameter copies, allocation/deallocation selection and sequencing are modelled as an abstract state machine and selection functions; the examples' programs are reduced to #guard checks of the model, and overload resolution ([over.match]) is a first approximation (Pre.resolveOverloaded). |
+| dcl.fct.def.replace | declarations-04 | 1/1 | full | The list of replaceable functions ([replacement.functions]) is summarized by ReplaceableFunction, not enumerated exhaustively. |
+| dcl.struct.bind | declarations-04 | 8/8 | full | The rules for U_i and T_i are modelled through QualType; the decision-variable conversion ([stmt.pre]) is only named. |
+| enum | declarations-04 | 0/0 | full | Section heading only ([enum] has no numbered paragraphs or grammar); its content is the [dcl.enum] and [enum.udecl] material. |
+| dcl.enum | declarations-04 | 12/12 | full | The underlying type with unfixed underlying type is left implementation-defined (underlyingTypeBehavior); representability uses a model width table (fundamentalWidth) rather than CppStd.Implementation; the example programs are reduced to value computations. |
+| enum.udecl | declarations-04 | 4/4 | full | Type-only lookup and splice designation are abstracted into EnumTarget rather than computed from a program. |
+| basic.namespace | declarations-04 | 0/0 | full | Section heading only; the namespace entity and tree are modelled in Pre (Namespace, Program) and in Namespace.General. |
+| basic.namespace.general | declarations-04 | 3/3 | full |  |
+| namespace.def | declarations-04 | 0/0 | full | Grammar only; the three namespace-definition forms are the constructors of NamespaceDefinition. |
+| namespace.def.general | declarations-04 | 8/8 | full | The inline namespace set is computed by a fuel-limited closure (inlineSet) over the program snapshot. |
+| namespace.unnamed | declarations-04 | 1/1 | full |  |
+| namespace.alias | declarations-04 | 4/4 | full | Lookup of the qualified-namespace-specifier is abstracted (only namespace names considered is stated, not computed). |
+| namespace.udir | declarations-04 | 7/8 | partial | Paragraph 8 (order of namespaces and relationships implied by using-directives do not affect overload resolution) is only illustrated by #guard checks; no general theorem about resolveOverloaded is proved. |
+| namespace.udecl | declarations-04 | 15/17 | partial | The notes of paragraphs 4 (a using-declarator does not suppress implicit special member declarations) and 16 (cannot resolve inherited member ambiguities) are only partly captured (predicates not derived from a class model); paragraph 12 hiding is computed on a declaration list rather than a class hierarchy. |
+| dcl.asm | declarations-04 | 1/1 | full |  |
+| dcl.link | declarations-04 | 9/10 | partial | Paragraph 9 (indirection through a pointer to C function refers to a C function) is only stated as indirectionKeepsLinkage, a definitional identity, since function types do not carry language linkage in CppStd.CppType. |
 | dcl.attr | declarations-05 | 0/0 | full |  |
 | dcl.attr.grammar | declarations-05 | 9/9 | full | Terminals of balanced-token other than brackets are opaque spellings; the appertainment target ([dcl.attr.grammar]/7) is supplied by the syntactic context of other subclauses rather than computed from a full declaration grammar. |
 | dcl.align | declarations-05 | 8/8 | full |  |
@@ -22,16 +162,123 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | dcl.attr.noreturn | declarations-05 | 4/4 | full |  |
 | dcl.attr.nouniqueaddr | declarations-05 | 2/2 | full |  |
 | dcl.attr.annotation | declarations-05 | 4/4 | full | std::meta::reflect_constant and constant evaluation are parameters (AnnotationEvaluator); the note that an annotation on a parameter-declaration of a function definition applies to both the function parameter and the variable is not modelled. |
+| module | modules-01 | 0/0 | full | Section heading only: no numbered paragraphs of its own; the notion of a module (a collection of module interface units with the same module name) is `Module`, whose well-formedness is [module.unit]/4. |
+| module.unit | modules-01 | 8/8 | full |  |
+| module.interface | modules-01 | 8/8 | full | 'Declares the same entity' and language linkage of entities are taken from the `EntityId`/`Linkage` model of `CppStd.Core`; the (not within a private-module-fragment) restrictions of /1 are modelled structurally (NestedDecl.isExported), not via the full grammar of export-declaration. |
+| module.import | modules-01 | 10/10 | full | The partition import syntax guard ([module.import]/2) is recognized by its token sequence (`import : Part ;`) rather than by a full grammar; header-unit identification and importable headers are parameters (ImportableHeaders, HeaderUnitAssignment). |
+| module.global.frag | modules-01 | 5/5 | full | Attachment of a declaration to the global module, name replacement and 'related through' equivalence are parameters of ReplacementPolicy; discarded declarations are computed with the computable closure and proved equal to the inductive notion. |
+| module.private.frag | modules-01 | 3/3 | full |  |
+| module.context | modules-01 | 9/9 | full | The ordering constraints between contributors (points of instantiation, end of translation unit, end of primary interface unit) are parameters of the context; the subclause is captured by the contributor function per instantiation kind and its subset/inclusion theorems, not by a temporal logic. |
+| module.reach | modules-01 | 6/6 | full | Which additional translation units are reachable ([module.reach]/2) is left unspecified (ReachableUnits.behavior); 'appears prior to P in the same translation unit' is computed over the modelled item sequence. |
 | class.compare | classes-04 | 0/0 | full |  |
 | class.compare.default | classes-04 | 5/5 | full | Overload resolution, expression validity/typing and access checking are parameters (Semantics) owned by [over.match]/[expr]/[class.access]; /1 'name lookups and access checks ... from a context equivalent to its function-body' is captured only as the ResolutionContext passed to those parameters. /4 note on the implicit exception specification is not modelled. /5 models bit-fields and anonymous-union members only through hasVariantMembers. |
 | class.eq | classes-04 | 4/4 | full | Placeholder return type deduction is a local model of [dcl.type.auto.deduct] restricted to a prvalue operand; side effects of element comparisons are modelled only by evaluation order/count (evalEq). |
 | class.spaceship | classes-04 | 6/6 | full | static_cast convertibility and comparison category recognition are Semantics parameters; the /1 note (ill-formed when usable candidates do not meet the requirements of the defined expression) is non-normative and not modelled. |
 | class.compare.secondary | classes-04 | 4/4 | full | The form of the rewritten expression is taken from [over.match.oper] via Candidate.rewritten; the second overload resolution is modelled with the 'usable' notion of [class.compare.default]/3 (built-in validity when the <=> result is not of class type). |
+| over.match.best | overloading-02 | 0/0 | none | Heading only; no paragraphs. |
+| over.match.best.general | overloading-02 | 4/4 | full | The final note only cross-references [over.match.viable] (outside this unit). |
+| over.best.ics | overloading-02 | 0/0 | none | Heading only; no paragraphs. |
+| over.best.ics.general | overloading-02 | 12/13 | partial | Paragraph 2 (sequences are concerned only with the type, cv-qualification and value category of the argument) is captured structurally by Operand/ICS rather than as a theorem about all other definitions. |
+| over.ics.scs | overloading-02 | 3/3 | full |  |
+| over.ics.user | overloading-02 | 4/4 | full |  |
+| over.ics.ellipsis | overloading-02 | 1/1 | full |  |
+| over.ics.ref | overloading-02 | 4/4 | full |  |
+| over.ics.list | overloading-02 | 11/11 | full |  |
+| over.ics.rank | overloading-02 | 4/4 | full | The hierarchy rules are stated over the abstract ClassHierarchy/Facts parameters (derivation and base-class subobject orderings are facts supplied by the class model, not computed here); the examples of the subclause are checked with #guard on a concrete instance. |
+| over.over | overloading-02 | 8/8 | full | The example is checked on representative cases (function pointer, variadic, member pointer, template specializations) rather than line by line. |
+| over.oper | overloading-02 | 0/0 | none | Heading only; no paragraphs. |
+| over.oper.general | overloading-02 | 10/11 | partial | The operator grammar production is represented only through the Operator enumeration and its spellings (the grammar itself belongs to the generated [expr.post] grammar); the note paragraphs are informational. |
+| over.unary | overloading-02 | 2/2 | full |  |
+| over.binary | overloading-02 | 0/0 | none | Heading only; no paragraphs. |
+| over.binary.general | overloading-02 | 2/2 | full |  |
+| over.assign | overloading-02 | 3/3 | full |  |
+| over.call | overloading-02 | 1/1 | full |  |
+| over.sub | overloading-02 | 2/2 | full |  |
+| over.ref | overloading-02 | 1/1 | full |  |
+| over.inc | overloading-02 | 0/0 | none | Heading only; no paragraphs. |
+| over.inc.general | overloading-02 | 2/2 | full |  |
+| over.inc.default | overloading-02 | 4/5 | partial | Paragraph 1 (return type deduced from `return r;` when the declared return type contains a placeholder type) is not modelled (placeholder-type deduction belongs to [dcl.fct.def.default]/[expr]), and the ill-formed example is not captured. |
+| over.built | overloading-02 | 25/25 | full | Each candidate form is generated as a list of BuiltInOp candidates for the given types; the exposition-only return type of operator->* and the semantics of the built-in operators are specified in [expr] and are not modelled. |
+| over.literal | overloading-02 | 8/8 | full | The list of reserved literal suffix identifiers is the abstract set of identifiers starting with an uppercase letter or containing `__` ([usrlit.suffix]); the example and note are informational. |
+| temp | templates-01 | 0/0 | none | introductory heading only |
+| temp.pre | templates-01 | 9/10 | partial | linkage rules are modeled on a declared `linkage` field rather than derived from storage-class and scope; reachability is not modeled |
+| temp.param | templates-01 | 21/21 | full | structural types are characterized through an abstract `ClassEnv`; the declared type of a constant parameter is an index into a type table rather than a `QualType` (Core's types carry no DecidableEq) |
+| temp.names | templates-01 | 13/15 | partial | lookup and the `template` disambiguator are modeled by a name environment function; equivalent-name rules are deferred to [temp.type] |
+| temp.arg | templates-01 | 0/0 | none | heading only; grammar recorded here |
+| temp.arg.general | templates-01 | 9/11 | partial | deduction of template arguments ([temp.deduct]) and argument-equivalence are out of range |
+| temp.arg.type | templates-01 | 2/2 | full |  |
+| temp.arg.nontype | templates-01 | 7/10 | partial | converted-constant-expression checking and the rules on subobjects, temporaries and class-type arguments are summarized by the `ConstantArgCheck` booleans |
+| temp.arg.template | templates-01 | 5/5 | full | matching of template template parameters is a structural approximation of the partial-ordering rules |
+| temp.constr | templates-01 | 0/0 | none | heading only |
+| temp.constr.general | templates-01 | 1/1 | full |  |
+| temp.constr.constr | templates-01 | 0/0 | none | heading only |
+| temp.constr.constr.general | templates-01 | 2/2 | full | satisfaction uses a fuel-based well-founded recursion with an evaluation oracle (`SatEnv.atomic`) |
+| temp.constr.op | templates-01 | 5/5 | full | short-circuiting is visible in the definition of `satisfiedF` |
+| temp.constr.atomic | templates-01 | 3/3 | full | substitution into the expression is delegated to the oracle |
+| temp.constr.concept | templates-01 | 4/4 | full |  |
+| temp.constr.fold | templates-01 | 5/5 | full |  |
+| temp.constr.decl | templates-01 | 4/4 | full | equivalence of expressions from distinct declarations is approximated by normal-form equality |
+| temp.constr.normal | templates-01 | 2/2 | full | normalization is fuel-bounded; the invalid-type IFNDR cases are represented as `none` results |
+| temp.constr.order | templates-01 | 6/6 | full |  |
+| temp.res | templates-03 | 0/0 | none | Introductory text only; no paragraphs. |
+| temp.res.general | templates-03 | 7/7 | full | Lookup is modeled over an abstract Scope/Entity model; the eight IFNDR cases are stated as a predicate on lookup facts, not derived from a full program model. |
+| temp.local | templates-03 | 7/7 | full | Injected-class-name and hiding rules are executable over an abstract declaration list; the example is checked on a hand-built Scope, not parsed source. |
+| temp.dep | templates-03 | 0/0 | none | Introductory text only; no paragraphs. |
+| temp.dep.general | templates-03 | 3/3 | full | Dependence of a name is computed from facts supplied by a Ctx record (lookup results: whether an id-expression names a member of the current instantiation, a dependent base, a template parameter, etc.); the lookup itself is not derived from a declaration table, and the fuel-based recursion is given as equations, not proved complete. Notes/examples are checks over those facts. |
+| temp.dep.type | templates-03 | 11/11 | full | Dependence of a name is computed from facts supplied by a Ctx record (lookup results: whether an id-expression names a member of the current instantiation, a dependent base, a template parameter, etc.); the lookup itself is not derived from a declaration table, and the fuel-based recursion is given as equations, not proved complete. Notes/examples are checks over those facts. |
+| temp.dep.expr | templates-03 | 9/9 | full | The bullet list is captured by the exprTypeDependent predicate (in Dependence) and this file's equational theorems and example checks; subexpression facts such as 'declared with a dependent type' are Ctx fields rather than computed from declarations. |
+| temp.dep.constexpr | templates-03 | 8/8 | full | Captured by exprValueDependent (in Dependence) with equational theorems and example checks; constant template parameter identification and 'address refers to a templated object' are Ctx facts. |
+| temp.dep.splice | templates-03 | 3/3 | full | Splice dependence is executable over the abstract expression syntax; the example's class-template arity check is a simple numeric predicate. |
+| temp.dep.namespace | templates-03 | 2/2 | full | Namespace alias dependence is a predicate over an alias table; resolution of Alias::T at instantiation is not modeled. |
+| temp.dep.temp | templates-03 | 5/5 | full | Dependent template arguments are equations over argDependent; the reference/pointer 'designates a member' condition is a Ctx fact. |
+| temp.dep.res | templates-03 | 0/0 | none | Introductory text only; no paragraphs. |
+| temp.point | templates-03 | 8/8 | full | Points of instantiation are an ordered numeric model (boundary, phase); the IFNDR rule is a predicate over an abstract meaning function. |
+| temp.dep.candidate | templates-03 | 5/5 | full | Candidate sets are modeled as records with viability and rank; visibility in module units is a boolean per declaration rather than derived from module import structure. |
 | temp.spec | templates-04 | 0/0 | none | Section heading only: no numbered paragraphs of its own; its content is the four subclauses below. |
 | temp.spec.general | templates-04 | 8/8 | full |  |
 | temp.inst | templates-04 | 18/19 | partial | /17 is a note that only points to [temp.point] for the definition of the point of instantiation; it has no content to state. Semantic facts owned by other subclauses (whether a context requires a complete type, overload resolution outcomes, constant evaluation, constraint satisfaction) enter as explicit Boolean/function parameters rather than being computed from a C++ AST. |
 | temp.explicit | templates-04 | 13/13 | full | The implementation-dependent class data mentioned in the note of /9 is not modeled. Correspondence of an explicit instantiation's declaration to the template (/6) is modeled for the declared type only; [class.dtor] destructor selection (/11) is a parameter. |
 | temp.expl.spec | templates-04 | 18/19 | partial | /8 (the 'placement of explicit specialization declarations' paragraph and its limerick) states no rule of its own, only that the rules 'above and below' depend on relative positioning; those rules are formalized under /4-/7 and [temp.spec.general]/5, so /8 has no separate declaration. The scopes in which a primary template may be defined (/3) are a parameter owned by [dcl.meaning]/[class.mem]/[temp.mem]. |
+| cpp.pragma.op | preprocessor-02 | 2/2 | full | Preprocessing tokens and translation phase 3 are not yet available from their owning units, so a local executable model (PPTok, phase3) is used: it does not produce header-name, import-keyword, module-keyword or export-keyword tokens and does not replace universal-character-names. Destringization of a raw-string operand follows the letter of the paragraph (the only characters changed are \" and \\); for plain string literals it is proven equal to escape replacement on the s-char-sequence. The removal of the four tokens is modelled as one left-to-right pass over a pp-token sequence (removePragmaOperators); the ill-formed consequence for an operand whose destringized characters end in an incomplete preprocessing token is read from [lex.phases]/3. Macro replacement in the example ([cpp.replace]) is modelled only by a local stringizing function (stringizeTokens), which is owned by preprocessor-01; the full macro expansion machinery is not modelled. |
+| library | lib-intro-01 | 0/0 | none |  |
+| library.general | lib-intro-01 | 18/18 | full | The per-category paragraphs (/5-/18) are captured by a provision summary plus the concrete components named in each paragraph; the prose motivation in them is not otherwise formalized. |
+| library.c | lib-intro-01 | 3/3 | full |  |
+| description | lib-intro-01 | 0/0 | none |  |
+| description.general | lib-intro-01 | 1/1 | full |  |
+| structure | lib-intro-01 | 0/0 | none |  |
+| structure.elements | lib-intro-01 | 1/1 | full |  |
+| structure.summary | lib-intro-01 | 2/2 | full |  |
+| structure.requirements | lib-intro-01 | 9/9 | full | The tables of expression requirements are modelled generically (ExpressionRequirement, ValidExpressions), not row by row. |
+| structure.specifications | lib-intro-01 | 8/8 | full | Recommended-practice and example paragraphs within /3-/6 are not formalized. |
+| structure.see.also | lib-intro-01 | 1/1 | full |  |
+| conventions | lib-intro-01 | 0/0 | none |  |
+| conventions.general | lib-intro-01 | 1/1 | full |  |
+| expos.only.entity | lib-intro-01 | 3/3 | full |  |
+| type.descriptions | lib-intro-01 | 0/0 | none |  |
+| type.descriptions.general | lib-intro-01 | 2/2 | full |  |
+| enumerated.types | lib-intro-01 | 3/3 | full |  |
+| bitmask.types | lib-intro-01 | 4/4 | full |  |
+| character.seq | lib-intro-01 | 0/0 | none |  |
+| character.seq.general | lib-intro-01 | 1/1 | full | Locale-dependent behaviour is modelled by predicates, not by the C locale machinery. |
+| byte.strings | lib-intro-01 | 4/4 | full |  |
+| multibyte.strings | lib-intro-01 | 3/3 | full | The decoder is an abstract interface; concrete encodings (UTF-8 etc.) are outside this subclause. |
+| customization.point.object | lib-intro-01 | 5/5 | full |  |
+| alg.func.obj | lib-intro-01 | 2/2 | full |  |
+| functions.within.classes | lib-intro-01 | 1/1 | full |  |
+| objects.within.classes | lib-intro-01 | 3/3 | full |  |
+| freestanding.item | lib-intro-01 | 7/7 | full |  |
+| requirements | lib-intro-01 | 0/0 | none |  |
+| requirements.general | lib-intro-01 | 3/3 | full |  |
+| organization | lib-intro-01 | 0/0 | none |  |
+| organization.general | lib-intro-01 | 1/1 | full |  |
+| contents | lib-intro-01 | 3/3 | full |  |
+| headers | lib-intro-01 | 11/11 | full | Table [c.annex.k.names] membership and suffix rules are verified; the [macro.names] restriction is only referenced through CppStd.Lex.isReservedAnyUse. |
+| std.modules | lib-intro-01 | 6/6 | full |  |
+| compliance | lib-intro-01 | 5/5 | full |  |
+| using | lib-intro-01 | 0/0 | none |  |
+| using.overview | lib-intro-01 | 1/1 | full |  |
+| using.headers | lib-intro-01 | 3/3 | full |  |
+| using.linkage | lib-intro-01 | 4/4 | full |  |
 | concepts | concepts-01 | 0/0 | full | Clause heading only. The listed declarations are shared infrastructure: `Lang` holds oracles for facts owned by other clauses (convertibility, common_reference_t/common_type_t, is_constructible, overload resolution for operators, swap and invoke); they are parameters, not derived from a core-language model. |
 | concepts.general | concepts-01 | 1/2 | partial | /1 (purpose of the Clause: compile-time validation of template arguments and dispatch on type properties) is introductory prose with no content to state; /2 (summary table) is data. |
 | concepts.equality | concepts-01 | 8/8 | full | Expressions are modeled abstractly (operand tree plus an input/output relation), not as C++ expressions with real evaluation; /6's 'unspecified extent of validation' is an implementation parameter. |
@@ -218,6 +465,34 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | polymorphic.assign | memory-04 | 8/8 | full |  |
 | polymorphic.obs | memory-04 | 6/6 | full |  |
 | polymorphic.swap | memory-04 | 3/3 | full |  |
+| mem.res | memory-05 | 0/0 | full | Introduction (overview of memory resources and the alignment/power-of-two vocabulary) has no numbered paragraphs; the vocabulary is formalized as the parameters of the class model. |
+| mem.res.syn | memory-05 | 0/0 | full | Header synopsis: the signatures of the abstract class are the fields of MemoryResourceClass and the public member functions. |
+| mem.res.class | memory-05 | 0/0 | full | Class synopsis: the abstract state machine of memory_resource is MemoryResourceClass; the exposition-only class AnyResource is an abbreviation. |
+| mem.res.class.general | memory-05 | 1/1 | full |  |
+| mem.res.public | memory-05 | 6/6 | full |  |
+| mem.res.private | memory-05 | 7/7 | full |  |
+| mem.res.eq | memory-05 | 1/1 | full |  |
+| mem.poly.allocator.class | memory-05 | 0/0 | full | Class synopsis: the state is the memory_resource pointer; the core-language notions sizeof/alignof/max_align_t/size_t max are the TypeLayout parameters. |
+| mem.poly.allocator.class.general | memory-05 | 2/2 | full |  |
+| mem.poly.allocator.ctor | memory-05 | 6/6 | full |  |
+| mem.poly.allocator.mem | memory-05 | 18/20 | partial | The ill-formedness remarks for T being an array of unbounded bound and the notes on over-aligned types are not restated as static constraints; new_object's construction of class types with base classes / non-default constructors is abstracted into ObjectOperations rather than the core-language object model. |
+| mem.poly.allocator.eq | memory-05 | 1/1 | full |  |
+| mem.res.global | memory-05 | 7/7 | full | The thread-safety guarantee is stated as a linearizability-style relation on call histories and proved for sequential histories; the concurrent case is assumed, not derived from an execution model. |
+| mem.res.pool | memory-05 | 0/0 | full | Introduction to the pool resource classes (overview of pooling, synchronized vs unsynchronized) has no numbered paragraphs; the shared behaviour is formalized under the following subclauses, the synchronization difference is not modeled. |
+| mem.res.pool.overview | memory-05 | 2/2 | full | The unspecified block-size granularity (a size_t multiple of a power of two) is a parameter (PoolConfig.blockSizes); the 'memory used increases monotonically' remark is not stated. |
+| mem.res.pool.options | memory-05 | 3/3 | full |  |
+| mem.res.pool.ctor | memory-05 | 4/4 | full | The difference between synchronized_pool_resource and unsynchronized_pool_resource (internal locking) is not modeled: both are the same PoolResourceState, as the draft specifies their behaviour identically. |
+| mem.res.pool.mem | memory-05 | 8/9 | partial | The rounding of the options returned by options() to an unspecified granularity is not modeled (the effective values are returned); the destructor's 'calls release()' is captured by PoolResource.destroy. |
+| mem.res.monotonic.buffer | memory-05 | 0/0 | full | Introduction to monotonic_buffer_resource (overview of the single-upstream, forward-marching allocation model) has no numbered paragraphs; the behaviour is formalized under the following subclauses. |
+| mem.res.monotonic.buffer.general | memory-05 | 1/1 | full |  |
+| mem.res.monotonic.buffer.ctor | memory-05 | 5/5 | full |  |
+| mem.res.monotonic.buffer.mem | memory-05 | 10/10 | full |  |
+| allocator.adaptor | memory-05 | 0/0 | full | Introduction (overview and the scoped_allocator_adaptor model) has no numbered paragraphs; the class is modeled by ScopedAdaptor with an AllocNode describing the nesting of outer and inner allocators. |
+| allocator.adaptor.syn | memory-05 | 1/1 | full | The synopsis of <scoped_allocator> is the signature set of AllocatorTraits/AllocNode/ScopedAdaptor; the exposition-only scoped_allocator_wrapper class is represented by AllocNode and the recursion limit by AllocNode.single_recursion. |
+| allocator.adaptor.types | memory-05 | 4/5 | partial | The member typedefs that are inherited unchanged from allocator_traits<OuterAlloc> (pointer, size_type, difference_type, value_type, ...) are not restated individually; the nested allocator_traits<scoped_allocator_adaptor> specialisation is AllocNode.traits. |
+| allocator.adaptor.cnstr | memory-05 | 7/9 | partial | The destructor (trivial) and the exact 'shall not participate in overload resolution unless is_constructible_v<OuterAlloc, const OuterAlloc&>' constraints on the converting constructor from an adaptor without inner allocators are modeled as AdaptorConstraints predicates but the ill-formed cases (default-constructibility mandates) are only partially stated. |
+| allocator.adaptor.members | memory-05 | 9/11 | partial | The paragraph giving the member types of OUTERMOST_ALLOC_TRAITS(*this) and the remarks on uses-allocator construction with allocator_traits::construct being ill-formed for a converted constant allocator are not stated; uses-allocator construction is abstracted into the usesArgs parameter of construct. |
+| scoped.adaptor.operators | memory-05 | 1/1 | full |  |
 | meta | meta-01 | 0/0 | none |  |
 | meta.general | meta-01 | 1/1 | full |  |
 | intseq | meta-01 | 0/0 | none |  |
@@ -225,6 +500,30 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | intseq.intseq | meta-01 | 1/1 | full |  |
 | intseq.make | meta-01 | 2/2 | full |  |
 | intseq.binding | meta-01 | 3/3 | full | The structured-binding protocol itself ([dcl.struct.bind]) is modelled only as far as needed to relate tuple_size, tuple_element and get. |
+| type.traits | meta-02 | 0/0 | full | Section heading only: no numbered paragraphs; its content is the subclauses below. |
+| type.traits.general | meta-02 | 2/2 | full | /2 signal-safety is captured as a purity property of trait evaluation (dependence on the oracle and the type argument only), not as a model of signal handlers. |
+| meta.rqmts | meta-02 | 5/5 | full | The C++ notions DefaultConstructible/CopyConstructible are modelled by Nonempty/id fields of the requirement records; /5 is a relation between the trait's value functions on two environments rather than a model of hypothetical completion. |
+| meta.type.synop | meta-02 | 0/0 | full | Heading with the <type_traits> synopsis (no numbered paragraphs); every class template/alias of the synopsis is listed in synopsisEntries with its subclause. |
+| meta.help | meta-02 | 1/1 | full |  |
+| meta.unary | meta-02 | 0/0 | none | Section heading only: no numbered paragraphs. |
+| meta.unary.general | meta-02 | 2/2 | full |  |
+| meta.unary.cat | meta-02 | 3/3 | full | The category of class types (union vs class) and the kind of a member pointer are taken from TypeEnv and the member type; std::meta::info is treated as a fundamental type with category .reflection ([basic.fundamental]). |
+| meta.unary.comp | meta-02 | 2/2 | full | The _v variable templates are the .value projections of the trait records; the composite traits agree with CppType.isObjectType/isScalar of CppStd.Core (isObject_agrees, isScalar_agrees). |
+| meta.unary.prop | meta-02 | 10/10 | full | Expression well-formedness, noexcept and triviality are supplied by the Lang oracle (wf/noThrow/trivial on the unevaluated statements of Basic.lean); class facts (trivially copyable, standard-layout, empty via a depth-bounded recursion on bases, polymorphic, abstract, aggregate, structural, implicit lifetime, unique object representations, virtual/trivial destructor) are fields of ClassInfo in TypeEnv; T(-1) < T(0) for is_signed/is_unsigned is computed from Implementation and SignFacts; the /5 convention that declval<T>() is a trivial non-odr-use call is not modelled as an oracle property (see DeclvalConvention in Rel.lean for [meta.rel]/4). is_empty is defined with an explicit depth argument rather than by well-founded recursion on the base graph. |
+| meta.unary.prop.query | meta-02 | 4/4 | full | alignof values of fundamental types and class alignments are oracle fields (Lang.alignOf, ClassInfo.alignment); rank and extent are computed from the type. |
+| meta.rel | meta-02 | 6/6 | full | is_base_of/is_virtual_base_of search the base graph up to TypeEnv.depth; layout compatibility and pointer-interconvertibility are oracle fields; INVOKE well-formedness and the type of COND-RES are oracle queries; the /5 example is checked with #guard on a concrete environment. |
+| meta.trans | meta-02 | 0/0 | none | Section heading only: no numbered paragraphs. |
+| meta.trans.general | meta-02 | 2/2 | full |  |
+| meta.trans.cv | meta-02 | 1/1 | full |  |
+| meta.trans.ref | meta-02 | 1/1 | full | Reference collapsing and the [defns.referenceable] guard are modelled by collapse/addRef in Transforms.lean. |
+| meta.trans.sign | meta-02 | 1/1 | full | The signed/unsigned integer type of smallest rank with the same width is found by searching the standard integer types in rank order; extended integer types are handled through Fundamental.extSigned/extUnsigned. |
+| meta.trans.arr | meta-02 | 3/3 | full |  |
+| meta.trans.ptr | meta-02 | 1/1 | full |  |
+| meta.trans.other | meta-02 | 8/8 | full | The type of `false ? declval<D1>() : declval<D2>()` and of COND-RES are oracle queries (Lang.typeOf); COMMON-REF uses a fuel bound of 2 (bullet 2 refers to bullet 1, bullet 4 to bullet 3); decay idempotence (used to show common_type yields decayed types) assumes the oracle produces no reference-to-reference types (Lang.normalTypes); basic_common_reference has no member type unless specialized; the /9 basic_common_reference specialization rules are not modelled beyond CommonTypeSpecialization for common_type. |
+| meta.logical | meta-02 | 12/12 | full | Arguments are LogicalArg records whose ::value is a Thunk, which makes the short-circuiting requirement (/2, /8) a definitional property; 'public and unambiguous base' and 'member names not hidden' are captured as Prop fields. |
+| meta.member | meta-02 | 5/5 | full | Pointer-interconvertibility of objects with the s.*m subobject and correspondence of members in a common initial sequence are oracle fields (Lang.ptrInterconvertibleMember, Lang.correspondingMembers); the /5 example's class facts are not instantiated as a concrete environment. |
+| meta.const.eval | meta-02 | 6/6 | full | Lifetime, constant-subexpression and usability-in-constant-expressions facts are oracle fields of Lang; the /6 example is modelled with OptBool and checked with #guard on exampleLang. |
+| meta.reflection | meta-02 | 0/0 | full | Section heading only (line 2654); the reflection subclause's content ([meta.syn] onwards) belongs to the next unit. |
 | utilities | utilities-01 | 0/0 | none | No numbered paragraphs; clause heading only. |
 | utilities.general | utilities-01 | 1/1 | full |  |
 | utility | utilities-01 | 0/0 | none | No numbered paragraphs; heading only. |
@@ -392,6 +691,57 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | comparisons.less.equal | utilities-06 | 2/2 | full |  |
 | comparisons.three.way | utilities-06 | 3/3 | full |  |
 | range.cmp | utilities-06 | 14/14 | full |  |
+| logical.operations | utilities-07 | 0/0 | full |  |
+| logical.operations.general | utilities-07 | 1/1 | full |  |
+| logical.operations.and | utilities-07 | 2/2 | full |  |
+| logical.operations.or | utilities-07 | 2/2 | full |  |
+| logical.operations.not | utilities-07 | 2/2 | full |  |
+| bitwise.operations | utilities-07 | 0/0 | full |  |
+| bitwise.operations.general | utilities-07 | 1/1 | full |  |
+| bitwise.operations.and | utilities-07 | 2/2 | full |  |
+| bitwise.operations.or | utilities-07 | 2/2 | full |  |
+| bitwise.operations.xor | utilities-07 | 2/2 | full |  |
+| bitwise.operations.not | utilities-07 | 2/2 | full |  |
+| func.identity | utilities-07 | 1/1 | full |  |
+| func.not.fn | utilities-07 | 8/8 | full |  |
+| func.bind.partial | utilities-07 | 10/10 | full |  |
+| func.bind | utilities-07 | 0/0 | full |  |
+| func.bind.general | utilities-07 | 0/1 | none | Index-entry-only paragraph (no normative text); the mechanism is formalized under [func.bind.bind]. |
+| func.bind.isbind | utilities-07 | 2/2 | full |  |
+| func.bind.isplace | utilities-07 | 2/2 | full |  |
+| func.bind.bind | utilities-07 | 8/8 | full |  |
+| func.bind.place | utilities-07 | 3/4 | partial | Paragraph 4 is a recommended declaration form (inline constexpr vs extern) with no semantic content to formalize. |
+| func.memfn | utilities-07 | 1/1 | full |  |
+| func.wrap | utilities-07 | 0/0 | full |  |
+| func.wrap.general | utilities-07 | 2/3 | partial | Paragraph 3 is a permission for argument aliasing and paragraph 1 an index entry; no requirement to formalize beyond the call-wrapper model. |
+| func.wrap.badcall | utilities-07 | 1/2 | partial | The virtual member const char* what() is not modelled (no exception class hierarchy in CppStd.Core). |
+| func.wrap.func | utilities-07 | 0/0 | full |  |
+| func.wrap.func.general | utilities-07 | 3/3 | full |  |
+| func.wrap.func.con | utilities-07 | 27/31 | partial | Paragraphs 6, 8 and 16 are recommended implementation notes (small-object optimization) and paragraph 19 is an example; they carry no requirement. |
+| func.wrap.func.mod | utilities-07 | 1/1 | full |  |
+| func.wrap.func.cap | utilities-07 | 1/1 | full |  |
+| func.wrap.func.inv | utilities-07 | 2/2 | full |  |
+| func.wrap.func.targ | utilities-07 | 2/2 | full |  |
+| func.wrap.func.nullptr | utilities-07 | 1/1 | full |  |
+| func.wrap.func.alg | utilities-07 | 1/1 | full |  |
+| func.wrap.move | utilities-07 | 0/0 | full |  |
+| func.wrap.move.general | utilities-07 | 2/2 | full |  |
+| func.wrap.move.class | utilities-07 | 2/2 | full |  |
+| func.wrap.move.ctor | utilities-07 | 28/28 | full |  |
+| func.wrap.move.inv | utilities-07 | 3/3 | full |  |
+| func.wrap.move.util | utilities-07 | 3/3 | full |  |
+| func.wrap.copy | utilities-07 | 0/0 | full |  |
+| func.wrap.copy.general | utilities-07 | 2/2 | full |  |
+| func.wrap.copy.class | utilities-07 | 2/2 | full |  |
+| func.wrap.copy.ctor | utilities-07 | 32/32 | full |  |
+| func.wrap.copy.inv | utilities-07 | 3/3 | full |  |
+| func.wrap.copy.util | utilities-07 | 3/3 | full |  |
+| func.wrap.ref | utilities-07 | 0/0 | full |  |
+| func.wrap.ref.general | utilities-07 | 1/1 | full |  |
+| func.wrap.ref.class | utilities-07 | 3/3 | full |  |
+| func.wrap.ref.ctor | utilities-07 | 21/21 | full |  |
+| func.wrap.ref.inv | utilities-07 | 1/1 | full |  |
+| func.wrap.ref.deduct | utilities-07 | 6/6 | full |  |
 | func.search | utilities-08 | 0/0 | full | Container subclause with no paragraphs of its own; its content is in the nested subclauses. |
 | func.search.general | utilities-08 | 3/3 | full | /1 is modelled only as the enumeration of the three searcher kinds and their list-based search specification; the named requirements of /2 (Cpp17CopyConstructible etc., owned by [utility.arg.requirements], [iterator.requirements], [hash.requirements]) are names, not expanded. Iterators are abstracted to offsets into lists throughout [func.search]. |
 | func.search.default | utilities-08 | 3/3 | full | Iterator ranges are modelled as lists and iterator pairs as offset pairs; exceptions (/2) are modelled as a set of permitted throw sources, not an exception-propagation semantics. |
@@ -422,6 +772,30 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | container.alloc.reqmts | containers-01 | 32/32 | full | allocator_traits::construct/destroy well-formedness and resulting values are parameters (ConstructModel); the notes in /2 are reflected only in docstrings. |
 | container.requirements.dataraces | containers-01 | 3/3 | full | 'Considered const' is a classification of member functions; the data-race definition of [intro.races] is approximated by same-element conflicting access. /3 is a note, captured as #guard checks. |
 | sequence.reqmts | containers-01 | 127/128 | partial | /3 ('the complexities of the expressions are sequence dependent') has no declaration: the specifications simply leave complexity unstated. Insert/erase effects are stated on element values and iterator indices; per-container invalidation and element-identity preservation are left to the container subclauses. Recommended practice (/13, /64) is a predicate on reallocation counts supplied as parameters. Amortized constant time (/70) is stated over an abstract cost relation. /2 operand conventions are captured as input types and preconditions rather than one declaration per bullet (u, n, Args/args have no separate declaration). |
+| deque | containers-04 | 0/0 | full | The class synopsis is captured as the signatures of the member specifications listed under deque.overview, deque.cons, deque.capacity, deque.modifiers and deque.erasure; the `iterator`/`const_iterator` types are modelled as indices (DequeIterator). |
+| deque.overview | containers-04 | 3/3 | full | /3 note on incomplete `T` (allocator completeness requirements) is not modelled: the element type is an arbitrary `Type u` and the allocator is an abstract type. |
+| deque.cons | containers-04 | 12/12 | full |  |
+| deque.capacity | containers-04 | 8/8 | full |  |
+| deque.modifiers | containers-04 | 6/6 | full |  |
+| deque.erasure | containers-04 | 2/2 | full |  |
+| forward.list.syn | containers-04 | 0/0 | full | Synopsis captured as the signatures of the member specifications under forward.list.overview ... forward.list.erasure. |
+| forward.list | containers-04 | 0/0 | full | Class synopsis captured by the member specifications of the following subclauses. |
+| forward.list.overview | containers-04 | 4/5 | partial | /5 (incomplete `T` with the allocator completeness requirements) is not modelled: `T` is an arbitrary `Type u`. |
+| forward.list.cons | containers-04 | 12/12 | full |  |
+| forward.list.iter | containers-04 | 3/3 | full |  |
+| forward.list.access | containers-04 | 1/1 | full |  |
+| forward.list.modifiers | containers-04 | 38/38 | full |  |
+| forward.list.ops | containers-04 | 33/33 | full |  |
+| forward.list.erasure | containers-04 | 2/2 | full |  |
+| hive.syn | containers-04 | 0/0 | full | Synopsis captured by the member specifications under hive.overview ... hive.erasure; `hive_limits` and the static capacity-limit functions are formalized (HiveLimits, isWithinHardLimits, blockCapacityHardLimits, blockCapacityDefaultLimits). |
+| hive | containers-04 | 0/0 | full | Class synopsis captured by the member specifications of the following subclauses. |
+| hive.overview | containers-04 | 7/7 | full |  |
+| hive.cons | containers-04 | 31/31 | full |  |
+| hive.capacity | containers-04 | 27/27 | full |  |
+| hive.modifiers | containers-04 | 19/19 | full |  |
+| hive.operations | containers-04 | 19/19 | full |  |
+| hive.erasure | containers-04 | 2/2 | full |  |
+| list.syn | containers-04 | 0/0 | full | The class template `list` itself is specified in [list] (unit containers-05); here only the synopsis entities are formalized: the element type/allocator parameters, operator==, operator<=> (lexicographic synth-three-way comparison with a correctness theorem), swap, erase, erase_if and pmr::list. |
 | unord | containers-07 | 0/0 | full |  |
 | unord.general | containers-07 | 2/2 | full |  |
 | unord.map.syn | containers-07 | 0/0 | full |  |
@@ -449,6 +823,38 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | container.adaptors | containers-07 | 0/0 | full |  |
 | container.adaptors.general | containers-07 | 8/8 | full | Modelling notes: 'qualifies as an input iterator / allocator' and uses_allocator_v are Bool inputs (owned by [container.reqmts], [allocator.uses.trait]); /5 is stated relative to a parameter giving the underlying containers' invalidation behaviour. |
 | queue.syn | containers-07 | 0/0 | full | No \pnum; the synopsis is captured as declaration data. Semantics of queue/priority_queue members are in [queue]/[priority.queue], outside this unit. |
+| queue | containers-08 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| queue.defn | containers-08 | 1/1 | full | The synopsis is captured as data (MemberDecl synopsis); template-parameter semantics (sequence container requirements, allocator uses-allocator construction) are abstract parameters of SeqContainer, not derived from a C++ type system. |
+| queue.cons | containers-08 | 4/4 | full | Constructors are modelled over an abstract sequence container; the requirement that the underlying container is sequence-container-like and the exception-safety guarantees (container construction semantics) are not modelled. |
+| queue.cons.alloc | containers-08 | 8/8 | full | Allocator-extended constructors are modelled as participating iff uses_allocator_v is true (allocCtor returns none otherwise); the uses-allocator construction of the underlying container itself is an opaque parameter. |
+| queue.mod | containers-08 | 1/1 | full |  |
+| queue.ops | containers-08 | 7/7 | full | Operators are total functions on abstract values; comparison of the underlying containers is a parameter. |
+| queue.special | containers-08 | 2/2 | full | Complexity is not modelled. |
+| priority.queue | containers-08 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| priqueue.overview | containers-08 | 1/1 | full | The heap property is formalised with a heap model over lists (Heap.IsHeap) with a strict weak order parameter instead of a C++ heap implementation; complexity and iterator requirements are not modelled. |
+| priqueue.cons | containers-08 | 8/8 | full | Constructors are modelled as make_heap/push_heap over a list representation (makeHeap); container/iterator requirements are parameters. |
+| priqueue.cons.alloc | containers-08 | 13/13 | full | As for the non-allocator constructors; uses-allocator participation is modelled by allocCtor. |
+| priqueue.members | containers-08 | 6/6 | full | push/pop/top/swap are specified through the heap invariants (push_isHeap, pop_isHeap, top_max) rather than operational container code; complexity is not modelled. |
+| priqueue.special | containers-08 | 2/2 | full | Complexity is not modelled. |
+| stack.syn | containers-08 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| stack | containers-08 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| stack.general | containers-08 | 1/1 | full | The requirement that the container meets sequence-container requirements with back/push_back/pop_back is a parameter (SeqContainer laws). |
+| stack.defn | containers-08 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| stack.cons | containers-08 | 4/4 | full | See queue.cons. |
+| stack.cons.alloc | containers-08 | 8/8 | full | See queue.cons.alloc. |
+| stack.mod | containers-08 | 1/1 | full |  |
+| stack.ops | containers-08 | 7/7 | full | See queue.ops. |
+| stack.special | containers-08 | 2/2 | full | Complexity is not modelled. |
+| flat.map.syn | containers-08 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| flat.map | containers-08 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| flat.map.overview | containers-08 | 6/11 | partial | Formalised: the key uniqueness (/1, StrictSorted.unique_keys: no two distinct offsets hold equivalent keys), the sorted-unique invariants (Inv, StrictSorted, keyEquiv) and the ill-formedness conditions on Key/MappedContainer value types (/8, typesWellFormed); equal key/value container sizes are a precondition of the model (Inv). Not modelled: the associative-container requirement wording (/2), exception restoration of invariants (/6), the sequence-container type constraints (/7), the undefined behaviour of non-sorted/non-unique inputs passed with sorted_unique_t, the constexpr iterator requirement (/11) and the complexity notes. |
+| flat.map.defn | containers-08 | 1/1 | full | The synopsis is captured as data (MemberDecl synopsis); the exposition-only containers struct is modelled as parallel key/value lists with iterators as offsets. |
+| flat.map.cons | containers-08 | 4/4 | full | Constructors are modelled as sort-then-unique (sortUnique) of the element sequence; requires a strict weak order (StrictWeakOrder comp) for the sortedness theorem. |
+| flat.map.cons.alloc | containers-08 | 6/6 | full | Allocator constructors participate iff uses_allocator_v holds for both containers (allocCtor, usesAllocator). |
+| flat.map.capacity | containers-08 | 2/2 | full | max_size is min of two parameters. |
+| flat.map.access | containers-08 | 16/16 | full | front/back, begin/end iterator invalidation and the iterator typedefs are modelled only as offsets (begin, endPos); the requirements on iterators being random access are not modelled. The transparent overloads (at(K&&), lookup(K&&), operator[](K&&)) are modelled as constrained Option-valued operations agreeing with the ordinary overloads when the converted key has the same find result. |
+| flat.map.modifiers | containers-08 | 38/38 | full | Single-element operations are specified as functions on the key/value lists, including the Returns clauses (the iterator returned by emplace/try_emplace/insert_or_assign points to the element with an equivalent key), the Effects clauses (try_emplace leaves the map unchanged, insert_or_assign assigns), the transparent try_emplace/insert_or_assign overloads, swap of the comparison objects (swapAll) and extract (empties the map, returns the containers). Not modelled: the notes/examples, the complexity/exception-safety guarantees; move-only insertion is identified with copy insertion. |
+| flat.map.erasure | containers-08 | 5/5 | full | erase_if is modelled as filtering the pairs (eraseIf) with the count theorem, the preservation of the invariants (eraseIf_inv, stable) and the exact number of predicate applications (eraseIfCount: c.size()); the requirement that pred is an invocable predicate type and the complexity are not modelled. |
 | mdspan.layout.stride | containers-11 | 0/0 | none |  |
 | mdspan.layout.stride.overview | containers-11 | 4/4 | full |  |
 | mdspan.layout.stride.expo | containers-11 | 4/4 | full |  |
@@ -593,6 +999,47 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | range.sized | ranges-01 | 4/4 | full |  |
 | range.view | ranges-01 | 6/7 | partial | /3 (note: a moved-from object has O(1) destruction) is not derived; the cost model does not track moved-from states. Of the /4 examples, the iterator-pair view and the container counterexample are checked; the shared_ptr and generator examples are not. |
 | range.refinements | ranges-01 | 8/8 | full | The /4 example (standard containers model common_range) is not expressed; containers are outside this unit. |
+| range.utility | ranges-02 | 0/0 | none | Synopsis only (no normative paragraphs); the declared entities are modelled in the modules for the nested subclauses. |
+| range.utility.general | ranges-02 | 1/1 | full |  |
+| range.utility.helpers | ranges-02 | 1/1 | full |  |
+| view.interface | ranges-02 | 0/0 | none | Synopsis only; the class template is modelled in the modules for view.interface.general and view.interface.members. |
+| view.interface.general | ranges-02 | 2/2 | full |  |
+| view.interface.members | ranges-02 | 6/6 | full |  |
+| range.subrange | ranges-02 | 0/0 | none | Synopsis only; modelled in the modules for range.subrange.general, range.subrange.ctor and range.subrange.access. |
+| range.subrange.general | ranges-02 | 1/1 | full |  |
+| range.subrange.ctor | ranges-02 | 7/7 | full |  |
+| range.subrange.access | ranges-02 | 10/10 | full |  |
+| range.dangling | ranges-02 | 3/3 | full |  |
+| range.elementsof | ranges-02 | 0/0 | full | Synopsis plus example (no normative paragraphs); the deduction guide and the yield semantics of the example are modelled. |
+| range.utility.conv | ranges-02 | 0/0 | none | Synopsis only; modelled in the modules for range.utility.conv.general, range.utility.conv.to and range.utility.conv.adaptors. |
+| range.utility.conv.general | ranges-02 | 5/5 | full |  |
+| range.utility.conv.to | ranges-02 | 5/5 | full |  |
+| range.utility.conv.adaptors | ranges-02 | 2/2 | full |  |
+| range.factories | ranges-02 | 0/0 | none | Synopsis only; the factories are modelled in the modules for range.factories.general through range.istream.iterator. |
+| range.factories.general | ranges-02 | 2/2 | full |  |
+| range.empty | ranges-02 | 0/0 | none | Synopsis only; modelled in the modules for range.empty.overview and range.empty.view. |
+| range.empty.overview | ranges-02 | 2/2 | full |  |
+| range.empty.view | ranges-02 | 0/0 | full | Synopsis only (no normative paragraphs); all six static members are modelled. |
+| range.single | ranges-02 | 0/0 | none | Synopsis only; modelled in the modules for range.single.overview and range.single.view. |
+| range.single.overview | ranges-02 | 3/3 | full |  |
+| range.single.view | ranges-02 | 8/8 | full |  |
+| range.iota | ranges-02 | 0/0 | none | Synopsis only; modelled in the modules for range.iota.overview through range.iota.sentinel. |
+| range.iota.overview | ranges-02 | 4/4 | full |  |
+| range.iota.view | ranges-02 | 17/17 | full |  |
+| range.iota.iterator | ranges-02 | 21/21 | full |  |
+| range.iota.sentinel | ranges-02 | 4/4 | full |  |
+| range.repeat | ranges-02 | 0/0 | none | Synopsis only; modelled in the modules for range.repeat.overview through range.repeat.iterator. |
+| range.repeat.overview | ranges-02 | 3/3 | full |  |
+| range.repeat.view | ranges-02 | 9/9 | full |  |
+| range.repeat.iterator | ranges-02 | 17/17 | full |  |
+| range.istream | ranges-02 | 0/0 | none | Synopsis only; modelled in the modules for range.istream.overview through range.istream.iterator. |
+| range.istream.overview | ranges-02 | 3/3 | full | The example is modelled with a list of values in place of a real `basic_istream`. |
+| range.istream.view | ranges-02 | 2/2 | full |  |
+| range.istream.iterator | ranges-02 | 5/5 | full |  |
+| range.adaptors | ranges-02 | 0/0 | none | Synopsis only; modelled in the modules for range.adaptors.general and range.adaptor.object. |
+| range.adaptors.general | ranges-02 | 4/4 | full |  |
+| range.adaptor.object | ranges-02 | 8/8 | full |  |
+| range.move.wrap | ranges-02 | 2/2 | full |  |
 | range.nonprop.cache | ranges-03 | 2/2 | full | constexpr-ness and the exact overload set of the special members are not modeled; the cache is modeled as an optional value with the stated differences from optional. |
 | range.adaptor.helpers | ranges-03 | 0/0 | full | No numbered paragraphs. Synopsis-only helpers; tuple-transform/tuple-for-each are modeled on a heterogeneous tuple with a type-polymorphic function, perfect forwarding and noexcept are not modeled. |
 | range.all | ranges-03 | 0/0 | full | No numbered paragraphs. Lists the shared range/iterator model (IterTag, RangeType, ViewType, Rng, Outcome) that the whole unit is built on. |
@@ -647,6 +1094,30 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | range.split.view | ranges-04 | 5/5 | full | The amortized-constant-time remark (/4) is captured as the caching behavior of begin() (second call reads the cache), not as a cost model. Types named by typedef members and deduction guides are symbolic type expressions (TyExpr), not resolved C++ types; concept satisfaction is supplied as Boolean parameters (RangeInfo/ViewInfo) rather than derived. |
 | range.split.iterator | ranges-04 | 5/5 | full |  |
 | range.split.sentinel | ranges-04 | 2/2 | full |  |
+| range.concat | ranges-05 | 0/0 | full | shared model module CppStd/U/Ranges05/Model.lean (range concepts, ViewType, Under, Pack) backing the whole unit; the sec2 paragraph itself has no text |
+| range.concat.overview | ranges-05 | 2/2 | full |  |
+| range.concat.view | ranges-05 | 9/9 | full |  |
+| range.concat.iterator | ranges-05 | 30/43 | partial | iterator_category (/2), the base() overloads (/9), the sized_sentinel_for remarks on operator- with default_sentinel (/34, /37) and the noexcept specifications (/35, /39) are not formalized; the 'Let' paragraphs introducing notation (/26, /32) are folded into the operator specifications |
+| range.counted | ranges-05 | 2/2 | full |  |
+| range.common | ranges-05 | 0/0 | none |  |
+| range.common.overview | ranges-05 | 4/4 | full |  |
+| range.common.view | ranges-05 | 1/1 | full | const overloads of begin/end share the model of the non-const ones |
+| range.reverse | ranges-05 | 0/0 | none |  |
+| range.reverse.overview | ranges-05 | 3/3 | full |  |
+| range.reverse.view | ranges-05 | 5/5 | full |  |
+| range.as.const | ranges-05 | 0/0 | none |  |
+| range.as.const.overview | ranges-05 | 3/3 | full | the optional/span/ref_view branches are modeled as adaptor kinds without per-branch element reasoning |
+| range.as.const.view | ranges-05 | 1/1 | full |  |
+| range.elements | ranges-05 | 0/0 | none |  |
+| range.elements.overview | ranges-05 | 4/4 | full |  |
+| range.elements.view | ranges-05 | 1/1 | full |  |
+| range.elements.iterator | ranges-05 | 22/22 | full |  |
+| range.elements.sentinel | ranges-05 | 6/6 | full |  |
+| range.enumerate | ranges-05 | 0/0 | none |  |
+| range.enumerate.overview | ranges-05 | 2/2 | full |  |
+| range.enumerate.view | ranges-05 | 1/1 | full |  |
+| range.enumerate.iterator | ranges-05 | 17/17 | full |  |
+| range.enumerate.sentinel | ranges-05 | 6/6 | full |  |
 | range.zip | ranges-06 | 0/0 | none | Section heading only; it has no paragraphs of its own. |
 | range.zip.overview | ranges-06 | 2/2 | full |  |
 | range.zip.view | ranges-06 | 3/3 | full | size(): the cast to make-unsigned-like-t<common_type_t<...>> is not modeled (sizes are naturals). Concepts on the constituent views are abstracted as Boolean trait records rather than derived from C++ types. |
@@ -761,6 +1232,62 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | string.starts.with | strings-02 | 1/1 | full |  |
 | string.ends.with | strings-02 | 1/1 | full |  |
 | string.contains | strings-02 | 1/1 | full |  |
+| category.numeric | text-02 | 0/0 | none | Subclause title only: no numbered paragraphs in the range. |
+| category.numeric.general | text-02 | 2/3 | partial | /3 (iostream extractors and inserters delegate to num_get/num_put) concerns istream/ostream and is not modeled. |
+| locale.num.get | text-02 | 0/0 | none | Class synopsis: captured by the structure NumGet ([locale.num.get.general]/1). |
+| locale.num.get.general | text-02 | 1/1 | full |  |
+| facet.num.get.members | text-02 | 1/1 | full |  |
+| facet.num.get.virtuals | text-02 | 9/9 | full | The grammar recognisers (isIntval etc.) are executable but the equivalence of stage 2 with the grammar is not proven. |
+| locale.nm.put | text-02 | 0/0 | none | Class synopsis: captured by the structure NumPut ([locale.nm.put.general]/1). |
+| locale.nm.put.general | text-02 | 1/1 | full |  |
+| facet.num.put.members | text-02 | 1/1 | full |  |
+| facet.num.put.virtuals | text-02 | 6/6 | full | Stage 2's grouping is checked by #guard (insertThousands_c_no_grouping proved); the general grouping theorem and the printf float conversions are parameterised by Cprintf. |
+| facet.numpunct | text-02 | 0/0 | none | Synopses: captured by Numpunct, numpunct_byname. |
+| locale.numpunct | text-02 | 0/0 | none | Synopses: captured by Numpunct. |
+| locale.numpunct.general | text-02 | 2/2 | full |  |
+| facet.numpunct.members | text-02 | 4/4 | full |  |
+| facet.numpunct.virtuals | text-02 | 6/6 | full | The explicit specializations' values are given as numpunctChar; the 'C' locale truth values are implementation-defined parameters of Numpunct. |
+| locale.numpunct.byname | text-02 | 0/0 | full |  |
+| category.collate | text-02 | 0/0 | none | Subclause title only. |
+| locale.collate | text-02 | 0/0 | none | Synopses: captured by Collate. |
+| locale.collate.general | text-02 | 2/2 | full |  |
+| locale.collate.members | text-02 | 3/3 | full |  |
+| locale.collate.virtuals | text-02 | 4/4 | full | Only the char specializations' comparison order (Char.toNat) is given as executable content; transform is axiomatised by transform_consistent/hash_consistent. |
+| locale.collate.byname | text-02 | 0/0 | full |  |
+| category.time | text-02 | 0/0 | none | Subclause title only. |
+| category.time.general | text-02 | 1/1 | full | Captured by the signatures: members take the ios_base, iostate and fill arguments and a ctype. |
+| locale.time.get | text-02 | 0/0 | none | Synopses: captured by TimeGet. |
+| locale.time.get.general | text-02 | 2/2 | full |  |
+| locale.time.get.members | text-02 | 10/10 | full |  |
+| locale.time.get.virtuals | text-02 | 8/15 | partial | Paragraphs on the required formats of do_get_weekday/do_get_monthname (names and abbreviations), do_get_time (the 24-hour and 12-hour forms) and the C-locale dependence of do_get are represented only by the signatures of TimeGet; the exact strftime-recognised inputs of do_get are implementation-defined and left as parameters. |
+| locale.time.get.byname | text-02 | 0/0 | full |  |
+| locale.time.put | text-02 | 0/0 | none | Synopses: captured by TimePut. |
+| locale.time.put.general | text-02 | 0/0 | none | No numbered paragraphs. |
+| locale.time.put.members | text-02 | 4/4 | full |  |
+| locale.time.put.virtuals | text-02 | 3/3 | full | The strftime conversion specifiers themselves are an explicit parameter (StrftimeSpec) since they are defined by the C standard. |
+| locale.time.put.byname | text-02 | 0/0 | full |  |
+| category.monetary | text-02 | 0/0 | none | Subclause title only. |
+| category.monetary.general | text-02 | 2/2 | full |  |
+| locale.money.get | text-02 | 0/0 | none | Synopses: captured by MoneyGet. |
+| locale.money.get.general | text-02 | 0/0 | none | No numbered paragraphs. |
+| locale.money.get.members | text-02 | 1/1 | full |  |
+| locale.money.get.virtuals | text-02 | 5/5 | full | The optional symbol rule 'consumed only if other characters are needed to complete the format' is approximated by consuming the pending symbol at the end of the parse. |
+| locale.money.put | text-02 | 0/0 | none | Synopses: captured by MoneyPut. |
+| locale.money.put.general | text-02 | 0/0 | none | No numbered paragraphs. |
+| locale.money.put.members | text-02 | 1/1 | full |  |
+| locale.money.put.virtuals | text-02 | 3/3 | full | sprintf("%.0Lf") is modeled by the decimal digits of the integer units; non-integral long double values are not modeled. |
+| locale.moneypunct | text-02 | 0/0 | none | Synopses: captured by Moneypunct. |
+| locale.moneypunct.general | text-02 | 4/4 | full |  |
+| locale.moneypunct.members | text-02 | 1/1 | full |  |
+| locale.moneypunct.virtuals | text-02 | 7/7 | full | Values of the required specializations other than the patterns are implementation-defined and are fields of Moneypunct. |
+| locale.moneypunct.byname | text-02 | 0/0 | full |  |
+| category.messages | text-02 | 0/0 | none | Subclause title only. |
+| category.messages.general | text-02 | 1/1 | full |  |
+| locale.messages | text-02 | 0/0 | none | Synopses: captured by Messages. |
+| locale.messages.general | text-02 | 1/1 | full |  |
+| locale.messages.members | text-02 | 3/3 | full |  |
+| locale.messages.virtuals | text-02 | 8/8 | full | The mappings from name to catalog and from (set, msgid) to message are explicit parameters. |
+| locale.messages.byname | text-02 | 0/0 | full |  |
 | re.syn | text-05 | 0/0 | full | No \pnum. Alias declarations and the class/operator signatures of this unit are modeled; the declarations of regex_match, regex_search, regex_replace, regex_iterator and regex_token_iterator belong to later subclauses ([re.alg], [re.iter]) outside this unit and are not declared here. |
 | re.const | text-05 | 0/0 | none | Parent subclause with no text of its own; content is in its children. |
 | re.const.general | text-05 | 1/1 | full |  |
@@ -791,6 +1318,31 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | re.results.all | text-05 | 1/1 | full |  |
 | re.results.swap | text-05 | 4/4 | full |  |
 | re.results.nonmember | text-05 | 1/1 | full | 'returns true only if' is read as 'if and only if'. |
+| re.alg | text-06 | 0/0 | none | Heading only (no numbered paragraphs); its content is the subclauses re.except, re.alg.match, re.alg.search, re.alg.replace. |
+| re.except | text-06 | 1/1 | full |  |
+| re.alg.match | text-06 | 7/8 | partial | Paragraph 1 (the BidirectionalIterator concept expectation) is not modelled as a concept constraint: the character sequence is abstracted to a list and the match engine is the `Matcher` oracle. The table of /4 is `MatchEffects`; the unspecified effect on `m` when returning false (/3) is only constrained by ready/size/empty as the draft states. |
+| re.alg.search | text-06 | 7/8 | partial | Paragraph 1 (the BidirectionalIterator concept expectation) is not modelled as a concept constraint; the sequence is a list and the engine is the `Matcher` oracle. |
+| re.alg.replace | text-06 | 6/6 | full | `m.format(out, fmt, flags)` is left abstract as a `Formatter` (the format specification is [re.format], outside this unit); the output is modeled as the list of characters written through `out`. |
+| re.iter | text-06 | 0/0 | none | Heading only (no numbered paragraphs); its content is re.regiter and re.tokiter. |
+| re.regiter | text-06 | 0/0 | full | Heading with the class synopsis; the synopsis types are the `RegexIter` inductive and its members below. |
+| re.regiter.general | text-06 | 2/2 | full | The iterator/customization-point and ctype requirements of /1 are represented only by `iteratorConcept`/`valueType` (the iterator concepts themselves are owned by [iterator.concepts]). |
+| re.regiter.cnstr | text-06 | 2/2 | full |  |
+| re.regiter.comp | text-06 | 1/1 | full |  |
+| re.regiter.deref | text-06 | 2/2 | full |  |
+| re.regiter.incr | text-06 | 8/8 | full | The equality operator on `value_type`/`match_results` used for the `start == last` comparison of /3 is left abstract (the `continueFrom` search and the `holdsZeroLengthMatch` case split model the algorithm). |
+| re.tokiter | text-06 | 0/0 | full | Heading with the class synopsis; the synopsis types are the `TokIter` inductive and its members below. |
+| re.tokiter.general | text-06 | 8/9 | partial | The notes and examples of /1–/9 (the end-of-sequence and suffix iterator examples) are not turned into executable checks: the match engine is an oracle, so no concrete example can be evaluated. |
+| re.tokiter.cnstr | text-06 | 4/4 | full |  |
+| re.tokiter.comp | text-06 | 1/1 | full |  |
+| re.tokiter.deref | text-06 | 2/2 | full |  |
+| re.tokiter.incr | text-06 | 7/7 | full |  |
+| re.grammar | text-06 | 13/14 | partial | Paragraph 6 (POSIX equivalence remark) has no formal content. The ECMA-262 base grammar itself is not formalized (only the modifications); the error code thrown for invalid names is not specified by the draft and is modeled as `error_ctype`/`error_collate`; the largest code unit value of a `UnicodeEscapeSequence` is modeled as 0x10FFFF for `charT = char32_t`. |
+| text.c.strings | text-06 | 0/0 | full | Heading only (no numbered paragraphs). |
+| cctype.syn | text-06 | 1/1 | full | The ISO C 7.4 semantics are a parameter (`CctypeSemantics`), as the draft delegates them to the C standard. |
+| cwctype.syn | text-06 | 1/1 | full | The ISO C 7.32 semantics and the values of `wint_t`, `wctrans_t`, `wctype_t` and `WEOF` are parameters (`CwctypeSemantics`). |
+| cwchar.syn | text-06 | 2/2 | full | Variadic parameters are recorded by a flag rather than modelled; the ISO C 7.31 semantics are a parameter (`CwcharSemantics`). |
+| cuchar.syn | text-06 | 1/1 | full | The ISO C 7.30 semantics are a parameter (`MbWcsSemantics`). |
+| c.mb.wcs | text-06 | 6/6 | full | The C standard library semantics of every function (/2, /3, /4, /5 Effects) are a parameter (`MbWcsSemantics`); the data-race remarks are formalized as the `MayIntroduceDataRace` relation on pairs of calls. |
 | numerics | numerics-01 | 0/0 | none | Clause heading only; no paragraphs or entities of its own. |
 | numerics.general | numerics-01 | 1/2 | partial | /1 is an introductory sentence with no formalizable content. |
 | numeric.requirements | numerics-01 | 4/4 | full |  |
@@ -954,3 +1506,339 @@ Self-reported by each unit's author; see `coverage/*.json`.
 | numerics.c | numerics-10 | 0/0 | none | Heading only; no paragraphs. |
 | stdckdint.h.syn | numerics-10 | 1/1 | full | The single paragraph is a cross-reference to ISO C 7.20; the synopsis (macro and three function templates) is what is formalized. |
 | numerics.c.ckdint | numerics-10 | 2/2 | full | The ISO C 7.20 semantics are written out directly (exact result, wrap to type1, overflow flag) instead of being an abstract parameter; bit-precise and enumeration operand exclusions of ISO C are not modelled beyond the Mandates. |
+| time.parse | time-06 | 17/17 | full | The parser models one locale (names, AM/PM, date/time representations, alternative numbers) as a parameter; %S with a precision not convertible to seconds takes its width from an implementation parameter (ParseImpl.secondsWidth); ISO week-calendar composition (%G/%V/%u) and the derivation of a time_point or calendar value from the collected fields are not computed (fields are collected and checked for completeness/range, not converted into a chrono value); the locale-delegated flags are expanded a bounded number of rounds (localeDepth) instead of via a real strftime. |
+| time.hash | time-06 | 5/5 | full |  |
+| ctime.syn | time-06 | 2/2 | full | clock_t/time_t and the struct definitions are taken from the C standard library (C23 7.29) and are only named, not modelled; the optional macros' values are the C standard's. |
+| input.output | iostreams-01 | 0/0 | none | Clause heading only; no numbered paragraphs. |
+| input.output.general | iostreams-01 | 2/2 | full |  |
+| iostreams.requirements | iostreams-01 | 0/0 | none | Section heading only: no numbered paragraphs of its own; its content is the subclauses below. |
+| iostream.limits.imbue | iostreams-01 | 1/1 | full |  |
+| stream.types | iostreams-01 | 2/2 | full |  |
+| iostreams.limits.pos | iostreams-01 | 3/3 | full |  |
+| iostreams.threadsafety | iostreams-01 | 2/2 | full |  |
+| iostream.forward | iostreams-01 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| iosfwd.syn | iostreams-01 | 1/1 | full |  |
+| iostream.forward.overview | iostreams-01 | 9/9 | full | /8 (the note on the apparent circularity between streampos and char_traits<char>) is captured as the absence of a cycle in the pos_type graph plus the 'implementation may substitute equivalent types' permission; the example of /7 is captured by posAliases. |
+| iostream.objects | iostreams-01 | 0/0 | none | Section heading only: no numbered paragraphs of its own. |
+| iostream.syn | iostreams-01 | 0/0 | full | Synopsis only; the includes and the eight extern declarations are data, checked against the draft. |
+| iostream.objects.overview | iostreams-01 | 7/7 | full | /6: the C standard library semantics of mixing wide and narrow operations on a FILE is a parameter (MixingSemantics / CMixing), not derived from the C standard. /7: 'synchronized' and the formatted/unformatted input and output functions of [istream]/[ostream] are parameters of StandardStreamConcurrency. |
+| narrow.stream.objects | iostreams-01 | 6/6 | full | The 'otherwise the same as required for basic_ios<char>::init' clause is modelled by taking the state established by init as a parameter (InitSpec). |
+| wide.stream.objects | iostreams-01 | 6/6 | full | As for the narrow objects, the basic_ios<wchar_t>::init state is a parameter (InitSpec). |
+| span.streams | iostreams-07 | 0/0 | none | Section heading only ([span.streams.overview] holds its note). |
+| span.streams.overview | iostreams-07 | 1/1 | full |  |
+| spanstream.syn | iostreams-07 | 0/0 | full | Header synopsis: no numbered paragraphs; the declaration list (4 class templates, 4 swap functions, 8 aliases) is data. |
+| spanbuf | iostreams-07 | 0/0 | none | Section heading only. |
+| spanbuf.general | iostreams-07 | 2/2 | full | The exposition-only `mode` and `buf` are the `mode`/`buf` fields of `SpanBuf`. |
+| spanbuf.cons | iostreams-07 | 3/3 | full | Whether the move source is empty is implementation-defined: modelled by the `emptied` Boolean parameter of `moveConstructModel`. |
+| spanbuf.assign | iostreams-07 | 3/3 | full |  |
+| spanbuf.members | iostreams-07 | 3/3 | full |  |
+| spanbuf.virtuals | iostreams-07 | 8/8 | full | `imbue` ([spanbuf.virtuals]/9: does nothing) is not modelled as a separate declaration. |
+| ispanstream | iostreams-07 | 0/0 | none | Section heading only. |
+| ispanstream.general | iostreams-07 | 1/1 | full | The note on string literals (the terminating '\0' is included) is checked by a `#guard` on `SpanStream.construct`. |
+| ispanstream.cons | iostreams-07 | 4/4 | full | The `ROS&&` constraints (borrowed_range, convertibility) are recorded as `RosConstraints`, not derived from a range/concept model. |
+| ispanstream.swap | iostreams-07 | 2/2 | full |  |
+| ispanstream.members | iostreams-07 | 5/5 | full |  |
+| ospanstream | iostreams-07 | 0/0 | none | Section heading only. |
+| ospanstream.general | iostreams-07 | 0/0 | full |  |
+| ospanstream.cons | iostreams-07 | 2/2 | full |  |
+| ospanstream.swap | iostreams-07 | 2/2 | full |  |
+| ospanstream.members | iostreams-07 | 3/3 | full |  |
+| spanstream | iostreams-07 | 0/0 | none | Section heading only. |
+| spanstream.general | iostreams-07 | 0/0 | full |  |
+| spanstream.cons | iostreams-07 | 2/2 | full |  |
+| spanstream.swap | iostreams-07 | 2/2 | full |  |
+| spanstream.members | iostreams-07 | 3/3 | full |  |
+| file.streams | iostreams-07 | 0/0 | none | Section heading only. |
+| fstream.syn | iostreams-07 | 2/3 | partial | /1 (purpose of the header) is introductory prose; /2 (declaration list) and /3 (wide-system-only overloads) are formalized. |
+| file.native | iostreams-07 | 2/2 | full | Trivial copyability and `semiregular` modelling are represented by the `copy` operation with a copy-equality law for the two instances; they are not derived from a type model. |
+| filebuf | iostreams-07 | 0/0 | none | Section heading only. |
+| filebuf.general | iostreams-07 | 6/7 | partial | /2 (the C `FILE` restrictions: no reading unless open for reading, no writing unless open for writing, one joint file position) is inherited by reference and not modelled as a separate declaration; the joint position is implicit in the single `file` handle. |
+| filebuf.cons | iostreams-07 | 4/5 | partial | The destructor (calls `close()`, see `Filebuf.closeWith`) and the move constructor are declared without a paragraph of their own; the move constructor's content is a modelling choice (`rhs` left closed). |
+| filebuf.assign | iostreams-07 | 4/4 | full |  |
+| filebuf.members | iostreams-07 | 12/12 | full | Table [filebuf.open.modes] is `openModeTable`; `open()` calls `clear()` on the base class on success ([filebuf.members]/2), which is not modelled here (the buffer has no `basic_ios` state). Exceptions are modelled by the `CloseOutcome.rethrow` outcome of `close()` only. |
+| filebuf.virtuals | iostreams-07 | 22/22 | full | `underflow`/`overflow` are driven by a `Codecvt` parameter (the facet) and a `CStdio` parameter; `updateOutput`, `writeUnshift`, `updateInput`, `mkPos`, `fsetpos` and the `prim` of `close()` are parameters of `seekoff`/`seekpos`/`close`. The position recovery requirement of /2 is stated as one `posOf` position per converted character. Implementation-defined `sync` with a get area is `BehaviorClass.implementationDefined`. The observable checkpoint of /5 is recorded as `observableCheckpoint`, not derived from [intro.abstract]. |
+| ifstream | iostreams-07 | 0/0 | none | Section heading only. |
+| ifstream.general | iostreams-07 | 1/1 | full |  |
+| ifstream.cons | iostreams-07 | 6/6 | full | The `filesystem::path` overloads (/3, /5) are covered by `FileName.toCstr` in `Filebuf.openWithString` and the `bufferMode` identification; `setstate(failbit)` is modelled by `IosState.setstate`. |
+| ifstream.swap | iostreams-07 | 2/2 | full |  |
+| ifstream.members | iostreams-07 | 6/6 | full |  |
+| ofstream | iostreams-07 | 0/0 | none | Section heading only. |
+| ofstream.general | iostreams-07 | 1/1 | full |  |
+| ofstream.cons | iostreams-07 | 6/6 | full | The `filesystem::path` overloads (/3, /5) are covered by `FileName.toCstr` in `Filebuf.openWithString`. |
+| ofstream.swap | iostreams-07 | 2/2 | full |  |
+| ofstream.members | iostreams-07 | 6/6 | full |  |
+| fstream | iostreams-07 | 0/0 | none | Section heading only. |
+| fstream.general | iostreams-07 | 1/1 | full |  |
+| fstream.cons | iostreams-07 | 6/6 | full | The `filesystem::path` overloads (/3, /5) are covered by `FileName.toCstr` in `Filebuf.openWithString`. |
+| fstream.swap | iostreams-07 | 2/2 | full |  |
+| fstream.members | iostreams-07 | 6/6 | full |  |
+| syncstream | iostreams-08 | 0/0 | full |  |
+| syncstream.syn | iostreams-08 | 1/1 | full |  |
+| syncstream.syncbuf | iostreams-08 | 0/0 | none | Clause heading only; the overview paragraph describing the class is [syncstream.syncbuf.overview]/2. |
+| syncstream.syncbuf.overview | iostreams-08 | 1/1 | full |  |
+| syncstream.syncbuf.cons | iostreams-08 | 7/8 | partial | /4 (remarks: a copy of the allocator is used to allocate memory for the internal buffers) is only reflected by the stored `alloc` field; the allocation of internal buffers during output is not modeled. |
+| syncstream.syncbuf.assign | iostreams-08 | 6/6 | full |  |
+| syncstream.syncbuf.members | iostreams-08 | 7/8 | partial | /5 (remarks: may call member functions of the wrapped buffer while holding a lock uniquely associated with it) is modeled only through the nondeterministic `EmitEnv` (mutex construction failure, wrapped member functions throwing); the lock itself is not modeled. |
+| syncstream.syncbuf.virtuals | iostreams-08 | 2/2 | full |  |
+| syncstream.syncbuf.special | iostreams-08 | 1/1 | full |  |
+| syncstream.osyncstream | iostreams-08 | 0/0 | none | Clause heading only. |
+| syncstream.osyncstream.overview | iostreams-08 | 3/3 | full |  |
+| syncstream.osyncstream.cons | iostreams-08 | 5/5 | full |  |
+| syncstream.osyncstream.members | iostreams-08 | 5/5 | full |  |
+| filesystems | iostreams-08 | 0/0 | full | Clause heading only. |
+| fs.general | iostreams-08 | 5/5 | full |  |
+| fs.conformance | iostreams-08 | 0/0 | none | Clause heading only. |
+| fs.conformance.general | iostreams-08 | 1/1 | full |  |
+| fs.conform.9945 | iostreams-08 | 3/3 | full |  |
+| fs.conform.os | iostreams-08 | 2/2 | full |  |
+| fs.race.behavior | iostreams-08 | 2/2 | full |  |
+| fs.req | iostreams-08 | 5/5 | full |  |
+| fs.filesystem.syn | iostreams-08 | 1/1 | full | The synopsis is listed as signatures; the entities themselves (path, filesystem_error, directory iterators, enumerations, operations) are specified in later units. formatter<filesystem::path, charT> and hash<filesystem::path> are only listed. |
+| fs.err.report | iostreams-08 | 3/3 | full |  |
+| fs.class.directory.entry | iostreams-10 | 0/0 | full | Clause heading only: the class itself is modeled by `DirectoryEntry` under [fs.class.directory.entry.general]. |
+| fs.class.directory.entry.general | iostreams-10 | 3/4 | partial | /3 (note: directory_iterator may cache attributes without calling refresh) and /4 (example about cached last write times) are non-normative; the caching mechanism they illustrate is modeled by `Cache`, `DirectoryEntry.cached` and `Cache.merge`. |
+| fs.dir.entry.cons | iostreams-10 | 3/3 | full |  |
+| fs.dir.entry.mods | iostreams-10 | 7/7 | full | On an error the draft leaves the cached attribute values unspecified; the model stores the attributes queried before the first error (`refreshGo_spec`), which is one permitted outcome. /7 (directory_iterator shall not call refresh) is captured structurally: directory iterators build entries with `DirectoryEntry.cached` and never call `refreshGo`. |
+| fs.dir.entry.obs | iostreams-10 | 32/32 | full | The error-free observers are modeled as the error-code observers composed with the shared `reportAsException` of [fs.err.report] (so every Throws paragraph is covered by the same throwing-mode theorem); the file-system functions themselves (`file_size`, `status`, ...) are parameters of `Ctx` owned by [fs.op.funcs]. |
+| fs.dir.entry.io | iostreams-10 | 1/1 | full | The `operator<<` for `path` ([fs.path.io]) is a parameter `Ostream.insertPath`; only the delegation of [fs.dir.entry.io] is modeled. |
+| fs.class.directory.iterator | iostreams-10 | 0/0 | full | Clause heading only: the class itself is modeled by `DirectoryIterator` under [fs.class.directory.iterator.general]. |
+| fs.class.directory.iterator.general | iostreams-10 | 9/11 | partial | /8 (order of entries is unspecified) is an explicit parameter: the order is whatever the implementation's directory listing (`Ctx.readdir`) yields. /10 and /11 are notes (non-existent paths through symbolic links; files added or removed during iteration) and are not modeled. |
+| fs.dir.itr.members | iostreams-10 | 11/11 | full | The copy/move constructors and destructor have no paragraphs of their own (synopsis only); copy is modeled and the move constructor shares the copy model. |
+| fs.dir.itr.nonmembers | iostreams-10 | 2/3 | partial | /1 only states that these functions enable range-based for; it has no separate requirement beyond `begin`/`end`. |
+| fs.class.rec.dir.itr | iostreams-10 | 0/0 | full | Clause heading only: the class itself is modeled by `RecursiveDirectoryIterator` under [fs.class.rec.dir.itr.general]. |
+| fs.class.rec.dir.itr.general | iostreams-10 | 2/4 | partial | /2 (undefined behavior when `options`, `depth`, `recursion_pending`, `pop` or `disable_recursion_pending` is called on a non-dereferenceable iterator) is not modeled as a precondition: the functions are total on the model and only their values on dereferenceable iterators are specified. /4 (note: cycles make the end iterator unreachable) is non-normative and not modeled. |
+| fs.rec.dir.itr.members | iostreams-10 | 25/28 | partial | /5, /6 (notes) and /29 (note) are non-normative. /26 (remarks: copies of the previous value of *this need no longer be dereferenceable or comparable) is a library fact about iterator invalidation that the functional model does not express. The copy/move constructors have no paragraphs of their own (synopsis only) and are modeled by `copy`. `follow_directory_symlink` is stored in `options` but no example directory cycle is exercised. |
+| fs.rec.dir.itr.nonmembers | iostreams-10 | 2/3 | partial | /1 only states that these functions enable range-based for; it has no separate requirement beyond `begin`/`end`. |
+| thread | threads-01 | 0/0 | none |  |
+| thread.general | threads-01 | 1/1 | full |  |
+| thread.req | threads-01 | 0/0 | none |  |
+| thread.req.paramname | threads-01 | 1/1 | full |  |
+| thread.req.exception | threads-01 | 2/2 | full |  |
+| thread.req.native | threads-01 | 1/1 | full |  |
+| thread.req.timing | threads-01 | 8/8 | full |  |
+| thread.req.lockable | threads-01 | 0/0 | none |  |
+| thread.req.lockable.general | threads-01 | 4/4 | full |  |
+| thread.req.lockable.basic | threads-01 | 5/5 | full |  |
+| thread.req.lockable.req | threads-01 | 4/4 | full |  |
+| thread.req.lockable.timed | threads-01 | 7/7 | full |  |
+| thread.req.lockable.shared | threads-01 | 7/7 | full |  |
+| thread.req.lockable.shared.timed | threads-01 | 5/5 | full |  |
+| thread.stoptoken | threads-01 | 0/0 | none |  |
+| thread.stoptoken.intro | threads-01 | 6/6 | full |  |
+| thread.stoptoken.syn | threads-01 | 0/0 | full |  |
+| stoptoken.concepts | threads-01 | 12/12 | full | Exposition-only concepts are modeled as Lean classes with wrapper projections; the synopsis and the grammar of `stoppable-callback-for` are transcribed as Boolean syntax requirements over the type-trait oracle. |
+| stoptoken | threads-01 | 0/0 | none |  |
+| stoptoken.general | threads-01 | 2/2 | full |  |
+| stoptoken.mem | threads-01 | 3/3 | full |  |
+| stopsource | threads-01 | 0/0 | none |  |
+| stopsource.general | threads-01 | 2/2 | full |  |
+| stopsource.cons | threads-01 | 3/3 | full | The deleted move constructor is captured only through the copyable oracle; allocation failure is a Boolean parameter. |
+| stopsource.mem | threads-01 | 5/5 | full |  |
+| stopcallback | threads-01 | 0/0 | none |  |
+| stopcallback.general | threads-01 | 3/3 | full |  |
+| stopcallback.cons | threads-01 | 3/3 | full | The constructor is modeled on an abstract stop state store; whether a callback is invoked immediately depends on the stop state, which is a parameter. |
+| stoptoken.never | threads-01 | 1/1 | full |  |
+| stoptoken.inplace | threads-01 | 0/0 | none |  |
+| stoptoken.inplace.general | threads-01 | 1/1 | full |  |
+| stoptoken.inplace.mem | threads-01 | 5/5 | full | The lifetime notes (undefined / implementation-defined behavior after the destructor starts) are classified as BehaviorClass values parameterized by the happens-before fact, not derived from an object-lifetime model. |
+| stopsource.inplace | threads-01 | 0/0 | none |  |
+| stopsource.inplace.general | threads-01 | 1/1 | full |  |
+| stopsource.inplace.cons | threads-01 | 2/2 | full | The deleted copy/move members of the synopsis are captured by the sole-owner reading; no separate Requirement is stated for them. |
+| stopsource.inplace.mem | threads-01 | 4/4 | full |  |
+| stopcallback.inplace | threads-01 | 0/0 | none |  |
+| stopcallback.inplace.general | threads-01 | 2/2 | full |  |
+| stopcallback.inplace.cons | threads-01 | 3/3 | full |  |
+| thread.threads | threads-01 | 0/0 | none |  |
+| thread.threads.general | threads-01 | 0/1 | partial | Paragraph 1 is introductory prose (components to create and manage threads) with a note on intended one-to-one mapping to operating system threads; neither states a rule that can be given content beyond the synopsis and class models. |
+| thread.syn | threads-01 | 0/0 | full |  |
+| thread.thread.class | threads-01 | 0/0 | none |  |
+| thread.thread.class.general | threads-01 | 1/1 | full |  |
+| thread.attributes | threads-01 | 0/0 | none |  |
+| thread.attributes.general | threads-01 | 3/3 | full | Paragraph 3 ("may affect the new thread's behavior") is captured only as the classification implementation-defined; no model of the new thread's behavior under attributes exists. |
+| thread.attributes.hint | threads-01 | 2/2 | full | The two recommended practices are parameterized by an implementation predicate (whether the name is stored) and by the character encoding function. |
+| thread.attributes.size | threads-01 | 4/4 | full | The adjustment of the stack size (paragraph 2) is an unconstrained implementation parameter. |
+| thread.thread.id | threads-01 | 13/14 | partial | The note in paragraph 4 (relational operators allow use as keys in associative containers) is not formalized; the permission in paragraph 3 to reuse ids of terminated threads is not modeled. |
+| thread.thread.constr | threads-01 | 11/11 | full | The argument pack split (Attrs/F/FArgs) and the Constraints/Mandates are stated over the type-trait oracle; the new thread's invocation is modeled as an arbitrary function; `terminate` on uncaught exception is a Boolean classification. |
+| thread.thread.destr | threads-01 | 1/1 | full |  |
+| thread.thread.assign | threads-01 | 3/3 | full |  |
+| thread.thread.member | threads-01 | 12/12 | full | Error-condition detection (deadlock, validity) is an explicit detection parameter; the blocking itself is not modeled as time. |
+| thread.thread.static | threads-01 | 1/1 | full | The note (value is only a hint) is a parameterized recommendation. |
+| thread.thread.algorithm | threads-01 | 1/1 | full |  |
+| thread.jthread.class | threads-01 | 0/0 | none |  |
+| thread.jthread.class.general | threads-01 | 1/1 | full |  |
+| thread.jthread.cons | threads-01 | 15/15 | full | As for thread: the new thread's invocation (with or without the stop token) is an arbitrary function selected by a Boolean well-formedness parameter; the stop state allocation is an address parameter. |
+| thread.jthread.mem | threads-01 | 12/12 | full | Specified by delegation to the thread member specifications via mapState; the stop source is carried unchanged. |
+| thread.jthread.stop | threads-01 | 3/3 | full |  |
+| thread.jthread.special | threads-01 | 1/1 | full |  |
+| thread.jthread.static | threads-01 | 1/1 | full |  |
+| thread.thread.this | threads-01 | 9/9 | full | Blocking durations are not modeled as time: sleep_until/sleep_for are specified through the timeout operation list of [thread.req.timing] (exceptions, return values); the wake-time formulas of [thread.req.timing] apply and are cited, not re-proved here. |
+| atomics | threads-01 | 0/0 | none | Section title only; the Clause [atomics] is formalized in its own units. |
+| thread.condition | threads-06 | 0/0 | full | Heading subclause without numbered paragraphs; its content ([thread.condition.general]/1-4) is formalized under that label. |
+| thread.condition.general | threads-06 | 5/6 | partial | Paragraph 5 (constructor/destructor executions need not be synchronized) is only documented in the Step docstring; the unspecified total order is modelled as an AsIfOrder structure with its required properties proved, not derived from a concrete happens-before relation. |
+| condition.variable.syn | threads-06 | 0/0 | full | Header synopsis (no numbered paragraphs): captured as the cv_status enumeration and the two classes' lock-state signatures. |
+| thread.condition.nonmember | threads-06 | 4/5 | partial | The example in the last paragraph is not turned into a check; the precondition text of paragraph 2 is captured as the `schedule` step precondition and the sequencing before the exit notification as an ExitRun. |
+| thread.condition.condvar | threads-06 | 36/41 | partial | Not captured: the notes on spurious wakeups and on the unreliability of the timeout in `wait_for`/`wait_until`, the note that the predicate overload may be called more often than the loop suggests, the implementation freedom in `native_handle_type` (only parameterized), and the untyped (free-function-level) exception guarantees (e.g. which exception propagates from a predicate). The `terminate()` remarks are recorded as `terminatesIfPostconditionFails` but not proved to follow from the model. |
+| thread.condition.condvarany | threads-06 | 0/0 | full | Class synopsis (no numbered paragraphs): captured by the ConditionVariableClass distinction and the generic CondVarAnySys state. |
+| thread.condition.condvarany.general | threads-06 | 6/6 | full |  |
+| thread.condvarany.wait | threads-06 | 19/19 | full |  |
+| thread.condvarany.intwait | threads-06 | 13/13 | full |  |
+| thread.sema | threads-06 | 0/0 | full | Heading subclause without numbered paragraphs; the 'lightweight primitive' paragraph is captured as SemaphoreUse and by the identity of acquire() with the wait/pred loop shape. |
+| thread.sema.general | threads-06 | 2/2 | full |  |
+| semaphore.syn | threads-06 | 0/0 | full | Header synopsis (no numbered paragraphs): captured as the CountingSemaphore structure parameterized by least_max_value and the binary_semaphore abbreviation. |
+| thread.sema.cnt | threads-06 | 20/20 | full | The 'very low probability' spurious failure of try_acquire and the 'should ensure' recommendation are stated as SemaTryAcquireRecommendation (a property, not provable from the model); the timeouts of try_acquire_for/until are modelled by an oracle rather than by the clock. |
+| thread.coord | threads-06 | 0/0 | full | Heading subclause without numbered paragraphs. |
+| thread.coord.general | threads-06 | 1/1 | full |  |
+| thread.latch | threads-06 | 0/0 | none | Heading subclause without numbered paragraphs (see thread.latch.general). |
+| thread.latch.general | threads-06 | 1/1 | full |  |
+| latch.syn | threads-06 | 0/0 | full | Header synopsis (no numbered paragraphs). |
+| thread.latch.class | threads-06 | 16/16 | full | The 'very low probability' of a false try_wait is captured only as an allowed outcome, not as a probability. |
+| thread.barrier | threads-06 | 0/0 | none | Heading subclause without numbered paragraphs (see thread.barrier.general). |
+| thread.barrier.general | threads-06 | 1/1 | full |  |
+| barrier.syn | threads-06 | 0/0 | full | Header synopsis (no numbered paragraphs). |
+| thread.barrier.class | threads-06 | 28/29 | partial | The undefined behavior when a member other than wait is called during the completion step (paragraph 3) is not modelled, and the implementation-defined choice of whether the completion step runs when no thread calls wait is fixed to 'pending until a step' (completionPending). |
+| futures | threads-07 | 0/0 | none | Heading-only label (clause title, no numbered paragraphs); the content is covered by the subclauses. |
+| futures.overview | threads-07 | 1/1 | full |  |
+| future.syn | threads-07 | 2/2 | full | The synopsis is captured as the `futureSynopsis` data and the member lists of each class. |
+| futures.errors | threads-07 | 4/4 | full | The `is_error_code_enum` specialization is the `IsErrorCodeEnum` instance; values of `future_errc` are mapped to `errc` conditions through `errcToErrorCode`. |
+| futures.future.error | threads-07 | 3/3 | full |  |
+| futures.state | threads-07 | 11/11 | full | The "associated thread" of a state created by `async` is modelled as a `ThreadId` stored in the shared state and the blocking of waiting agents as the `waiters` list; the release of a state and its destruction are relations over `FutureSys`, not a scheduler. Paragraphs 9-10 (synchronization) are captured by `SynchronizesWith` in Sync.lean. |
+| futures.promise | threads-07 | 30/30 | full | The `allocator_arg_t` constructor is captured through the `Option Allocator` argument; copying or moving the value `r` is modelled by `SetArg` with an optional constructor exception rather than real C++ value semantics. |
+| futures.unique.future | threads-07 | 27/27 | full | The timing of `wait_for`/`wait_until` is abstracted into `FutureSys.timedWaitStep`/`finishTimedWait` with a `WaitOutcome`; no clock model is given (the draft defers to [time]). |
+| futures.shared.future | threads-07 | 29/29 | full | Same abstraction of timed waits as for `future`; `shared_future` copy and move are relations on `FutureSys` reference counts. |
+| futures.async | threads-07 | 8/8 | full | The choice among several applicable launch policies is modelled by `AsyncChoice`; starting a new thread is abstracted into `canStartThread`, and the evaluation of the deferred function is stated via `futureWait_deferred`. The example (paragraph 8) is non-normative and not formalized. |
+| futures.task | threads-07 | 0/0 | none | Heading-only label (class template title, no numbered paragraphs); content is in futures.task.general/members/nonmembers. |
+| futures.task.general | threads-07 | 2/2 | full |  |
+| futures.task.members | threads-07 | 29/29 | full | The deduced type of the second deduction guide is captured by `CallableShape`/`deductionConstraint`; the `Allocator` requirements are a parameter (`Option Allocator`). |
+| futures.task.nonmembers | threads-07 | 1/1 | full |  |
+| saferecl | threads-08 | 0/0 | none | Section heading only ([saferecl] has no \pnum); the umbrella module CppStd.U.Threads08 ties the helper modules together into SafeReclamation. |
+| saferecl.general | threads-08 | 0/1 | partial | Paragraph 1 is a descriptive scope statement ('contains safe-reclamation techniques ... to resolve access-deletion races') with no normative content; only its vocabulary (happens before, strongly happens before, data race) is formalized by the execution model. |
+| saferecl.rcu | threads-08 | 0/0 | none | Section heading only; no paragraphs. |
+| saferecl.rcu.general | threads-08 | 5/6 | partial | Paragraph 1 (descriptive: RCU is a synchronization mechanism for read-mostly linked data structures) has no normative content. Paragraph 5 is stated for regions of the trace model with the protection guarantee as a hypothesis (RcuProtection) of the execution, not derived from an implementation. |
+| rcu.syn | threads-08 | 0/0 | full | No numbered paragraphs; the synopsis is data and each entity is specified in [saferecl.rcu.base] and [saferecl.rcu.domain]. |
+| saferecl.rcu.base | threads-08 | 9/9 | full | Paragraph 6 (trivially copyable specializations when D is trivially copyable) is proved in the TriviallyCopyable model of Protectable.lean with leaf types classified by a parameter. Default-constructibility of D (paragraph 5) is a parameter of RcuDeleterTypeReqs owned by the library clauses. |
+| saferecl.rcu.domain | threads-08 | 0/0 | none | Section heading only; no paragraphs. |
+| saferecl.rcu.domain.general | threads-08 | 2/2 | full | The example (std::scoped_lock) is not formalized. |
+| saferecl.rcu.domain.members | threads-08 | 8/8 | full | 'Calls to lock/unlock do not introduce a data race' is a predicate on the execution (no lock/unlock call is in a data race), the deadlock notes are a behavior-class statement. |
+| saferecl.rcu.domain.func | threads-08 | 10/10 | full | Whether operator new is invoked for the allocation (paragraph 8) is left open: the allocation is modelled only by its bad_alloc outcome. Cpp17MoveConstructible/Cpp17Destructible (paragraph 7) are parameters of RcuRetireReqs. |
+| saferecl.hp | threads-08 | 0/0 | none | Section heading only; no paragraphs. |
+| saferecl.hp.general | threads-08 | 7/7 | full | Paragraph 7 (unspecified bound on possibly-reclaimable objects) is captured only as the behavior class 'unspecified' with an implementation-provided bound function; no bound is derived. The print_name/update_name example (paragraph 8) is stated for the protect loop and a conforming reclaimer. |
+| hazard.pointer.syn | threads-08 | 0/0 | full | No numbered paragraphs; the synopsis is data and each entity is specified in [saferecl.hp.base] and [saferecl.hp.holder]. |
+| saferecl.hp.base | threads-08 | 7/7 | full | Default-constructibility of D (paragraph 3) is a parameter of HpDeleterTypeReqs owned by the library clauses. 'May reclaim possibly-reclaimable objects' (paragraph 7) is the ConformingReclaimer obligation on the resulting reclamation record. |
+| saferecl.hp.holder | threads-08 | 0/0 | full | Section heading only; the class synopsis is data (HazardPointerMembers). |
+| saferecl.hp.holder.general | threads-08 | 1/1 | full |  |
+| saferecl.hp.holder.ctor | threads-08 | 5/6 | partial | Paragraph 6 ('Returns *this') is not formalized: there is no model of reference identity for the returned object. |
+| saferecl.hp.holder.mem | threads-08 | 15/15 | full | Complexity 'constant' is a Complexity tag on reset_protection(ptr) (the no-argument overload performs the same single state update) and on swap; no cost model is defined. |
+| saferecl.hp.holder.nonmem | threads-08 | 7/7 | full |  |
+| exec | exec-01 | 0/0 | full | Clause heading only: the summary table is captured by execSummary. |
+| exec.general | exec-01 | 9/9 | full |  |
+| exec.queryable | exec-01 | 0/0 | none | Section heading only. |
+| exec.queryable.general | exec-01 | 6/6 | full |  |
+| exec.queryable.concept | exec-01 | 2/2 | full |  |
+| exec.async.ops | exec-01 | 14/14 | full |  |
+| execution.syn | exec-01 | 4/4 | full |  |
+| exec.queries | exec-01 | 0/0 | none | Section heading only. |
+| exec.queries.expos | exec-01 | 3/3 | full |  |
+| exec.fwd.env | exec-01 | 2/2 | full |  |
+| exec.get.allocator | exec-01 | 3/3 | full |  |
+| exec.get.scheduler.allocator | exec-01 | 3/3 | full |  |
+| exec.get.stop.token | exec-01 | 3/3 | full |  |
+| exec.get.env | exec-01 | 3/3 | full |  |
+| exec.get.domain | exec-01 | 3/3 | full |  |
+| exec.get.scheduler | exec-01 | 3/3 | full |  |
+| exec.get.start.scheduler | exec-01 | 4/4 | full |  |
+| exec.get.delegation.scheduler | exec-01 | 3/3 | full |  |
+| exec.get.fwd.progress | exec-01 | 3/3 | full |  |
+| exec.get.compl.sched | exec-01 | 8/8 | full |  |
+| exec.get.compl.domain | exec-01 | 4/4 | full |  |
+| exec.get.await.adapt | exec-01 | 3/3 | full |  |
+| exec.sched | exec-01 | 8/8 | full |  |
+| exec.recv | exec-01 | 0/0 | none | Section heading only. |
+| exec.recv.concepts | exec-01 | 9/9 | full |  |
+| exec.set.value | exec-01 | 1/1 | full |  |
+| exec.set.error | exec-01 | 1/1 | full |  |
+| exec.set.stopped | exec-01 | 1/1 | full |  |
+| exec.opstate | exec-01 | 0/0 | none | Section heading only. |
+| exec.opstate.general | exec-01 | 3/3 | full |  |
+| exec.opstate.start | exec-01 | 2/2 | full |  |
+| exec.snd | exec-01 | 0/0 | none | Section heading only. |
+| exec.snd.general | exec-01 | 6/6 | full | The [exec.snd.general]/3 example (then(sndr, fn) domains) is not turned into a check. |
+| exec.snd.expos | exec-01 | 59/61 | partial | [exec.snd.expos]/18 (note: product-type is pseudo-code) and /44 (whether basic-sender is an aggregate is unspecified) not formalized. |
+| exec.snd.concepts | exec-02 | 8/9 | partial | /4 (Remarks on sender concepts) is non-normative and only reflected in the sender-in-Env definition; the note in /1 is not modelled. |
+| exec.awaitable | exec-02 | 6/6 | full | Facts about `co_await` operands ([expr.await]) are parameters of AwaiterInfo rather than derived; the example in /2 is not checked. |
+| exec.domain.indeterminate | exec-02 | 4/4 | full |  |
+| exec.domain.default | exec-02 | 8/8 | full | Recursion of transform-recurse is bounded by an explicit fuel parameter instead of being unbounded; user-defined domains' transform_sender/apply_sender are parameters. |
+| exec.snd.transform | exec-02 | 5/5 | full |  |
+| exec.snd.apply | exec-02 | 4/4 | full |  |
+| exec.getcomplsigs | exec-02 | 5/5 | full | The algorithm is bounded by fuel; dependent-sender detection is a parameter of TypeInfo. |
+| exec.connect | exec-02 | 6/6 | full | The coroutine mechanics of operation-state-task ([expr.await]) are abstracted into a start/destroy flag model. |
+| exec.factories | exec-02 | 0/0 | none |  |
+| exec.schedule | exec-02 | 3/3 | full |  |
+| exec.just | exec-02 | 2/2 | full |  |
+| exec.read.env | exec-02 | 5/5 | full | Well-formedness and type of `Q()(env)` are a parameter of readEnvCheckTypes. |
+| exec.adapt | exec-02 | 0/0 | none |  |
+| exec.adapt.general | exec-02 | 3/4 | partial | /1 is an introductory sentence with no content; the /3 bullet on the completion scheduler/domain queries is parameterized by the algorithm (AdaptorImpl.completionScheduler/completionDomain) rather than derived from the algorithm's semantics; the /3 recommendation is non-normative. |
+| exec.adapt.obj | exec-02 | 5/5 | full | Perfect forwarding call wrappers ([func.require]) are modelled by their target object, bound arguments and call pattern only. |
+| exec.write.env | exec-02 | 5/5 | full |  |
+| exec.unstoppable | exec-02 | 2/2 | full |  |
+| exec.starts.on | exec-02 | 5/5 | full | The noexcept clause of the lambda is not modelled as a value; the /5 behaviour is a predicate on traces (agents of start and completions), not a derived property of the transform. |
+| exec.continues.on | exec-02 | 11/12 | partial | /6 (objects of state-type can initialize a structured binding) is a statement about the local class with no rule of its own; noexcept of connect(schedule(sch), receiver_t{nullptr}) is a parameter. |
+| exec.schedule.from | exec-02 | 1/1 | full |  |
+| exec.on | exec-02 | 8/8 | full | The /7 and /8 behaviours are predicates on traces (agents, transfers, closure invocation) and do not check that the forwarded datums equal the child's. |
+| exec.then | exec-02 | 6/6 | full |  |
+| exec.let | exec-02 | 15/16 | partial | The let-state constructor and the inner receiver's member functions are modelled by the state record and letImpl rather than as a class; noexcept of connect is a parameter. |
+| exec.bulk | exec-02 | 9/10 | partial | The /7 behaviour is a predicate on traces; the execution policy's parallelization permissions are carried, not modelled; /8 is a note. |
+| exec.when.all | exec-02 | 19/19 | full | Atomic operations (exchange, compare_exchange_strong) are modelled by their sequential outcome; the stop callback type is not modelled beyond engagement. |
+| exec.coro.util | exec-04 | 0/0 | full | Container subclause without numbered paragraphs; the exposition-only entities of its subclauses are formalized under their own labels. |
+| exec.as.awaitable | exec-04 | 8/8 | full | The `co_await` expression itself ([expr.await]) is taken from CppStd.Exec02's AwaiterInfo vocabulary rather than re-derived; `await_suspend` results are modeled as the three cases without evaluating coroutine frame details. |
+| exec.with.awaitable.senders | exec-04 | 3/3 | full |  |
+| exec.affine | exec-04 | 7/7 | full | The `if constexpr` branch on `child.affine()` is modeled by the `hasAffineMember` flag; type-level `constexpr` checking is not formalized. |
+| exec.inline.scheduler | exec-04 | 4/4 | full |  |
+| exec.task.scheduler | exec-04 | 15/15 | full | `SCHED(s)`'s identity as a scheduler type is modeled by a `kind` tag; `WRAP-RCVR` is formalized in Proxies.lean as WrappedReceiver. |
+| exec.task | exec-04 | 0/0 | full | Container subclause without numbered paragraphs; see task.overview, task.class, task.members, task.state and task.promise. |
+| task.overview | exec-04 | 1/1 | full |  |
+| task.class | exec-04 | 4/4 | full | Well-formedness conditions are stated as boolean predicates; the ill-formedness of a program is not modeled as a judgement. |
+| task.members | exec-04 | 7/7 | full | The allocator choice in connect's mandates is a parameter; which allocator expression is selected is not derived. |
+| task.state | exec-04 | 7/7 | full | The SCHED cascade is modeled by an ordered list of optional candidates; validity of each expression is a parameter. |
+| task.promise | exec-04 | 19/19 | full | `operator new`/`operator delete` are modeled by NewAlignment/unitsFor; actual allocation is not modeled. |
+| exec.scope | exec-04 | 0/0 | full | Container subclause without numbered paragraphs. |
+| exec.scope.concepts | exec-04 | 5/5 | full | Concept requirements are stated as structures/relations; `try_associate`'s result type `assoc-t` is opaque. |
+| exec.counting.scopes | exec-04 | 0/0 | full | Container subclause without numbered paragraphs. |
+| exec.counting.scopes.general | exec-04 | 5/5 | full | /2 is a recommendation; it is recorded in the docstring of CountingScope only. |
+| exec.scope.simple.counting | exec-04 | 0/0 | full | Container subclause without numbered paragraphs. |
+| exec.scope.simple.counting.general | exec-04 | 1/1 | full |  |
+| exec.simple.counting.ctor | exec-04 | 2/2 | full |  |
+| exec.simple.counting.mem | exec-04 | 9/9 | full |  |
+| exec.simple.counting.token | exec-04 | 2/2 | full |  |
+| exec.scope.counting | exec-04 | 8/8 | full |  |
+| exec.par.scheduler | exec-04 | 13/13 | full | The `transform_sender` result is modeled by `parallelDomainOutcome` and the `chunkedExecute`/`unchunkedExecute` effect functions; for `bulk_unchunked` the proxy passed to the backend is the plain proxy and the per-item effects are given by `unchunkedExecute` rather than wired into a bulk proxy. `parallel-scheduler-domain` is not modeled as a C++ struct. |
+| exec.parschedrepl | exec-04 | 0/0 | full | Container subclause without numbered paragraphs. |
+| exec.parschedrepl.general | exec-04 | 1/1 | full |  |
+| exec.parschedrepl.recvproxy | exec-04 | 5/5 | full | Type equality between `q(env)`'s type and `cv P` is an abstract Boolean `sameType` (no DecidableEq on QualType in Core); the recommended stable `inplace_stop_token` behaviour is a predicate not derived from the proxy's state. |
+| exec.parschedrepl.query | exec-04 | 3/3 | full | Lifetimes are modeled by an `alive` list parameter; the shared-ownership guarantee is stated as the `lifetime` field rather than derived. |
+| exec.parschedrepl.psb | exec-04 | 9/9 | full | The effects are stated as predicates (`ScheduleContract`, `ChunkedContract`, `UnchunkedContract`); the example trace is only shown to satisfy the range, before-completion and completion requirements, not the at-most-one/exactly-one covering counts. |
+| implimits | limits-01 | 1/1 | full | The annex is informative and its single paragraph is a list, not a rule: the 44 quantities (with cross-references), the bracketed potential-minimum numbers and the statement that implementations can exhibit limitations (as an explicit ImplementationLimits parameter with Supports/Exceeds/MeetsPotentialMinimum/WithinLimits) are captured. Executable measures exist only for the quantities whose structure can be modelled (declarator nesting on QualType, parameter count, control-structure nesting, case labels excluding nested switches, parenthesized-expression nesting, conditional-inclusion nesting, characters in identifiers/logical source lines/concatenated string literals); the remaining quantities are measured only by generic counts (countOf) over lists of items, not over a full program model. |
+| uaxid | uax31-01 | 0/0 | none | Annex heading only; no numbered paragraphs. |
+| uaxid.general | uax31-01 | 1/1 | full |  |
+| uaxid.def | uax31-01 | 0/0 | none | Section heading only (R1 Default identifiers); its content is [uaxid.def.general] and [uaxid.def.stable]. |
+| uaxid.def.general | uax31-01 | 2/2 | full | The Unicode property assignments (XID_Start, XID_Continue, ID_Compat_Math_Start/Continue) are parameters; the coincidence of the UAX 31 profile with the [lex.name] grammar is proved under the explicit Unicode facts in UnicodeFacts rather than from the Unicode Character Database. |
+| uaxid.def.stable | uax31-01 | 2/2 | full | The guarantee that XID_Start/XID_Continue are stable is itself Unicode data (hypothesis of XidStability), not derived. |
+| uaxid.immutable | uax31-01 | 2/2 | full | 'Fixing the set of code points allowed in identifiers' is formalized as fixing the four lexical classes (IdentifierClassesFixed); fixing the allowed code-point set alone is shown (movedStartVersions) not to fix the set of identifiers. |
+| uaxid.pattern | uax31-01 | 2/2 | full | Pattern_Syntax is a parameter; the concrete non-conformance of C++ syntax characters with the default Pattern_Syntax set is not computed (only the hypothesis-form lemma is given). Ignorable format controls (UAX31-R3a-2) are not modelled; C++'s syntax character set is the operator/punctuator spelling characters only. |
+| uaxid.eqn | uax31-01 | 2/2 | full | Normalization Form C itself is a parameter (owned by UAX 15); only idempotence and nfc [] = [] are assumed. |
+| uaxid.eqci | uax31-01 | 1/1 | full | Case folding is a parameter; that 'A' folds with 'a' and that the ASCII letters are in NFC are hypotheses of the example theorem. |
+| uaxid.filter | uax31-01 | 2/2 | full |  |
+| uaxid.filterci | uax31-01 | 1/1 | full |  |
+| uaxid.hashtag | uax31-01 | 1/1 | full | hashtagProfile omits the Extended_Pictographic and Emoji_Component properties of UAX31-R8-1; the absence of '#' from C++ identifiers is proved under the Unicode fact that U+0023 has none of the four identifier properties. |
+| ifndr | ifndr-01 | 0/0 | none | Annex preamble (title only, no numbered paragraphs); the entries are formalized under their subclause labels. |
+| ifndr.general | ifndr-01 | 2/2 | full |  |
+| ifndr.lex | ifndr-01 | 2/2 | full |  |
+| ifndr.basic | ifndr-01 | 18/18 | full |  |
+| ifndr.expr | ifndr-01 | 4/4 | full |  |
+| ifndr.stmt | ifndr-01 | 2/2 | full |  |
+| ifndr.dcl | ifndr-01 | 22/22 | full |  |
+| ifndr.module | ifndr-01 | 10/10 | full |  |
+| ifndr.class | ifndr-01 | 4/4 | full |  |
+| ifndr.over | ifndr-01 | 2/2 | full |  |
+| ifndr.temp | ifndr-01 | 44/44 | full | Entries are modeled on abstract program/declaration models (reachability, instantiation kinds, overload resolution ranks); the semantic notions 'functionally equivalent', 'valid specialization', 'depends on a template parameter' are parameters of the models rather than decided from syntax trees. |
+| ifndr.except | ifndr-01 | 2/2 | full |  |
+| ifndr.cpp | ifndr-01 | 6/6 | full | Tokens are modeled as strings; 'identifier' is checked over ASCII letters, digits and underscore plus the keyword table, not full [lex.name]. |

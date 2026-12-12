@@ -1,0 +1,748 @@
+{
+ "unit": "iostreams-07",
+ "module": "CppStd.U.Iostreams07",
+ "labels": [
+  {
+   "label": "span.streams",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only ([span.streams.overview] holds its note)."
+  },
+  {
+   "label": "span.streams.overview",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iostreams07.Lifetime",
+    "CppStd.Iostreams07.Lifetime.outlives",
+    "CppStd.Iostreams07.UserResponsibility",
+    "CppStd.Iostreams07.Access",
+    "CppStd.Iostreams07.dataRace",
+    "CppStd.Iostreams07.dataRaceBehavior"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "spanstream.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams07.DeclKind",
+    "CppStd.Iostreams07.spanstreamSynopsis",
+    "CppStd.Iostreams07.spanstreamAliasTarget",
+    "CppStd.Iostreams07.spanstreamAliasTarget_spec"
+   ],
+   "gaps": "Header synopsis: no numbered paragraphs; the declaration list (4 class templates, 4 swap functions, 8 aliases) is data."
+  },
+  {
+   "label": "spanbuf",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "spanbuf.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.SpanBuf",
+    "CppStd.Iostreams07.SpanBuf.raw",
+    "CppStd.Iostreams07.spanbufMembers",
+    "CppStd.Iostreams07.SpanBufMember",
+    "CppStd.Iostreams07.StreamBufState",
+    "CppStd.Iostreams07.Area"
+   ],
+   "gaps": "The exposition-only `mode` and `buf` are the `mode`/`buf` fields of `SpanBuf`."
+  },
+  {
+   "label": "spanbuf.cons",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams07.SpanBuf.default",
+    "CppStd.Iostreams07.SpanBuf.constructEmpty",
+    "CppStd.Iostreams07.SpanBuf.construct",
+    "CppStd.Iostreams07.SpanBuf.construct_ensures",
+    "CppStd.Iostreams07.SpanBuf.SpanSetEnsures",
+    "CppStd.Iostreams07.SpanBuf.setSpan_ensures",
+    "CppStd.Iostreams07.SpanBuf.MoveCtorEnsures",
+    "CppStd.Iostreams07.SpanBuf.moveConstructModel",
+    "CppStd.Iostreams07.SpanBuf.moveConstructModel_ensures"
+   ],
+   "gaps": "Whether the move source is empty is implementation-defined: modelled by the `emptied` Boolean parameter of `moveConstructModel`."
+  },
+  {
+   "label": "spanbuf.assign",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams07.SpanBuf.moveAssign",
+    "CppStd.Iostreams07.SpanBuf.moveAssign_ensures",
+    "CppStd.Iostreams07.SpanBuf.moveAssign_eq",
+    "CppStd.Iostreams07.SpanBuf.swap",
+    "CppStd.Iostreams07.SpanBuf.swapFree",
+    "CppStd.Iostreams07.SpanBuf.swapFree_eq",
+    "CppStd.Iostreams07.SpanBuf.swap_eq",
+    "CppStd.Iostreams07.SpanBuf.swap_swap"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "spanbuf.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams07.SpanBuf.span",
+    "CppStd.Iostreams07.SpanBuf.setSpan",
+    "CppStd.Iostreams07.SpanBuf.SpanSetEnsures",
+    "CppStd.Iostreams07.SpanBuf.setSpan_ensures",
+    "CppStd.Iostreams07.SpanBuf.swap",
+    "CppStd.Iostreams07.SpanBuf.swapFree",
+    "CppStd.Iostreams07.SpanBuf.swapFree_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "spanbuf.virtuals",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Iostreams07.SpanBuf.spanbufOverrides",
+    "CppStd.Iostreams07.SpanBuf.baseoff",
+    "CppStd.Iostreams07.SpanBuf.inBounds",
+    "CppStd.Iostreams07.SpanBuf.reposition",
+    "CppStd.Iostreams07.SpanBuf.applySeek",
+    "CppStd.Iostreams07.SpanBuf.seekoff",
+    "CppStd.Iostreams07.SpanBuf.seekpos",
+    "CppStd.Iostreams07.SpanBuf.setbuf",
+    "CppStd.Iostreams07.SpanBuf.seekoff_cur_both_fails",
+    "CppStd.Iostreams07.SpanBuf.seekoff_in",
+    "CppStd.Iostreams07.SpanBuf.seekoff_success_bounds_in",
+    "CppStd.Iostreams07.SpanBuf.seekoff_null_next_fails",
+    "CppStd.Iostreams07.SpanBuf.seekoff_beg_in",
+    "CppStd.Iostreams07.SpanBuf.seekoff_beg_idem_in",
+    "CppStd.Iostreams07.SpanBuf.seekpos_eq",
+    "CppStd.Iostreams07.SpanBuf.seekpos_in",
+    "CppStd.Iostreams07.SpanBuf.seekpos_in_returns",
+    "CppStd.Iostreams07.SpanBuf.setbuf_ensures"
+   ],
+   "gaps": "`imbue` ([spanbuf.virtuals]/9: does nothing) is not modelled as a separate declaration."
+  },
+  {
+   "label": "ispanstream",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "ispanstream.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream",
+    "CppStd.Iostreams07.SpanStream.streamMembers",
+    "CppStd.Iostreams07.StreamKind.baseClass"
+   ],
+   "gaps": "The note on string literals (the terminating '\\0' is included) is checked by a `#guard` on `SpanStream.construct`."
+  },
+  {
+   "label": "ispanstream.cons",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.construct",
+    "CppStd.Iostreams07.SpanStream.construct_rdbuf",
+    "CppStd.Iostreams07.SpanStream.construct_ios",
+    "CppStd.Iostreams07.SpanStream.construct_sb_ensures",
+    "CppStd.Iostreams07.SpanStream.construct_ispan_mode_in",
+    "CppStd.Iostreams07.SpanStream.moveConstruct",
+    "CppStd.Iostreams07.SpanStream.moveConstruct_this",
+    "CppStd.Iostreams07.SpanStream.moveConstruct_source",
+    "CppStd.Iostreams07.StreamKind.bufferMode",
+    "CppStd.Iostreams07.StreamKind.bufferMode_in_of_in",
+    "CppStd.Iostreams07.RosConstraints",
+    "CppStd.Iostreams07.RosConstraints.satisfied",
+    "CppStd.Iostreams07.ISpanstream.ofRos",
+    "CppStd.Iostreams07.ISpanstream.ofRos_eq"
+   ],
+   "gaps": "The `ROS&&` constraints (borrowed_range, convertibility) are recorded as `RosConstraints`, not derived from a range/concept model."
+  },
+  {
+   "label": "ispanstream.swap",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.swap",
+    "CppStd.Iostreams07.SpanStream.swapFree",
+    "CppStd.Iostreams07.SpanStream.swapFree_eq",
+    "CppStd.Iostreams07.SpanStream.swap_rdbufIsOwn",
+    "CppStd.Iostreams07.SpanStream.swap_swap",
+    "CppStd.Iostreams07.SpanStream.swap_keeps_rdbuf"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ispanstream.members",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.rdbuf",
+    "CppStd.Iostreams07.SpanStream.rdbuf_points_to_ios_rdbuf",
+    "CppStd.Iostreams07.SpanStream.span",
+    "CppStd.Iostreams07.SpanStream.spanSet",
+    "CppStd.Iostreams07.SpanStream.spanSet_ensures",
+    "CppStd.Iostreams07.SpanStream.spanSet_span",
+    "CppStd.Iostreams07.ISpanstream.spanOfRos",
+    "CppStd.Iostreams07.ISpanstream.spanOfRos_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ospanstream",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "ospanstream.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream",
+    "CppStd.Iostreams07.StreamKind.baseClass"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ospanstream.cons",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.construct",
+    "CppStd.Iostreams07.SpanStream.construct_ospan_mode_out",
+    "CppStd.Iostreams07.SpanStream.moveConstruct",
+    "CppStd.Iostreams07.SpanStream.moveConstruct_this",
+    "CppStd.Iostreams07.StreamKind.bufferMode_out_of_out"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ospanstream.swap",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.swap",
+    "CppStd.Iostreams07.SpanStream.swapFree",
+    "CppStd.Iostreams07.SpanStream.swapFree_eq",
+    "CppStd.Iostreams07.SpanStream.swap_rdbufIsOwn"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ospanstream.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.rdbuf",
+    "CppStd.Iostreams07.SpanStream.span",
+    "CppStd.Iostreams07.SpanStream.spanSet",
+    "CppStd.Iostreams07.SpanStream.spanSet_ensures",
+    "CppStd.Iostreams07.SpanStream.span_construct_ospan"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "spanstream",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "spanstream.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream",
+    "CppStd.Iostreams07.StreamKind.baseClass"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "spanstream.cons",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.construct",
+    "CppStd.Iostreams07.SpanStream.construct_span_mode",
+    "CppStd.Iostreams07.SpanStream.moveConstruct",
+    "CppStd.Iostreams07.SpanStream.moveConstruct_this",
+    "CppStd.Iostreams07.StreamKind.bufferMode",
+    "CppStd.Iostreams07.StreamKind.bufferMode_default"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "spanstream.swap",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.swap",
+    "CppStd.Iostreams07.SpanStream.swapFree",
+    "CppStd.Iostreams07.SpanStream.swapFree_eq",
+    "CppStd.Iostreams07.SpanStream.swap_rdbufIsOwn"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "spanstream.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Iostreams07.SpanStream.rdbuf",
+    "CppStd.Iostreams07.SpanStream.span",
+    "CppStd.Iostreams07.SpanStream.spanSet",
+    "CppStd.Iostreams07.SpanStream.spanSet_ensures",
+    "CppStd.Iostreams07.SpanStream.span_construct"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "file.streams",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "fstream.syn",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.DeclKind",
+    "CppStd.Iostreams07.fstreamSynopsis",
+    "CppStd.Iostreams07.fstreamSynopsis_counts",
+    "CppStd.Iostreams07.fstreamAliasTarget",
+    "CppStd.Iostreams07.FileSystemPath",
+    "CppStd.Iostreams07.FileSystemPath.providesValueTypeOverloads",
+    "CppStd.Iostreams07.posixPath",
+    "CppStd.Iostreams07.windowsPath"
+   ],
+   "gaps": "/1 (purpose of the header) is introductory prose; /2 (declaration list) and /3 (wide-system-only overloads) are formalized."
+  },
+  {
+   "label": "file.native",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.NativeHandleType",
+    "CppStd.Iostreams07.posixNativeHandle",
+    "CppStd.Iostreams07.windowsNativeHandle",
+    "CppStd.Iostreams07.posixNativeHandle_copy",
+    "CppStd.Iostreams07.windowsNativeHandle_copy",
+    "CppStd.Iostreams07.classesWithNativeHandle"
+   ],
+   "gaps": "Trivial copyability and `semiregular` modelling are represented by the `copy` operation with a copy-equality law for the two instances; they are not derived from a type model."
+  },
+  {
+   "label": "filebuf",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "filebuf.general",
+   "paragraphs": 7,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams07.Filebuf",
+    "CppStd.Iostreams07.FilebufEnv",
+    "CppStd.Iostreams07.filebufBehavior",
+    "CppStd.Iostreams07.NativeHandleValid",
+    "CppStd.Iostreams07.FileName",
+    "CppStd.Iostreams07.FileName.toCstr",
+    "CppStd.Iostreams07.Filebuf.isOpen",
+    "CppStd.Iostreams07.Filebuf.nativeHandle"
+   ],
+   "gaps": "/2 (the C `FILE` restrictions: no reading unless open for reading, no writing unless open for writing, one joint file position) is inherited by reference and not modelled as a separate declaration; the joint position is implicit in the single `file` handle."
+  },
+  {
+   "label": "filebuf.cons",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams07.Filebuf.default",
+    "CppStd.Iostreams07.Filebuf.default_isOpen",
+    "CppStd.Iostreams07.Filebuf.default_st",
+    "CppStd.Iostreams07.filebufMembers",
+    "CppStd.Iostreams07.Filebuf.moveConstruct",
+    "CppStd.Iostreams07.Filebuf.moveConstruct_isOpen",
+    "CppStd.Iostreams07.Filebuf.moveConstruct_source_closed"
+   ],
+   "gaps": "The destructor (calls `close()`, see `Filebuf.closeWith`) and the move constructor are declared without a paragraph of their own; the move constructor's content is a modelling choice (`rhs` left closed)."
+  },
+  {
+   "label": "filebuf.assign",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Iostreams07.Filebuf.copyAssign_deleted",
+    "CppStd.Iostreams07.Filebuf.swap",
+    "CppStd.Iostreams07.Filebuf.swapFree",
+    "CppStd.Iostreams07.Filebuf.swapFree_eq",
+    "CppStd.Iostreams07.Filebuf.swap_swap",
+    "CppStd.Iostreams07.Filebuf.swap_fst",
+    "CppStd.Iostreams07.Filebuf.swap_snd",
+    "CppStd.Iostreams07.Filebuf.swap_isOpen",
+    "CppStd.Iostreams07.Filebuf.moveAssign",
+    "CppStd.Iostreams07.Filebuf.moveAssign_source_closed"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "filebuf.members",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Iostreams07.Filebuf.isOpen",
+    "CppStd.Iostreams07.Filebuf.nativeHandle",
+    "CppStd.Iostreams07.Filebuf.nativeHandle_valid_of_isOpen",
+    "CppStd.Iostreams07.Filebuf.isOpen_iff_nativeHandle_valid",
+    "CppStd.Iostreams07.Filebuf.nativeHandle_not_open",
+    "CppStd.Iostreams07.Filebuf.CloseStep",
+    "CppStd.Iostreams07.Filebuf.closeSteps",
+    "CppStd.Iostreams07.Filebuf.closeSteps_fclose_last",
+    "CppStd.Iostreams07.Filebuf.CloseOutcome",
+    "CppStd.Iostreams07.Filebuf.runCloseSteps",
+    "CppStd.Iostreams07.Filebuf.CloseOutcome.ofRun",
+    "CppStd.Iostreams07.Filebuf.closeWith",
+    "CppStd.Iostreams07.Filebuf.closeWith_not_open",
+    "CppStd.Iostreams07.Filebuf.runCloseSteps_closes_file",
+    "CppStd.Iostreams07.Filebuf.closeWith_closes_file",
+    "CppStd.Iostreams07.Filebuf.OpenResult",
+    "CppStd.Iostreams07.Filebuf.fopenAndSeek",
+    "CppStd.Iostreams07.Filebuf.openSuccessState",
+    "CppStd.Iostreams07.Filebuf.openWith",
+    "CppStd.Iostreams07.Filebuf.openWith_of_isOpen",
+    "CppStd.Iostreams07.Filebuf.fopenAndSeek_of_mode_not_in_table",
+    "CppStd.Iostreams07.Filebuf.fopenAndSeek_of_fopen_none",
+    "CppStd.Iostreams07.Filebuf.fopenAndSeek_success_no_ate",
+    "CppStd.Iostreams07.Filebuf.fopenAndSeek_success_ate",
+    "CppStd.Iostreams07.Filebuf.fopenAndSeek_ate_seek_fails",
+    "CppStd.Iostreams07.Filebuf.openWith_of_fopenAndSeek_none",
+    "CppStd.Iostreams07.Filebuf.openWith_success",
+    "CppStd.Iostreams07.Filebuf.openWith_ok",
+    "CppStd.Iostreams07.Filebuf.openWith_fail_state",
+    "CppStd.Iostreams07.Filebuf.openWith_ok_nativeHandle",
+    "CppStd.Iostreams07.Filebuf.openWithString",
+    "CppStd.Iostreams07.Filebuf.openWithString_eq",
+    "CppStd.Iostreams07.openModeTable",
+    "CppStd.Iostreams07.stdioMode",
+    "CppStd.Iostreams07.stdioMode_withoutAte",
+    "CppStd.Iostreams07.stdioMode_eq_none_iff",
+    "CppStd.Iostreams07.stdioMode_of_mem",
+    "CppStd.Iostreams07.stdioMode_out_trunc",
+    "CppStd.Iostreams07.stdioMode_app_trunc",
+    "CppStd.Iostreams07.stdioMode_binary_in",
+    "CppStd.Iostreams07.stdioMode_in",
+    "CppStd.Iostreams07.stdioMode_ate_ignored",
+    "CppStd.Iostreams07.openModeTable_honored",
+    "CppStd.Iostreams07.openModeTable_no_ate",
+    "CppStd.Iostreams07.CStdio"
+   ],
+   "gaps": "Table [filebuf.open.modes] is `openModeTable`; `open()` calls `clear()` on the base class on success ([filebuf.members]/2), which is not modelled here (the buffer has no `basic_ios` state). Exceptions are modelled by the `CloseOutcome.rethrow` outcome of `close()` only."
+  },
+  {
+   "label": "filebuf.virtuals",
+   "paragraphs": 22,
+   "formalized": 22,
+   "decls": [
+    "CppStd.Iostreams07.showmanycDefault",
+    "CppStd.Iostreams07.UnderflowResult",
+    "CppStd.Iostreams07.UnderflowResult.positions?",
+    "CppStd.Iostreams07.underflowLoop",
+    "CppStd.Iostreams07.underflowLoop_of_ok",
+    "CppStd.Iostreams07.underflowLoop_positions",
+    "CppStd.Iostreams07.underflowLoop_empty",
+    "CppStd.Iostreams07.underflowLoop_of_partial",
+    "CppStd.Iostreams07.underflowLoop_of_error",
+    "CppStd.Iostreams07.Area.ofChars",
+    "CppStd.Iostreams07.Area.decNext",
+    "CppStd.Iostreams07.Area.decNext_offset",
+    "CppStd.Iostreams07.Area.putbackAvailable",
+    "CppStd.Iostreams07.Area.putbackAvailable_iff",
+    "CppStd.Iostreams07.underflow",
+    "CppStd.Iostreams07.underflow_not_open",
+    "CppStd.Iostreams07.readRequiresIn",
+    "CppStd.Iostreams07.underflow_success",
+    "CppStd.Iostreams07.underflow_identity",
+    "CppStd.Iostreams07.uflow",
+    "CppStd.Iostreams07.uflow_of_underflow_none",
+    "CppStd.Iostreams07.uflow_of_underflow_some",
+    "CppStd.Iostreams07.PbackfailWay",
+    "CppStd.Iostreams07.pbackfail",
+    "CppStd.Iostreams07.Filebuf.putbackPosition",
+    "CppStd.Iostreams07.pbackfail_not_open",
+    "CppStd.Iostreams07.pbackfail_sameChar",
+    "CppStd.Iostreams07.pbackfail_store",
+    "CppStd.Iostreams07.pbackfail_eof",
+    "CppStd.Iostreams07.pbackfail_none_no_position",
+    "CppStd.Iostreams07.pbackfail_some_no_position",
+    "CppStd.Iostreams07.pbackfail_no_file_write",
+    "CppStd.Iostreams07.overflowLoop",
+    "CppStd.Iostreams07.overflow",
+    "CppStd.Iostreams07.overflow_not_open",
+    "CppStd.Iostreams07.overflow_identity_nil",
+    "CppStd.Iostreams07.overflow_identity",
+    "CppStd.Iostreams07.overflow_write_fails",
+    "CppStd.Iostreams07.observableCheckpoint",
+    "CppStd.Iostreams07.overflow_checkpoint",
+    "CppStd.Iostreams07.setbuf",
+    "CppStd.Iostreams07.setbuf_zero_zero_before_io",
+    "CppStd.Iostreams07.setbuf_zero_zero_unbuffered",
+    "CppStd.Iostreams07.setbuf_zero_zero_after_io",
+    "CppStd.Iostreams07.setbuf_otherwise",
+    "CppStd.Iostreams07.seekoffWhence",
+    "CppStd.Iostreams07.lastOpWasOutput",
+    "CppStd.Iostreams07.seekoff",
+    "CppStd.Iostreams07.posTypeFail",
+    "CppStd.Iostreams07.seekoff_not_open",
+    "CppStd.Iostreams07.seekoff_width_nonpos",
+    "CppStd.Iostreams07.seekoff_seek_fails",
+    "CppStd.Iostreams07.seekoff_seek_succeeds",
+    "CppStd.Iostreams07.seekpos",
+    "CppStd.Iostreams07.FPos.isValid",
+    "CppStd.Iostreams07.seekpos_not_open",
+    "CppStd.Iostreams07.seekpos_invalid",
+    "CppStd.Iostreams07.seekposBehavior",
+    "CppStd.Iostreams07.sync",
+    "CppStd.Iostreams07.sync_no_areas",
+    "CppStd.Iostreams07.sync_get_area",
+    "CppStd.Iostreams07.imbue",
+    "CppStd.Iostreams07.ImbuePrecondition",
+    "CppStd.Iostreams07.stateDependentImbueRequiresSameFacet",
+    "CppStd.Iostreams07.Codecvt",
+    "CppStd.Iostreams07.Codecvt.identity",
+    "CppStd.Iostreams07.CodecvtLaws",
+    "CppStd.Iostreams07.CodecvtLaws.identity"
+   ],
+   "gaps": "`underflow`/`overflow` are driven by a `Codecvt` parameter (the facet) and a `CStdio` parameter; `updateOutput`, `writeUnshift`, `updateInput`, `mkPos`, `fsetpos` and the `prim` of `close()` are parameters of `seekoff`/`seekpos`/`close`. The position recovery requirement of /2 is stated as one `posOf` position per converted character. Implementation-defined `sync` with a get area is `BehaviorClass.implementationDefined`. The observable checkpoint of /5 is recorded as `observableCheckpoint`, not derived from [intro.abstract]."
+  },
+  {
+   "label": "ifstream",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "ifstream.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iostreams07.FStream",
+    "CppStd.Iostreams07.FStreamKind.baseClass",
+    "CppStd.Iostreams07.fstreamMembers"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ifstream.cons",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams07.FStream.default",
+    "CppStd.Iostreams07.FStream.default_rdbuf",
+    "CppStd.Iostreams07.FStream.default_isOpen",
+    "CppStd.Iostreams07.FStream.default_rdstate",
+    "CppStd.Iostreams07.FStream.construct",
+    "CppStd.Iostreams07.FStream.construct_rdbufIsOwn",
+    "CppStd.Iostreams07.FStream.construct_open_ok",
+    "CppStd.Iostreams07.FStream.construct_open_fail",
+    "CppStd.Iostreams07.FStream.construct_mode_not_in_table",
+    "CppStd.Iostreams07.FStream.moveConstruct",
+    "CppStd.Iostreams07.FStream.moveConstruct_this",
+    "CppStd.Iostreams07.FStream.moveConstruct_source",
+    "CppStd.Iostreams07.FStreamKind.bufferMode",
+    "CppStd.Iostreams07.FStreamKind.bufferMode_in_of_ifstream"
+   ],
+   "gaps": "The `filesystem::path` overloads (/3, /5) are covered by `FileName.toCstr` in `Filebuf.openWithString` and the `bufferMode` identification; `setstate(failbit)` is modelled by `IosState.setstate`."
+  },
+  {
+   "label": "ifstream.swap",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.FStream.swap",
+    "CppStd.Iostreams07.FStream.swapFree",
+    "CppStd.Iostreams07.FStream.swapFree_eq",
+    "CppStd.Iostreams07.FStream.swap_rdbufIsOwn",
+    "CppStd.Iostreams07.FStream.swap_isOpen",
+    "CppStd.Iostreams07.FStream.swap_swap"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ifstream.members",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams07.FStream.rdbuf",
+    "CppStd.Iostreams07.FStream.nativeHandle",
+    "CppStd.Iostreams07.FStream.isOpen",
+    "CppStd.Iostreams07.FStream.isOpen_iff_nativeHandle",
+    "CppStd.Iostreams07.FStream.openFile",
+    "CppStd.Iostreams07.FStream.open_ok",
+    "CppStd.Iostreams07.FStream.open_fail_sets_failbit",
+    "CppStd.Iostreams07.FStream.closeFile",
+    "CppStd.Iostreams07.FStream.close_ok",
+    "CppStd.Iostreams07.FStream.close_fail_sets_failbit",
+    "CppStd.Iostreams07.FStreamKind.bufferMode_in_of_ifstream"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ofstream",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "ofstream.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iostreams07.FStream",
+    "CppStd.Iostreams07.FStreamKind.baseClass",
+    "CppStd.Iostreams07.fstreamMembers"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ofstream.cons",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams07.FStream.default",
+    "CppStd.Iostreams07.FStream.construct",
+    "CppStd.Iostreams07.FStream.construct_open_ok",
+    "CppStd.Iostreams07.FStream.construct_open_fail",
+    "CppStd.Iostreams07.FStream.construct_mode_not_in_table",
+    "CppStd.Iostreams07.FStream.moveConstruct",
+    "CppStd.Iostreams07.FStream.moveConstruct_this",
+    "CppStd.Iostreams07.FStream.moveConstruct_source",
+    "CppStd.Iostreams07.FStreamKind.bufferMode",
+    "CppStd.Iostreams07.FStreamKind.bufferMode_out_of_ofstream"
+   ],
+   "gaps": "The `filesystem::path` overloads (/3, /5) are covered by `FileName.toCstr` in `Filebuf.openWithString`."
+  },
+  {
+   "label": "ofstream.swap",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.FStream.swap",
+    "CppStd.Iostreams07.FStream.swapFree",
+    "CppStd.Iostreams07.FStream.swapFree_eq",
+    "CppStd.Iostreams07.FStream.swap_rdbufIsOwn",
+    "CppStd.Iostreams07.FStream.swap_isOpen",
+    "CppStd.Iostreams07.FStream.swap_swap"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "ofstream.members",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams07.FStream.rdbuf",
+    "CppStd.Iostreams07.FStream.nativeHandle",
+    "CppStd.Iostreams07.FStream.isOpen",
+    "CppStd.Iostreams07.FStream.isOpen_iff_nativeHandle",
+    "CppStd.Iostreams07.FStream.openFile",
+    "CppStd.Iostreams07.FStream.open_ok",
+    "CppStd.Iostreams07.FStream.open_fail_sets_failbit",
+    "CppStd.Iostreams07.FStream.closeFile",
+    "CppStd.Iostreams07.FStream.close_ok",
+    "CppStd.Iostreams07.FStream.close_fail_sets_failbit",
+    "CppStd.Iostreams07.FStreamKind.bufferMode_out_of_ofstream"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fstream",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "fstream.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Iostreams07.FStream",
+    "CppStd.Iostreams07.FStreamKind.baseClass",
+    "CppStd.Iostreams07.fstreamMembers"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fstream.cons",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams07.FStream.default",
+    "CppStd.Iostreams07.FStream.construct",
+    "CppStd.Iostreams07.FStream.construct_open_ok",
+    "CppStd.Iostreams07.FStream.construct_open_fail",
+    "CppStd.Iostreams07.FStream.construct_mode_not_in_table",
+    "CppStd.Iostreams07.FStream.moveConstruct",
+    "CppStd.Iostreams07.FStream.moveConstruct_this",
+    "CppStd.Iostreams07.FStream.moveConstruct_source",
+    "CppStd.Iostreams07.FStreamKind.bufferMode",
+    "CppStd.Iostreams07.FStreamKind.bufferMode_default"
+   ],
+   "gaps": "The `filesystem::path` overloads (/3, /5) are covered by `FileName.toCstr` in `Filebuf.openWithString`."
+  },
+  {
+   "label": "fstream.swap",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Iostreams07.FStream.swap",
+    "CppStd.Iostreams07.FStream.swapFree",
+    "CppStd.Iostreams07.FStream.swapFree_eq",
+    "CppStd.Iostreams07.FStream.swap_rdbufIsOwn",
+    "CppStd.Iostreams07.FStream.swap_isOpen",
+    "CppStd.Iostreams07.FStream.swap_swap"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "fstream.members",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Iostreams07.FStream.rdbuf",
+    "CppStd.Iostreams07.FStream.nativeHandle",
+    "CppStd.Iostreams07.FStream.isOpen",
+    "CppStd.Iostreams07.FStream.isOpen_iff_nativeHandle",
+    "CppStd.Iostreams07.FStream.openFile",
+    "CppStd.Iostreams07.FStream.open_ok",
+    "CppStd.Iostreams07.FStream.open_fail_sets_failbit",
+    "CppStd.Iostreams07.FStream.closeFile",
+    "CppStd.Iostreams07.FStream.close_ok",
+    "CppStd.Iostreams07.FStream.close_fail_sets_failbit",
+    "CppStd.Iostreams07.FStreamKind.bufferMode"
+   ],
+   "gaps": ""
+  }
+ ]
+}

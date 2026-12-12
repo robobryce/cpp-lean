@@ -1,0 +1,699 @@
+{
+ "unit": "text-02",
+ "module": "CppStd.U.Text02",
+ "labels": [
+  {
+   "label": "category.numeric",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause title only: no numbered paragraphs in the range."
+  },
+  {
+   "label": "category.numeric.general",
+   "paragraphs": 3,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Text02.NumGet",
+    "CppStd.Text02.NumPut",
+    "CppStd.Text02.NumGet.getInt",
+    "CppStd.Text02.NumPut.put",
+    "CppStd.Text02.cImpl",
+    "CppStd.Text02.cNumGet"
+   ],
+   "gaps": "/3 (iostream extractors and inserters delegate to num_get/num_put) concerns istream/ostream and is not modeled."
+  },
+  {
+   "label": "locale.num.get",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Class synopsis: captured by the structure NumGet ([locale.num.get.general]/1)."
+  },
+  {
+   "label": "locale.num.get.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.NumType",
+    "CppStd.Text02.NumGet"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.num.get.members",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.NumGet.getInt",
+    "CppStd.Text02.NumGet.getBool",
+    "CppStd.Text02.NumGet.getFloat",
+    "CppStd.Text02.NumGet.getPtr",
+    "CppStd.Text02.NumGet.get_eq_doGetInt"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.num.get.virtuals",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Text02.ConvSpec",
+    "CppStd.Text02.LengthModifier",
+    "CppStd.Text02.intSpec",
+    "CppStd.Text02.stage1",
+    "CppStd.Text02.AccState",
+    "CppStd.Text02.accStep",
+    "CppStd.Text02.Stage2",
+    "CppStd.Text02.stage2",
+    "CppStd.Text02.CStrto",
+    "CppStd.Text02.hexVal",
+    "CppStd.Text02.radixDigits",
+    "CppStd.Text02.strtollRef",
+    "CppStd.Text02.strtoullRef",
+    "CppStd.Text02.CStrto.ofRef",
+    "CppStd.Text02.specBase",
+    "CppStd.Text02.numTypeWidth",
+    "CppStd.Text02.minOf",
+    "CppStd.Text02.maxOf",
+    "CppStd.Text02.stage3Int",
+    "CppStd.Text02.stage3Float",
+    "CppStd.Text02.IntResult",
+    "CppStd.Text02.doGetInt",
+    "CppStd.Text02.sepsFromRight",
+    "CppStd.Text02.BoolResult",
+    "CppStd.Text02.doGetBoolAlpha",
+    "CppStd.Text02.boolFromLong",
+    "CppStd.Text02.FloatResult",
+    "CppStd.Text02.VoidPtr",
+    "CppStd.Text02.numGetRef",
+    "CppStd.Text02.cStrto",
+    "CppStd.Text02.cNumGet",
+    "CppStd.Text02.groupedNumpunct",
+    "CppStd.Text02.abNumpunct",
+    "CppStd.Text02.numberFormatGrammar",
+    "CppStd.Text02.isIntval",
+    "CppStd.Text02.isFloatval",
+    "CppStd.Text02.srcChars",
+    "CppStd.Text02.atomsOf",
+    "CppStd.Text02.charOf",
+    "CppStd.Text02.charOf_widen"
+   ],
+   "gaps": "The grammar recognisers (isIntval etc.) are executable but the equivalence of stage 2 with the grammar is not proven."
+  },
+  {
+   "label": "locale.nm.put",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Class synopsis: captured by the structure NumPut ([locale.nm.put.general]/1)."
+  },
+  {
+   "label": "locale.nm.put.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.PutValue",
+    "CppStd.Text02.NumPut"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.num.put.members",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.NumPut.put",
+    "CppStd.Text02.NumPut.putBool",
+    "CppStd.Text02.NumPut.put_eq_doPut"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.num.put.virtuals",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Text02.PutSpec",
+    "CppStd.Text02.PrintfFlags",
+    "CppStd.Text02.putIntSpec",
+    "CppStd.Text02.putFloatSpec",
+    "CppStd.Text02.putLengthModifier",
+    "CppStd.Text02.putQualifiers",
+    "CppStd.Text02.putPrecision",
+    "CppStd.Text02.putStage1",
+    "CppStd.Text02.Cprintf",
+    "CppStd.Text02.natToRadixAux",
+    "CppStd.Text02.natToRadix",
+    "CppStd.Text02.printfIntRef",
+    "CppStd.Text02.Cprintf.ofRef",
+    "CppStd.Text02.PadPos",
+    "CppStd.Text02.padPos",
+    "CppStd.Text02.putStage2",
+    "CppStd.Text02.putStage3",
+    "CppStd.Text02.PutResult",
+    "CppStd.Text02.doPut",
+    "CppStd.Text02.doPutBool",
+    "CppStd.Text02.numPutRef",
+    "CppStd.Text02.cPrintf",
+    "CppStd.Text02.cNumPut",
+    "CppStd.Text02.insertThousands",
+    "CppStd.Text02.groupingConsistent",
+    "CppStd.Text02.doPut_width_zero",
+    "CppStd.Text02.readBackLong"
+   ],
+   "gaps": "Stage 2's grouping is checked by #guard (insertThousands_c_no_grouping proved); the general grouping theorem and the printf float conversions are parameterised by Cprintf."
+  },
+  {
+   "label": "facet.numpunct",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by Numpunct, numpunct_byname."
+  },
+  {
+   "label": "locale.numpunct",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by Numpunct."
+  },
+  {
+   "label": "locale.numpunct.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Text02.Numpunct",
+    "CppStd.Text02.Numpunct.cLocale",
+    "CppStd.Text02.numpunctBase",
+    "CppStd.Text02.numpunctBase_decimal_point",
+    "CppStd.Text02.numpunctBase_thousands_sep",
+    "CppStd.Text02.numpunctBase_grouping",
+    "CppStd.Text02.numpunctBase_truename",
+    "CppStd.Text02.numpunctBase_falsename"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.numpunct.members",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Text02.Numpunct.decimal_point",
+    "CppStd.Text02.Numpunct.thousands_sep",
+    "CppStd.Text02.Numpunct.grouping",
+    "CppStd.Text02.Numpunct.truename",
+    "CppStd.Text02.Numpunct.falsename",
+    "CppStd.Text02.Numpunct.isDecimalPointResult"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "facet.numpunct.virtuals",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Text02.numpunctChar",
+    "CppStd.Text02.numpunctChar_decimal_point",
+    "CppStd.Text02.numpunctChar_thousands_sep",
+    "CppStd.Text02.groupSize_repeat",
+    "CppStd.Text02.numpunctChar_grouping",
+    "CppStd.Text02.numpunctChar_truename",
+    "CppStd.Text02.numpunctChar_falsename",
+    "CppStd.Text02.GroupSize",
+    "CppStd.Text02.groupSizeOf",
+    "CppStd.Text02.groupSize",
+    "CppStd.Text02.insertThousandsAux",
+    "CppStd.Text02.insertThousands"
+   ],
+   "gaps": "The explicit specializations' values are given as numpunctChar; the 'C' locale truth values are implementation-defined parameters of Numpunct."
+  },
+  {
+   "label": "locale.numpunct.byname",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text02.Numpunct.byname",
+    "CppStd.Text02.numpunctByNameChar"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "category.collate",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause title only."
+  },
+  {
+   "label": "locale.collate",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by Collate."
+  },
+  {
+   "label": "locale.collate.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Text02.CharOrder",
+    "CppStd.Text02.Collate",
+    "CppStd.Text02.Collate.compare",
+    "CppStd.Text02.Collate.transform",
+    "CppStd.Text02.Collate.hash",
+    "CppStd.Text02.Collate.compare_eq",
+    "CppStd.Text02.Collate.transform_eq",
+    "CppStd.Text02.Collate.hash_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.collate.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Text02.Collate.compare",
+    "CppStd.Text02.Collate.transform",
+    "CppStd.Text02.Collate.transform_many",
+    "CppStd.Text02.Collate.hash"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.collate.virtuals",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Text02.lexCompare",
+    "CppStd.Text02.lexCompare_refl",
+    "CppStd.Text02.lexCompare_symm",
+    "CppStd.Text02.lexCompare_trichotomy",
+    "CppStd.Text02.lexCompare_eq_zero",
+    "CppStd.Text02.lexCompare_eq_zero_iff",
+    "CppStd.Text02.lexLeq",
+    "CppStd.Text02.lexLeq_iff",
+    "CppStd.Text02.Collate.lt",
+    "CppStd.Text02.Collate.lt_irrefl'",
+    "CppStd.Text02.Collate.lt_asymm",
+    "CppStd.Text02.charOrder",
+    "CppStd.Text02.collateChar"
+   ],
+   "gaps": "Only the char specializations' comparison order (Char.toNat) is given as executable content; transform is axiomatised by transform_consistent/hash_consistent."
+  },
+  {
+   "label": "locale.collate.byname",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text02.collateByName"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "category.time",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause title only."
+  },
+  {
+   "label": "category.time.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.TimeGet",
+    "CppStd.Text02.TimePut",
+    "CppStd.Text02.StrftimeSpec"
+   ],
+   "gaps": "Captured by the signatures: members take the ios_base, iostate and fill arguments and a ctype."
+  },
+  {
+   "label": "locale.time.get",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by TimeGet."
+  },
+  {
+   "label": "locale.time.get.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Text02.Tm",
+    "CppStd.Text02.Dateorder",
+    "CppStd.Text02.ParseResult",
+    "CppStd.Text02.TimeGet"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.time.get.members",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Text02.TimeGet.date_order",
+    "CppStd.Text02.TimeGet.get_time",
+    "CppStd.Text02.TimeGet.get_date",
+    "CppStd.Text02.TimeGet.get_weekday",
+    "CppStd.Text02.TimeGet.get_monthname",
+    "CppStd.Text02.TimeGet.get_year",
+    "CppStd.Text02.TimeGet.get_one",
+    "CppStd.Text02.TimeGet.get_one_eq",
+    "CppStd.Text02.ConvSpecScan",
+    "CppStd.Text02.scanConvSpec",
+    "CppStd.Text02.getPatternLoop",
+    "CppStd.Text02.getPattern",
+    "CppStd.Text02.TimeGet.get_pattern",
+    "CppStd.Text02.TimeGet.get_pattern_returns_s"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.time.get.virtuals",
+   "paragraphs": 15,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Text02.doGetDateFormat",
+    "CppStd.Text02.dateFormats",
+    "CppStd.Text02.UsesDateFormats",
+    "CppStd.Text02.YearPolicy",
+    "CppStd.Text02.yearFromIdentifier",
+    "CppStd.Text02.idleParse"
+   ],
+   "gaps": "Paragraphs on the required formats of do_get_weekday/do_get_monthname (names and abbreviations), do_get_time (the 24-hour and 12-hour forms) and the C-locale dependence of do_get are represented only by the signatures of TimeGet; the exact strftime-recognised inputs of do_get are implementation-defined and left as parameters."
+  },
+  {
+   "label": "locale.time.get.byname",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text02.timeGetByName"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.time.put",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by TimePut."
+  },
+  {
+   "label": "locale.time.put.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "No numbered paragraphs."
+  },
+  {
+   "label": "locale.time.put.members",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Text02.TimePut.put_one",
+    "CppStd.Text02.TimePut.put_pattern",
+    "CppStd.Text02.TimePut.put_one_eq",
+    "CppStd.Text02.putPattern_appends"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.time.put.virtuals",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Text02.StrftimeSpec",
+    "CppStd.Text02.PutStep",
+    "CppStd.Text02.putStep",
+    "CppStd.Text02.putStep_literal_rest",
+    "CppStd.Text02.putStep_spec_rest",
+    "CppStd.Text02.putStep_rest_lt",
+    "CppStd.Text02.putPattern",
+    "CppStd.Text02.putPattern_appends"
+   ],
+   "gaps": "The strftime conversion specifiers themselves are an explicit parameter (StrftimeSpec) since they are defined by the C standard."
+  },
+  {
+   "label": "locale.time.put.byname",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text02.timePutByName"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "category.monetary",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause title only."
+  },
+  {
+   "label": "category.monetary.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Text02.Intl",
+    "CppStd.Text02.MoneyGet",
+    "CppStd.Text02.MoneyPut",
+    "CppStd.Text02.Moneypunct"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.money.get",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by MoneyGet."
+  },
+  {
+   "label": "locale.money.get.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "No numbered paragraphs."
+  },
+  {
+   "label": "locale.money.get.members",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.MoneyGet.get_units",
+    "CppStd.Text02.MoneyGet.get_digits",
+    "CppStd.Text02.MoneyGet.get_units_eq",
+    "CppStd.Text02.MoneyGet.get_digits_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.money.get.virtuals",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Text02.ValueScan",
+    "CppStd.Text02.readValue",
+    "CppStd.Text02.moneyUnits",
+    "CppStd.Text02.moneyDigits",
+    "CppStd.Text02.detectSign",
+    "CppStd.Text02.signOptional",
+    "CppStd.Text02.signByDefault",
+    "CppStd.Text02.MoneyScan",
+    "CppStd.Text02.parseMoneyPattern",
+    "CppStd.Text02.moneyScan",
+    "CppStd.Text02.MoneyScan.sepsFromRight",
+    "CppStd.Text02.MoneyScan.isValid",
+    "CppStd.Text02.MoneyScan.err'",
+    "CppStd.Text02.MoneyScan.units",
+    "CppStd.Text02.MoneyScan.digits",
+    "CppStd.Text02.moneyGetUnitsRef",
+    "CppStd.Text02.moneyGetDigitsRef",
+    "CppStd.Text02.err'_shape",
+    "CppStd.Text02.moneyGetUnitsRef_shape",
+    "CppStd.Text02.moneyGetUnitsRef_fail",
+    "CppStd.Text02.moneyGetRef"
+   ],
+   "gaps": "The optional symbol rule 'consumed only if other characters are needed to complete the format' is approximated by consuming the pending symbol at the end of the parse."
+  },
+  {
+   "label": "locale.money.put",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by MoneyPut."
+  },
+  {
+   "label": "locale.money.put.general",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "No numbered paragraphs."
+  },
+  {
+   "label": "locale.money.put.members",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.MoneyPut.put_units",
+    "CppStd.Text02.MoneyPut.put_digits",
+    "CppStd.Text02.MoneyPut.put_units_eq",
+    "CppStd.Text02.MoneyPut.put_digits_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.money.put.virtuals",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Text02.moneyPutDigits",
+    "CppStd.Text02.splitFraction",
+    "CppStd.Text02.moneyValueOut",
+    "CppStd.Text02.moneyPattern",
+    "CppStd.Text02.moneyPart",
+    "CppStd.Text02.moneyPadSplit",
+    "CppStd.Text02.moneyPad",
+    "CppStd.Text02.moneyPutRef"
+   ],
+   "gaps": "sprintf(\"%.0Lf\") is modeled by the decimal digits of the integer units; non-integral long double values are not modeled."
+  },
+  {
+   "label": "locale.moneypunct",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by Moneypunct."
+  },
+  {
+   "label": "locale.moneypunct.general",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Text02.Part",
+    "CppStd.Text02.Pattern",
+    "CppStd.Text02.validPattern",
+    "CppStd.Text02.Moneypunct",
+    "CppStd.Text02.patternSymbolSignNoneValue",
+    "CppStd.Text02.patternSymbolSignNoneValue_valid"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.moneypunct.members",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.Moneypunct.decimal_point",
+    "CppStd.Text02.Moneypunct.thousands_sep",
+    "CppStd.Text02.Moneypunct.grouping",
+    "CppStd.Text02.Moneypunct.curr_symbol",
+    "CppStd.Text02.Moneypunct.positive_sign",
+    "CppStd.Text02.Moneypunct.negative_sign",
+    "CppStd.Text02.Moneypunct.frac_digits",
+    "CppStd.Text02.Moneypunct.pos_format",
+    "CppStd.Text02.Moneypunct.neg_format"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.moneypunct.virtuals",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Text02.Moneypunct",
+    "CppStd.Text02.patternSymbolSignNoneValue",
+    "CppStd.Text02.patternSymbolSignNoneValue_valid",
+    "CppStd.Text02.moneypunctRequiredFormat"
+   ],
+   "gaps": "Values of the required specializations other than the patterns are implementation-defined and are fields of Moneypunct."
+  },
+  {
+   "label": "locale.moneypunct.byname",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text02.moneypunctByName"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "category.messages",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Subclause title only."
+  },
+  {
+   "label": "category.messages.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.Catalog",
+    "CppStd.Text02.MessagesBase"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.messages",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Synopses: captured by Messages."
+  },
+  {
+   "label": "locale.messages.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Text02.Catalog",
+    "CppStd.Text02.Messages"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.messages.members",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Text02.Messages.open",
+    "CppStd.Text02.Messages.get",
+    "CppStd.Text02.Messages.close",
+    "CppStd.Text02.Messages.open_eq",
+    "CppStd.Text02.Messages.get_eq",
+    "CppStd.Text02.Messages.close_eq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "locale.messages.virtuals",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Text02.Messages",
+    "CppStd.Text02.Messages.isOpen",
+    "CppStd.Text02.Messages.getPrecondition",
+    "CppStd.Text02.Messages.closePrecondition",
+    "CppStd.Text02.MessageTable",
+    "CppStd.Text02.messagesRef",
+    "CppStd.Text02.messagesRef_get_found",
+    "CppStd.Text02.messagesRef_get_default",
+    "CppStd.Text02.messagesByName",
+    "CppStd.Text02.catalogByName",
+    "CppStd.Text02.messagesByNameRef",
+    "CppStd.Text02.messagesByNameRef_open_isOpen"
+   ],
+   "gaps": "The mappings from name to catalog and from (set, msgid) to message are explicit parameters."
+  },
+  {
+   "label": "locale.messages.byname",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Text02.messagesByName"
+   ],
+   "gaps": ""
+  }
+ ]
+}

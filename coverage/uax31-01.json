@@ -1,0 +1,238 @@
+{
+ "unit": "uax31-01",
+ "module": "CppStd.U.Uax3101",
+ "labels": [
+  {
+   "label": "uaxid",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Annex heading only; no numbered paragraphs."
+  },
+  {
+   "label": "uaxid.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Uax3101.Requirement",
+    "CppStd.Uax3101.ConformanceStatus",
+    "CppStd.Uax3101.conformanceStatus",
+    "CppStd.Uax3101.conformanceStatus_conforms_iff",
+    "CppStd.Uax3101.conformanceStatus_otherwise",
+    "CppStd.Uax3101.requirements",
+    "CppStd.Uax3101.requirements_complete",
+    "CppStd.Uax3101.requirements_nodup"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "uaxid.def",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only (R1 Default identifiers); its content is [uaxid.def.general] and [uaxid.def.stable]."
+  },
+  {
+   "label": "uaxid.def.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Uax3101.UnicodeProperties",
+    "CppStd.Uax3101.UnicodeProperties.toLex",
+    "CppStd.Uax3101.toLex_idStart",
+    "CppStd.Uax3101.toLex_idContinue",
+    "CppStd.Uax3101.demoUnicode",
+    "CppStd.Uax3101.List.all_congr_pointwise",
+    "CppStd.Uax3101.Uax31Syntax",
+    "CppStd.Uax3101.Stage",
+    "CppStd.Uax3101.Uax31Syntax.acceptsFrom",
+    "CppStd.Uax3101.Uax31Syntax.accepts",
+    "CppStd.Uax3101.Uax31Syntax.Tail",
+    "CppStd.Uax3101.Tail.cons_inv",
+    "CppStd.Uax3101.acceptsFrom_cont",
+    "CppStd.Uax3101.acceptsFrom_medial",
+    "CppStd.Uax3101.acceptsFrom_stuck",
+    "CppStd.Uax3101.acceptsFrom_needContinue_cons",
+    "CppStd.Uax3101.acceptsFrom_needContinue_nil",
+    "CppStd.Uax3101.acceptsFrom_inContinue_sound",
+    "CppStd.Uax3101.acceptsFrom_inContinue_complete",
+    "CppStd.Uax3101.acceptsFrom_inContinue_iff",
+    "CppStd.Uax3101.acceptsFrom_nil",
+    "CppStd.Uax3101.accepts_iff",
+    "CppStd.Uax3101.simpleSyntax",
+    "CppStd.Uax3101.tail_iff_allContinue",
+    "CppStd.Uax3101.accepts_eq_simpleSyntax",
+    "CppStd.Uax3101.accepts_mono",
+    "CppStd.Uax3101.accepts_congr",
+    "CppStd.Uax3101.tail_mono",
+    "CppStd.Uax3101.mathCompatProfile",
+    "CppStd.Uax3101.mathCompatProfile_medial",
+    "CppStd.Uax3101.cppProfile",
+    "CppStd.Uax3101.Uax31Syntax.addStart",
+    "CppStd.Uax3101.Uax31Syntax.ext",
+    "CppStd.Uax3101.cppProfile_eq",
+    "CppStd.Uax3101.cppProfile_start_subset_cont",
+    "CppStd.Uax3101.cppProfile_medial",
+    "CppStd.Uax3101.cppProfile_underscore_start",
+    "CppStd.Uax3101.cppProfile_allows_iff_cont",
+    "CppStd.Uax3101.bool_or_rotate",
+    "CppStd.Uax3101.bool_or_five",
+    "CppStd.Uax3101.isNondigit_iff",
+    "CppStd.Uax3101.isNondigit_underscore",
+    "CppStd.Uax3101.isNondigit_letters_or_underscore",
+    "CppStd.Uax3101.UnicodeFacts",
+    "CppStd.Uax3101.cppProfile_start_eq_lex",
+    "CppStd.Uax3101.cppProfile_cont_eq_lex",
+    "CppStd.Uax3101.cppProfile_accepts_eq_isIdentifierSyntax",
+    "CppStd.Uax3101.cppProfile_accepts_eq_isIdentifierSyntax'",
+    "CppStd.Uax3101.demoUnicode_facts"
+   ],
+   "gaps": "The Unicode property assignments (XID_Start, XID_Continue, ID_Compat_Math_Start/Continue) are parameters; the coincidence of the UAX 31 profile with the [lex.name] grammar is proved under the explicit Unicode facts in UnicodeFacts rather than from the Unicode Character Database."
+  },
+  {
+   "label": "uaxid.def.stable",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Uax3101.UnicodeVersions",
+    "CppStd.Uax3101.cppProfileAt",
+    "CppStd.Uax3101.IdentifierStability",
+    "CppStd.Uax3101.XidStability",
+    "CppStd.Uax3101.XidIdentifier",
+    "CppStd.Uax3101.xidIdentifiers_stable",
+    "CppStd.Uax3101.ProfileStability",
+    "CppStd.Uax3101.profileStability_implies_identifierStability",
+    "CppStd.Uax3101.dropMathVersions",
+    "CppStd.Uax3101.dropMathVersions_xid"
+   ],
+   "gaps": "The guarantee that XID_Start/XID_Continue are stable is itself Unicode data (hypothesis of XidStability), not derived."
+  },
+  {
+   "label": "uaxid.immutable",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Uax3101.IdentifierSetFixed",
+    "CppStd.Uax3101.IdentifierClassesFixed",
+    "CppStd.Uax3101.allowedCodePoints",
+    "CppStd.Uax3101.classesFixed_implies_codePointsFixed",
+    "CppStd.Uax3101.classesFixed_implies_setFixed",
+    "CppStd.Uax3101.setFixed_implies_stable",
+    "CppStd.Uax3101.movedStartVersions",
+    "CppStd.Uax3101.demoVersions",
+    "CppStd.Uax3101.addedScriptVersions",
+    "CppStd.Uax3101.movedStartVersions_codePointsFixed"
+   ],
+   "gaps": "'Fixing the set of code points allowed in identifiers' is formalized as fixing the four lexical classes (IdentifierClassesFixed); fixing the allowed code-point set alone is shown (movedStartVersions) not to fix the set of identifiers."
+  },
+  {
+   "label": "uaxid.pattern",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Uax3101.CharUse",
+    "CppStd.Uax3101.PatternProperties",
+    "CppStd.Uax3101.requiredEndOfLine",
+    "CppStd.Uax3101.PatternWhiteSpaceConformance",
+    "CppStd.Uax3101.PatternSyntaxConformance",
+    "CppStd.Uax3101.PatternConformance",
+    "CppStd.Uax3101.PatternConformance.whitespace",
+    "CppStd.Uax3101.PatternConformance.syntax",
+    "CppStd.Uax3101.not_patternWhiteSpaceConformance_of_notWhitespace",
+    "CppStd.Uax3101.not_patternWhiteSpaceConformance_of_notPattern",
+    "CppStd.Uax3101.defaultPatternWhiteSpace",
+    "CppStd.Uax3101.cppCharUse",
+    "CppStd.Uax3101.cppWhitespace_subset_defaultPatternWhiteSpace",
+    "CppStd.Uax3101.defaultPatternWhiteSpace_nbsp",
+    "CppStd.Uax3101.cppWhitespace_nbsp",
+    "CppStd.Uax3101.cpp_not_patternWhiteSpaceConformance",
+    "CppStd.Uax3101.cppEndOfLine_newline",
+    "CppStd.Uax3101.cppEndOfLine_nextLine",
+    "CppStd.Uax3101.not_patternSyntaxConformance_of_notSyntax"
+   ],
+   "gaps": "Pattern_Syntax is a parameter; the concrete non-conformance of C++ syntax characters with the default Pattern_Syntax set is not computed (only the hypothesis-form lemma is given). Ignorable format controls (UAX31-R3a-2) are not modelled; C++'s syntax character set is the operator/punctuator spelling characters only."
+  },
+  {
+   "label": "uaxid.eqn",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Uax3101.Normalization",
+    "CppStd.Uax3101.InNFC",
+    "CppStd.Uax3101.inNFC_iff_isNormalForm",
+    "CppStd.Uax3101.IdentifierEquiv",
+    "CppStd.Uax3101.equiv_refl",
+    "CppStd.Uax3101.equiv_symm",
+    "CppStd.Uax3101.equiv_trans",
+    "CppStd.Uax3101.equiv_normalForm",
+    "CppStd.Uax3101.equiv_normalForms",
+    "CppStd.Uax3101.equiv_eq_iff",
+    "CppStd.Uax3101.nfcRequirement",
+    "CppStd.Uax3101.lexDataNfc",
+    "CppStd.Uax3101.wellFormedIdentifier_iff",
+    "CppStd.Uax3101.identifiers_equivalent_iff_eq"
+   ],
+   "gaps": "Normalization Form C itself is a parameter (owned by UAX 15); only idempotence and nfc [] = [] are assumed."
+  },
+  {
+   "label": "uaxid.eqci",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Uax3101.CaseFolding",
+    "CppStd.Uax3101.foldString",
+    "CppStd.Uax3101.CaseInsensitiveEquiv",
+    "CppStd.Uax3101.R5Conformance",
+    "CppStd.Uax3101.accepts_asciiLetter",
+    "CppStd.Uax3101.cpp_not_R5"
+   ],
+   "gaps": "Case folding is a parameter; that 'A' folds with 'a' and that the ASCII letters are in NFC are hypotheses of the example theorem."
+  },
+  {
+   "label": "uaxid.filter",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Uax3101.NormalizationExclusions",
+    "CppStd.Uax3101.filteredNormalizeAux",
+    "CppStd.Uax3101.filteredNormalize",
+    "CppStd.Uax3101.filteredNormalizeAux_all",
+    "CppStd.Uax3101.cppExclusions",
+    "CppStd.Uax3101.filteredNormalize_noExclusions",
+    "CppStd.Uax3101.filteredNormalize_excluded",
+    "CppStd.Uax3101.filteredNormalize_cpp_iff",
+    "CppStd.Uax3101.R6Requirement",
+    "CppStd.Uax3101.r6Requirement_cpp",
+    "CppStd.Uax3101.demoNormalization"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "uaxid.filterci",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Uax3101.FoldingExclusions",
+    "CppStd.Uax3101.FilteredCaseInsensitiveEquiv",
+    "CppStd.Uax3101.filteredCaseInsensitiveEquiv_noExclusions",
+    "CppStd.Uax3101.R7Conformance",
+    "CppStd.Uax3101.cpp_not_R7"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "uaxid.hashtag",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Uax3101.hashtagStartChars",
+    "CppStd.Uax3101.hashtagProfile",
+    "CppStd.Uax3101.hashtagProfile_numberSign",
+    "CppStd.Uax3101.hashtagProfile_accepts_hash",
+    "CppStd.Uax3101.HashtagIdentifiers",
+    "CppStd.Uax3101.cpp_no_hashtags"
+   ],
+   "gaps": "hashtagProfile omits the Extended_Pictographic and Emoji_Component properties of UAX31-R8-1; the absence of '#' from C++ identifiers is proved under the Unicode fact that U+0023 has none of the four identifier properties."
+  }
+ ]
+}

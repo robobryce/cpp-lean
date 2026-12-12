@@ -1,0 +1,468 @@
+{
+ "unit": "memory-05",
+ "module": "CppStd.U.Memory05",
+ "labels": [
+  {
+   "label": "mem.res",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory05.MemoryLayout",
+    "CppStd.Memory05.Allocation",
+    "CppStd.Memory05.ResourceOps",
+    "CppStd.Memory05.Exception",
+    "CppStd.Memory05.Throws",
+    "CppStd.Memory05.Block",
+    "CppStd.Memory05.isPowerOfTwo",
+    "CppStd.Memory05.IsAligned",
+    "CppStd.Memory05.alignUp",
+    "CppStd.Memory05.Satisfies",
+    "CppStd.Memory05.AtAddress"
+   ],
+   "gaps": "Introduction (overview of memory resources and the alignment/power-of-two vocabulary) has no numbered paragraphs; the vocabulary is formalized as the parameters of the class model."
+  },
+  {
+   "label": "mem.res.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory05.MemoryResourceClass",
+    "CppStd.Memory05.MemoryResourceClass.allocate",
+    "CppStd.Memory05.MemoryResourceClass.deallocate",
+    "CppStd.Memory05.MemoryResourceClass.is_equal",
+    "CppStd.Memory05.MemoryResourceClass.destroyBase"
+   ],
+   "gaps": "Header synopsis: the signatures of the abstract class are the fields of MemoryResourceClass and the public member functions."
+  },
+  {
+   "label": "mem.res.class",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory05.MemoryResourceClass",
+    "CppStd.Memory05.AnyResource"
+   ],
+   "gaps": "Class synopsis: the abstract state machine of memory_resource is MemoryResourceClass; the exposition-only class AnyResource is an abbreviation."
+  },
+  {
+   "label": "mem.res.class.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory05.MemoryResourceClass",
+    "CppStd.Memory05.AnyResource",
+    "CppStd.Memory05.MemoryResourceClass.destroyBase",
+    "CppStd.Memory05.MemoryResourceClass.allocateDefault",
+    "CppStd.Memory05.MemoryResourceClass.deallocateDefault"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.res.public",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Memory05.MemoryResourceClass.allocate",
+    "CppStd.Memory05.MemoryResourceClass.allocateDefault",
+    "CppStd.Memory05.MemoryResourceClass.allocate_throws",
+    "CppStd.Memory05.MemoryResourceClass.allocate_object_within",
+    "CppStd.Memory05.MemoryResourceClass.deallocate",
+    "CppStd.Memory05.MemoryResourceClass.deallocateDefault",
+    "CppStd.Memory05.MemoryResourceClass.deallocate_eq",
+    "CppStd.Memory05.MemoryResourceClass.is_equal",
+    "CppStd.Memory05.SuitableObject"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.res.private",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Memory05.MemoryResourceClass.doAllocate",
+    "CppStd.Memory05.MemoryResourceClass.doDeallocate",
+    "CppStd.Memory05.MemoryResourceClass.doIsEqual",
+    "CppStd.Memory05.DoAllocatePrecondition",
+    "CppStd.Memory05.DoAllocateReturns",
+    "CppStd.Memory05.DoDeallocateContract",
+    "CppStd.Memory05.DeallocationCompatible",
+    "CppStd.Memory05.DeallocatePrecondition",
+    "CppStd.Memory05.DerivesCorrectly",
+    "CppStd.Memory05.ConformsToMemoryResource",
+    "CppStd.Memory05.MemoryResourceClass.allocate_returns",
+    "CppStd.Memory05.isPowerOfTwo_iff",
+    "CppStd.Memory05.isPowerOfTwo_dvd",
+    "CppStd.Memory05.alignUp_ge",
+    "CppStd.Memory05.alignUp_aligned"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.res.eq",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory05.MemoryResourceClass.operatorEq",
+    "CppStd.Memory05.MemoryResourceClass.operatorEq_spec",
+    "CppStd.Memory05.MemoryResourceClass.operatorEq_self",
+    "CppStd.Memory05.MemoryResourceClass.operatorEq_distinct",
+    "CppStd.Memory05.ResourceOps.operatorEq"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.poly.allocator.class",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory05.PolymorphicAllocator",
+    "CppStd.Memory05.TypeLayout"
+   ],
+   "gaps": "Class synopsis: the state is the memory_resource pointer; the core-language notions sizeof/alignof/max_align_t/size_t max are the TypeLayout parameters."
+  },
+  {
+   "label": "mem.poly.allocator.class.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory05.IsCvUnqualifiedObject",
+    "CppStd.Memory05.MeetsAllocatorRequirements",
+    "CppStd.Memory05.PolymorphicAllocator.mkConverting_resource",
+    "CppStd.Memory05.PolymorphicAllocator.copy_resource"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.poly.allocator.ctor",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Memory05.PolymorphicAllocator.mkDefault",
+    "CppStd.Memory05.PolymorphicAllocator.ofResource",
+    "CppStd.Memory05.PolymorphicAllocator.ofResource_nonExplicit",
+    "CppStd.Memory05.PolymorphicAllocator.mkConverting",
+    "CppStd.Memory05.PolymorphicAllocator.copy_resource",
+    "CppStd.Memory05.CtorPrecondition"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.poly.allocator.mem",
+   "paragraphs": 20,
+   "formalized": 18,
+   "decls": [
+    "CppStd.Memory05.PolymorphicAllocator.allocate",
+    "CppStd.Memory05.PolymorphicAllocator.allocate_overflow",
+    "CppStd.Memory05.PolymorphicAllocator.allocate_noOverflow",
+    "CppStd.Memory05.PolymorphicAllocator.deallocate",
+    "CppStd.Memory05.PolymorphicAllocator.allocateBytes",
+    "CppStd.Memory05.PolymorphicAllocator.allocateBytesDefault",
+    "CppStd.Memory05.PolymorphicAllocator.deallocateBytes",
+    "CppStd.Memory05.PolymorphicAllocator.deallocateBytesDefault",
+    "CppStd.Memory05.PolymorphicAllocator.allocateObject",
+    "CppStd.Memory05.PolymorphicAllocator.deallocateObject",
+    "CppStd.Memory05.ObjectOperations",
+    "CppStd.Memory05.PolymorphicAllocator.construct",
+    "CppStd.Memory05.PolymorphicAllocator.destroy",
+    "CppStd.Memory05.PolymorphicAllocator.newObject",
+    "CppStd.Memory05.PolymorphicAllocator.newObjectAux",
+    "CppStd.Memory05.PolymorphicAllocator.newObject_ctorThrows",
+    "CppStd.Memory05.PolymorphicAllocator.newObject_returns_storage",
+    "CppStd.Memory05.PolymorphicAllocator.deleteObject",
+    "CppStd.Memory05.PolymorphicAllocator.selectOnContainerCopyConstruction",
+    "CppStd.Memory05.PolymorphicAllocator.resource",
+    "CppStd.Memory05.sizeOverflow"
+   ],
+   "gaps": "The ill-formedness remarks for T being an array of unbounded bound and the notes on over-aligned types are not restated as static constraints; new_object's construction of class types with base classes / non-default constructors is abstracted into ObjectOperations rather than the core-language object model."
+  },
+  {
+   "label": "mem.poly.allocator.eq",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory05.PolymorphicAllocator.operatorEq",
+    "CppStd.Memory05.PolymorphicAllocator.operatorEq_refl"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.res.global",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Memory05.NewDeleteResource",
+    "CppStd.Memory05.NullMemoryResource",
+    "CppStd.Memory05.AnswersOnlyForItself",
+    "CppStd.Memory05.newDeleteResource",
+    "CppStd.Memory05.nullMemoryResource",
+    "CppStd.Memory05.DefaultResourceState",
+    "CppStd.Memory05.DefaultResourceState.initial",
+    "CppStd.Memory05.DefaultResourceState.set",
+    "CppStd.Memory05.DefaultResourceState.get",
+    "CppStd.Memory05.DefaultResourceState.set_returns_previous",
+    "CppStd.Memory05.DefaultResourceState.set_get",
+    "CppStd.Memory05.DefaultResourceState.set_null_get",
+    "CppStd.Memory05.GlobalCall",
+    "CppStd.Memory05.DefaultResourceState.run",
+    "CppStd.Memory05.DefaultResourceState.annotate",
+    "CppStd.Memory05.DefaultCallsAgree",
+    "CppStd.Memory05.DefaultPointerThreadSafety",
+    "CppStd.Memory05.DefaultResourceState.annotate_agrees",
+    "CppStd.Memory05.DefaultResourceState.threadSafety_sequential"
+   ],
+   "gaps": "The thread-safety guarantee is stated as a linearizability-style relation on call histories and proved for sequential histories; the concurrent case is assumed, not derived from an execution model."
+  },
+  {
+   "label": "mem.res.pool",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory05.PoolResourceState",
+    "CppStd.Memory05.poolResourceClass",
+    "CppStd.Memory05.PoolImplementation"
+   ],
+   "gaps": "Introduction to the pool resource classes (overview of pooling, synchronized vs unsynchronized) has no numbered paragraphs; the shared behaviour is formalized under the following subclauses, the synchronization difference is not modeled."
+  },
+  {
+   "label": "mem.res.pool.overview",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Memory05.PoolOptions",
+    "CppStd.Memory05.PoolImplementation",
+    "CppStd.Memory05.Pool",
+    "CppStd.Memory05.PoolResourceState",
+    "CppStd.Memory05.Pool.serves",
+    "CppStd.Memory05.Pool.replenish",
+    "CppStd.Memory05.selectPool",
+    "CppStd.Memory05.selectPool_eq_none_iff",
+    "CppStd.Memory05.selectPool_some_serves",
+    "CppStd.Memory05.selectPool_none_of_large",
+    "CppStd.Memory05.PoolResource.doAllocate",
+    "CppStd.Memory05.PoolResource.doAllocate_large",
+    "CppStd.Memory05.PoolResource.doAllocate_free",
+    "CppStd.Memory05.poolResourceClass"
+   ],
+   "gaps": "The unspecified block-size granularity (a size_t multiple of a power of two) is a parameter (PoolConfig.blockSizes); the 'memory used increases monotonically' remark is not stated."
+  },
+  {
+   "label": "mem.res.pool.options",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Memory05.PoolOptions",
+    "CppStd.Memory05.PoolOptions.effectiveMaxBlocks",
+    "CppStd.Memory05.PoolOptions.effectiveMaxBlocks_le_limit",
+    "CppStd.Memory05.PoolOptions.effectiveMaxBlocks_eq",
+    "CppStd.Memory05.PoolOptions.effectiveLargestBlock",
+    "CppStd.Memory05.PoolOptions.effectiveLargestBlock_le_limit",
+    "CppStd.Memory05.PoolOptions.effectiveLargestBlock_eq",
+    "CppStd.Memory05.PoolConfig"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.res.pool.ctor",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Memory05.PoolResourceState.build",
+    "CppStd.Memory05.PoolResourceState.mk_upstream",
+    "CppStd.Memory05.PoolResource.destroy",
+    "CppStd.Memory05.PoolImplementation"
+   ],
+   "gaps": "The difference between synchronized_pool_resource and unsynchronized_pool_resource (internal locking) is not modeled: both are the same PoolResourceState, as the draft specifies their behaviour identically."
+  },
+  {
+   "label": "mem.res.pool.mem",
+   "paragraphs": 9,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Memory05.PoolResource.release",
+    "CppStd.Memory05.PoolResource.release_effects",
+    "CppStd.Memory05.PoolResource.doIsEqual",
+    "CppStd.Memory05.PoolResource.upstream_resource",
+    "CppStd.Memory05.PoolResource.options",
+    "CppStd.Memory05.PoolResource.doAllocate",
+    "CppStd.Memory05.PoolResource.doDeallocate",
+    "CppStd.Memory05.PoolResource.doDeallocate_throwsNothing",
+    "CppStd.Memory05.PoolResource.doAllocate_free_returns",
+    "CppStd.Memory05.PoolResource.doAllocate_free_satisfies",
+    "CppStd.Memory05.PoolWellFormed",
+    "CppStd.Memory05.Pool.replenish",
+    "CppStd.Memory05.updatePool",
+    "CppStd.Memory05.PoolResource.doAllocate_free_accepts",
+    "CppStd.Memory05.PoolResource.accepts"
+   ],
+   "gaps": "The rounding of the options returned by options() to an unspecified granularity is not modeled (the effective values are returned); the destructor's 'calls release()' is captured by PoolResource.destroy."
+  },
+  {
+   "label": "mem.res.monotonic.buffer",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory05.MonotonicBufferState",
+    "CppStd.Memory05.monotonicBufferResourceClass",
+    "CppStd.Memory05.MonotonicImplementation"
+   ],
+   "gaps": "Introduction to monotonic_buffer_resource (overview of the single-upstream, forward-marching allocation model) has no numbered paragraphs; the behaviour is formalized under the following subclauses."
+  },
+  {
+   "label": "mem.res.monotonic.buffer.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory05.MonotonicBufferState",
+    "CppStd.Memory05.MonotonicImplementation",
+    "CppStd.Memory05.GrowthFactor",
+    "CppStd.Memory05.Buffer",
+    "CppStd.Memory05.monotonicBufferResourceClass"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.res.monotonic.buffer.ctor",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Memory05.MonotonicBufferState.mkWithUpstream",
+    "CppStd.Memory05.MonotonicBufferState.mkWithSize",
+    "CppStd.Memory05.MonotonicBufferState.mkWithBuffer",
+    "CppStd.Memory05.ValidResource",
+    "CppStd.Memory05.MonotonicBufferState.mkWithUpstream_effects",
+    "CppStd.Memory05.MonotonicBufferState.mkWithSize_effects",
+    "CppStd.Memory05.MonotonicBufferState.mkWithBuffer_effects",
+    "CppStd.Memory05.MonotonicBufferState.mkWithBuffer_next_ge",
+    "CppStd.Memory05.MonotonicBuffer.destroy",
+    "CppStd.Memory05.GrowthFactor.grow",
+    "CppStd.Memory05.GrowthFactor.grow_ge",
+    "CppStd.Memory05.GrowthFactor.grow_integral"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "mem.res.monotonic.buffer.mem",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Memory05.MonotonicBuffer.doAllocate",
+    "CppStd.Memory05.MonotonicBuffer.doAllocate_returns",
+    "CppStd.Memory05.MonotonicBuffer.newBuffer",
+    "CppStd.Memory05.MonotonicBuffer.newBuffer_returns",
+    "CppStd.Memory05.Buffer.fits",
+    "CppStd.Memory05.MonotonicBuffer.doDeallocate",
+    "CppStd.Memory05.MonotonicBuffer.doDeallocate_none",
+    "CppStd.Memory05.MonotonicBuffer.doIsEqual",
+    "CppStd.Memory05.MonotonicBuffer.doIsEqual_sound",
+    "CppStd.Memory05.MonotonicBuffer.release",
+    "CppStd.Memory05.MonotonicBuffer.release_effects",
+    "CppStd.Memory05.MonotonicBuffer.upstream_resource",
+    "CppStd.Memory05.MonotonicBuffer.provides",
+    "CppStd.Memory05.MonotonicBuffer.accepts",
+    "CppStd.Memory05.MonotonicBuffer.provides_accepts",
+    "CppStd.Memory05.UpstreamConforms",
+    "CppStd.Memory05.satisfies_alignUp",
+    "CppStd.Memory05.IsAligned.of_le",
+    "CppStd.Memory05.MonotonicBuffer.accepts"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "allocator.adaptor",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Memory05.ScopedAdaptor",
+    "CppStd.Memory05.AllocatorTraits",
+    "CppStd.Memory05.AllocNode"
+   ],
+   "gaps": "Introduction (overview and the scoped_allocator_adaptor model) has no numbered paragraphs; the class is modeled by ScopedAdaptor with an AllocNode describing the nesting of outer and inner allocators."
+  },
+  {
+   "label": "allocator.adaptor.syn",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory05.AllocatorTraits",
+    "CppStd.Memory05.AllocNode",
+    "CppStd.Memory05.AllocNode.innerAllocatorType",
+    "CppStd.Memory05.AllocNode.single_recursion"
+   ],
+   "gaps": "The synopsis of <scoped_allocator> is the signature set of AllocatorTraits/AllocNode/ScopedAdaptor; the exposition-only scoped_allocator_wrapper class is represented by AllocNode and the recursion limit by AllocNode.single_recursion."
+  },
+  {
+   "label": "allocator.adaptor.types",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Memory05.AllocNode.innerAllocatorType",
+    "CppStd.Memory05.AllocNode.traits",
+    "CppStd.Memory05.AllocNode.traits_isAlwaysEqual",
+    "CppStd.Memory05.AllocNode.traits_propagateCopy",
+    "CppStd.Memory05.AllocNode.traits_propagateCopy_noInner",
+    "CppStd.Memory05.AllocNode.traits_isAlwaysEqual_noInner"
+   ],
+   "gaps": "The member typedefs that are inherited unchanged from allocator_traits<OuterAlloc> (pointer, size_type, difference_type, value_type, ...) are not restated individually; the nested allocator_traits<scoped_allocator_adaptor> specialisation is AllocNode.traits."
+  },
+  {
+   "label": "allocator.adaptor.cnstr",
+   "paragraphs": 9,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Memory05.ScopedAdaptor.default",
+    "CppStd.Memory05.ScopedAdaptor.build",
+    "CppStd.Memory05.ScopedAdaptor.build_eq_some",
+    "CppStd.Memory05.ScopedAdaptor.copy",
+    "CppStd.Memory05.ScopedAdaptor.move",
+    "CppStd.Memory05.ScopedAdaptor.converting",
+    "CppStd.Memory05.AdaptorConstraints"
+   ],
+   "gaps": "The destructor (trivial) and the exact 'shall not participate in overload resolution unless is_constructible_v<OuterAlloc, const OuterAlloc&>' constraints on the converting constructor from an adaptor without inner allocators are modeled as AdaptorConstraints predicates but the ill-formed cases (default-constructibility mandates) are only partially stated."
+  },
+  {
+   "label": "allocator.adaptor.members",
+   "paragraphs": 11,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Memory05.ScopedAdaptor.innerAllocator'",
+    "CppStd.Memory05.ScopedAdaptor.outerAllocator'",
+    "CppStd.Memory05.AllocNode.innerAllocator",
+    "CppStd.Memory05.AllocNode.outerAllocator",
+    "CppStd.Memory05.AllocNode.components",
+    "CppStd.Memory05.AllocNode.outermost",
+    "CppStd.Memory05.AllocNode.outermost_adaptorNoInner",
+    "CppStd.Memory05.AllocNode.outermost_adaptor",
+    "CppStd.Memory05.AllocNode.outermost_isLeaf",
+    "CppStd.Memory05.AllocNode.outermostTraits",
+    "CppStd.Memory05.AllocNode.outermostTraits_leaf",
+    "CppStd.Memory05.AllocNode.outermostTraits_outermost",
+    "CppStd.Memory05.ScopedAdaptor.allocate",
+    "CppStd.Memory05.ScopedAdaptor.deallocate",
+    "CppStd.Memory05.ScopedAdaptor.maxSize",
+    "CppStd.Memory05.ScopedAdaptor.construct",
+    "CppStd.Memory05.ScopedAdaptor.destroy",
+    "CppStd.Memory05.ScopedAdaptor.selectOnCopy",
+    "CppStd.Memory05.ScopedAdaptor.selectOnCopy_shape"
+   ],
+   "gaps": "The paragraph giving the member types of OUTERMOST_ALLOC_TRAITS(*this) and the remarks on uses-allocator construction with allocator_traits::construct being ill-formed for a converted constant allocator are not stated; uses-allocator construction is abstracted into the usesArgs parameter of construct."
+  },
+  {
+   "label": "scoped.adaptor.operators",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Memory05.ScopedAdaptor.operatorEq",
+    "CppStd.Memory05.ScopedAdaptor.operatorEq_noInner",
+    "CppStd.Memory05.ScopedAdaptor.operatorEq_refl",
+    "CppStd.Memory05.ScopedAdaptor.operatorEq_symm",
+    "CppStd.Memory05.List.traitsEq",
+    "CppStd.Memory05.List.traitsEq_refl",
+    "CppStd.Memory05.AllocatorTraits.eq",
+    "CppStd.Memory05.AllocatorTraits.eq_refl",
+    "CppStd.Memory05.AllocatorTraits.eq_symm",
+    "CppStd.Memory05.AllocatorTraits.eq_trans"
+   ],
+   "gaps": ""
+  }
+ ]
+}

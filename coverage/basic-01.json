@@ -1,0 +1,22 @@
+{
+  "unit": "basic-01",
+  "source": "basic.tex lines 1-1654",
+  "commit": "f4ba2442b70de1934f88d00d66d45ada4a26de5c",
+  "labels": [
+    {"label": "basic", "paragraphs": 0, "formalized": 0, "decls": ["CppStd/U/Basic01.lean"], "gaps": "Clause heading only; its content is the subclauses below."},
+    {"label": "basic.pre", "paragraphs": 10, "formalized": 10, "gaps": "The grammar nonterminals of [basic.pre]/5 are named by `DeclarationForm`; the interpretation of a for-range-declaration and the note that a declaration is not the grammar nonterminal `declaration` are captured as data. The lookup of names denoting types or templates ([basic.pre]/4 note) is a parameter owned by [basic.lookup]."},
+    {"label": "basic.def", "paragraphs": 5, "formalized": 5, "gaps": "Reachability of declarations ([module.reach]) is a parameter of `TranslationUnit` with a decidability witness. [basic.def]/3 and /4 are notes/examples captured as data. [basic.def]/5's object type requirement is parameterized by `TypeFacts` (incomplete/abstract/array-of-bound types, const-qualified types), not derived from a declaration model."},
+    {"label": "basic.def.odr", "paragraphs": 20, "formalized": 20, "gaps": "Expressions are modelled by a minimal `Expr` grammar sufficient for the set of potential results. Whether a variable is usable in constant expressions, whether an expression is discarded or converted, linkage, language linkage, token sequences of definitions, and the identity of corresponding entities are parameters (Bool facts or Prop oracles) rather than computed. Odr-usability is decided by `odrUsableB` on the scope graph of `Scope.lean`; the lambda's block/contract scopes are recorded as scope fields. Diagnostic requirements of /14, /15 and /19 are stated as functions of the attachment/reachability facts."},
+    {"label": "basic.scope", "paragraphs": 0, "formalized": 0, "decls": ["CppStd/U/Basic01/Scope.lean"], "gaps": "Section heading only."},
+    {"label": "basic.scope.scope", "paragraphs": 8, "formalized": 8, "gaps": "Correspondence of declarations (/3, /4) is parameterized by type equivalence, template-parameter equivalence and the denotes function; overload resolution and the matching of partial template specializations are not modelled. The example checks of /4, /6 and /7 are data-level (#guard) checks, not parsed C++."},
+    {"label": "basic.scope.pdecl", "paragraphs": 17, "formalized": 17, "gaps": "The locus of each declaration form is an enumerated position relative to the declaring construct (`Locus`); the examples are checked on a positional lookup model (`lookupAt`) rather than on parsed C++. /14 and /16 are notes captured as data."},
+    {"label": "basic.scope.block", "paragraphs": 2, "formalized": 2, "gaps": "Potentially conflicting declarations and name independence are the parameters of `BlockParentConflictFree` (from [basic.scope.scope]/5-6)."},
+    {"label": "basic.scope.param", "paragraphs": 1, "formalized": 1, "gaps": "The extent of a parameter scope is enumerated per owner (`ParamScopeExtent`); the inclusion of the locus of the associated declarator is not computed."},
+    {"label": "basic.scope.lambda", "paragraphs": 0, "formalized": 0, "decls": ["LambdaScope", "LambdaScope.includes", "lambdaScope_enclosed"], "gaps": "The paragraph has no \\pnum; its single rule is formalized by `LambdaScope`."},
+    {"label": "basic.scope.namespace", "paragraphs": 1, "formalized": 1, "gaps": "The inline namespace set and friend-ness of redeclarations are parameters."},
+    {"label": "basic.scope.class", "paragraphs": 1, "formalized": 1, "gaps": "The note's example is a data-level check (`exampleC`)."},
+    {"label": "basic.scope.enum", "paragraphs": 1, "formalized": 1, "gaps": ""},
+    {"label": "basic.scope.temp", "paragraphs": 2, "formalized": 2, "gaps": "The parent rule is stated as `nonTemplateParameterScopeParent` and related to the skipping search `parentSkippingTemplateParameterScopes` only through the theorem `templateParameterScope_onlyParent`."},
+    {"label": "basic.scope.contract", "paragraphs": 2, "formalized": 2, "gaps": "Association of a postcondition with a function and the nearest enclosing lambda scope are parameters."}
+  ]
+}

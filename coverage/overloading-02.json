@@ -1,0 +1,430 @@
+{
+ "unit": "overloading-02",
+ "module": "CppStd.U.Overloading02",
+ "labels": [
+  {
+   "label": "over.match.best",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "over.match.best.general",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Overloading02.Viable.icsAt",
+    "CppStd.Overloading02.Viable.notWorse",
+    "CppStd.Overloading02.Viable.someBetter",
+    "CppStd.Overloading02.Viable.better",
+    "CppStd.Overloading02.Viable.better_irrefl",
+    "CppStd.Overloading02.Viable.notWorse_irrefl",
+    "CppStd.Overloading02.best",
+    "CppStd.Overloading02.best_spec",
+    "CppStd.Overloading02.best_not_worse",
+    "CppStd.Overloading02.Context"
+   ],
+   "gaps": "The final note only cross-references [over.match.viable] (outside this unit)."
+  },
+  {
+   "label": "over.best.ics",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "over.best.ics.general",
+   "paragraphs": 13,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Overloading02.Operand",
+    "CppStd.Overloading02.ICS",
+    "CppStd.Overloading02.BasicForm",
+    "CppStd.Overloading02.ICS.form",
+    "CppStd.Overloading02.ICS.isUserDefined",
+    "CppStd.Overloading02.ICS.isUserDefined_iff_form",
+    "CppStd.Overloading02.ICS.isAmbiguous",
+    "CppStd.Overloading02.StdConvSeq",
+    "CppStd.Overloading02.UserConv",
+    "CppStd.Overloading02.RefBinding",
+    "CppStd.Overloading02.Target",
+    "CppStd.Overloading02.Target.considersUserDefined",
+    "CppStd.Overloading02.Target.allows",
+    "CppStd.Overloading02.Target.onlyStandard",
+    "CppStd.Overloading02.Target.staticObject",
+    "CppStd.Overloading02.CandidateSet"
+   ],
+   "gaps": "Paragraph 2 (sequences are concerned only with the type, cv-qualification and value category of the argument) is captured structurally by Operand/ICS rather than as a theorem about all other definitions."
+  },
+  {
+   "label": "over.ics.scs",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Overloading02.TableRow",
+    "CppStd.Overloading02.Category",
+    "CppStd.Overloading02.scsTable",
+    "CppStd.Overloading02.LvalueTransform",
+    "CppStd.Overloading02.PromoConv",
+    "CppStd.Overloading02.QualAdjust",
+    "CppStd.Overloading02.StdConvSeq",
+    "CppStd.Overloading02.StdConvSeq.categories",
+    "CppStd.Overloading02.StdConvSeq.canonicalOrder",
+    "CppStd.Overloading02.LvalueTransform.category_eq_row",
+    "CppStd.Overloading02.PromoConv.category_eq_row",
+    "CppStd.Overloading02.QualAdjust.category_eq_row"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.ics.user",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Overloading02.UserConv",
+    "CppStd.Overloading02.UserConv.ctorFor",
+    "CppStd.Overloading02.ICS",
+    "CppStd.Overloading02.ICS.conformsTemplateRule",
+    "CppStd.Overloading02.UserConv.firstParam",
+    "CppStd.Overloading02.UserConv.result"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.ics.ellipsis",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Overloading02.BasicForm",
+    "CppStd.Overloading02.ICS.form",
+    "CppStd.Overloading02.Rank"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.ics.ref",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Overloading02.RefBindKind",
+    "CppStd.Overloading02.RefBindKind.rank",
+    "CppStd.Overloading02.RefBindKind.pc",
+    "CppStd.Overloading02.RefBindKind.qa",
+    "CppStd.Overloading02.RefBinding",
+    "CppStd.Overloading02.RefBinding.formable",
+    "CppStd.Overloading02.RefBinding.formableWith",
+    "CppStd.Overloading02.RefBinding.formableWith_bitfield_independent",
+    "CppStd.Overloading02.directBindingICS",
+    "CppStd.Overloading02.refBindingICS",
+    "CppStd.Overloading02.indirectBindingICS",
+    "CppStd.Overloading02.ICS.secondSCS",
+    "CppStd.Overloading02.refBindingUserDefinedICS",
+    "CppStd.Overloading02.RefBinding.implicitObjNoRefQual",
+    "CppStd.Overloading02.RefBinding.compatRule",
+    "CppStd.Overloading02.RefBinding.sourceRule",
+    "CppStd.Overloading02.RefBinding.functionRule",
+    "CppStd.Overloading02.RefBinding.rvalueRule"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.ics.list",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Overloading02.InitList",
+    "CppStd.Overloading02.InitList.empty",
+    "CppStd.Overloading02.dummyCtor",
+    "CppStd.Overloading02.ParamFacts",
+    "CppStd.Overloading02.ICS.worst",
+    "CppStd.Overloading02.ICS.listOf",
+    "CppStd.Overloading02.listICS"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.ics.rank",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Overloading02.ICS.better",
+    "CppStd.Overloading02.ICS.better_standard_userDefined",
+    "CppStd.Overloading02.ICS.better_standard_ellipsis",
+    "CppStd.Overloading02.ICS.better_userDefined_ellipsis",
+    "CppStd.Overloading02.ICS.better_ambiguous_ellipsis",
+    "CppStd.Overloading02.ICS.better_not_ellipsis_standard",
+    "CppStd.Overloading02.StdConvSeq.subseqRule",
+    "CppStd.Overloading02.StdConvSeq.rankRule",
+    "CppStd.Overloading02.StdConvSeq.sameRankRule",
+    "CppStd.Overloading02.StdConvSeq.qualRule",
+    "CppStd.Overloading02.StdConvSeq.yield",
+    "CppStd.Overloading02.StdConvSeq.better",
+    "CppStd.Overloading02.PromoConv.boolRule",
+    "CppStd.Overloading02.PromoConv.enumRule",
+    "CppStd.Overloading02.PromoConv.fpRule",
+    "CppStd.Overloading02.PromoConv.targetClass",
+    "CppStd.Overloading02.PromoConv.sourceClass",
+    "CppStd.Overloading02.PromoConv.hierRule",
+    "CppStd.Overloading02.Facts.hierBetter",
+    "CppStd.Overloading02.cvLe",
+    "CppStd.Overloading02.cvLe_iff",
+    "CppStd.Overloading02.cvLe_dec",
+    "CppStd.Overloading02.QualType.addConst",
+    "CppStd.Overloading02.refCompatible",
+    "CppStd.Overloading02.similarType",
+    "CppStd.Overloading02.optProperSubseq",
+    "CppStd.Overloading02.ListTarget.better",
+    "CppStd.Overloading02.UserConv.same",
+    "CppStd.Overloading02.UserConv.produces",
+    "CppStd.Overloading02.betterUserDefined",
+    "CppStd.Overloading02.Facts.hierBetter_irrefl",
+    "CppStd.Overloading02.StdConvSeq.subseqRule_irrefl",
+    "CppStd.Overloading02.StdConvSeq.rankRule_irrefl",
+    "CppStd.Overloading02.PromoConv.hierRule_irrefl",
+    "CppStd.Overloading02.StdConvSeq.sameRankRule_irrefl",
+    "CppStd.Overloading02.StdConvSeq.qualRule_irrefl",
+    "CppStd.Overloading02.RefBinding.rules_irrefl",
+    "CppStd.Overloading02.StdConvSeq.better_irrefl",
+    "CppStd.Overloading02.ListTarget.better_irrefl",
+    "CppStd.Overloading02.ICS.better_irrefl",
+    "CppStd.Overloading02.StdConvSeq.better_of_rank_lt",
+    "CppStd.Overloading02.exFacts",
+    "CppStd.Overloading02.exImpl",
+    "CppStd.Overloading02.exConstIntRef",
+    "CppStd.Overloading02.exShortOp"
+   ],
+   "gaps": "The hierarchy rules are stated over the abstract ClassHierarchy/Facts parameters (derivation and base-class subobject orderings are facts supplied by the class model, not computed here); the examples of the subclause are checked with #guard on a concrete instance."
+  },
+  {
+   "label": "over.over",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Overloading02.OverloadFn",
+    "CppStd.Overloading02.FunctionKind",
+    "CppStd.Overloading02.OverloadTarget",
+    "CppStd.Overloading02.OverloadTargetKind",
+    "CppStd.Overloading02.functionTypesIdentical",
+    "CppStd.Overloading02.targetFunctionType",
+    "CppStd.Overloading02.targetIsMemberPointer",
+    "CppStd.Overloading02.OverloadFn.selectedFor",
+    "CppStd.Overloading02.selectFunctions",
+    "CppStd.Overloading02.eliminate",
+    "CppStd.Overloading02.resolveOverloadSet",
+    "CppStd.Overloading02.resolveOverloadSet_mem",
+    "CppStd.Overloading02.exFn",
+    "CppStd.Overloading02.exTargetPtr",
+    "CppStd.Overloading02.exTargetRef",
+    "CppStd.Overloading02.exTargetVariadic",
+    "CppStd.Overloading02.exTargetMemberPtr",
+    "CppStd.Overloading02.exTargetPtrInt",
+    "CppStd.Overloading02.exMemFn",
+    "CppStd.Overloading02.exTpl"
+   ],
+   "gaps": "The example is checked on representative cases (function pointer, variadic, member pointer, template specializations) rather than line by line."
+  },
+  {
+   "label": "over.oper",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "over.oper.general",
+   "paragraphs": 11,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Overloading02.Operator",
+    "CppStd.Overloading02.Operator.spelling",
+    "CppStd.Overloading02.Operator.unaryAndBinary",
+    "CppStd.Overloading02.Operator.overloadable",
+    "CppStd.Overloading02.Operator.describedElsewhere",
+    "CppStd.Overloading02.OperatorFunctionId",
+    "CppStd.Overloading02.OperatorFunctionId.implements",
+    "CppStd.Overloading02.OperatorFunctionId.name",
+    "CppStd.Overloading02.DeclKind",
+    "CppStd.Overloading02.OperatorArity",
+    "CppStd.Overloading02.OperatorFunction",
+    "CppStd.Overloading02.OperatorFunction.wellFormed",
+    "CppStd.Overloading02.OperatorFunction.arityOK",
+    "CppStd.Overloading02.OperatorFunction.allParams",
+    "CppStd.Overloading02.isClassOrEnum"
+   ],
+   "gaps": "The operator grammar production is represented only through the Operator enumeration and its spellings (the grammar itself belongs to the generated [expr.post] grammar); the note paragraphs are informational."
+  },
+  {
+   "label": "over.unary",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Overloading02.unaryCandidates",
+    "CppStd.Overloading02.unaryOperandType",
+    "CppStd.Overloading02.builtInHidden",
+    "CppStd.Overloading02.OperCandidate",
+    "CppStd.Overloading02.OperCandidate.ofFunctions",
+    "CppStd.Overloading02.OperCandidate.all"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.binary",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "over.binary.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Overloading02.binaryCandidates",
+    "CppStd.Overloading02.OperCandidate.rewrittenCandidates",
+    "CppStd.Overloading02.OperCandidate.rewrittenCandidates_mem_functions",
+    "CppStd.Overloading02.exSOps"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.assign",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Overloading02.assignCandidates",
+    "CppStd.Overloading02.assignBuiltInHidden"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.call",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Overloading02.CallCandidate",
+    "CppStd.Overloading02.callCandidates",
+    "CppStd.Overloading02.SurrogateCallFunction",
+    "CppStd.Overloading02.surrogateParams",
+    "CppStd.Overloading02.exConvFn"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.sub",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Overloading02.subscriptCandidates",
+    "CppStd.Overloading02.subscriptWellFormed"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.ref",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Overloading02.memberAccessCandidates",
+    "CppStd.Overloading02.memberAccessWellFormed",
+    "CppStd.Overloading02.memberAccessSteps",
+    "CppStd.Overloading02.memberAccessSteps_pointer"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.inc",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading only; no paragraphs."
+  },
+  {
+   "label": "over.inc.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Overloading02.OperatorFunction.isPostfixForm",
+    "CppStd.Overloading02.OperatorFunction.isPrefixIncDecForm",
+    "CppStd.Overloading02.OperatorFunction.postfixArgumentUnused",
+    "CppStd.Overloading02.incDecCandidates",
+    "CppStd.Overloading02.OperatorFunction.defaultPostfix",
+    "CppStd.Overloading02.exPostfix",
+    "CppStd.Overloading02.exPrefix"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "over.inc.default",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Overloading02.OperatorFunction.isDefaultablePostfix",
+    "CppStd.Overloading02.defaultedPostfixDeleted",
+    "CppStd.Overloading02.DefaultedPostfix.operand",
+    "CppStd.Overloading02.DefaultedPostfix.result",
+    "CppStd.Overloading02.OperatorFunction.defaultPostfix",
+    "CppStd.Overloading02.incDecCandidates"
+   ],
+   "gaps": "Paragraph 1 (return type deduced from `return r;` when the declared return type contains a placeholder type) is not modelled (placeholder-type deduction belongs to [dcl.fct.def.default]/[expr]), and the ill-formed example is not captured."
+  },
+  {
+   "label": "over.built",
+   "paragraphs": 25,
+   "formalized": 25,
+   "decls": [
+    "CppStd.Overloading02.BuiltInOp",
+    "CppStd.Overloading02.isPromotedIntegral",
+    "CppStd.Overloading02.arithConvRank",
+    "CppStd.Overloading02.usualArithConv",
+    "CppStd.Overloading02.vq",
+    "CppStd.Overloading02.incDecOperandOK",
+    "CppStd.Overloading02.arithOperandOK",
+    "CppStd.Overloading02.builtInIncDec",
+    "CppStd.Overloading02.builtInDerefAndAddr",
+    "CppStd.Overloading02.builtInUnaryArith",
+    "CppStd.Overloading02.builtInArrowStar",
+    "CppStd.Overloading02.builtInArithBinary",
+    "CppStd.Overloading02.builtInArithBinary_nonClass",
+    "CppStd.Overloading02.builtInSpaceship",
+    "CppStd.Overloading02.builtInSpaceshipFloat",
+    "CppStd.Overloading02.strongOrdering",
+    "CppStd.Overloading02.partialOrdering",
+    "CppStd.Overloading02.ptrdiff_t",
+    "CppStd.Overloading02.builtInPointerArith",
+    "CppStd.Overloading02.builtInEnumPointerCompare",
+    "CppStd.Overloading02.builtInMemberPointerCompare",
+    "CppStd.Overloading02.builtInIntegralBinary",
+    "CppStd.Overloading02.builtInArithAssign",
+    "CppStd.Overloading02.builtInPointerAssign",
+    "CppStd.Overloading02.builtInEnumMemberAssign",
+    "CppStd.Overloading02.builtInIntegralAssign",
+    "CppStd.Overloading02.builtInLogical",
+    "CppStd.Overloading02.builtInConditional"
+   ],
+   "gaps": "Each candidate form is generated as a list of BuiltInOp candidates for the given types; the exposition-only return type of operator->* and the semantics of the built-in operators are specified in [expr] and are not modelled."
+  },
+  {
+   "label": "over.literal",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Overloading02.LiteralOperatorId",
+    "CppStd.Overloading02.LiteralOperatorId.suffix",
+    "CppStd.Overloading02.hasEncodingPrefix",
+    "CppStd.Overloading02.reservedSuffix",
+    "CppStd.Overloading02.LiteralOperatorId.wellFormed",
+    "CppStd.Overloading02.LiteralDeclKind",
+    "CppStd.Overloading02.size_t",
+    "CppStd.Overloading02.literalParamClauses",
+    "CppStd.Overloading02.literalOperatorWellFormed",
+    "CppStd.Overloading02.isRawLiteralOperator",
+    "CppStd.Overloading02.LiteralTemplateParamList",
+    "CppStd.Overloading02.literalTemplateWellFormed",
+    "CppStd.Overloading02.literalLinkageOK"
+   ],
+   "gaps": "The list of reserved literal suffix identifiers is the abstract set of identifiers starting with an uppercase letter or containing `__` ([usrlit.suffix]); the example and note are informational."
+  }
+ ]
+}

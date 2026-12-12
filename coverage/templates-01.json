@@ -1,0 +1,307 @@
+{
+ "unit": "templates-01",
+ "module": "Templates01",
+ "source": "templates.tex lines 1-2550 (draft commit f4ba2442b70de1934f88d00d66d45ada4a26de5c)",
+ "labels": [
+  {
+   "label": "temp",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "introductory heading only"
+  },
+  {
+   "label": "temp.pre",
+   "paragraphs": 10,
+   "formalized": 9,
+   "decls": [
+    "DeclScope",
+    "TemplateDeclaration",
+    "TemplateDeclaration.isExplicitSpecialization",
+    "TemplateDeclaration.isConcept",
+    "TemplateDeclaration.headConstraint",
+    "requiresWithParameters",
+    "scopeOk",
+    "scopeRequirement",
+    "linkageRequirement",
+    "linkageConsistent",
+    "redeclarationConsistent",
+    "redeclarationRequirement",
+    "sameTemplate",
+    "MemberTemplate",
+    "TemplateDeclaration.introducedConstraints",
+    "TemplateDeclaration.associated",
+    "requiresClauseRequirement"
+   ],
+   "gaps": "linkage rules are modeled on a declared `linkage` field rather than derived from storage-class and scope; reachability is not modeled"
+  },
+  {
+   "label": "temp.param",
+   "paragraphs": 21,
+   "formalized": 21,
+   "decls": [
+    "TemplateParameterKind",
+    "TemplateParameterKind.isTemplateTemplate",
+    "TypeParameterKey",
+    "TypeConstraint",
+    "TemplateParameter",
+    "typeParameterDenotation",
+    "typeConstraintWellFormed",
+    "BoundAs",
+    "TemplateParameter.boundAs",
+    "ConstantParameterDeclaration",
+    "constantParameterDeclarationWellFormed",
+    "constantParameterType",
+    "ClassShape",
+    "ClassEnv",
+    "StructuralType",
+    "StructuralArrayType",
+    "TypeTable",
+    "constantParameterTypePermitted",
+    "constantParameterTypeRequirement",
+    "adjustParameterType",
+    "TemplateParameter.packExpansionParams",
+    "packExpansionsWellFormed",
+    "immediatelyDeclaredConstraint",
+    "TypeConceptEnv",
+    "typeConstraintConceptIsTypeConcept",
+    "introducedByTypeParameter",
+    "introducedByPlaceholder",
+    "DefaultArgumentContext",
+    "defaultArgumentPermitted",
+    "mergeDefaults",
+    "TemplateKind",
+    "parameterListWellFormed",
+    "templateTemplateParameterOk",
+    "templateTemplateParameterWellFormed",
+    "TemplateParameterObject",
+    "TemplateParameterObjectsDistinct",
+    "addressableConstantParameter"
+   ],
+   "gaps": "structural types are characterized through an abstract `ClassEnv`; the declared type of a constant parameter is an index into a type table rather than a `QualType` (Core's types carry no DecidableEq)"
+  },
+  {
+   "label": "temp.names",
+   "paragraphs": 15,
+   "formalized": 13,
+   "decls": [
+    "NameDenotation",
+    "isTemplateName",
+    "NameEnv",
+    "lessBeginsTemplateArgumentList",
+    "tokenGreaterThan",
+    "scanArgList",
+    "splitTemplateId",
+    "TemplateId",
+    "SimpleTemplateId",
+    "TArg.isDependent",
+    "ComponentName",
+    "ComponentName.isDependent",
+    "ComponentName.specializationOf",
+    "argsMatchParams",
+    "templateIdValid",
+    "templateIdRequirement",
+    "PackIndexTemplateName",
+    "packIndexValid",
+    "packIndexRequirement",
+    "templateKeywordRequirement"
+   ],
+   "gaps": "lookup and the `template` disambiguator are modeled by a name environment function; equivalent-name rules are deferred to [temp.type]"
+  },
+  {
+   "label": "temp.arg",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "heading only; grammar recorded here"
+  },
+  {
+   "label": "temp.arg.general",
+   "paragraphs": 11,
+   "formalized": 9,
+   "decls": [
+    "TemplateArgumentKind",
+    "TArg.kind",
+    "argMatchesParamKind",
+    "kindMismatchRequirement",
+    "sameArgument",
+    "argListWellFormed"
+   ],
+   "gaps": "deduction of template arguments ([temp.deduct]) and argument-equivalence are out of range"
+  },
+  {
+   "label": "temp.arg.type",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "typeArgumentWellFormed",
+    "typeArgumentSatisfiesConstraint",
+    "incompleteTypeArgument"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.arg.nontype",
+   "paragraphs": 10,
+   "formalized": 7,
+   "decls": [
+    "ConstantArgCheck",
+    "constantArgumentOk",
+    "constantArgumentRequirement",
+    "constantArgumentConvertedRequirement",
+    "addressConstantArgumentOk",
+    "temporaryIsConstantArgument"
+   ],
+   "gaps": "converted-constant-expression checking and the rules on subobjects, temporaries and class-type arguments are summarized by the `ConstantArgCheck` booleans"
+  },
+  {
+   "label": "temp.arg.template",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "ttArgumentNamesClassOrAlias",
+    "atLeastAsSpecializedAs",
+    "ttMatches",
+    "partialSpecializationVisibility"
+   ],
+   "gaps": "matching of template template parameters is a structural approximation of the partial-ordering rules"
+  },
+  {
+   "label": "temp.constr",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "heading only"
+  },
+  {
+   "label": "temp.constr.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "Instantiable",
+    "instantiableRequirement"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.constr.constr",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "heading only"
+  },
+  {
+   "label": "temp.constr.constr.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "satisfiedF",
+    "satisfied",
+    "satisfiesElement"
+   ],
+   "gaps": "satisfaction uses a fuel-based well-founded recursion with an evaluation oracle (`SatEnv.atomic`)"
+  },
+  {
+   "label": "temp.constr.op",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "opExampleEnv",
+    "Constraint.conj",
+    "Constraint.disj"
+   ],
+   "gaps": "short-circuiting is visible in the definition of `satisfiedF`"
+  },
+  {
+   "label": "temp.constr.atomic",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "atomicExampleEnv",
+    "SatisfactionConsistent",
+    "atomsIdentical"
+   ],
+   "gaps": "substitution into the expression is delegated to the oracle"
+  },
+  {
+   "label": "temp.constr.concept",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "Constraint.isConceptDependent",
+    "Constraint.containsConceptDependent",
+    "Constraint.conceptDep",
+    "resolveMapping"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.constr.fold",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "Constraint.fold",
+    "FoldOp",
+    "foldSize",
+    "foldEnv",
+    "foldEmptyEnv"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "temp.constr.decl",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "IntroducedConstraints",
+    "IntroducedConstraints.inOrder",
+    "associatedConstraints",
+    "associatedConstraints_two",
+    "associatedConstraints_order",
+    "constraintExpressionRule",
+    "introducedEquivalent",
+    "TArg.validArg"
+   ],
+   "gaps": "equivalence of expressions from distinct declarations is approximated by normal-form equality"
+  },
+  {
+   "label": "temp.constr.normal",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "ConceptDef",
+    "ConceptEnv",
+    "identityMapping",
+    "argsFor",
+    "substConceptId",
+    "substTArg",
+    "substExpr",
+    "substMapping",
+    "foldChainE",
+    "foldChainC",
+    "normalFormF",
+    "normalForm"
+   ],
+   "gaps": "normalization is fuel-bounded; the invalid-type IFNDR cases are represented as `none` results"
+  },
+  {
+   "label": "temp.constr.order",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "MappingEquiv",
+    "atomsIdentical",
+    "compatibleForSubsumption",
+    "dnfClauses",
+    "cnfClauses",
+    "Constraint.depth",
+    "subsumesF",
+    "subsumes",
+    "subsumes_refl",
+    "ConstrainedDecl",
+    "NonTemplateFunction"
+   ],
+   "gaps": ""
+  }
+ ]
+}

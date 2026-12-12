@@ -1,0 +1,464 @@
+{
+ "unit": "meta-02",
+ "module": "Meta02",
+ "file": "meta.tex",
+ "lines": [
+  113,
+  2654
+ ],
+ "labels": [
+  {
+   "label": "type.traits",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd/U/Meta02.lean module [type.traits]"
+   ],
+   "gaps": "Section heading only: no numbered paragraphs; its content is the subclauses below."
+  },
+  {
+   "label": "type.traits.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "taxonomy_complete",
+    "taxonomy_unique",
+    "SignalSafe",
+    "traits_signalSafe"
+   ],
+   "gaps": "/2 signal-safety is captured as a purity property of trait evaluation (dependence on the oracle and the type argument only), not as a model of signal handlers."
+  },
+  {
+   "label": "meta.rqmts",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "IsUnaryTypeTrait",
+    "IsBinaryTypeTrait",
+    "IsTransformationTrait",
+    "UnaryTrait.isUnaryTypeTrait'",
+    "BinaryTrait.isBinaryTypeTrait'",
+    "TransformationTrait.isTransformationTrait'",
+    "specializationsUndefined",
+    "maySpecialize",
+    "IncompleteTypeSafe"
+   ],
+   "gaps": "The C++ notions DefaultConstructible/CopyConstructible are modelled by Nonempty/id fields of the requirement records; /5 is a relation between the trait's value functions on two environments rather than a model of hypothetical completion."
+  },
+  {
+   "label": "meta.type.synop",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "synopsisEntries",
+    "synopsisSubclauses"
+   ],
+   "gaps": "Heading with the <type_traits> synopsis (no numbered paragraphs); every class template/alias of the synopsis is listed in synopsisEntries with its subclause."
+  },
+  {
+   "label": "meta.help",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "IntegralConstant'",
+    "IntegralConstant.mk'",
+    "boolConstant'",
+    "trueType'",
+    "falseType'",
+    "IntegralConstant (Basic)",
+    "boolConstant",
+    "trueType",
+    "falseType"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "meta.unary",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only: no numbered paragraphs."
+  },
+  {
+   "label": "meta.unary.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "UnaryGroup",
+    "UnaryTrait.isUnaryTypeTrait",
+    "unaryTrait_spec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "meta.unary.cat",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "PrimaryCategory",
+    "PrimaryCategory.all",
+    "fundCategory",
+    "CppType.primaryCategoryOf",
+    "primaryCategoryOfTy",
+    "primaryCategory",
+    "categoryTrait",
+    "isVoid",
+    "isNullPointer",
+    "isIntegral",
+    "isFloatingPoint",
+    "isArray",
+    "isPointer",
+    "isLvalueReference",
+    "isRvalueReference",
+    "isMemberObjectPointer",
+    "isMemberFunctionPointer",
+    "isEnum",
+    "isUnion",
+    "isClass",
+    "isFunction",
+    "isReflection",
+    "primaryCategory_mem",
+    "primaryCategory_unique"
+   ],
+   "gaps": "The category of class types (union vs class) and the kind of a member pointer are taken from TypeEnv and the member type; std::meta::info is treated as a fundamental type with category .reflection ([basic.fundamental])."
+  },
+  {
+   "label": "meta.unary.comp",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CompositeCategory",
+    "CompositeCategory.where",
+    "compositeTrait",
+    "isReference",
+    "isArithmetic",
+    "isFundamental",
+    "isObject",
+    "isScalar",
+    "isCompound",
+    "isMemberPointer",
+    "isObject_iff",
+    "isScalar_iff",
+    "isFundamental_iff",
+    "isObject_agrees",
+    "isScalar_agrees"
+   ],
+   "gaps": "The _v variable templates are the .value projections of the trait records; the composite traits agree with CppType.isObjectType/isScalar of CppStd.Core (isObject_agrees, isScalar_agrees)."
+  },
+  {
+   "label": "meta.unary.prop",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "TraitInstantiation",
+    "isConst",
+    "isVolatile",
+    "isTriviallyCopyable",
+    "isStandardLayout",
+    "isEmptyClass",
+    "isEmptyDepth",
+    "isPolymorphic",
+    "isAbstract",
+    "isFinal",
+    "isAggregate",
+    "isStructural",
+    "SignFacts",
+    "isSigned",
+    "isUnsigned",
+    "isBoundedArrayTrait",
+    "isUnboundedArrayTrait",
+    "isScopedEnum",
+    "isConstructible",
+    "isDefaultConstructible",
+    "isCopyConstructible",
+    "isMoveConstructible",
+    "isAssignable",
+    "isCopyAssignable",
+    "isMoveAssignable",
+    "isSwappableWith",
+    "isSwappable",
+    "isDestructible",
+    "isTriviallyConstructible",
+    "isTriviallyDefaultConstructible",
+    "isTriviallyCopyConstructible",
+    "isTriviallyMoveConstructible",
+    "isTriviallyAssignable",
+    "isTriviallyCopyAssignable",
+    "isTriviallyMoveAssignable",
+    "isTriviallyDestructible",
+    "isNothrowConstructible",
+    "isNothrowDefaultConstructible",
+    "isNothrowCopyConstructible",
+    "isNothrowMoveConstructible",
+    "isNothrowAssignable",
+    "isNothrowCopyAssignable",
+    "isNothrowMoveAssignable",
+    "isNothrowSwappableWith",
+    "isNothrowSwappable",
+    "isNothrowDestructible",
+    "isImplicitLifetime",
+    "hasVirtualDestructor",
+    "hasUniqueObjectRepresentations",
+    "referenceConstructsFromTemporary",
+    "referenceConvertsFromTemporary"
+   ],
+   "gaps": "Expression well-formedness, noexcept and triviality are supplied by the Lang oracle (wf/noThrow/trivial on the unevaluated statements of Basic.lean); class facts (trivially copyable, standard-layout, empty via a depth-bounded recursion on bases, polymorphic, abstract, aggregate, structural, implicit lifetime, unique object representations, virtual/trivial destructor) are fields of ClassInfo in TypeEnv; T(-1) < T(0) for is_signed/is_unsigned is computed from Implementation and SignFacts; the /5 convention that declval<T>() is a trivial non-odr-use call is not modelled as an oracle property (see DeclvalConvention in Rel.lean for [meta.rel]/4). is_empty is defined with an explicit depth argument rather than by well-founded recursion on the base graph."
+  },
+  {
+   "label": "meta.unary.prop.query",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "alignOf",
+    "alignmentOf",
+    "rankAux",
+    "rank",
+    "extentAux",
+    "extent",
+    "QueryTrait.integralConstant",
+    "rank_array",
+    "extent_nonarray",
+    "extent_unbounded"
+   ],
+   "gaps": "alignof values of fundamental types and class alignments are oracle fields (Lang.alignOf, ClassInfo.alignment); rank and extent are computed from the type."
+  },
+  {
+   "label": "meta.rel",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "BinaryTrait.base_spec",
+    "isSame",
+    "isBaseOfUpTo",
+    "isBaseOf",
+    "isVirtualBaseOf",
+    "isConvertible",
+    "isNothrowConvertible",
+    "isLayoutCompatible",
+    "isPointerInterconvertibleBaseOf",
+    "isInvocable",
+    "isInvocableR",
+    "isNothrowInvocable",
+    "isNothrowInvocableR",
+    "elemsOfSpec",
+    "isApplicable",
+    "isNothrowApplicable",
+    "Expr.triv",
+    "DeclvalConvention",
+    "ImmediateContextOnly",
+    "isConvertible_immediateContext",
+    "baseEnv",
+    "baseLang"
+   ],
+   "gaps": "is_base_of/is_virtual_base_of search the base graph up to TypeEnv.depth; layout compatibility and pointer-interconvertibility are oracle fields; INVOKE well-formedness and the type of COND-RES are oracle queries; the /5 example is checked with #guard on a concrete environment."
+  },
+  {
+   "label": "meta.trans",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only: no numbered paragraphs."
+  },
+  {
+   "label": "meta.trans.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "isTransformation",
+    "TransformationTrait.total_or_absent",
+    "TransformationTrait.total"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "meta.trans.cv",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "removeConst",
+    "removeVolatile",
+    "removeCV",
+    "addConst",
+    "addVolatile",
+    "addCV",
+    "removeConstT",
+    "removeVolatileT",
+    "removeCvT",
+    "addConstT",
+    "addVolatileT",
+    "addCvT",
+    "addCvT_spec"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "meta.trans.ref",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "removeReference",
+    "addLvalueReference",
+    "addRvalueReference",
+    "removeReferenceT",
+    "addLvalueReferenceT",
+    "addRvalueReferenceT",
+    "addLvalueReference_reference",
+    "addRvalueReference_lvalue"
+   ],
+   "gaps": "Reference collapsing and the [defns.referenceable] guard are modelled by collapse/addRef in Transforms.lean."
+  },
+  {
+   "label": "meta.trans.sign",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "makeSignedFund",
+    "makeUnsignedFund",
+    "integralUnderlying",
+    "makeSigned",
+    "makeUnsigned",
+    "Implementation.width_signed",
+    "makeSigned_signed",
+    "makeSigned_unsigned",
+    "makeSigned_bool",
+    "makeSigned_width"
+   ],
+   "gaps": "The signed/unsigned integer type of smallest rank with the same width is found by searching the standard integer types in rank order; extended integer types are handled through Fundamental.extSigned/extUnsigned."
+  },
+  {
+   "label": "meta.trans.arr",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "removeExtent",
+    "removeAllExtents",
+    "removeExtentT",
+    "removeAllExtentsT",
+    "removeExtent_const"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "meta.trans.ptr",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "removePointer",
+    "addPointer",
+    "removePointerT",
+    "addPointerT",
+    "addPointer_referenceable"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "meta.trans.other",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "typeIdentityT",
+    "removeCvrefT",
+    "decay",
+    "decayT",
+    "decay_idem",
+    "enableIfT",
+    "conditionalT",
+    "cref",
+    "copyCV",
+    "condRes",
+    "commonRefAux",
+    "commonRef",
+    "ternaryCommon",
+    "commonTypeDecayed",
+    "commonTypePair",
+    "commonType",
+    "basicCommonReference",
+    "commonReference",
+    "underlyingType",
+    "invokeResult",
+    "applyResult",
+    "unwrapReference",
+    "unwrapRefDecay",
+    "invokeResult_none_iff",
+    "commonType_nil",
+    "commonType_single",
+    "commonType_cons",
+    "commonReference_nil",
+    "commonReference_single",
+    "Lang.normalTypes",
+    "commonTypeDecayed_decayed",
+    "CommonTypeSpecialization"
+   ],
+   "gaps": "The type of `false ? declval<D1>() : declval<D2>()` and of COND-RES are oracle queries (Lang.typeOf); COMMON-REF uses a fuel bound of 2 (bullet 2 refers to bullet 1, bullet 4 to bullet 3); decay idempotence (used to show common_type yields decayed types) assumes the oracle produces no reference-to-reference types (Lang.normalTypes); basic_common_reference has no member type unless specialized; the /9 basic_common_reference specialization rules are not modelled beyond CommonTypeSpecialization for common_type."
+  },
+  {
+   "label": "meta.logical",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "LogicalArg",
+    "LogicalArg.of",
+    "conjunctionBase",
+    "conjunction",
+    "conjunction_base_value",
+    "conjunction_true_iff",
+    "conjunction_shortCircuit",
+    "ConjunctionMembersVisible",
+    "disjunctionBase",
+    "disjunction",
+    "disjunction_base_value",
+    "disjunction_true_iff",
+    "disjunction_shortCircuit",
+    "DisjunctionMembersVisible",
+    "negationBase",
+    "negationBase_value",
+    "LogicalArg.negate",
+    "negation_conjunction"
+   ],
+   "gaps": "Arguments are LogicalArg records whose ::value is a Thunk, which makes the short-circuiting requirement (/2, /8) a definitional property; 'public and unambiguous base' and 'member names not hidden' are captured as Prop fields."
+  },
+  {
+   "label": "meta.member",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "MemberPtr",
+    "isPointerInterconvertibleWithClassPre",
+    "isPointerInterconvertibleWithClass",
+    "isCorrespondingMemberPre",
+    "isCorrespondingMember",
+    "isPointerInterconvertibleWithClass_null",
+    "isCorrespondingMember_null"
+   ],
+   "gaps": "Pointer-interconvertibility of objects with the s.*m subobject and correspondence of members in a common initial sequence are oracle fields (Lang.ptrInterconvertibleMember, Lang.correspondingMembers); the /5 example's class facts are not instantiated as a concrete environment."
+  },
+  {
+   "label": "meta.const.eval",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "EvalContext",
+    "isConstantEvaluated",
+    "memsetPath",
+    "isWithinLifetimePre",
+    "isWithinLifetime",
+    "isWithinLifetimeWellFormed",
+    "OptBool",
+    "OptBool.hasValue",
+    "OptBool.deref",
+    "OptBool.hasValue_runtime"
+   ],
+   "gaps": "Lifetime, constant-subexpression and usability-in-constant-expressions facts are oracle fields of Lang; the /6 example is modelled with OptBool and checked with #guard on exampleLang."
+  },
+  {
+   "label": "meta.reflection",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "reflectionHeading",
+    "isReflection_info"
+   ],
+   "gaps": "Section heading only (line 2654); the reflection subclause's content ([meta.syn] onwards) belongs to the next unit."
+  }
+ ]
+}

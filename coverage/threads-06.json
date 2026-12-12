@@ -1,0 +1,423 @@
+{
+ "unit": "threads-06",
+ "module": "CppStd.U.Threads06",
+ "labels": [
+  {
+   "label": "thread.condition",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads06.ConditionVariableClass.lockKind",
+    "CppStd.Threads06.conditionVariable_waitsOnlyOnUniqueLock",
+    "CppStd.Threads06.condvarany_waitsOnAnyLockType",
+    "CppStd.Threads06.ConditionMember",
+    "CppStd.Threads06.StepKind",
+    "CppStd.Threads06.Step.kind",
+    "CppStd.Threads06.ConditionMember.stepKinds",
+    "CppStd.Threads06.ConditionMember.stepKinds_wait",
+    "CppStd.Threads06.ConditionMember.stepKinds_notify",
+    "CppStd.Threads06.Step.kind_mem",
+    "CppStd.Threads06.condition_asIfTotalOrder"
+   ],
+   "gaps": "Heading subclause without numbered paragraphs; its content ([thread.condition.general]/1-4) is formalized under that label."
+  },
+  {
+   "label": "thread.condition.general",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Threads06.Waiter",
+    "CppStd.Threads06.CondVarState",
+    "CppStd.Threads06.CondVarState.markNotified",
+    "CppStd.Threads06.CondVarState.notifyOneOutcomes",
+    "CppStd.Threads06.CondVarState.notifyAll",
+    "CppStd.Threads06.CondVarState.unblock",
+    "CppStd.Threads06.CondVarState.enter",
+    "CppStd.Threads06.WaitPart",
+    "CppStd.Threads06.CondSys",
+    "CppStd.Threads06.Step",
+    "CppStd.Threads06.Run",
+    "CppStd.Threads06.waitSteps",
+    "CppStd.Threads06.run_waitSteps",
+    "CppStd.Threads06.waitSteps_postcondition",
+    "CppStd.Threads06.CondSys.waitersDoNotOwnLock",
+    "CppStd.Threads06.Step.preserves_waitersDoNotOwnLock",
+    "CppStd.Threads06.Run.invariant",
+    "CppStd.Threads06.Run.waitersDoNotOwnLock",
+    "CppStd.Threads06.SyncEvent",
+    "CppStd.Threads06.Concurrent",
+    "CppStd.Threads06.AsIfOrder",
+    "CppStd.Threads06.AsIfOrder.le",
+    "CppStd.Threads06.AsIfOrder.le_refl",
+    "CppStd.Threads06.AsIfOrder.le_trans",
+    "CppStd.Threads06.AsIfOrder.le_antisymm",
+    "CppStd.Threads06.AsIfOrder.le_total",
+    "CppStd.Threads06.AsIfOrder.linearOrder",
+    "CppStd.Threads06.AsIfOrder.concurrent_is_totally_ordered",
+    "CppStd.Threads06.waitParts_distinct",
+    "CppStd.Threads06.AsIfOrder.wait_parts_total",
+    "CppStd.Threads06.ConditionVariableClass",
+    "CppStd.Threads06.ConditionVariableClass.lockState",
+    "CppStd.Threads06.relToAbs",
+    "CppStd.Threads06.relToAbs_ge",
+    "CppStd.Threads06.relToAbs_lt_tick",
+    "CppStd.Threads06.relToAbs_exact",
+    "CppStd.Threads06.relToAbs_mono"
+   ],
+   "gaps": "Paragraph 5 (constructor/destructor executions need not be synchronized) is only documented in the Step docstring; the unspecified total order is modelled as an AsIfOrder structure with its required properties proved, not derived from a concrete happens-before relation."
+  },
+  {
+   "label": "condition.variable.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads06.CVStatus",
+    "CppStd.Threads06.CVStatus.isTimeout",
+    "CppStd.Threads06.ConditionVariableClass",
+    "CppStd.Threads06.ConditionVariableClass.lockState",
+    "CppStd.Threads06.ConditionVariableClass.lockKind"
+   ],
+   "gaps": "Header synopsis (no numbered paragraphs): captured as the cv_status enumeration and the two classes' lock-state signatures."
+  },
+  {
+   "label": "thread.condition.nonmember",
+   "paragraphs": 5,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Threads06.ThreadExitState",
+    "CppStd.Threads06.ExitStep",
+    "CppStd.Threads06.ExitRun",
+    "CppStd.Threads06.ExitStep.exitNotify_requires_destroyed",
+    "CppStd.Threads06.notifyAllAtThreadExit_run",
+    "CppStd.Threads06.notifyAllAtThreadExit_holdsLock",
+    "CppStd.Threads06.notifyAllAtThreadExitSpec"
+   ],
+   "gaps": "The example in the last paragraph is not turned into a check; the precondition text of paragraph 2 is captured as the `schedule` step precondition and the sequencing before the exit notification as an ExitRun."
+  },
+  {
+   "label": "thread.condition.condvar",
+   "paragraphs": 41,
+   "formalized": 36,
+   "decls": [
+    "CppStd.Threads06.ClassLayoutProps",
+    "CppStd.Threads06.ClassLayoutProps.isStandardLayout",
+    "CppStd.Threads06.conditionVariable_isStandardLayout",
+    "CppStd.Threads06.CondVarNative",
+    "CppStd.Threads06.CondVarSys",
+    "CppStd.Threads06.UniqueLockState.ownsLock",
+    "CppStd.Threads06.UniqueLockState.mutexLockedBy",
+    "CppStd.Threads06.UniqueLockState.ownsLock_mutexLockedBy",
+    "CppStd.Threads06.CondVarWaitPrecondition",
+    "CppStd.Threads06.CondVarDtorPrecondition",
+    "CppStd.Threads06.CondVarDtorBehavior",
+    "CppStd.Threads06.CondVarDtorBehavior_undefined_iff",
+    "CppStd.Threads06.condvar_ctor",
+    "CppStd.Threads06.condvar_dtor",
+    "CppStd.Threads06.condvar_notifyOne",
+    "CppStd.Threads06.condvar_notifyAll",
+    "CppStd.Threads06.CondVarWaitEffects",
+    "CppStd.Threads06.CondVarWaitPostcondition",
+    "CppStd.Threads06.WaitRun",
+    "CppStd.Threads06.CondVarWaitEffects.run",
+    "CppStd.Threads06.CondVarWaitEffects.postcondition",
+    "CppStd.Threads06.condvar_wait",
+    "CppStd.Threads06.condvar_waitPred",
+    "CppStd.Threads06.condvar_waitPred_spec",
+    "CppStd.Threads06.condvar_waitPred_initial",
+    "CppStd.Threads06.condvar_waitUntil",
+    "CppStd.Threads06.condvar_waitFor",
+    "CppStd.Threads06.condvar_waitFor_eq_waitUntil",
+    "CppStd.Threads06.condvar_waitUntilPred",
+    "CppStd.Threads06.condvar_waitForPred",
+    "CppStd.Threads06.condvar_waitForPred_effects",
+    "CppStd.Threads06.condvar_waitUntilPred_spec",
+    "CppStd.Threads06.condvar_waitUntilPred_initial",
+    "CppStd.Threads06.condvar_waitUntil_eq_wait",
+    "CppStd.Threads06.waitPred",
+    "CppStd.Threads06.waitPred_spec",
+    "CppStd.Threads06.waitPred_none",
+    "CppStd.Threads06.waitPred_initial",
+    "CppStd.Threads06.waitUntilPred",
+    "CppStd.Threads06.waitUntilPred_spec",
+    "CppStd.Threads06.waitUntilPred_timeout_immediately",
+    "CppStd.Threads06.waitUntilPred_none",
+    "CppStd.Threads06.waitUntilPred_initial",
+    "CppStd.Threads06.waitForPred",
+    "CppStd.Threads06.waitForPred_eq"
+   ],
+   "gaps": "Not captured: the notes on spurious wakeups and on the unreliability of the timeout in `wait_for`/`wait_until`, the note that the predicate overload may be called more often than the loop suggests, the implementation freedom in `native_handle_type` (only parameterized), and the untyped (free-function-level) exception guarantees (e.g. which exception propagates from a predicate). The `terminate()` remarks are recorded as `terminatesIfPostconditionFails` but not proved to follow from the model."
+  },
+  {
+   "label": "thread.condition.condvarany",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads06.ConditionVariableClass.lockState"
+   ],
+   "gaps": "Class synopsis (no numbered paragraphs): captured by the ConditionVariableClass distinction and the generic CondVarAnySys state."
+  },
+  {
+   "label": "thread.condition.condvarany.general",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Threads06.condvarany_lock_isBasicLockable",
+    "CppStd.Threads06.CondVarAnySys",
+    "CppStd.Threads06.condvarany_ctor",
+    "CppStd.Threads06.condvarany_dtor",
+    "CppStd.Threads06.condvarany_notifyOne",
+    "CppStd.Threads06.condvarany_notifyAll"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "thread.condvarany.wait",
+   "paragraphs": 19,
+   "formalized": 19,
+   "decls": [
+    "CppStd.Threads06.CondVarAnyWaitEffects",
+    "CppStd.Threads06.CondVarAnyWaitPostcondition",
+    "CppStd.Threads06.WaitRun'",
+    "CppStd.Threads06.CondVarAnyWaitEffects.run",
+    "CppStd.Threads06.CondVarAnyWaitEffects.postcondition",
+    "CppStd.Threads06.condvarany_wait",
+    "CppStd.Threads06.condvarany_waitPred",
+    "CppStd.Threads06.condvarany_waitPred_spec",
+    "CppStd.Threads06.condvarany_waitUntil",
+    "CppStd.Threads06.condvarany_waitFor",
+    "CppStd.Threads06.condvarany_waitFor_eq_waitUntil",
+    "CppStd.Threads06.condvarany_waitUntilPred",
+    "CppStd.Threads06.condvarany_waitUntilPred_spec",
+    "CppStd.Threads06.condvarany_waitUntilPred_initial",
+    "CppStd.Threads06.condvarany_waitForPred",
+    "CppStd.Threads06.condvarany_waitForPred_effects"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "thread.condvarany.intwait",
+   "paragraphs": 13,
+   "formalized": 13,
+   "decls": [
+    "CppStd.Threads06.IntWaitState",
+    "CppStd.Threads06.IntStep",
+    "CppStd.Threads06.IntStep.stopRequest_notifies",
+    "CppStd.Threads06.StopTokenState",
+    "CppStd.Threads06.condvarany_waitStop",
+    "CppStd.Threads06.condvarany_waitStop_spec",
+    "CppStd.Threads06.condvarany_waitStop_stop_immediately",
+    "CppStd.Threads06.condvarany_waitStopUntil",
+    "CppStd.Threads06.condvarany_waitStopUntil_spec",
+    "CppStd.Threads06.condvarany_waitStopUntil_initial",
+    "CppStd.Threads06.condvarany_waitStopFor",
+    "CppStd.Threads06.condvarany_waitStopFor_effects",
+    "CppStd.Threads06.condvarany_waitStopFor_eq",
+    "CppStd.Threads06.waitStop",
+    "CppStd.Threads06.waitStop_spec",
+    "CppStd.Threads06.waitStop_stop_immediately",
+    "CppStd.Threads06.waitStop_initial",
+    "CppStd.Threads06.waitStop_none",
+    "CppStd.Threads06.waitStopUntil",
+    "CppStd.Threads06.waitStopUntil_spec",
+    "CppStd.Threads06.waitStopUntil_initial",
+    "CppStd.Threads06.waitStopUntil_timeout",
+    "CppStd.Threads06.waitStopUntil_stop_immediately",
+    "CppStd.Threads06.waitStopUntil_none",
+    "CppStd.Threads06.waitStopFor"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "thread.sema",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads06.SemaphoreUse",
+    "CppStd.Threads06.semaAcquire_eq_waitPred"
+   ],
+   "gaps": "Heading subclause without numbered paragraphs; the 'lightweight primitive' paragraph is captured as SemaphoreUse and by the identity of acquire() with the wait/pred loop shape."
+  },
+  {
+   "label": "thread.sema.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Threads06.SemaphoreKind",
+    "CppStd.Threads06.SemaphoreKind.unitCount",
+    "CppStd.Threads06.binarySemaphore_isCounting1",
+    "CppStd.Threads06.SemaRun.counter_nonneg"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "semaphore.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads06.CountingSemaphore",
+    "CppStd.Threads06.BinarySemaphore",
+    "CppStd.Threads06.countingSemaphoreConformance"
+   ],
+   "gaps": "Header synopsis (no numbered paragraphs): captured as the CountingSemaphore structure parameterized by least_max_value and the binary_semaphore abbreviation."
+  },
+  {
+   "label": "thread.sema.cnt",
+   "paragraphs": 20,
+   "formalized": 20,
+   "decls": [
+    "CppStd.Threads06.CountingSemaphore.max",
+    "CppStd.Threads06.CountingSemaphore.max_ge",
+    "CppStd.Threads06.sema_ctor",
+    "CppStd.Threads06.SemaReleasePrecondition",
+    "CppStd.Threads06.sema_release",
+    "CppStd.Threads06.sema_tryAcquire",
+    "CppStd.Threads06.SemaTryAcquireRecommendation",
+    "CppStd.Threads06.SemaStep",
+    "CppStd.Threads06.SemaRun",
+    "CppStd.Threads06.SemaStep.counter_nonneg",
+    "CppStd.Threads06.SemaRun.stronglyHappensBefore",
+    "CppStd.Threads06.SemaRun.release_stronglyHappensBefore",
+    "CppStd.Threads06.semaAcquire",
+    "CppStd.Threads06.semaAcquire_spec",
+    "CppStd.Threads06.semaAcquire_none",
+    "CppStd.Threads06.sema_acquire",
+    "CppStd.Threads06.semaTryAcquireUntil",
+    "CppStd.Threads06.semaTryAcquireUntil_go_spec",
+    "CppStd.Threads06.semaTryAcquireUntil_spec",
+    "CppStd.Threads06.sema_tryAcquireUntil",
+    "CppStd.Threads06.sema_tryAcquireUntil_false_iff_timeout",
+    "CppStd.Threads06.sema_tryAcquireUntil_true_iff_acquired"
+   ],
+   "gaps": "The 'very low probability' spurious failure of try_acquire and the 'should ensure' recommendation are stated as SemaTryAcquireRecommendation (a property, not provable from the model); the timeouts of try_acquire_for/until are modelled by an oracle rather than by the clock."
+  },
+  {
+   "label": "thread.coord",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads06.CoordinationType"
+   ],
+   "gaps": "Heading subclause without numbered paragraphs."
+  },
+  {
+   "label": "thread.coord.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Threads06.CoordinationType",
+    "CppStd.Threads06.CoordinationType.expectedCount",
+    "CppStd.Threads06.coordinationTypes_expectedCount"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "thread.latch",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading subclause without numbered paragraphs (see thread.latch.general)."
+  },
+  {
+   "label": "thread.latch.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Threads06.LatchState",
+    "CppStd.Threads06.latch_singleUse"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "latch.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads06.LatchState",
+    "CppStd.Threads06.LATCH_MAX"
+   ],
+   "gaps": "Header synopsis (no numbered paragraphs)."
+  },
+  {
+   "label": "thread.latch.class",
+   "paragraphs": 16,
+   "formalized": 16,
+   "decls": [
+    "CppStd.Threads06.LATCH_MAX",
+    "CppStd.Threads06.latch_ctor",
+    "CppStd.Threads06.LatchCountDownPrecondition",
+    "CppStd.Threads06.latch_countDown",
+    "CppStd.Threads06.latch_singleUse",
+    "CppStd.Threads06.LatchStep",
+    "CppStd.Threads06.LatchRun",
+    "CppStd.Threads06.LatchStep.counter_nonneg",
+    "CppStd.Threads06.LatchStep.return_after_countDown",
+    "CppStd.Threads06.LatchStep.zero_only_by_countDown",
+    "CppStd.Threads06.latch_tryWait",
+    "CppStd.Threads06.latch_tryWait_true_iff_zero",
+    "CppStd.Threads06.latch_waitAlgo",
+    "CppStd.Threads06.latch_waitAlgo_spec",
+    "CppStd.Threads06.latch_waitAlgo_initial",
+    "CppStd.Threads06.latch_wait",
+    "CppStd.Threads06.latch_arriveAndWait_eq"
+   ],
+   "gaps": "The 'very low probability' of a false try_wait is captured only as an allowed outcome, not as a probability."
+  },
+  {
+   "label": "thread.barrier",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Heading subclause without numbered paragraphs (see thread.barrier.general)."
+  },
+  {
+   "label": "thread.barrier.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Threads06.BarrierState"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "barrier.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads06.BarrierState",
+    "CppStd.Threads06.ArrivalToken",
+    "CppStd.Threads06.CompletionFunction",
+    "CppStd.Threads06.BARRIER_MAX"
+   ],
+   "gaps": "Header synopsis (no numbered paragraphs)."
+  },
+  {
+   "label": "thread.barrier.class",
+   "paragraphs": 29,
+   "formalized": 28,
+   "decls": [
+    "CppStd.Threads06.BarrierState",
+    "CppStd.Threads06.ArrivalToken",
+    "CppStd.Threads06.CompletionFunction",
+    "CppStd.Threads06.BARRIER_MAX",
+    "CppStd.Threads06.barrier_ctor",
+    "CppStd.Threads06.barrier_expected_zero_only_destroy",
+    "CppStd.Threads06.BarrierArrivePrecondition",
+    "CppStd.Threads06.BarrierState.complete",
+    "CppStd.Threads06.barrier_arrive",
+    "CppStd.Threads06.BarrierStep",
+    "CppStd.Threads06.BarrierRun",
+    "CppStd.Threads06.BarrierStep.phase_changes_only_by_complete",
+    "CppStd.Threads06.BarrierStep.pending_set_only_by_arriving",
+    "CppStd.Threads06.BarrierStep.phase_mono",
+    "CppStd.Threads06.BarrierRun.phase_sorted",
+    "CppStd.Threads06.BarrierWaitPrecondition",
+    "CppStd.Threads06.barrier_wait",
+    "CppStd.Threads06.barrier_wait_previous_immediate",
+    "CppStd.Threads06.barrier_arriveAndWait_eq",
+    "CppStd.Threads06.barrier_arriveAndDrop",
+    "CppStd.Threads06.barrier_arriveAndDrop_isStep"
+   ],
+   "gaps": "The undefined behavior when a member other than wait is called during the completion step (paragraph 3) is not modelled, and the implementation-defined choice of whether the completion step runs when no thread calls wait is fixed to 'pending until a step' (completionPending)."
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "unit": "basic-02",
+ "module": "CppStd.U.Basic02",
+ "source": "basic.tex lines 1655-3400",
+ "commit": "f4ba2442b70de1934f88d00d66d45ada4a26de5c",
+ "labels": [
+  {
+   "label": "basic.lookup",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Basic02.Name",
+    "CppStd.Basic02.DeclKind",
+    "CppStd.Basic02.Scope",
+    "CppStd.Basic02.Decl",
+    "CppStd.Basic02.TranslationUnit",
+    "CppStd.Basic02.ClassGraph",
+    "CppStd.Basic02.Program"
+   ],
+   "gaps": "Section heading only. The shared program model (declarations, scopes, translation units, class graphs, lookup points) that all lookup subclauses use lives in Model.lean; declarations are an abstract record of facts (kind, linkage attributes, naming information) rather than a parsed syntax tree."
+  },
+  {
+   "label": "basic.lookup.general",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Basic02.LookupOutcome",
+    "CppStd.Basic02.LookupOutcome.ofDeclarations",
+    "CppStd.Basic02.LookupOutcome.conformance",
+    "CppStd.Basic02.LookupPhase",
+    "CppStd.Basic02.LookupPhase.precedes",
+    "CppStd.Basic02.LookupPhase.precedes_trans",
+    "CppStd.Basic02.LookupPhase.precedes_antisymm",
+    "CppStd.Basic02.LookupPhase.precedes_total",
+    "CppStd.Basic02.Point",
+    "CppStd.Basic02.Program.follows",
+    "CppStd.Basic02.Program.importedUnits",
+    "CppStd.Basic02.Program.precedes",
+    "CppStd.Basic02.Program.inPurview",
+    "CppStd.Basic02.Program.singleSearch",
+    "CppStd.Basic02.Program.singleSearch_keepsDependentUsing",
+    "CppStd.Basic02.discardHiddenTypes",
+    "CppStd.Basic02.discardAliasWithUnderlying",
+    "CppStd.Basic02.applyRestriction",
+    "CppStd.Basic02.Program.inhabitsInternalLinkageNamespace",
+    "CppStd.Basic02.applyRestriction_none"
+   ],
+   "gaps": "/1: declarations denoting functions or function templates and the hidden-type rule of /4 are facts of declarations (`Decl.isFunction`, kind) rather than results of overload resolution; name-independent declarations and declarations of (partial specializations of) class templates are modelled by kind. /2: the ordering of declarations (token order, import order, class-scope completions, the module/unit ordering of [module.reach]) is computed by `Program.precedes` over the scope graph; reachability within a translation unit is a parameter of `Program`. /3: the restriction to type-only declarations is computed by `discardHiddenTypes`/`discardAliasWithUnderlying` with type identity as a parameter (no structural CppType equality). The examples are checked as data-level programs."
+  },
+  {
+   "label": "class.member.lookup",
+   "paragraphs": 11,
+   "formalized": 11,
+   "decls": [
+    "CppStd.Basic02.Path",
+    "CppStd.Basic02.extendPath",
+    "CppStd.Basic02.ClassGraph.classAt",
+    "CppStd.Basic02.ClassGraph.below",
+    "CppStd.Basic02.ClassGraph.isStrictBaseOf",
+    "CppStd.Basic02.ClassGraph.allSubobjects",
+    "CppStd.Basic02.ClassGraph.subobjectsOfClass",
+    "CppStd.Basic02.ClassGraph.hasUniqueBaseSubobject",
+    "CppStd.Basic02.LookupSet",
+    "CppStd.Basic02.LookupSet.designates",
+    "CppStd.Basic02.mergeLookupSet",
+    "CppStd.Basic02.MemberContext",
+    "CppStd.Basic02.Program.memberLookupSetAux",
+    "CppStd.Basic02.Program.memberLookupSet",
+    "CppStd.Basic02.Program.completeClassEnd",
+    "CppStd.Basic02.Program.memberSearch",
+    "CppStd.Basic02.Program.memberSearchConformance",
+    "CppStd.Basic02.useIsAmbiguous",
+    "CppStd.Basic02.LookupSet.ofSearch"
+   ],
+   "gaps": "Lookup sets are merged along the base-class subobject graph (virtual bases shared, dominance, hiding, ambiguity, invalid lookup sets); the examples of /4-/5, /6-/7 and /9 (D/E/F, V/W/B/C/D, A/V, B1/B2 using-declarations) are checked. Ambiguity of a lookup set is decided by subobject identity (`isBaseOf` designating functions), not by a full expression-value identity; the conversion-function-id replacement of /7 (dependent conversion to non-dependent) is modelled on `Name`; /10 and /11 (defaulted/inherited constructors and the note) are captured by the kind of the declarations in the lookup set."
+  },
+  {
+   "label": "basic.lookup.unqual",
+   "paragraphs": 6,
+   "formalized": 6,
+   "decls": [
+    "CppStd.Basic02.ActiveUsingDirective",
+    "CppStd.Basic02.Program.ownUsingDirectivesPreceding",
+    "CppStd.Basic02.Program.activeUsingDirectives",
+    "CppStd.Basic02.Program.usingDirectiveActive",
+    "CppStd.Basic02.Program.searchInScope",
+    "CppStd.Basic02.Program.unqualifiedSearchResults",
+    "CppStd.Basic02.Program.unqualifiedSearchAux",
+    "CppStd.Basic02.Program.unqualifiedSearchIn",
+    "CppStd.Basic02.Program.unqualifiedNameLookup",
+    "CppStd.Basic02.NameContext",
+    "CppStd.Basic02.NameContext.isUnqualified",
+    "CppStd.Basic02.NameContext.lookupKind",
+    "CppStd.Basic02.conversionTypeComponentLookup",
+    "CppStd.Basic02.friendDeclaratorLookup",
+    "CppStd.Basic02.LookupSet.isEmpty"
+   ],
+   "gaps": "The scope-by-scope search (/1), class-member search with using-declarators (/2), the block-scope hiding rule (/3), the friend-declaration rule (/4) and the conversion-type-id rule (/5) are computed on the scope graph; /6 is a note whose example is a data-level check. The `nominated` namespaces of active using-directives are a fixed point computed with fuel. Declarations are not parsed, so 'name hiding' is by name identity."
+  },
+  {
+   "label": "basic.lookup.argdep",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Basic02.CallPostfix",
+    "CppStd.Basic02.CallPostfix.isUnqualifiedId",
+    "CppStd.Basic02.adlApplies",
+    "CppStd.Basic02.AssocEntity",
+    "CppStd.Basic02.AssocEntity.id",
+    "CppStd.Basic02.AssocEntity.isClass",
+    "CppStd.Basic02.AdlContext",
+    "CppStd.Basic02.AdlContext.associatedAux",
+    "CppStd.Basic02.AdlContext.associated",
+    "CppStd.Basic02.AdlContext.associatedOfOverloadSet",
+    "CppStd.Basic02.AdlContext.associatedNamespaces",
+    "CppStd.Basic02.Program.innermostNamespaceScope",
+    "CppStd.Basic02.Program.adlFriendDeclaration",
+    "CppStd.Basic02.Program.adlExportedInModule",
+    "CppStd.Basic02.Program.adlLookup",
+    "CppStd.Basic02.Program.adlIgnoredFromContext",
+    "CppStd.Basic02.Program.adlLookupDependent",
+    "CppStd.Basic02.AdlContext.associated"
+   ],
+   "gaps": "/2 is a note on parsing (name followed by `<` treated as a template-name) and is not formalized. Otherwise: the application condition (/1), associated entities (/3), associated namespaces (/4), the three-translation-unit module example (/5) and the note (/6) are captured; type template arguments and template template arguments of the arguments are parameters of `AdlContext`."
+  },
+  {
+   "label": "basic.lookup.qual",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Basic02.QualifiedPrefix",
+    "CppStd.Basic02.QualifiedName"
+   ],
+   "gaps": "Section heading only."
+  },
+  {
+   "label": "basic.lookup.qual.general",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Basic02.QualifiedPrefix",
+    "CppStd.Basic02.Designation",
+    "CppStd.Basic02.scopeResolutionRestriction",
+    "CppStd.Basic02.QualifiedPrefix.validBeforeScopeResolution",
+    "CppStd.Basic02.Dependence",
+    "CppStd.Basic02.LookupContext",
+    "CppStd.Basic02.QualifiedName",
+    "CppStd.Basic02.QualifiedName.name",
+    "CppStd.Basic02.QualifiedName.lookupContext",
+    "CppStd.Basic02.QualifiedName.isMemberQualified",
+    "CppStd.Basic02.Program.searchInContext",
+    "CppStd.Basic02.Program.qualifiedLookupFromPoint",
+    "CppStd.Basic02.Program.qualifiedLookup",
+    "CppStd.Basic02.LookupContext.class?"
+   ],
+   "gaps": "Qualified lookup (/1), ignored non-type/non-template hidden declarations (/2), the `::` restriction (/3) and the type-only name rule before `~` (/4) are computed; dependence on a template parameter is a parameter of the lookup context."
+  },
+  {
+   "label": "class.qual",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Basic02.ClassLookupResult",
+    "CppStd.Basic02.ConstructorNameUse",
+    "CppStd.Basic02.ConstructorNameUse.wellFormed",
+    "CppStd.Basic02.classQualifiedLookup",
+    "CppStd.Basic02.DestructorLookup",
+    "CppStd.Basic02.NNSInfo",
+    "CppStd.Basic02.destructorLookups",
+    "CppStd.Basic02.destructorRestriction",
+    "CppStd.Basic02.DestructorLookup.isSuccessful"
+   ],
+   "gaps": "Lookup in a class context (members, nested names, basing on the injected-class-name or a `class-key` elaborated specifier), the destructor-name rules and the restriction of a name to denote a constructor are functions over the lookup context; whether a name is a typedef-name is a declaration fact."
+  },
+  {
+   "label": "namespace.qual",
+   "paragraphs": 4,
+   "formalized": 4,
+   "decls": [
+    "CppStd.Basic02.namespaceNamesOnly",
+    "CppStd.Basic02.namespaceOnlyLookup",
+    "CppStd.Basic02.Program.qualifiedNamespaceLookupAux",
+    "CppStd.Basic02.Program.qualifiedNamespaceLookup",
+    "CppStd.Basic02.Program.qualifiedNamespaceLookup_noCrossHiding",
+    "CppStd.Basic02.Program.inlineNamespaceSetAux",
+    "CppStd.Basic02.Program.inlineNamespaceSet",
+    "CppStd.Basic02.Program.usingDirectivesOf"
+   ],
+   "gaps": "The search of a namespace, its inline namespace set (/1), the nomination by using-directives (/2, proved not to hide across namespaces), the `::` and nested-name-specifier rules (/3) and the alias rule (/4) are computed; the examples are data-level checks."
+  },
+  {
+   "label": "basic.lookup.elab",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Basic02.ElabKeyword",
+    "CppStd.Basic02.ElaboratedTypeSpecifier",
+    "CppStd.Basic02.ElaboratedTypeSpecifier.lookupIsTypeOnly",
+    "CppStd.Basic02.ElaboratedTypeSpecifier.outcome"
+   ],
+   "gaps": "The three outcomes of an elaborated-type-specifier lookup (nothing found, a type introduced, a non-type found) are an enumerated result; 'the name is declared to be a class' in the enclosing scope is a consequence on the program model."
+  },
+  {
+   "label": "basic.lookup.udir",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Basic02.UsingDirective",
+    "CppStd.Basic02.Program.usingDirectivesPreceding",
+    "CppStd.Basic02.Program.usingDirectivesOf",
+    "CppStd.Basic02.Program.namespaceOwnSearch",
+    "CppStd.Basic02.Program.activeUsingDirectives",
+    "CppStd.Basic02.Program.usingDirectiveActive"
+   ],
+   "gaps": "Nomination of namespaces by using-directives appearing before the point of lookup (and, during unqualified lookup, those in the enclosing scopes searched) is computed by `usingDirectivesPreceding`/`activeUsingDirectives`; the equivalence of a using-directive with many using-declarations is only stated in the docstring."
+  },
+  {
+   "label": "basic.splice",
+   "paragraphs": 3,
+   "formalized": 3,
+   "decls": [
+    "CppStd.Basic02.Construct",
+    "CppStd.Basic02.Construct.isEntityOf",
+    "CppStd.Basic02.Construct.kindTag",
+    "CppStd.Basic02.Construct.isEntity",
+    "CppStd.Basic02.Construct.designated",
+    "CppStd.Basic02.SpliceSpecifier",
+    "CppStd.Basic02.SpliceSpecifier.wellFormed",
+    "CppStd.Basic02.SpliceSpecifier.designates",
+    "CppStd.Basic02.SpliceSpecifier.isDependent",
+    "CppStd.Basic02.SpliceSpecializationSpecifier",
+    "CppStd.Basic02.SpliceSpecializationSpecifier.wellFormed",
+    "CppStd.Basic02.lessThanIsTemplateArgumentDelimiter",
+    "CppStd.Basic02.constructRepr"
+   ],
+   "gaps": "The grammar is checked against `CppStd.Grammar.rules`; the validity conditions (/1: constant-expression designates an entity, no `.` or `->` in a member designation, value-dependent splice-specializations), the `<` disambiguation (/2) and the identity of the designated construct (/3) are predicates with the example's constructs as checks."
+  },
+  {
+   "label": "basic.link",
+   "paragraphs": 19,
+   "formalized": 19,
+   "decls": [
+    "CppStd.Basic02.TranslationUnitForm",
+    "CppStd.Basic02.Program.isProgram",
+    "CppStd.Basic02.Program.declarationsOf",
+    "CppStd.Basic02.TranslationUnitForm.ofProgram",
+    "CppStd.Basic02.Linkage.isSome",
+    "CppStd.Basic02.Decl.internalByStatic",
+    "CppStd.Basic02.Decl.internalByAnonymousUnion",
+    "CppStd.Basic02.Decl.hasLinkageEligibleKind",
+    "CppStd.Basic02.Decl.friendWithReachableNonFriendDeclaration",
+    "CppStd.Basic02.Program.inModuleInterfacePortion",
+    "CppStd.Basic02.Program.namespaceLinkage",
+    "CppStd.Basic02.Program.attachedNotExported",
+    "CppStd.Basic02.Program.priorNamespaceScopeDeclaration",
+    "CppStd.Basic02.Program.friendClass",
+    "CppStd.Basic02.Program.internalByConst",
+    "CppStd.Basic02.Program.nameLinkageAux",
+    "CppStd.Basic02.Program.nameLinkage",
+    "CppStd.Basic02.Program.memberLinkage",
+    "CppStd.Basic02.Program.isClassMemberWithClassLinkage",
+    "CppStd.Basic02.Program.linkageNoteHolds",
+    "CppStd.Basic02.LinkRules",
+    "CppStd.Basic02.Program.targetScopeIsParameterScope",
+    "CppStd.Basic02.Program.declareSameEntity",
+    "CppStd.Basic02.Program.declaresSameEntityAs",
+    "CppStd.Basic02.Program.internalLinkageConflict",
+    "CppStd.Basic02.Program.moduleAttachmentConflict",
+    "CppStd.Basic02.Program.entityAttachedTo",
+    "CppStd.Basic02.EntityDescription",
+    "CppStd.Basic02.EntityDescription.consistent",
+    "CppStd.Basic02.Decl.description",
+    "CppStd.Basic02.Program.declarationsConsistent",
+    "CppStd.Basic02.Program.linkConformance",
+    "CppStd.Basic02.Decl.namesCore",
+    "CppStd.Basic02.Decl.namesEntity",
+    "CppStd.Basic02.Decl.namesIgnoring",
+    "CppStd.Basic02.EntityFacts",
+    "CppStd.Basic02.EntityEnv",
+    "CppStd.Basic02.Program.entityDeclarations",
+    "CppStd.Basic02.Program.tuLocalAux",
+    "CppStd.Basic02.Program.isExposureAux",
+    "CppStd.Basic02.Program.tuLocalValueAux",
+    "CppStd.Basic02.Program.isTULocal",
+    "CppStd.Basic02.Program.isExposure",
+    "CppStd.Basic02.Program.isTULocalValue",
+    "CppStd.Basic02.Program.exposureConformance",
+    "CppStd.Basic02.Program.crossTranslationUnitNaming"
+   ],
+   "gaps": "Linkage of names (/1-/7) is computed from declaration attributes (`LinkAttrs`: static, const, inline, exported, friend-of, module attachment, prior declarations) with reachability as a parameter; language linkage and the entity-identity of /1 are not modelled beyond `nameLinkage`. /8-/11: correspondence of declarations, type equality after adjustments and template-head equivalence are parameters of `LinkRules`; consistency of declarations is decided on an enumerated `EntityDescription`. /13-/19: naming an entity, exposures and TU-local entities/values are computed with fuel over `EntityFacts` (an oracle of entity facts: kinds, closure types, specializations, subobjects, reflections); whether a declaration's parts are ignored follows /14 exactly, and the /19 example is checked. The 'names an entity' relation for expressions is a record of named entities per declaration part, not a syntactic analysis."
+  }
+ ]
+}

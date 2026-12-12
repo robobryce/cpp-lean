@@ -1,0 +1,128 @@
+{
+  "unit": "iostreams-01",
+  "file": "iostreams.tex",
+  "lines": "1-678",
+  "module": "CppStd.U.Iostreams01",
+  "labels": [
+    {
+      "label": "input.output",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [],
+      "status": "full",
+      "gaps": "Clause heading only; no numbered paragraphs."
+    },
+    {
+      "label": "input.output.general",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": ["Subclause", "SummaryRow", "summaryTable", "summaryTable_complete", "ComponentKind", "summaryHeaders"],
+      "status": "full",
+      "gaps": ""
+    },
+    {
+      "label": "iostreams.requirements",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [],
+      "status": "none",
+      "gaps": "Section heading only: no numbered paragraphs of its own; its content is the subclauses below."
+    },
+    {
+      "label": "iostream.limits.imbue",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": ["Participant", "ImbueException", "CallModel", "CallModel.Causes", "ImbueRule", "ImbueConformance", "emptyCallModel"],
+      "status": "full",
+      "gaps": ""
+    },
+    {
+      "label": "stream.types",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": ["IostreamsImpl", "StreamSize", "Traits", "TraitsEnv", "IsStandardPositioning", "PositioningRule", "positioningBehavior", "CharacterContainerTypes", "CharTypeMatchesCharT", "CharTypeRule"],
+      "status": "full",
+      "gaps": ""
+    },
+    {
+      "label": "iostreams.limits.pos",
+      "paragraphs": 3,
+      "formalized": 3,
+      "decls": ["IostreamsImpl.streamoff", "IostreamsImpl.maxFileSize", "IostreamsImpl.streamoff_sufficient", "TraitsEnv.fpos", "positioningBehavior"],
+      "status": "full",
+      "gaps": ""
+    },
+    {
+      "label": "iostreams.threadsafety",
+      "paragraphs": 2,
+      "formalized": 2,
+      "decls": ["AccessMode", "AccessKind", "Access", "ThreadModel", "ThreadModel.HB", "ThreadModel.Race", "LibrarySyncRule", "NoRaceGuarantee", "StandardIOConcurrency", "Interleave2"],
+      "status": "full",
+      "gaps": ""
+    },
+    {
+      "label": "iostream.forward",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [],
+      "status": "none",
+      "gaps": "Section heading only: no numbered paragraphs of its own."
+    },
+    {
+      "label": "iosfwd.syn",
+      "paragraphs": 1,
+      "formalized": 1,
+      "decls": ["ClassTemplate", "TemplateParam", "declOf", "synopsisTemplates", "Alias", "aliases", "posAliases", "HeaderSynopsis", "AgreesWithIosfwd", "IncludesWellFormed", "includesWellFormed_iosfwd", "AsIfSingleDeclaration"],
+      "status": "full",
+      "gaps": ""
+    },
+    {
+      "label": "iostream.forward.overview",
+      "paragraphs": 9,
+      "formalized": 9,
+      "decls": ["BaseEdge", "edges", "directBases", "directDerivedOf", "Derives", "IsBaseOf", "descendantsOf", "DerivesVirt", "IsVirtualBaseOf", "leavesOf", "ClassInstantiation", "aliases_in_hierarchy", "fpos_no_circularity"],
+      "status": "full",
+      "gaps": "/8 (the note on the apparent circularity between streampos and char_traits<char>) is captured as the absence of a cycle in the pos_type graph plus the 'implementation may substitute equivalent types' permission; the example of /7 is captured by posAliases."
+    },
+    {
+      "label": "iostream.objects",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": [],
+      "status": "none",
+      "gaps": "Section heading only: no numbered paragraphs of its own."
+    },
+    {
+      "label": "iostream.syn",
+      "paragraphs": 0,
+      "formalized": 0,
+      "decls": ["iostreamIncludes", "iostreamSynopsis", "StdObject", "objects", "cin", "cout", "cerr", "clog", "wcin", "wcout", "wcerr", "wclog"],
+      "status": "full",
+      "gaps": "Synopsis only; the includes and the eight extern declarations are data, checked against the draft."
+    },
+    {
+      "label": "iostream.objects.overview",
+      "paragraphs": 7,
+      "formalized": 7,
+      "decls": ["FILE", "StreamBufferDynTypes", "ObjectLifetime", "InitRecommendation", "HeaderEffect", "iostreamEffect", "ModuleDecl", "InterfaceUnit", "ModuleInitEffect", "ImportingTU", "ImportingTU.init_before_post", "Program", "InitUnobservable", "MixingSemantics", "CMixing", "StandardStreamConcurrency"],
+      "status": "full",
+      "gaps": "/6: the C standard library semantics of mixing wide and narrow operations on a FILE is a parameter (MixingSemantics / CMixing), not derived from the C standard. /7: 'synchronized' and the formatted/unformatted input and output functions of [istream]/[ostream] are parameters of StandardStreamConcurrency."
+    },
+    {
+      "label": "narrow.stream.objects",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": ["StdStream", "CharKind", "Direction", "controls", "objects_controls", "objects_cstream_surjective", "FmtFlag", "IosState", "InitSpec", "tieSpec", "unitbufSpec", "afterInit", "ConformsAfterInit", "cin_afterInit", "cerr_afterInit", "cout", "clog"],
+      "status": "full",
+      "gaps": "The 'otherwise the same as required for basic_ios<char>::init' clause is modelled by taking the state established by init as a parameter (InitSpec)."
+    },
+    {
+      "label": "wide.stream.objects",
+      "paragraphs": 6,
+      "formalized": 6,
+      "decls": ["isWideCounterpart", "wideCounterpart", "wideCounterpart_spec", "wideCounterpart_exists", "wideCounterpart_surjective", "wcin_afterInit", "wcerr_afterInit", "tiePairing", "wcin", "wcout", "wclog"],
+      "status": "full",
+      "gaps": "As for the narrow objects, the basic_ios<wchar_t>::init state is a parameter (InitSpec)."
+    }
+  ]
+}

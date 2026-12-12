@@ -1,0 +1,341 @@
+{
+ "unit": "threads-08",
+ "module": "CppStd.U.Threads08",
+ "labels": [
+  {
+   "label": "saferecl",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only ([saferecl] has no \\pnum); the umbrella module CppStd.U.Threads08 ties the helper modules together into SafeReclamation."
+  },
+  {
+   "label": "saferecl.general",
+   "paragraphs": 1,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads08.SafereclExecution",
+    "CppStd.Threads08.Execution",
+    "CppStd.Threads08.saferecl_general_relations"
+   ],
+   "gaps": "Paragraph 1 is a descriptive scope statement ('contains safe-reclamation techniques ... to resolve access-deletion races') with no normative content; only its vocabulary (happens before, strongly happens before, data race) is formalized by the execution model."
+  },
+  {
+   "label": "saferecl.rcu",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only; no paragraphs."
+  },
+  {
+   "label": "saferecl.rcu.general",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Threads08.isRcuProtectable",
+    "CppStd.Threads08.ObjectProtectable",
+    "CppStd.Threads08.ObjBaseKind.isProtectable_iff",
+    "CppStd.Threads08.Corresponds",
+    "CppStd.Threads08.corresponds_iff",
+    "CppStd.Threads08.Corresponds.outer",
+    "CppStd.Threads08.Corresponds.nested",
+    "CppStd.Threads08.Region",
+    "CppStd.Threads08.pairUp",
+    "CppStd.Threads08.pairUp_sound",
+    "CppStd.Threads08.RcuExecution",
+    "CppStd.Threads08.RcuProtection",
+    "CppStd.Threads08.protection_of_open_region",
+    "CppStd.Threads08.ScheduledPotentiallyConcurrent",
+    "CppStd.Threads08.RcuExecution.scheduled_atMostOnce",
+    "CppStd.Threads08.SafeReclamation.open_region_protects"
+   ],
+   "gaps": "Paragraph 1 (descriptive: RCU is a synchronization mechanism for read-mostly linked data structures) has no normative content. Paragraph 5 is stated for regions of the trace model with the protection guarantee as a hypothesis (RcuProtection) of the execution, not derived from an implementation."
+  },
+  {
+   "label": "rcu.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads08.RcuHeaderEntity",
+    "CppStd.Threads08.rcuHeaderSynopsis",
+    "CppStd.Threads08.rcuHeaderSynopsis_nodup",
+    "CppStd.Threads08.RcuHeaderEntity.isNoexcept",
+    "CppStd.Threads08.RcuObjBaseMembers",
+    "CppStd.Threads08.Lockable",
+    "CppStd.Threads08.RcuDomainCopyMembers",
+    "CppStd.Threads08.DefaultDomain",
+    "CppStd.Threads08.RcuSynchronizeSpec",
+    "CppStd.Threads08.RcuBarrierSpec",
+    "CppStd.Threads08.RcuRetireOutcome"
+   ],
+   "gaps": "No numbered paragraphs; the synopsis is data and each entity is specified in [saferecl.rcu.base] and [saferecl.rcu.domain]."
+  },
+  {
+   "label": "saferecl.rcu.base",
+   "paragraphs": 9,
+   "formalized": 9,
+   "decls": [
+    "CppStd.Threads08.RcuObjBaseMembers",
+    "CppStd.Threads08.rcuObjBaseMembers",
+    "CppStd.Threads08.rcuObjBaseProgramBehavior",
+    "CppStd.Threads08.CompleteBeforeMemberReference",
+    "CppStd.Threads08.DeleterOps",
+    "CppStd.Threads08.RcuDeleterTypeReqs",
+    "CppStd.Threads08.rcuDeleterMoveAssignable",
+    "CppStd.Threads08.rcuObjBase_trivially_copyable",
+    "CppStd.Threads08.TriviallyCopyable",
+    "CppStd.Threads08.BaseSubobject",
+    "CppStd.Threads08.RetirePre",
+    "CppStd.Threads08.RetireEffect",
+    "CppStd.Threads08.MayInvoke",
+    "CppStd.Threads08.ScheduledEval",
+    "CppStd.Threads08.scheduledEvalBehavior",
+    "CppStd.Threads08.scheduledEvalBehavior_undefined_iff",
+    "CppStd.Threads08.DeadlockPossible"
+   ],
+   "gaps": "Paragraph 6 (trivially copyable specializations when D is trivially copyable) is proved in the TriviallyCopyable model of Protectable.lean with leaf types classified by a parameter. Default-constructibility of D (paragraph 5) is a parameter of RcuDeleterTypeReqs owned by the library clauses."
+  },
+  {
+   "label": "saferecl.rcu.domain",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only; no paragraphs."
+  },
+  {
+   "label": "saferecl.rcu.domain.general",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Threads08.Lockable",
+    "CppStd.Threads08.rcuDomainLockable",
+    "CppStd.Threads08.RcuDomainCopyMembers",
+    "CppStd.Threads08.rcuDomainCopyMembers",
+    "CppStd.Threads08.OpenRegion",
+    "CppStd.Threads08.RcuDomainState",
+    "CppStd.Threads08.RcuDomainState.openOf",
+    "CppStd.Threads08.RcuDomainState.mostRecent?",
+    "CppStd.Threads08.LockEffect"
+   ],
+   "gaps": "The example (std::scoped_lock) is not formalized."
+  },
+  {
+   "label": "saferecl.rcu.domain.members",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Threads08.LockEffect",
+    "CppStd.Threads08.LockNoRace",
+    "CppStd.Threads08.TryLockSpec",
+    "CppStd.Threads08.try_lock_returns_true",
+    "CppStd.Threads08.UnlockPre",
+    "CppStd.Threads08.UnlockEffect",
+    "CppStd.Threads08.UnlockNoRace",
+    "CppStd.Threads08.unlock_length",
+    "CppStd.Threads08.unlock_keeps_others",
+    "CppStd.Threads08.mem_openOf_of_mostRecent",
+    "CppStd.Threads08.unlock_deadlock_iff",
+    "CppStd.Threads08.DeadlockPossible"
+   ],
+   "gaps": "'Calls to lock/unlock do not introduce a data race' is a predicate on the execution (no lock/unlock call is in a data race), the deadlock notes are a behavior-class statement."
+  },
+  {
+   "label": "saferecl.rcu.domain.func",
+   "paragraphs": 10,
+   "formalized": 10,
+   "decls": [
+    "CppStd.Threads08.DefaultDomain",
+    "CppStd.Threads08.rcuDefaultDomainRef",
+    "CppStd.Threads08.rcu_default_domain_same",
+    "CppStd.Threads08.RcuSynchronizeSpec",
+    "CppStd.Threads08.RcuBarrierSpec",
+    "CppStd.Threads08.RcuRetireReqs",
+    "CppStd.Threads08.MeetsRcuRetireReqs",
+    "CppStd.Threads08.rcu_retire_callWellFormed",
+    "CppStd.Threads08.RcuRetireOutcome",
+    "CppStd.Threads08.RcuRetireExit",
+    "CppStd.Threads08.rcu_retire_exit",
+    "CppStd.Threads08.ExitsViaException",
+    "CppStd.Threads08.AllowedRcuRetireThrow",
+    "CppStd.Threads08.rcu_retire_throws",
+    "CppStd.Threads08.rcu_retire_exception_no_effect",
+    "CppStd.Threads08.rcu_retire_exit_of_moveCtor_ok",
+    "CppStd.Threads08.DeadlockPossible"
+   ],
+   "gaps": "Whether operator new is invoked for the allocation (paragraph 8) is left open: the allocation is modelled only by its bad_alloc outcome. Cpp17MoveConstructible/Cpp17Destructible (paragraph 7) are parameters of RcuRetireReqs."
+  },
+  {
+   "label": "saferecl.hp",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [],
+   "gaps": "Section heading only; no paragraphs."
+  },
+  {
+   "label": "saferecl.hp.general",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Threads08.HazardPointer",
+    "CppStd.Threads08.SingleWriter",
+    "CppStd.Threads08.isHazardProtectable",
+    "CppStd.Threads08.ProtectionEpoch",
+    "CppStd.Threads08.ProtectionEpoch.endedBy",
+    "CppStd.Threads08.ProtectionEpoch.ongoing",
+    "CppStd.Threads08.ProtectionEpoch.succ",
+    "CppStd.Threads08.EpochChain",
+    "CppStd.Threads08.EpochChain.first_unassociated",
+    "CppStd.Threads08.EpochChain.mem_hp",
+    "CppStd.Threads08.EpochChain.adjacent",
+    "CppStd.Threads08.Adjacent",
+    "CppStd.Threads08.RetiredAt",
+    "CppStd.Threads08.RetiredAtMostOnce",
+    "CppStd.Threads08.Reclamation",
+    "CppStd.Threads08.reclaimBehavior",
+    "CppStd.Threads08.reclaimBehavior_throws",
+    "CppStd.Threads08.BegunByTryProtect",
+    "CppStd.Threads08.EpochCondition",
+    "CppStd.Threads08.PossiblyReclaimable",
+    "CppStd.Threads08.ConformingReclaimer",
+    "CppStd.Threads08.not_possiblyReclaimable_of_protected",
+    "CppStd.Threads08.protected_not_reclaimed",
+    "CppStd.Threads08.PossiblyReclaimableBoundClass",
+    "CppStd.Threads08.PossiblyReclaimableBound",
+    "CppStd.Threads08.print_name_example",
+    "CppStd.Threads08.Name"
+   ],
+   "gaps": "Paragraph 7 (unspecified bound on possibly-reclaimable objects) is captured only as the behavior class 'unspecified' with an implementation-provided bound function; no bound is derived. The print_name/update_name example (paragraph 8) is stated for the protect loop and a conforming reclaimer."
+  },
+  {
+   "label": "hazard.pointer.syn",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads08.HazardHeaderEntity",
+    "CppStd.Threads08.hazardHeaderSynopsis",
+    "CppStd.Threads08.HazardPointerMembers",
+    "CppStd.Threads08.hazardPointerMembers",
+    "CppStd.Threads08.HpObjBaseMembers",
+    "CppStd.Threads08.hpObjBaseMembers"
+   ],
+   "gaps": "No numbered paragraphs; the synopsis is data and each entity is specified in [saferecl.hp.base] and [saferecl.hp.holder]."
+  },
+  {
+   "label": "saferecl.hp.base",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Threads08.HpObjBaseMembers",
+    "CppStd.Threads08.hpObjBaseMembers",
+    "CppStd.Threads08.hpDeleterMoveAssignable",
+    "CppStd.Threads08.HpDeleterReqs",
+    "CppStd.Threads08.HpDeleterTypeReqs",
+    "CppStd.Threads08.hpObjBaseProgramBehavior",
+    "CppStd.Threads08.CompleteBeforeHpMemberReference",
+    "CppStd.Threads08.hazardPointerObjBase_trivially_copyable",
+    "CppStd.Threads08.HpObjBaseState",
+    "CppStd.Threads08.BaseSubobject",
+    "CppStd.Threads08.HpRetirePre",
+    "CppStd.Threads08.HpRetireEffect",
+    "CppStd.Threads08.ConformingReclaimer"
+   ],
+   "gaps": "Default-constructibility of D (paragraph 3) is a parameter of HpDeleterTypeReqs owned by the library clauses. 'May reclaim possibly-reclaimable objects' (paragraph 7) is the ConformingReclaimer obligation on the resulting reclamation record."
+  },
+  {
+   "label": "saferecl.hp.holder",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Threads08.HazardPointerMembers",
+    "CppStd.Threads08.hazardPointerMembers"
+   ],
+   "gaps": "Section heading only; the class synopsis is data (HazardPointerMembers)."
+  },
+  {
+   "label": "saferecl.hp.holder.general",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Threads08.Holder",
+    "CppStd.Threads08.Holder.isEmpty",
+    "CppStd.Threads08.Holder.owns",
+    "CppStd.Threads08.empty_iff_not_owns",
+    "CppStd.Threads08.UniqueOwnership",
+    "CppStd.Threads08.Unassociated",
+    "CppStd.Threads08.empty_not_unassociated"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "saferecl.hp.holder.ctor",
+   "paragraphs": 6,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Threads08.defaultCtor_ensures",
+    "CppStd.Threads08.MoveCtorEnsures",
+    "CppStd.Threads08.moveCtor_other_empty",
+    "CppStd.Threads08.moveCtor_owns",
+    "CppStd.Threads08.destructor_ends_epoch",
+    "CppStd.Threads08.HpState.destroy",
+    "CppStd.Threads08.MoveAssignEffect",
+    "CppStd.Threads08.MoveAssignEnsures",
+    "CppStd.Threads08.moveAssign_other_empty_ensures",
+    "CppStd.Threads08.moveAssign_owns"
+   ],
+   "gaps": "Paragraph 6 ('Returns *this') is not formalized: there is no model of reference identity for the returned object."
+  },
+  {
+   "label": "saferecl.hp.holder.mem",
+   "paragraphs": 15,
+   "formalized": 15,
+   "decls": [
+    "CppStd.Threads08.Holder.empty",
+    "CppStd.Threads08.empty_iff",
+    "CppStd.Threads08.TryProtectPre",
+    "CppStd.Threads08.TryProtectEffect",
+    "CppStd.Threads08.tryProtectResult",
+    "CppStd.Threads08.tryProtectResult_iff",
+    "CppStd.Threads08.try_protect_true_protects",
+    "CppStd.Threads08.try_protect_false_unassociated",
+    "CppStd.Threads08.ProtectLoop",
+    "CppStd.Threads08.protect_protects",
+    "CppStd.Threads08.ResetProtectionPtrSpec",
+    "CppStd.Threads08.resetProtection_null",
+    "CppStd.Threads08.HpState.resetProtection",
+    "CppStd.Threads08.reset_protection_ensures_unassociated",
+    "CppStd.Threads08.SwapEffect",
+    "CppStd.Threads08.swap_twice",
+    "CppStd.Threads08.Complexity",
+    "CppStd.Threads08.HpState.create",
+    "CppStd.Threads08.HpState.associate",
+    "CppStd.Threads08.associate_current",
+    "CppStd.Threads08.associate_current_none",
+    "CppStd.Threads08.associate_ends_epoch"
+   ],
+   "gaps": "Complexity 'constant' is a Complexity tag on reset_protection(ptr) (the no-argument overload performs the same single state update) and on swap; no cost model is defined."
+  },
+  {
+   "label": "saferecl.hp.holder.nonmem",
+   "paragraphs": 7,
+   "formalized": 7,
+   "decls": [
+    "CppStd.Threads08.MakeHazardPointerOutcome",
+    "CppStd.Threads08.make_hazard_pointer_owns",
+    "CppStd.Threads08.swapFunctionEffect",
+    "CppStd.Threads08.SwapEffect",
+    "CppStd.Threads08.MakeBatchOutcome",
+    "CppStd.Threads08.fillEmpty",
+    "CppStd.Threads08.fillEmpty_length",
+    "CppStd.Threads08.fillEmpty_keep",
+    "CppStd.Threads08.fillEmpty_all_owners",
+    "CppStd.Threads08.clearBatch",
+    "CppStd.Threads08.clearBatch_all_empty",
+    "CppStd.Threads08.clearBatch_length",
+    "CppStd.Threads08.clearBatchDestroys",
+    "CppStd.Threads08.clearBatchDestroys_keeps_unowned",
+    "CppStd.Threads08.destroy_keeps_other"
+   ],
+   "gaps": ""
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "unit": "intro-01",
+ "file": "intro.tex",
+ "lines": "1-1109",
+ "module": "CppStd.U.Intro01",
+ "labels": [
+  {
+   "label": "intro.scope",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Intro01.Rule",
+    "CppStd.Intro01.Rule.relaxed",
+    "CppStd.Intro01.LanguageRules",
+    "CppStd.Intro01.LanguageRules.implementsLanguage",
+    "CppStd.Intro01.LanguageRules.implements_relaxed_of_implements",
+    "CppStd.Intro01.relaxed_iff",
+    "CppStd.Intro01.relaxed_comm"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "intro.refs",
+   "paragraphs": 1,
+   "formalized": 1,
+   "decls": [
+    "CppStd.Intro01.Edition",
+    "CppStd.Intro01.ExternalEdition",
+    "CppStd.Intro01.NormativeReference",
+    "CppStd.Intro01.normativeReferences",
+    "CppStd.Intro01.Edition.applicable"
+   ],
+   "gaps": "The editions are recorded as dated/undated bibliographic entries with #guards on the list of ten references; the content of the referenced standards is outside this unit."
+  },
+  {
+   "label": "intro.defs",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "defns.access",
+    "defns.argument",
+    "defns.argument.macro",
+    "defns.argument.templ",
+    "defns.argument.throw",
+    "defns.block",
+    "defns.block.stmt",
+    "defns.c.lib",
+    "defns.character",
+    "defns.character.container",
+    "defns.component",
+    "defns.cond.supp",
+    "defns.const.eval",
+    "defns.const.subexpr",
+    "defns.deadlock",
+    "defns.default.behavior.impl",
+    "defns.diagnostic",
+    "defns.dynamic.type",
+    "defns.dynamic.type.prvalue",
+    "defns.erroneous",
+    "defns.expression.equivalent",
+    "defns.handler",
+    "defns.ill.formed",
+    "defns.impl.defined",
+    "defns.impl.limits",
+    "defns.impl.prop",
+    "defns.locale.specific",
+    "defns.modifier",
+    "defns.move.assign",
+    "defns.move.constr",
+    "defns.nonconst.libcall",
+    "defns.ntcts",
+    "defns.observer",
+    "defns.parameter",
+    "defns.parameter.macro",
+    "defns.parameter.templ",
+    "defns.prog.def.spec",
+    "defns.prog.def.type",
+    "defns.projection",
+    "defns.referenceable",
+    "defns.regex.collating.element",
+    "defns.regex.finite.state.machine",
+    "defns.regex.format.specifier",
+    "defns.regex.matched",
+    "defns.regex.primary.equivalence.class",
+    "defns.regex.regular.expression",
+    "defns.regex.subexpression",
+    "defns.replacement",
+    "defns.required.behavior",
+    "defns.reserved.function",
+    "defns.signature",
+    "defns.signature.friend",
+    "defns.signature.member",
+    "defns.signature.member.spec",
+    "defns.signature.member.templ",
+    "defns.signature.spec",
+    "defns.signature.templ",
+    "defns.signature.templ.friend",
+    "defns.signature.template.head",
+    "defns.stable",
+    "defns.static.type",
+    "defns.traits",
+    "defns.unblock",
+    "defns.undefined",
+    "defns.undefined.runtime",
+    "defns.unspecified",
+    "defns.valid",
+    "defns.well.formed"
+   ],
+   "gaps": "All 68 definitions are modelled as inductive/structural encodings with at least one theorem each; signatures, template heads and the nine signature contexts are modelled over an abstract expression and declaration model rather than the full grammar."
+  },
+  {
+   "label": "intro",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Intro01.Program.conformance",
+    "CppStd.Intro01.Rule",
+    "CppStd.Intro01.LanguageRules",
+    "CppStd.Intro01.AbstractMachine"
+   ],
+   "gaps": "Clause heading only ([intro.compliance] and [intro.abstract] carry the content)."
+  },
+  {
+   "label": "intro.compliance",
+   "paragraphs": 0,
+   "formalized": 0,
+   "decls": [
+    "CppStd.Intro01.Program.conformance",
+    "CppStd.Intro01.Reaction.conformsTo"
+   ],
+   "gaps": "Clause heading with index entries only; conformance of programs and implementations is captured in [intro.compliance.general]."
+  },
+  {
+   "label": "intro.compliance.general",
+   "paragraphs": 12,
+   "formalized": 12,
+   "decls": [
+    "CppStd.Intro01.RuleKind.isDiagnosable",
+    "CppStd.Intro01.ProgramFacts.diagnosticRequired",
+    "CppStd.Intro01.ProgramFacts.shallNotAccept",
+    "CppStd.Intro01.Reaction.conformsTo",
+    "CppStd.Intro01.LibSpecEntity.completedByImplementation",
+    "CppStd.Intro01.CompleteProgram.provided_of_accessed",
+    "CppStd.Intro01.ImplementationKind.supports",
+    "CppStd.Intro01.hardenedPreconditionOutcome",
+    "CppStd.Intro01.LimitsRecommendation",
+    "CppStd.Intro01.unicodeVersionAllowed",
+    "CppStd.Intro01.ExtensionsConforming",
+    "CppStd.Intro01.ImplementationDocumentation.identifies"
+   ],
+   "gaps": "Correct execution, limitations and the (1.8) documentation of limits are stated as predicates over the program-facts and reaction model; the library Clauses' partial definitions are modelled per entity, not per Clause."
+  },
+  {
+   "label": "intro.abstract",
+   "paragraphs": 8,
+   "formalized": 8,
+   "decls": [
+    "CppStd.Intro01.AbstractMachine",
+    "CppStd.Intro01.Instance",
+    "CppStd.Intro01.AsIf",
+    "CppStd.Intro01.asIf_of_instance",
+    "CppStd.Intro01.CorrespondingInstance",
+    "CppStd.Intro01.AllowableBehaviors",
+    "CppStd.Intro01.NondeterministicAt",
+    "CppStd.Intro01.Execution.definedPrefix",
+    "CppStd.Intro01.mem_definedPrefix_iff",
+    "CppStd.Intro01.ProducesDefinedPrefix",
+    "CppStd.Intro01.ErroneousPermitted",
+    "CppStd.Intro01.ObservableBehavior"
+   ],
+   "gaps": "Happens-before is modelled as the order of operations within one execution; the data-race note (undefined behavior on all participating threads) is not formalised."
+  },
+  {
+   "label": "intro.structure",
+   "paragraphs": 5,
+   "formalized": 5,
+   "decls": [
+    "CppStd.Intro01.Clause",
+    "CppStd.Intro01.document",
+    "CppStd.Intro01.languageClauses",
+    "CppStd.Intro01.libraryClauses",
+    "CppStd.Intro01.document_partition",
+    "CppStd.Intro01.MeetsRecommendedCapacity",
+    "CppStd.Intro01.UaxRequirement",
+    "CppStd.Intro01.UaxOutline"
+   ],
+   "gaps": ""
+  },
+  {
+   "label": "syntax",
+   "paragraphs": 2,
+   "formalized": 2,
+   "decls": [
+    "CppStd.Intro01.Symbol",
+    "CppStd.Intro01.Symbol.optionalVariants",
+    "CppStd.Intro01.Production",
+    "CppStd.Intro01.Production.joinContinuations",
+    "CppStd.Intro01.CategoryKind",
+    "CppStd.Intro01.categoryKind",
+    "CppStd.Intro01.baseCategory",
+    "CppStd.Intro01.seqExpansion",
+    "CppStd.Intro01.listExpansion"
+   ],
+   "gaps": ""
+  }
+ ]
+}
