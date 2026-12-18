@@ -2,7 +2,7 @@
 
 **The C++ standard, written down in [Lean 4](https://lean-lang.org).**
 
-The C++ standard is about 2,000 pages of careful English. This project
+The C++ standard is a couple of thousand pages of careful English. This project
 restates it in a language a computer can check: every clause of the
 [working draft](https://github.com/cplusplus/draft/tree/f4ba2442b70de1934f88d00d66d45ada4a26de5c)
 (as of December 2026), from the lexer to the library to the annexes, has a
@@ -124,8 +124,8 @@ small shared vocabulary in `CppStd/Core.lean`.
 
 ## What to expect
 
-This was written almost entirely by AI coding agents, one per unit, over a
-few days. Keep that in mind:
+This was written almost entirely by AI coding agents, one per unit, in about a
+day. Keep that in mind:
 
 - **It type-checks; that does not make it right.** Lean guarantees the
   definitions are consistent and the proofs are valid. It cannot tell whether
