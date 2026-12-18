@@ -1,99 +1,152 @@
 # cpp-lean
 
-A Lean 4 formalization of the C++ standard working draft
-([cplusplus/draft](https://github.com/cplusplus/draft) at commit
-`f4ba2442b70de1934f88d00d66d45ada4a26de5c`).
+**The C++ standard, written down in [Lean 4](https://lean-lang.org).**
 
-Every clause of the draft, from [intro] through the library clauses and the
-annexes, has a corresponding Lean module that states its definitions, rules,
-library specifications and tables as Lean definitions, with proofs and
-executable checks where the draft implies a property or gives an example.
+The C++ standard is about 2,000 pages of careful English. This project
+restates it in a language a computer can check: every clause of the
+[working draft](https://github.com/cplusplus/draft/tree/f4ba2442b70de1934f88d00d66d45ada4a26de5c)
+(as of December 2026), from the lexer to the library to the annexes, has a
+Lean module that turns its definitions, rules and tables into Lean
+definitions, and its examples into checks that run every time the project
+builds.
 
-## Status
+It is an experiment in how far AI agents can take a job like this, and it is
+a draft, not an authority. See [What to expect](#what-to-expect).
 
-| | |
-|---|---|
-| Draft units formalized | 146 of 146 |
-| Subclauses fully covered | 3,092 |
-| Subclauses partly covered | 26 |
-| Headings with no paragraphs of their own | 385 |
-| Numbered paragraphs captured | 17,164 of 17,214 (self-reported) |
-| Lean source | about 571,000 lines in 1,510 files |
-| Declarations | about 38,000 definitions, 23,500 theorems, 12,700 checks |
+## A taste
 
-The whole project builds with no `sorry`, `axiom`, `unsafe`, `native_decide`
-or `opaque`, and has no dependencies beyond Lean itself (no Mathlib).
+The standard says how an integer literal gets its type: take the list of
+candidate types from a table, and use the first one that can represent the
+value ([[lex.icon]/3](https://eel.is/c++draft/lex.icon#3)). Here is that
+table and rule in Lean, from
+[`CppStd/Lex/Integer.lean`](CppStd/Lex/Integer.lean):
 
-Read [Limitations](#limitations) before relying on any of it.
+```lean
+/-- Table [lex.icon.type]: candidate types, in order. -/
+def candidateTypes (decimal : Bool) (s : IntSuffix) : List LitIntType :=
+  match s.unsigned, s.length, decimal with
+  | false, .none, true  => [.int, .long, .llong]
+  | false, .none, false => [.int, .uint, .long, .ulong, .llong, .ullong]
+  | true,  .none, _     => [.uint, .ulong, .ullong]
+  ...
 
-## Building
+def typeOfIntegerLiteral (W : LitIntWidths) (l : IntegerLiteral) : LitTypeResult :=
+  let cands := candidateTypes (l.kind == .decimal) l.suffix
+  match cands.find? (W.representable · l.value) with
+  | some t => .standard t
+  | none   => ...  -- [lex.icon]/4: an extended integer type, or ill-formed
+```
 
-Install [elan](https://github.com/leanprover/elan); it picks up the pinned
-toolchain (`leanprover/lean4:v4.36.0`) from `lean-toolchain`.
+Because it is a function, it can be run. These checks are part of the build;
+on a platform with 32-bit `int` and 64-bit `long`:
+
+```lean
+#guard (parseIntegerLiteral "2147483648").map (typeOfIntegerLiteral lp64) = some (.standard .long)
+#guard (parseIntegerLiteral "0x80000000").map (typeOfIntegerLiteral lp64) = some (.standard .uint)
+```
+
+And because it is Lean, properties can be proved about it, for every
+platform and every literal at once:
+
+```lean
+/-- [lex.icon]/3: the chosen standard type is in the list and represents the value. -/
+theorem typeOfIntegerLiteral_standard (W : LitIntWidths) (l : IntegerLiteral) (t : LitIntType)
+    (h : typeOfIntegerLiteral W l = .standard t) :
+    t ∈ candidateTypes (l.kind == .decimal) l.suffix ∧ W.representable t l.value = true
+```
+
+## Try it
+
+You need [elan](https://github.com/leanprover/elan), the Lean installer. It
+fetches the right Lean version for you.
 
 ```sh
 git clone https://github.com/robobryce/cpp-lean
 cd cpp-lean
-lake build                         # everything (about 3,000 modules)
-lake build CppStd.U.Containers01   # one unit
+lake build CppStd.Lex.Integer      # the example above; quick
+lake build CppStd.U.Containers01   # one part of the standard
+lake build                         # all of it; about 3,000 modules, so it takes a while
 ```
 
-## Finding a subclause
+Open the folder in VS Code with the
+[Lean 4 extension](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4)
+to hover over definitions and see checks and proofs evaluated as you read.
 
-1. Look up the draft's subclause label (for example `container.reqmts`) in
-   [COVERAGE.md](COVERAGE.md). The row gives the unit (`containers-01`), how
-   many paragraphs are captured, and any recorded gaps.
-2. Open the unit's module: `CppStd/U/Containers01.lean` and the files under
-   `CppStd/U/Containers01/`. [docs/UNITS.md](docs/UNITS.md) lists every unit
-   with its draft file and line range.
-3. Search for the label. Each declaration's docstring cites the label and
-   paragraph it formalizes, e.g. `/-- [container.reqmts]/12 ... -/`.
+## Finding your favorite part of the standard
 
-`coverage/<unit-id>.json` holds the same information per unit, including the
-names of the Lean declarations for each subclause.
+Every subclause of the standard has a label, such as `[container.reqmts]` or
+`[expr.add]`. To find its Lean:
 
-## Layout
+1. Search for the label in [COVERAGE.md](COVERAGE.md). The row tells you
+   which unit it is in, e.g. `containers-01`.
+2. Open that unit's folder, e.g. `CppStd/U/Containers01/`.
+3. Search there for the label. Every declaration has a comment naming the
+   paragraph it comes from, like `/-- [container.reqmts]/12 ... -/`.
 
-| Path | Contents |
+Some places to start:
+
+| If you are curious about | Look at |
 |---|---|
-| `CppStd/Core.lean` | Shared vocabulary: conformance, behavior classes, cv-qualification, types, value categories, storage duration, linkage, implementation parameters |
-| `CppStd/Grammar/` | The draft's grammar rules as a context-free grammar with a derivation relation, generated from the `bnf` blocks |
-| `CppStd/Lex/` | Character sets, translation phases 1 and 2, tokens, integer literals |
-| `CppStd/U/<Unit>.lean`, `CppStd/U/<Unit>/` | One formalization unit each; see [docs/UNITS.md](docs/UNITS.md) |
-| `CppStd/Units.lean` | Imports every unit (generated) |
-| `coverage/` | Per-unit coverage records |
-| `COVERAGE.md` | Per-subclause coverage report (generated) |
-| `units.json` | The unit inventory: draft file, line range and labels of each unit |
-| `tools/` | Scripts that generated the inventory and grammar, ran the workers and integrated their output |
+| Translation phases, line splicing, integer literals | [`CppStd/Lex/`](CppStd/Lex) |
+| The grammar of C++ | [`CppStd/Grammar/`](CppStd/Grammar) |
+| Types, value categories, behavior classes | [`CppStd/Core.lean`](CppStd/Core.lean) |
+| Container requirements | [`CppStd/U/Containers01/`](CppStd/U/Containers01) |
+| Calendar arithmetic in `<chrono>` | [`CppStd/U/Time03/`](CppStd/U/Time03) |
+| The preprocessor | [`CppStd/U/Preprocessor01/`](CppStd/U/Preprocessor01) |
 
-More detail: [docs/DESIGN.md](docs/DESIGN.md) for how the draft's text maps
-to Lean, and [docs/METHOD.md](docs/METHOD.md) for how the project was
-produced and how to regenerate or extend it.
+## How it is organized
 
-## Limitations
+The draft is cut into 146 *units*, each a few thousand lines of the
+standard's source. Each unit is one Lean module under `CppStd/U/`, built on a
+small shared vocabulary in `CppStd/Core.lean`.
 
-- **Machine-written, lightly reviewed.** Almost all of the Lean was written by
-  AI coding agents, one unit per agent. Scripts checked that every unit
-  builds, uses no forbidden constructs, and avoids the obvious vacuous
-  placeholders. Only a handful of files were read by a person or by the
-  integrating agent. That a definition type-checks does not show that it
-  says what the draft says.
-- **Coverage is self-reported.** Each agent counted the paragraphs it
-  captured. The reported total (17,214) is higher than the number of `\pnum`
-  markers in the source ranges (17,009), so the counts are not exact.
-- **Not one unified semantics.** Each unit builds on `CppStd.Core` and models
-  what it needs from other clauses as parameters or local definitions.
-  Definitions of the same concept in different units are not proved to agree,
-  and there is no single abstract machine that all clauses refer to.
-- **Library clauses are specifications over abstract state.** For example a
-  container is modeled as a list of values plus an allocator, and each
-  operation as a precondition/postcondition specification. They are not C++
-  `concept` definitions checked against a model of the type system.
-- **Some paragraphs are thin or open.** Scope and introductory paragraphs are
-  often formalized only as data describing what the subclause covers. Fifty
-  paragraphs, mostly notes and examples, are recorded as not formalized; each
-  is listed with its reason in `COVERAGE.md`.
-- **Pinned to one draft commit.** The draft changes continuously; nothing
-  here tracks it.
+| Path | What is in it |
+|---|---|
+| `CppStd/Core.lean` | Vocabulary shared by everything |
+| `CppStd/Grammar/` | The grammar, extracted from the draft |
+| `CppStd/Lex/` | Lexical foundations |
+| `CppStd/U/` | The 146 units |
+| `COVERAGE.md` | Which subclause is where, and how complete it is |
+| `docs/` | [Design](docs/DESIGN.md), [method](docs/METHOD.md), and the [list of units](docs/UNITS.md) |
 
-This project is not affiliated with or endorsed by ISO/IEC JTC1/SC22/WG21.
+## By the numbers
+
+| | |
+|---|---|
+| Subclauses of the standard | 3,503 |
+| ... recorded as fully covered | 3,092 |
+| ... recorded as partly covered | 26 |
+| ... that are only headings | 385 |
+| Lean source | about 571,000 lines in 1,510 files |
+| Definitions, theorems, checks | about 38,000, 23,500 and 12,700 |
+| Uses of `sorry` or `axiom` | 0 |
+| Dependencies | none beyond Lean (no Mathlib) |
+
+## What to expect
+
+This was written almost entirely by AI coding agents, one per unit, over a
+few days. Keep that in mind:
+
+- **It type-checks; that does not make it right.** Lean guarantees the
+  definitions are consistent and the proofs are valid. It cannot tell whether
+  a definition says what the standard says. Very little has been reviewed by
+  a person. Expect mistakes and oversimplifications.
+- **The coverage numbers are the agents' own.** Each agent reported which
+  paragraphs it captured. Nobody has verified the counts.
+- **The parts are not yet one whole.** Each unit models what it needs from
+  other clauses on its own. Two units that both talk about, say, iterators
+  are not proved to mean the same thing, and there is no single abstract
+  machine underneath.
+- **The library is specified abstractly.** A container is a list of values
+  plus an allocator; an operation is a precondition and a postcondition. It
+  is not a model of C++ templates and concepts.
+- **Some of it is thin.** Introductory paragraphs often become little more
+  than a record of what a subclause covers, and about fifty notes and
+  examples are listed in `COVERAGE.md` as not done.
+- **It is a snapshot.** The draft keeps changing; this does not follow it.
+
+If you find something wrong, an issue or pull request is welcome;
+[docs/METHOD.md](docs/METHOD.md) explains how to change a unit.
+
+This project is not affiliated with or endorsed by the C++ standards
+committee (ISO/IEC JTC1/SC22/WG21).
