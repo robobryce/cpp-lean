@@ -1,7 +1,8 @@
+import os
 import asyncio
 import json
 
-BASE = "https://modal.devinenterprise.com/attachments/00859ec7-c620-4083-82d4-a521f83897d4/cpp-lean-base.tar.gz"
+BASE = os.environ["CPP_LEAN_BASE_URL"]  # URL of a tarball of this repository
 COMMIT = "f4ba2442b70de1934f88d00d66d45ada4a26de5c"
 UNITS = json.load(open("/home/ubuntu/repos/cpp-lean/units.json"))
 
