@@ -1,6 +1,6 @@
 {
  "unit": "meta-02",
- "module": "Meta02",
+ "module": "Meta.Part02",
  "file": "meta.tex",
  "lines": [
   113,
@@ -12,7 +12,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd/U/Meta02.lean module [type.traits]"
+    "CppStd/Meta/Part02.lean module [type.traits]"
    ],
    "gaps": "Section heading only: no numbered paragraphs; its content is the subclauses below."
   },

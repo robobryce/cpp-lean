@@ -2,20 +2,20 @@
  "unit": "intro-01",
  "file": "intro.tex",
  "lines": "1-1109",
- "module": "CppStd.U.Intro01",
+ "module": "CppStd.Intro.Part01",
  "labels": [
   {
    "label": "intro.scope",
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Intro01.Rule",
-    "CppStd.Intro01.Rule.relaxed",
-    "CppStd.Intro01.LanguageRules",
-    "CppStd.Intro01.LanguageRules.implementsLanguage",
-    "CppStd.Intro01.LanguageRules.implements_relaxed_of_implements",
-    "CppStd.Intro01.relaxed_iff",
-    "CppStd.Intro01.relaxed_comm"
+    "CppStd.Intro.Part01.Rule",
+    "CppStd.Intro.Part01.Rule.relaxed",
+    "CppStd.Intro.Part01.LanguageRules",
+    "CppStd.Intro.Part01.LanguageRules.implementsLanguage",
+    "CppStd.Intro.Part01.LanguageRules.implements_relaxed_of_implements",
+    "CppStd.Intro.Part01.relaxed_iff",
+    "CppStd.Intro.Part01.relaxed_comm"
    ],
    "gaps": ""
   },
@@ -24,11 +24,11 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Intro01.Edition",
-    "CppStd.Intro01.ExternalEdition",
-    "CppStd.Intro01.NormativeReference",
-    "CppStd.Intro01.normativeReferences",
-    "CppStd.Intro01.Edition.applicable"
+    "CppStd.Intro.Part01.Edition",
+    "CppStd.Intro.Part01.ExternalEdition",
+    "CppStd.Intro.Part01.NormativeReference",
+    "CppStd.Intro.Part01.normativeReferences",
+    "CppStd.Intro.Part01.Edition.applicable"
    ],
    "gaps": "The editions are recorded as dated/undated bibliographic entries with #guards on the list of ten references; the content of the referenced standards is outside this unit."
   },
@@ -113,10 +113,10 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Intro01.Program.conformance",
-    "CppStd.Intro01.Rule",
-    "CppStd.Intro01.LanguageRules",
-    "CppStd.Intro01.AbstractMachine"
+    "CppStd.Intro.Part01.Program.conformance",
+    "CppStd.Intro.Part01.Rule",
+    "CppStd.Intro.Part01.LanguageRules",
+    "CppStd.Intro.Part01.AbstractMachine"
    ],
    "gaps": "Clause heading only ([intro.compliance] and [intro.abstract] carry the content)."
   },
@@ -125,8 +125,8 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Intro01.Program.conformance",
-    "CppStd.Intro01.Reaction.conformsTo"
+    "CppStd.Intro.Part01.Program.conformance",
+    "CppStd.Intro.Part01.Reaction.conformsTo"
    ],
    "gaps": "Clause heading with index entries only; conformance of programs and implementations is captured in [intro.compliance.general]."
   },
@@ -135,18 +135,18 @@
    "paragraphs": 12,
    "formalized": 12,
    "decls": [
-    "CppStd.Intro01.RuleKind.isDiagnosable",
-    "CppStd.Intro01.ProgramFacts.diagnosticRequired",
-    "CppStd.Intro01.ProgramFacts.shallNotAccept",
-    "CppStd.Intro01.Reaction.conformsTo",
-    "CppStd.Intro01.LibSpecEntity.completedByImplementation",
-    "CppStd.Intro01.CompleteProgram.provided_of_accessed",
-    "CppStd.Intro01.ImplementationKind.supports",
-    "CppStd.Intro01.hardenedPreconditionOutcome",
-    "CppStd.Intro01.LimitsRecommendation",
-    "CppStd.Intro01.unicodeVersionAllowed",
-    "CppStd.Intro01.ExtensionsConforming",
-    "CppStd.Intro01.ImplementationDocumentation.identifies"
+    "CppStd.Intro.Part01.RuleKind.isDiagnosable",
+    "CppStd.Intro.Part01.ProgramFacts.diagnosticRequired",
+    "CppStd.Intro.Part01.ProgramFacts.shallNotAccept",
+    "CppStd.Intro.Part01.Reaction.conformsTo",
+    "CppStd.Intro.Part01.LibSpecEntity.completedByImplementation",
+    "CppStd.Intro.Part01.CompleteProgram.provided_of_accessed",
+    "CppStd.Intro.Part01.ImplementationKind.supports",
+    "CppStd.Intro.Part01.hardenedPreconditionOutcome",
+    "CppStd.Intro.Part01.LimitsRecommendation",
+    "CppStd.Intro.Part01.unicodeVersionAllowed",
+    "CppStd.Intro.Part01.ExtensionsConforming",
+    "CppStd.Intro.Part01.ImplementationDocumentation.identifies"
    ],
    "gaps": "Correct execution, limitations and the (1.8) documentation of limits are stated as predicates over the program-facts and reaction model; the library Clauses' partial definitions are modelled per entity, not per Clause."
   },
@@ -155,18 +155,18 @@
    "paragraphs": 8,
    "formalized": 8,
    "decls": [
-    "CppStd.Intro01.AbstractMachine",
-    "CppStd.Intro01.Instance",
-    "CppStd.Intro01.AsIf",
-    "CppStd.Intro01.asIf_of_instance",
-    "CppStd.Intro01.CorrespondingInstance",
-    "CppStd.Intro01.AllowableBehaviors",
-    "CppStd.Intro01.NondeterministicAt",
-    "CppStd.Intro01.Execution.definedPrefix",
-    "CppStd.Intro01.mem_definedPrefix_iff",
-    "CppStd.Intro01.ProducesDefinedPrefix",
-    "CppStd.Intro01.ErroneousPermitted",
-    "CppStd.Intro01.ObservableBehavior"
+    "CppStd.Intro.Part01.AbstractMachine",
+    "CppStd.Intro.Part01.Instance",
+    "CppStd.Intro.Part01.AsIf",
+    "CppStd.Intro.Part01.asIf_of_instance",
+    "CppStd.Intro.Part01.CorrespondingInstance",
+    "CppStd.Intro.Part01.AllowableBehaviors",
+    "CppStd.Intro.Part01.NondeterministicAt",
+    "CppStd.Intro.Part01.Execution.definedPrefix",
+    "CppStd.Intro.Part01.mem_definedPrefix_iff",
+    "CppStd.Intro.Part01.ProducesDefinedPrefix",
+    "CppStd.Intro.Part01.ErroneousPermitted",
+    "CppStd.Intro.Part01.ObservableBehavior"
    ],
    "gaps": "Happens-before is modelled as the order of operations within one execution; the data-race note (undefined behavior on all participating threads) is not formalised."
   },
@@ -175,14 +175,14 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Intro01.Clause",
-    "CppStd.Intro01.document",
-    "CppStd.Intro01.languageClauses",
-    "CppStd.Intro01.libraryClauses",
-    "CppStd.Intro01.document_partition",
-    "CppStd.Intro01.MeetsRecommendedCapacity",
-    "CppStd.Intro01.UaxRequirement",
-    "CppStd.Intro01.UaxOutline"
+    "CppStd.Intro.Part01.Clause",
+    "CppStd.Intro.Part01.document",
+    "CppStd.Intro.Part01.languageClauses",
+    "CppStd.Intro.Part01.libraryClauses",
+    "CppStd.Intro.Part01.document_partition",
+    "CppStd.Intro.Part01.MeetsRecommendedCapacity",
+    "CppStd.Intro.Part01.UaxRequirement",
+    "CppStd.Intro.Part01.UaxOutline"
    ],
    "gaps": ""
   },
@@ -191,15 +191,15 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Intro01.Symbol",
-    "CppStd.Intro01.Symbol.optionalVariants",
-    "CppStd.Intro01.Production",
-    "CppStd.Intro01.Production.joinContinuations",
-    "CppStd.Intro01.CategoryKind",
-    "CppStd.Intro01.categoryKind",
-    "CppStd.Intro01.baseCategory",
-    "CppStd.Intro01.seqExpansion",
-    "CppStd.Intro01.listExpansion"
+    "CppStd.Intro.Part01.Symbol",
+    "CppStd.Intro.Part01.Symbol.optionalVariants",
+    "CppStd.Intro.Part01.Production",
+    "CppStd.Intro.Part01.Production.joinContinuations",
+    "CppStd.Intro.Part01.CategoryKind",
+    "CppStd.Intro.Part01.categoryKind",
+    "CppStd.Intro.Part01.baseCategory",
+    "CppStd.Intro.Part01.seqExpansion",
+    "CppStd.Intro.Part01.listExpansion"
    ],
    "gaps": ""
   }

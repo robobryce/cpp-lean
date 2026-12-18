@@ -64,7 +64,7 @@ fetches the right Lean version for you.
 git clone https://github.com/robobryce/cpp-lean
 cd cpp-lean
 lake build CppStd.Lex.Integer      # the example above; quick
-lake build CppStd.U.Containers01   # one part of the standard
+lake build CppStd.Containers.Part01   # one part of the standard
 lake build                         # all of it; about 3,000 modules, so it takes a while
 ```
 
@@ -78,8 +78,9 @@ Every subclause of the standard has a label, such as `[container.reqmts]` or
 `[expr.add]`. To find its Lean:
 
 1. Search for the label in [COVERAGE.md](COVERAGE.md). The row tells you
-   which unit it is in, e.g. `containers-01`.
-2. Open that unit's folder, e.g. `CppStd/U/Containers01/`.
+   which unit it is in, e.g. `containers-01`, the first part of the
+   containers clause.
+2. Open that unit's folder, e.g. `CppStd/Containers/Part01/`.
 3. Search there for the label. Every declaration has a comment naming the
    paragraph it comes from, like `/-- [container.reqmts]/12 ... -/`.
 
@@ -90,14 +91,15 @@ Some places to start:
 | Translation phases, line splicing, integer literals | [`CppStd/Lex/`](CppStd/Lex) |
 | The grammar of C++ | [`CppStd/Grammar/`](CppStd/Grammar) |
 | Types, value categories, behavior classes | [`CppStd/Core.lean`](CppStd/Core.lean) |
-| Container requirements | [`CppStd/U/Containers01/`](CppStd/U/Containers01) |
-| Calendar arithmetic in `<chrono>` | [`CppStd/U/Time03/`](CppStd/U/Time03) |
-| The preprocessor | [`CppStd/U/Preprocessor01/`](CppStd/U/Preprocessor01) |
+| Container requirements | [`CppStd/Containers/Part01/`](CppStd/Containers/Part01) |
+| Calendar arithmetic in `<chrono>` | [`CppStd/Time/Part03/`](CppStd/Time/Part03) |
+| The preprocessor | [`CppStd/Preprocessor/Part01/`](CppStd/Preprocessor/Part01) |
 
 ## How it is organized
 
 The draft is cut into 146 *units*, each a few thousand lines of the
-standard's source. Each unit is one Lean module under `CppStd/U/`, built on a
+standard's source. Units are grouped by clause: the twelve units of the
+containers clause are `CppStd/Containers/Part01` to `Part12`. All are built on a
 small shared vocabulary in `CppStd/Core.lean`.
 
 | Path | What is in it |
@@ -105,7 +107,7 @@ small shared vocabulary in `CppStd/Core.lean`.
 | `CppStd/Core.lean` | Vocabulary shared by everything |
 | `CppStd/Grammar/` | The grammar, extracted from the draft |
 | `CppStd/Lex/` | Lexical foundations |
-| `CppStd/U/` | The 146 units |
+| `CppStd/<Clause>/PartNN` | The 146 units, grouped by clause (`Containers`, `Ranges`, `Time`, ...) |
 | `COVERAGE.md` | Which subclause is where, and how complete it is |
 | `docs/` | [Design](docs/DESIGN.md), [method](docs/METHOD.md), and the [list of units](docs/UNITS.md) |
 

@@ -26,10 +26,10 @@ def integrate(path):
     uid = os.path.basename(path).split('.')[0]
     u = UNITS.get(uid)
     if not u: return uid, ['unknown unit']
-    m = u['module']; errs = []
+    m = u['module']; mp = u['module_path']; errs = []
     with tarfile.open(path) as t:
-        ok = lambda n: n in (f'CppStd/U/{m}.lean', f'coverage/{uid}.json', f'CppStd/U/{m}') or \
-            n.startswith(f'CppStd/U/{m}/')
+        ok = lambda n: n in (f'CppStd/{mp}.lean', f'coverage/{uid}.json', f'CppStd/{mp}') or \
+            n.startswith(f'CppStd/{mp}/')
         members = [x for x in t.getmembers()]
         for x in members:
             n = os.path.normpath(x.name)
@@ -42,11 +42,11 @@ def integrate(path):
             code = strip_comments(src)
             for h in sorted(set(FORBIDDEN.findall(code))): errs.append(f'{x.name}: {h}')
             for imp in re.findall(r'^import\s+(\S+)', src, re.M):
-                if imp.startswith('CppStd.U.') and not (imp + '.').startswith(f'CppStd.U.{m}.'):
+                if imp.startswith('CppStd.') and imp.split('.')[1] not in ('Core','Grammar','Lex') and not (imp + '.').startswith(f'CppStd.{m}.'):
                     errs.append(f'{x.name}: imports {imp}')
             ns = re.findall(r'^namespace\s+(\S+)', code, re.M)
             if ns and not any((n + '.').startswith(p) for n in ns[:1]
-                              for p in (f'CppStd.{m}.', f'CppStd.U.{m}.')):
+                              for p in (f'CppStd.{m}.',)):
                 errs.append(f'{x.name}: wrong namespace {ns[0]}')
     try:
         cov = json.load(open(os.path.join(ROOT, 'coverage', uid + '.json')))
@@ -58,8 +58,8 @@ def integrate(path):
     return uid, errs
 
 def regenerate():
-    mods = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'CppStd/U')) if f.endswith('.lean'))
-    open(os.path.join(ROOT, 'CppStd/Units.lean'), 'w').write(''.join(f'import CppStd.U.{m}\n' for m in mods))
+    mods = sorted(u['module'] for u in UNITS.values() if os.path.exists(os.path.join(ROOT, 'CppStd', u['module_path'] + '.lean')))
+    open(os.path.join(ROOT, 'CppStd/Units.lean'), 'w').write(''.join(f'import CppStd.{m}\n' for m in mods))
     rows, tp, tf, full, part, none_, missing, heading = [], 0, 0, 0, 0, 0, [], 0
     for uid, u in UNITS.items():
         p = os.path.join(ROOT, 'coverage', uid + '.json')

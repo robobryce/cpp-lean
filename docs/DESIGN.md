@@ -28,9 +28,9 @@ words), rules, and the derivation relations `Derives` and `DerivesSeq`.
 
 A unit is a contiguous line range of one draft source file, at most about
 2,600 lines, cut at subclause boundaries (`tools/units.py`). Unit
-`containers-01` is module `CppStd.U.Containers01`; large units are split into
-helper modules under `CppStd/U/Containers01/`. Declarations live in namespace
-`CppStd.<Unit>` or `CppStd.U.<Unit>`.
+`containers-01` is module `CppStd.Containers.Part01`; large units are split into
+helper modules under `CppStd/Containers/Part01/`. Declarations live in namespace
+`CppStd.<Clause>.PartNN`.
 
 A unit imports only `CppStd.Core`, `CppStd.Grammar`, `CppStd.Lex.*` and its
 own helpers. Anything it needs from another clause is a parameter or a small

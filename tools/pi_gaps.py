@@ -13,25 +13,25 @@ def gaps(u):
             if int(l.get('formalized') or 0) < int(l.get('paragraphs') or 0)]
 
 def run(u):
-    uid, m = u['id'], u['module']; d = f'{P.WORK}/gap-{uid}'; log = f'{P.WORK}/gap-{uid}.log'
+    uid, m = u['id'], u['module']; mp = u['module_path']; d = f'{P.WORK}/gap-{uid}'; log = f'{P.WORK}/gap-{uid}.log'
     if os.path.exists(f'{OUT}/{uid}.tar.gz'): return uid, 'cached'
     g = gaps(u)
     subprocess.run(['rm', '-rf', d]); subprocess.run(['cp', '-r', P.BASE, d], check=True)
-    fs = [f'CppStd/U/{m}.lean', f'coverage/{uid}.json'] + (['CppStd/U/' + m] if os.path.isdir(f'{P.REPO}/CppStd/U/{m}') else [])
+    fs = [f'CppStd/{mp}.lean', f'coverage/{uid}.json'] + (['CppStd/' + mp] if os.path.isdir(f'{P.REPO}/CppStd/{mp}') else [])
     subprocess.run(f'tar cf - {" ".join(fs)} | tar xf - -C {d}', shell=True, cwd=P.REPO, check=True)
-    open(f'{d}/CppStd/Units.lean', 'w').write(f'import CppStd.U.{m}\n')
+    open(f'{d}/CppStd/Units.lean', 'w').write(f'import CppStd.{m}\n')
     open(f'{d}/TASK.md', 'w').write(P.TASK.format(**dict(u, labels=', '.join(u['labels']), draft=P.DRAFT)))
     items = '\n'.join(f"- [{l['label']}] {l.get('formalized', 0)}/{l.get('paragraphs', 0)}: {l.get('gaps', '')}" for l in g)
-    msg = (f'TASK.md describes a formalization unit that an earlier worker already wrote (CppStd/U/{m}.lean and '
-           f'CppStd/U/{m}/). Its coverage file coverage/{uid}.json reports these paragraphs as not formalized:\n{items}\n\n'
+    msg = (f'TASK.md describes a formalization unit that an earlier worker already wrote (CppStd/{mp}.lean and '
+           f'CppStd/{mp}/). Its coverage file coverage/{uid}.json reports these paragraphs as not formalized:\n{items}\n\n'
            f'Close these gaps. For each one, read the paragraph in the draft range and the existing Lean, then add real '
-           f'Lean content for it (a new helper file under CppStd/U/{m}/ imported from CppStd/U/{m}.lean is the safest; '
+           f'Lean content for it (a new helper file under CppStd/{mp}/ imported from CppStd/{mp}.lean is the safest; '
            f'do not delete or weaken existing declarations). Introductory and scope paragraphs can be formalized as the '
            f'data they state (what the subclause covers, which components/headers it describes, which requirements '
            f'apply), notes and examples as theorems or checks over the existing model. Then update the label entries in '
            f'coverage/{uid}.json (formalized count, decls, gaps). Leave a paragraph as a gap only if it has no content a '
            f'definition, predicate, data table or theorem could state, and say why. All hard rules of TASK.md apply; '
-           f'`lake build CppStd.U.{m}` must pass. Never run a Lean command without a `timeout 180` prefix.')
+           f'`lake build CppStd.{m}` must pass. Never run a Lean command without a `timeout 180` prefix.')
     before = sum(int(l.get('formalized') or 0) for l in json.load(open(f'{d}/coverage/{uid}.json'))['labels'])
     cont = False
     for r in range(4):

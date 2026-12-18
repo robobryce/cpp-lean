@@ -1,0 +1,11 @@
+import CppStd.Text.Part06.Const
+import CppStd.Text.Part06.Results
+import CppStd.Text.Part06.RegIter
+import CppStd.Text.Part06.TokIter
+import CppStd.Text.Part06.Replace
+import CppStd.Text.Part06.Grammar
+import CppStd.Text.Part06.Posix
+import CppStd.Text.Part06.CLib
+import CppStd.Text.Part06.Overloads
+import CppStd.Text.Part06.IterConcept
+import CppStd.Text.Part06.AltMatcher

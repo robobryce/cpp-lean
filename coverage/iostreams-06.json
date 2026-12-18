@@ -1,6 +1,6 @@
 {
  "unit": "iostreams-06",
- "module": "CppStd.U.Iostreams06",
+ "module": "CppStd.Iostreams.Part06",
  "labels": [
   {"label": "string.streams", "paragraphs": 0, "formalized": 0, "decls": true,
    "gaps": "Section heading with no numbered paragraphs; the three class templates are modelled by StreamKind and their synopses by streamSynopsis in Streams.lean."},

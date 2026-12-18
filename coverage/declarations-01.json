@@ -2,7 +2,7 @@
   "unit": "declarations-01",
   "file": "declarations.tex",
   "lines": "1-2392",
-  "module": "CppStd.U.Declarations01",
+  "module": "CppStd.Declarations.Part01",
   "labels": [
     {"label": "dcl", "paragraphs": 0, "formalized": 0, "decls": "grammar rule_declarations_0 (declaration, block-declaration, nodeclspec-function-declaration) via rule_declarations_0..3 in Pre.lean", "gaps": ""},
     {"label": "dcl.pre", "paragraphs": 17, "formalized": 17, "decls": "grammar rules 0-15 (declaration-seq, declaration, block-declaration, simple-declaration, nodeclspec-function-declaration, function-definition, etc.) as rfl theorems; Component/declaration model; SimpleDeclaration, InitDeclarator, StructuredBindingDeclaration; ObjectDefinition effects; static_assert model; consteval block; empty declaration", "gaps": "Grammar is only asserted as data (rule_declarations_N.alts); no parser. Name lookup / scope resolution is abstract (DeclKind, DeclContext); the well-formedness of a declarator-id against a scope is a predicate, not a model of [basic.lookup]. The static_assert message is a string-valued model; constant-expression evaluation is not modelled. Function-definition bodies, default arguments and the (dcl.pre/11) 'function shall not return arrays or functions' rule are predicates over a declarator's typeOf."},

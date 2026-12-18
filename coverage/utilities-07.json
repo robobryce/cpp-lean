@@ -1,15 +1,15 @@
 {
  "unit": "utilities-07",
- "module": "CppStd.U.Utilities07",
+ "module": "CppStd.Utilities.Part07",
  "labels": [
   {
    "label": "logical.operations",
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities07.logical_and",
-    "CppStd.Utilities07.logical_or",
-    "CppStd.Utilities07.logical_not"
+    "CppStd.Utilities.Part07.logical_and",
+    "CppStd.Utilities.Part07.logical_or",
+    "CppStd.Utilities.Part07.logical_not"
    ],
    "gaps": ""
   },
@@ -18,10 +18,10 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.ToBool",
-    "CppStd.Utilities07.logical_and",
-    "CppStd.Utilities07.logical_or",
-    "CppStd.Utilities07.logical_not"
+    "CppStd.Utilities.Part07.ToBool",
+    "CppStd.Utilities.Part07.logical_and",
+    "CppStd.Utilities.Part07.logical_or",
+    "CppStd.Utilities.Part07.logical_not"
    ],
    "gaps": ""
   },
@@ -30,11 +30,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.logical_and",
-    "CppStd.Utilities07.logical_and_void",
-    "CppStd.Utilities07.logicalAndVoid",
-    "CppStd.Utilities07.logical_and_iff",
-    "CppStd.Utilities07.logical_and_void_homogeneous"
+    "CppStd.Utilities.Part07.logical_and",
+    "CppStd.Utilities.Part07.logical_and_void",
+    "CppStd.Utilities.Part07.logicalAndVoid",
+    "CppStd.Utilities.Part07.logical_and_iff",
+    "CppStd.Utilities.Part07.logical_and_void_homogeneous"
    ],
    "gaps": ""
   },
@@ -43,11 +43,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.logical_or",
-    "CppStd.Utilities07.logical_or_void",
-    "CppStd.Utilities07.logicalOrVoid",
-    "CppStd.Utilities07.logical_or_iff",
-    "CppStd.Utilities07.logical_or_void_homogeneous"
+    "CppStd.Utilities.Part07.logical_or",
+    "CppStd.Utilities.Part07.logical_or_void",
+    "CppStd.Utilities.Part07.logicalOrVoid",
+    "CppStd.Utilities.Part07.logical_or_iff",
+    "CppStd.Utilities.Part07.logical_or_void_homogeneous"
    ],
    "gaps": ""
   },
@@ -56,11 +56,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.logical_not",
-    "CppStd.Utilities07.logical_not_void",
-    "CppStd.Utilities07.logicalNotVoid",
-    "CppStd.Utilities07.logical_not_not",
-    "CppStd.Utilities07.logical_not_eq"
+    "CppStd.Utilities.Part07.logical_not",
+    "CppStd.Utilities.Part07.logical_not_void",
+    "CppStd.Utilities.Part07.logicalNotVoid",
+    "CppStd.Utilities.Part07.logical_not_not",
+    "CppStd.Utilities.Part07.logical_not_eq"
    ],
    "gaps": ""
   },
@@ -69,10 +69,10 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities07.bit_and",
-    "CppStd.Utilities07.bit_or",
-    "CppStd.Utilities07.bit_xor",
-    "CppStd.Utilities07.bit_not"
+    "CppStd.Utilities.Part07.bit_and",
+    "CppStd.Utilities.Part07.bit_or",
+    "CppStd.Utilities.Part07.bit_xor",
+    "CppStd.Utilities.Part07.bit_not"
    ],
    "gaps": ""
   },
@@ -81,14 +81,14 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.Band",
-    "CppStd.Utilities07.Bor",
-    "CppStd.Utilities07.Bxor",
-    "CppStd.Utilities07.Bnot",
-    "CppStd.Utilities07.bit_and",
-    "CppStd.Utilities07.bit_or",
-    "CppStd.Utilities07.bit_xor",
-    "CppStd.Utilities07.bit_not"
+    "CppStd.Utilities.Part07.Band",
+    "CppStd.Utilities.Part07.Bor",
+    "CppStd.Utilities.Part07.Bxor",
+    "CppStd.Utilities.Part07.Bnot",
+    "CppStd.Utilities.Part07.bit_and",
+    "CppStd.Utilities.Part07.bit_or",
+    "CppStd.Utilities.Part07.bit_xor",
+    "CppStd.Utilities.Part07.bit_not"
    ],
    "gaps": ""
   },
@@ -97,12 +97,12 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.bit_and",
-    "CppStd.Utilities07.bit_and_void",
-    "CppStd.Utilities07.bit_and_comm",
-    "CppStd.Utilities07.bit_and_assoc",
-    "CppStd.Utilities07.bit_and_idem",
-    "CppStd.Utilities07.bit_and_or_absorb"
+    "CppStd.Utilities.Part07.bit_and",
+    "CppStd.Utilities.Part07.bit_and_void",
+    "CppStd.Utilities.Part07.bit_and_comm",
+    "CppStd.Utilities.Part07.bit_and_assoc",
+    "CppStd.Utilities.Part07.bit_and_idem",
+    "CppStd.Utilities.Part07.bit_and_or_absorb"
    ],
    "gaps": ""
   },
@@ -111,11 +111,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.bit_or",
-    "CppStd.Utilities07.bit_or_void",
-    "CppStd.Utilities07.bit_or_comm",
-    "CppStd.Utilities07.bit_or_assoc",
-    "CppStd.Utilities07.bit_or_idem"
+    "CppStd.Utilities.Part07.bit_or",
+    "CppStd.Utilities.Part07.bit_or_void",
+    "CppStd.Utilities.Part07.bit_or_comm",
+    "CppStd.Utilities.Part07.bit_or_assoc",
+    "CppStd.Utilities.Part07.bit_or_idem"
    ],
    "gaps": ""
   },
@@ -124,12 +124,12 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.bit_xor",
-    "CppStd.Utilities07.bit_xor_void",
-    "CppStd.Utilities07.bit_xor_comm",
-    "CppStd.Utilities07.bit_xor_assoc",
-    "CppStd.Utilities07.bit_xor_self",
-    "CppStd.Utilities07.bit_xor_cancel"
+    "CppStd.Utilities.Part07.bit_xor",
+    "CppStd.Utilities.Part07.bit_xor_void",
+    "CppStd.Utilities.Part07.bit_xor_comm",
+    "CppStd.Utilities.Part07.bit_xor_assoc",
+    "CppStd.Utilities.Part07.bit_xor_self",
+    "CppStd.Utilities.Part07.bit_xor_cancel"
    ],
    "gaps": ""
   },
@@ -138,10 +138,10 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.bit_not",
-    "CppStd.Utilities07.bit_not_void",
-    "CppStd.Utilities07.bit_not_not",
-    "CppStd.Utilities07.bit_de_morgan"
+    "CppStd.Utilities.Part07.bit_not",
+    "CppStd.Utilities.Part07.bit_not_void",
+    "CppStd.Utilities.Part07.bit_not_not",
+    "CppStd.Utilities.Part07.bit_de_morgan"
    ],
    "gaps": ""
   },
@@ -150,10 +150,10 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.identity_apply",
-    "CppStd.Utilities07.identity_wrapper",
-    "CppStd.Utilities07.identity_wrapper_call",
-    "CppStd.Utilities07.identity_wrapper_nothrow"
+    "CppStd.Utilities.Part07.identity_apply",
+    "CppStd.Utilities.Part07.identity_wrapper",
+    "CppStd.Utilities.Part07.identity_wrapper_call",
+    "CppStd.Utilities.Part07.identity_wrapper_nothrow"
    ],
    "gaps": ""
   },
@@ -162,16 +162,16 @@
    "paragraphs": 8,
    "formalized": 8,
    "decls": [
-    "CppStd.Utilities07.NotFnMandates",
-    "CppStd.Utilities07.NotFnExpects",
-    "CppStd.Utilities07.notFn",
-    "CppStd.Utilities07.notFnCall",
-    "CppStd.Utilities07.notFnConst",
-    "CppStd.Utilities07.notFnConst_throws",
-    "CppStd.Utilities07.notFnConst_ok",
-    "CppStd.Utilities07.notFn_call_throws",
-    "CppStd.Utilities07.notFn_call_not",
-    "CppStd.Utilities07.NotFnConstMandates"
+    "CppStd.Utilities.Part07.NotFnMandates",
+    "CppStd.Utilities.Part07.NotFnExpects",
+    "CppStd.Utilities.Part07.notFn",
+    "CppStd.Utilities.Part07.notFnCall",
+    "CppStd.Utilities.Part07.notFnConst",
+    "CppStd.Utilities.Part07.notFnConst_throws",
+    "CppStd.Utilities.Part07.notFnConst_ok",
+    "CppStd.Utilities.Part07.notFn_call_throws",
+    "CppStd.Utilities.Part07.notFn_call_not",
+    "CppStd.Utilities.Part07.NotFnConstMandates"
    ],
    "gaps": ""
   },
@@ -180,22 +180,22 @@
    "paragraphs": 10,
    "formalized": 10,
    "decls": [
-    "CppStd.Utilities07.Binding",
-    "CppStd.Utilities07.Binding.arguments",
-    "CppStd.Utilities07.bindInit",
-    "CppStd.Utilities07.bindInit_ok_iff",
-    "CppStd.Utilities07.bindInit_throws",
-    "CppStd.Utilities07.bindPartial",
-    "CppStd.Utilities07.bindPartial_ok_iff",
-    "CppStd.Utilities07.bindPartial_call",
-    "CppStd.Utilities07.bindPartial_throws",
-    "CppStd.Utilities07.bindPartial_empty",
-    "CppStd.Utilities07.bindPartialConst",
-    "CppStd.Utilities07.BindConstMandates",
-    "CppStd.Utilities07.BindConstExpects",
-    "CppStd.Utilities07.bindPartialConst_call",
-    "CppStd.Utilities07.bindPartialConst_throws",
-    "CppStd.Utilities07.bindPartialConst_empty"
+    "CppStd.Utilities.Part07.Binding",
+    "CppStd.Utilities.Part07.Binding.arguments",
+    "CppStd.Utilities.Part07.bindInit",
+    "CppStd.Utilities.Part07.bindInit_ok_iff",
+    "CppStd.Utilities.Part07.bindInit_throws",
+    "CppStd.Utilities.Part07.bindPartial",
+    "CppStd.Utilities.Part07.bindPartial_ok_iff",
+    "CppStd.Utilities.Part07.bindPartial_call",
+    "CppStd.Utilities.Part07.bindPartial_throws",
+    "CppStd.Utilities.Part07.bindPartial_empty",
+    "CppStd.Utilities.Part07.bindPartialConst",
+    "CppStd.Utilities.Part07.BindConstMandates",
+    "CppStd.Utilities.Part07.BindConstExpects",
+    "CppStd.Utilities.Part07.bindPartialConst_call",
+    "CppStd.Utilities.Part07.bindPartialConst_throws",
+    "CppStd.Utilities.Part07.bindPartialConst_empty"
    ],
    "gaps": ""
   },
@@ -204,9 +204,9 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities07.bindFull",
-    "CppStd.Utilities07.is_bind_expression",
-    "CppStd.Utilities07.is_placeholder"
+    "CppStd.Utilities.Part07.bindFull",
+    "CppStd.Utilities.Part07.is_bind_expression",
+    "CppStd.Utilities.Part07.is_placeholder"
    ],
    "gaps": ""
   },
@@ -215,23 +215,23 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.Binder",
-    "CppStd.Utilities07.BindComponent",
-    "CppStd.Utilities07.bindComponents",
-    "CppStd.Utilities07.Binder.mem_bindComponents",
-    "CppStd.Utilities07.isBindExpression_mem_bindComponents",
-    "CppStd.Utilities07.isPlaceholder_mem_bindComponents",
-    "CppStd.Utilities07.placeholders_mem_bindComponents",
-    "CppStd.Utilities07.BinderCall",
-    "CppStd.Utilities07.BinderCall.call",
-    "CppStd.Utilities07.IsBinderResult",
-    "CppStd.Utilities07.bindPartial_isBinderResult",
-    "CppStd.Utilities07.bindFull_isBinderResult",
-    "CppStd.Utilities07.memFn_isBinderResult",
-    "CppStd.Utilities07.isBindExpressionOrPlaceholder",
-    "CppStd.Utilities07.isBindExpressionOrPlaceholder_bindExpr",
-    "CppStd.Utilities07.isBindExpressionOrPlaceholder_placeholder",
-    "CppStd.Utilities07.isBindExpressionOrPlaceholder_other"
+    "CppStd.Utilities.Part07.Binder",
+    "CppStd.Utilities.Part07.BindComponent",
+    "CppStd.Utilities.Part07.bindComponents",
+    "CppStd.Utilities.Part07.Binder.mem_bindComponents",
+    "CppStd.Utilities.Part07.isBindExpression_mem_bindComponents",
+    "CppStd.Utilities.Part07.isPlaceholder_mem_bindComponents",
+    "CppStd.Utilities.Part07.placeholders_mem_bindComponents",
+    "CppStd.Utilities.Part07.BinderCall",
+    "CppStd.Utilities.Part07.BinderCall.call",
+    "CppStd.Utilities.Part07.IsBinderResult",
+    "CppStd.Utilities.Part07.bindPartial_isBinderResult",
+    "CppStd.Utilities.Part07.bindFull_isBinderResult",
+    "CppStd.Utilities.Part07.memFn_isBinderResult",
+    "CppStd.Utilities.Part07.isBindExpressionOrPlaceholder",
+    "CppStd.Utilities.Part07.isBindExpressionOrPlaceholder_bindExpr",
+    "CppStd.Utilities.Part07.isBindExpressionOrPlaceholder_placeholder",
+    "CppStd.Utilities.Part07.isBindExpressionOrPlaceholder_other"
    ],
    "gaps": ""
   },
@@ -240,11 +240,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.ProgramTraits",
-    "CppStd.Utilities07.is_bind_expression_v",
-    "CppStd.Utilities07.is_bind_expression",
-    "CppStd.Utilities07.is_bind_expression_bindExpr",
-    "CppStd.Utilities07.is_bind_expression_other"
+    "CppStd.Utilities.Part07.ProgramTraits",
+    "CppStd.Utilities.Part07.is_bind_expression_v",
+    "CppStd.Utilities.Part07.is_bind_expression",
+    "CppStd.Utilities.Part07.is_bind_expression_bindExpr",
+    "CppStd.Utilities.Part07.is_bind_expression_other"
    ],
    "gaps": ""
   },
@@ -253,11 +253,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.is_placeholder_v",
-    "CppStd.Utilities07.is_placeholder",
-    "CppStd.Utilities07.is_placeholder_std",
-    "CppStd.Utilities07.is_placeholder_zero",
-    "CppStd.Utilities07.is_placeholder_program_pos"
+    "CppStd.Utilities.Part07.is_placeholder_v",
+    "CppStd.Utilities.Part07.is_placeholder",
+    "CppStd.Utilities.Part07.is_placeholder_std",
+    "CppStd.Utilities.Part07.is_placeholder_zero",
+    "CppStd.Utilities.Part07.is_placeholder_program_pos"
    ],
    "gaps": ""
   },
@@ -266,29 +266,29 @@
    "paragraphs": 8,
    "formalized": 8,
    "decls": [
-    "CppStd.Utilities07.BindFullMandates",
-    "CppStd.Utilities07.BindFullExpects",
-    "CppStd.Utilities07.BindCV",
-    "CppStd.Utilities07.BindInvocationConformance",
-    "CppStd.Utilities07.BindEval",
-    "CppStd.Utilities07.BoundArgCase",
-    "CppStd.Utilities07.classify",
-    "CppStd.Utilities07.BoundArgCase.valueType",
-    "CppStd.Utilities07.BoundArgExpr",
-    "CppStd.Utilities07.BoundArgCase.expr",
-    "CppStd.Utilities07.BoundArgExpr.eval",
-    "CppStd.Utilities07.bindFull",
-    "CppStd.Utilities07.bindFull_call_eq",
-    "CppStd.Utilities07.bindFull_throws",
-    "CppStd.Utilities07.bindFull_call_plain",
-    "CppStd.Utilities07.bindFull_call_bindExpr",
-    "CppStd.Utilities07.bindFull_call_placeholder",
-    "CppStd.Utilities07.bindFull_call_refWrap",
-    "CppStd.Utilities07.BindFullCopyConstructible",
-    "CppStd.Utilities07.copyBoundAll",
-    "CppStd.Utilities07.copyState",
-    "CppStd.Utilities07.copyState_throws",
-    "CppStd.Utilities07.copyState_nothrow"
+    "CppStd.Utilities.Part07.BindFullMandates",
+    "CppStd.Utilities.Part07.BindFullExpects",
+    "CppStd.Utilities.Part07.BindCV",
+    "CppStd.Utilities.Part07.BindInvocationConformance",
+    "CppStd.Utilities.Part07.BindEval",
+    "CppStd.Utilities.Part07.BoundArgCase",
+    "CppStd.Utilities.Part07.classify",
+    "CppStd.Utilities.Part07.BoundArgCase.valueType",
+    "CppStd.Utilities.Part07.BoundArgExpr",
+    "CppStd.Utilities.Part07.BoundArgCase.expr",
+    "CppStd.Utilities.Part07.BoundArgExpr.eval",
+    "CppStd.Utilities.Part07.bindFull",
+    "CppStd.Utilities.Part07.bindFull_call_eq",
+    "CppStd.Utilities.Part07.bindFull_throws",
+    "CppStd.Utilities.Part07.bindFull_call_plain",
+    "CppStd.Utilities.Part07.bindFull_call_bindExpr",
+    "CppStd.Utilities.Part07.bindFull_call_placeholder",
+    "CppStd.Utilities.Part07.bindFull_call_refWrap",
+    "CppStd.Utilities.Part07.BindFullCopyConstructible",
+    "CppStd.Utilities.Part07.copyBoundAll",
+    "CppStd.Utilities.Part07.copyState",
+    "CppStd.Utilities.Part07.copyState_throws",
+    "CppStd.Utilities.Part07.copyState_nothrow"
    ],
    "gaps": ""
   },
@@ -297,23 +297,23 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Utilities07.PlaceholderImpl",
-    "CppStd.Utilities07.PlaceholderImpl.placeholders",
-    "CppStd.Utilities07.PlaceholderImpl.placeholders_mem",
-    "CppStd.Utilities07.PlaceholderImpl.default",
-    "CppStd.Utilities07.PlaceholderImpl.copy",
-    "CppStd.Utilities07.PlaceholderImpl.assign",
-    "CppStd.Utilities07.PlaceholderImpl.copy_nothrow",
-    "CppStd.Utilities07.PlaceholderImpl.assign_nothrow",
-    "CppStd.Utilities07.PlaceholderDeclForm",
-    "CppStd.Utilities07.PlaceholderDeclForm.recommended",
-    "CppStd.Utilities07.PlaceholderDeclForm.isConstexpr",
-    "CppStd.Utilities07.PlaceholderDeclForm.linkage",
-    "CppStd.Utilities07.PlaceholderDeclForm_linkage",
-    "CppStd.Utilities07.PlaceholderDeclForm.placeholderType",
-    "CppStd.Utilities07.PlaceholderDeclForm.placeholderType_irrelevant",
-    "CppStd.Utilities07.PlaceholderDeclForm.is_placeholder",
-    "CppStd.Utilities07.PlaceholderDeclForm.classify_irrelevant"
+    "CppStd.Utilities.Part07.PlaceholderImpl",
+    "CppStd.Utilities.Part07.PlaceholderImpl.placeholders",
+    "CppStd.Utilities.Part07.PlaceholderImpl.placeholders_mem",
+    "CppStd.Utilities.Part07.PlaceholderImpl.default",
+    "CppStd.Utilities.Part07.PlaceholderImpl.copy",
+    "CppStd.Utilities.Part07.PlaceholderImpl.assign",
+    "CppStd.Utilities.Part07.PlaceholderImpl.copy_nothrow",
+    "CppStd.Utilities.Part07.PlaceholderImpl.assign_nothrow",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm.recommended",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm.isConstexpr",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm.linkage",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm_linkage",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm.placeholderType",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm.placeholderType_irrelevant",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm.is_placeholder",
+    "CppStd.Utilities.Part07.PlaceholderDeclForm.classify_irrelevant"
    ],
    "gaps": ""
   },
@@ -322,9 +322,9 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.memFn",
-    "CppStd.Utilities07.memFn_call",
-    "CppStd.Utilities07.MemFnSimple"
+    "CppStd.Utilities.Part07.memFn",
+    "CppStd.Utilities.Part07.memFn_call",
+    "CppStd.Utilities.Part07.MemFnSimple"
    ],
    "gaps": ""
   },
@@ -333,8 +333,8 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities07.Wrapper",
-    "CppStd.Utilities07.WrapperKind"
+    "CppStd.Utilities.Part07.Wrapper",
+    "CppStd.Utilities.Part07.WrapperKind"
    ],
    "gaps": ""
   },
@@ -343,47 +343,47 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities07.CallWrapper",
-    "CppStd.Utilities07.Wrapper",
-    "CppStd.Utilities07.Wrapper.toCallWrapper",
-    "CppStd.Utilities07.Wrapper.toCallWrapper_call",
-    "CppStd.Utilities07.WrapperKind.owns",
-    "CppStd.Utilities07.WrapperKind.copyable",
-    "CppStd.Utilities07.wrapKinds",
-    "CppStd.Utilities07.wrapKinds_subclauseOrder",
-    "CppStd.Utilities07.WrapperKind.mem_wrapKinds",
-    "CppStd.Utilities07.CallableObject",
-    "CppStd.Utilities07.Wrapper.ctorF_encapsulates",
-    "CppStd.Utilities07.Wrapper.encapsulates",
-    "CppStd.Utilities07.Wrapper.encapsulates_iff",
-    "CppStd.Utilities07.ArgPass",
-    "CppStd.Utilities07.ArgPass.apply",
-    "CppStd.Utilities07.ArgPass.apply_type",
-    "CppStd.Utilities07.ArgPass.copies",
-    "CppStd.Utilities07.passArgs",
-    "CppStd.Utilities07.passArgs_alias",
-    "CppStd.Utilities07.passArgs_nil",
-    "CppStd.Utilities07.passArgs_type",
-    "CppStd.Utilities07.passArgs_nil_type",
-    "CppStd.Utilities07.passArgs_nil_byValue",
-    "CppStd.Utilities07.IsByValue",
-    "CppStd.Utilities07.nestedInvoke",
-    "CppStd.Utilities07.nestedInvoke_alias",
-    "CppStd.Utilities07.nestedInvoke_eq_invoke",
-    "CppStd.Utilities07.aliasExamplePasses",
-    "CppStd.Utilities07.aliasExamplePasses_length",
-    "CppStd.Utilities07.aliasExamplePasses_copies_le",
-    "CppStd.Utilities07.aliasExamplePasses_copies",
-    "CppStd.Utilities07.aliasExample_types",
-    "CppStd.Utilities07.AvoidsDoubleWrapping",
-    "CppStd.Utilities07.Wrapper.isDoubleWrapped",
-    "CppStd.Utilities07.WrapperNesting",
-    "CppStd.Utilities07.Wrapper.ctorUnwrapped",
-    "CppStd.Utilities07.Wrapper.ctorUnwrapped_not_doubleWrapped",
-    "CppStd.Utilities07.Wrapper.ctorUnwrapped_avoidsDoubleWrapping",
-    "CppStd.Utilities07.Wrapper.ctorF_doubleWrapped",
-    "CppStd.Utilities07.Wrapper.ctorF_doubleWraps",
-    "CppStd.Utilities07.Wrapper.ctorUnwrapped_call"
+    "CppStd.Utilities.Part07.CallWrapper",
+    "CppStd.Utilities.Part07.Wrapper",
+    "CppStd.Utilities.Part07.Wrapper.toCallWrapper",
+    "CppStd.Utilities.Part07.Wrapper.toCallWrapper_call",
+    "CppStd.Utilities.Part07.WrapperKind.owns",
+    "CppStd.Utilities.Part07.WrapperKind.copyable",
+    "CppStd.Utilities.Part07.wrapKinds",
+    "CppStd.Utilities.Part07.wrapKinds_subclauseOrder",
+    "CppStd.Utilities.Part07.WrapperKind.mem_wrapKinds",
+    "CppStd.Utilities.Part07.CallableObject",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_encapsulates",
+    "CppStd.Utilities.Part07.Wrapper.encapsulates",
+    "CppStd.Utilities.Part07.Wrapper.encapsulates_iff",
+    "CppStd.Utilities.Part07.ArgPass",
+    "CppStd.Utilities.Part07.ArgPass.apply",
+    "CppStd.Utilities.Part07.ArgPass.apply_type",
+    "CppStd.Utilities.Part07.ArgPass.copies",
+    "CppStd.Utilities.Part07.passArgs",
+    "CppStd.Utilities.Part07.passArgs_alias",
+    "CppStd.Utilities.Part07.passArgs_nil",
+    "CppStd.Utilities.Part07.passArgs_type",
+    "CppStd.Utilities.Part07.passArgs_nil_type",
+    "CppStd.Utilities.Part07.passArgs_nil_byValue",
+    "CppStd.Utilities.Part07.IsByValue",
+    "CppStd.Utilities.Part07.nestedInvoke",
+    "CppStd.Utilities.Part07.nestedInvoke_alias",
+    "CppStd.Utilities.Part07.nestedInvoke_eq_invoke",
+    "CppStd.Utilities.Part07.aliasExamplePasses",
+    "CppStd.Utilities.Part07.aliasExamplePasses_length",
+    "CppStd.Utilities.Part07.aliasExamplePasses_copies_le",
+    "CppStd.Utilities.Part07.aliasExamplePasses_copies",
+    "CppStd.Utilities.Part07.aliasExample_types",
+    "CppStd.Utilities.Part07.AvoidsDoubleWrapping",
+    "CppStd.Utilities.Part07.Wrapper.isDoubleWrapped",
+    "CppStd.Utilities.Part07.WrapperNesting",
+    "CppStd.Utilities.Part07.Wrapper.ctorUnwrapped",
+    "CppStd.Utilities.Part07.Wrapper.ctorUnwrapped_not_doubleWrapped",
+    "CppStd.Utilities.Part07.Wrapper.ctorUnwrapped_avoidsDoubleWrapping",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_doubleWrapped",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_doubleWraps",
+    "CppStd.Utilities.Part07.Wrapper.ctorUnwrapped_call"
    ],
    "gaps": ""
   },
@@ -392,21 +392,21 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.bad_function_call",
-    "CppStd.Utilities07.Exn.bad_function_call",
-    "CppStd.Utilities07.Wrapper.invoke_empty_throws_bad_function_call",
-    "CppStd.Utilities07.ExceptionType",
-    "CppStd.Utilities07.ExceptionType.base",
-    "CppStd.Utilities07.ExceptionType.base_badFunctionCall",
-    "CppStd.Utilities07.ExceptionType.overridesWhat",
-    "CppStd.Utilities07.Exn.exceptionType",
-    "CppStd.Utilities07.BadFunctionCallImpl",
-    "CppStd.Utilities07.BadFunctionCallImpl.whatOf",
-    "CppStd.Utilities07.BadFunctionCallImpl.whatOf_bad_function_call",
-    "CppStd.Utilities07.BadFunctionCallImpl.whatOf_isSome",
-    "CppStd.Utilities07.Wrapper.invoke_empty_type",
-    "CppStd.Utilities07.Wrapper.invoke_empty_what",
-    "CppStd.Utilities07.Wrapper.invoke_empty_overrides"
+    "CppStd.Utilities.Part07.bad_function_call",
+    "CppStd.Utilities.Part07.Exn.bad_function_call",
+    "CppStd.Utilities.Part07.Wrapper.invoke_empty_throws_bad_function_call",
+    "CppStd.Utilities.Part07.ExceptionType",
+    "CppStd.Utilities.Part07.ExceptionType.base",
+    "CppStd.Utilities.Part07.ExceptionType.base_badFunctionCall",
+    "CppStd.Utilities.Part07.ExceptionType.overridesWhat",
+    "CppStd.Utilities.Part07.Exn.exceptionType",
+    "CppStd.Utilities.Part07.BadFunctionCallImpl",
+    "CppStd.Utilities.Part07.BadFunctionCallImpl.whatOf",
+    "CppStd.Utilities.Part07.BadFunctionCallImpl.whatOf_bad_function_call",
+    "CppStd.Utilities.Part07.BadFunctionCallImpl.whatOf_isSome",
+    "CppStd.Utilities.Part07.Wrapper.invoke_empty_type",
+    "CppStd.Utilities.Part07.Wrapper.invoke_empty_what",
+    "CppStd.Utilities.Part07.Wrapper.invoke_empty_overrides"
    ],
    "gaps": ""
   },
@@ -415,8 +415,8 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities07.WrapperKind.function",
-    "CppStd.Utilities07.stdFunctionSig"
+    "CppStd.Utilities.Part07.WrapperKind.function",
+    "CppStd.Utilities.Part07.stdFunctionSig"
    ],
    "gaps": ""
   },
@@ -425,11 +425,11 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities07.stdFunctionSig",
-    "CppStd.Utilities07.stdFunctionSig_signature",
-    "CppStd.Utilities07.stdFunctionSig_invQuals",
-    "CppStd.Utilities07.WrapperKind.function",
-    "CppStd.Utilities07.Wrapper.toCallWrapper"
+    "CppStd.Utilities.Part07.stdFunctionSig",
+    "CppStd.Utilities.Part07.stdFunctionSig_signature",
+    "CppStd.Utilities.Part07.stdFunctionSig_invQuals",
+    "CppStd.Utilities.Part07.WrapperKind.function",
+    "CppStd.Utilities.Part07.Wrapper.toCallWrapper"
    ],
    "gaps": ""
   },
@@ -438,82 +438,82 @@
    "paragraphs": 31,
    "formalized": 31,
    "decls": [
-    "CppStd.Utilities07.Wrapper.default",
-    "CppStd.Utilities07.Wrapper.default_hasTarget",
-    "CppStd.Utilities07.Wrapper.copy",
-    "CppStd.Utilities07.Wrapper.copy_eq_owning",
-    "CppStd.Utilities07.Wrapper.copy_empty",
-    "CppStd.Utilities07.Wrapper.copy_hasTarget",
-    "CppStd.Utilities07.Wrapper.copy_throws",
-    "CppStd.Utilities07.Wrapper.copy_nothrow_small",
-    "CppStd.Utilities07.Wrapper.move",
-    "CppStd.Utilities07.Wrapper.move_from_empty",
-    "CppStd.Utilities07.Wrapper.move_to_state",
-    "CppStd.Utilities07.WrapperKind.ctorFConstraints",
-    "CppStd.Utilities07.WrapperKind.ctorFConstraints_function",
-    "CppStd.Utilities07.WrapperKind.ctorFMandates",
-    "CppStd.Utilities07.Wrapper.ctorF",
-    "CppStd.Utilities07.Wrapper.ctorF_null",
-    "CppStd.Utilities07.Wrapper.ctorF_emptyWrapper",
-    "CppStd.Utilities07.Wrapper.ctorF_other",
-    "CppStd.Utilities07.Wrapper.ctorF_ok",
-    "CppStd.Utilities07.Wrapper.ctorF_throws",
-    "CppStd.Utilities07.Wrapper.ctorF_ok_type",
-    "CppStd.Utilities07.FunctionDeduction.operatorType",
-    "CppStd.Utilities07.FunctionDeduction.fromOperator",
-    "CppStd.Utilities07.FunctionDeduction.fromOperator_libraryType",
-    "CppStd.Utilities07.FunctionDeduction.operatorConstraints",
-    "CppStd.Utilities07.Wrapper.assignCopy",
-    "CppStd.Utilities07.Wrapper.assignCopy_eq_owning",
-    "CppStd.Utilities07.Wrapper.assignCopy_eq_swap",
-    "CppStd.Utilities07.Wrapper.assignCopy_hasTarget",
-    "CppStd.Utilities07.Wrapper.assignMove",
-    "CppStd.Utilities07.Wrapper.assignMove_state",
-    "CppStd.Utilities07.Wrapper.assignMove_eq_swap",
-    "CppStd.Utilities07.Wrapper.assignNullptr",
-    "CppStd.Utilities07.Wrapper.assignNullptr_hasTarget",
-    "CppStd.Utilities07.Wrapper.assignNullptr_toBool",
-    "CppStd.Utilities07.Wrapper.assignNullptr_destroys",
-    "CppStd.Utilities07.Wrapper.assignF",
-    "CppStd.Utilities07.Wrapper.assignF_state",
-    "CppStd.Utilities07.Wrapper.destroyedTarget",
-    "CppStd.Utilities07.Wrapper.destroyedTarget_isSome",
-    "CppStd.Utilities07.Wrapper.assignFConstraints_function",
-    "CppStd.Utilities07.Wrapper.assignFConstraints",
-    "CppStd.Utilities07.SmallObjectType",
-    "CppStd.Utilities07.SmallObjectType_of_isReferenceWrapper",
-    "CppStd.Utilities07.SmallObjectType_of_isFunctionPointer",
-    "CppStd.Utilities07.SmallObjectType_of_small",
-    "CppStd.Utilities07.TargetStorage",
-    "CppStd.Utilities07.StoragePolicy",
-    "CppStd.Utilities07.StoragePolicy.storage",
-    "CppStd.Utilities07.StoragePolicy.storage_inline",
-    "CppStd.Utilities07.StoragePolicy.storage_dynamic",
-    "CppStd.Utilities07.RecommendedStoragePolicy",
-    "CppStd.Utilities07.RecommendedStoragePolicy_small",
-    "CppStd.Utilities07.RecommendedStoragePolicy_dynamic",
-    "CppStd.Utilities07.AllocSemantics",
-    "CppStd.Utilities07.StoragePolicy.initTarget",
-    "CppStd.Utilities07.StoragePolicy.initTarget_inline",
-    "CppStd.Utilities07.StoragePolicy.initTarget_throws",
-    "CppStd.Utilities07.StoragePolicy.initTarget_noBadAlloc",
-    "CppStd.Utilities07.StoragePolicy.copyState",
-    "CppStd.Utilities07.StoragePolicy.copyState_some",
-    "CppStd.Utilities07.Wrapper.copyUnder",
-    "CppStd.Utilities07.Wrapper.copyUnder_some",
-    "CppStd.Utilities07.Wrapper.copyUnder_none",
-    "CppStd.Utilities07.Wrapper.copyUnder_inline",
-    "CppStd.Utilities07.Wrapper.copyUnder_recommended_nothrow",
-    "CppStd.Utilities07.Wrapper.ctorFUnder",
-    "CppStd.Utilities07.Wrapper.ctorFUnder_recommended_nothrow",
-    "CppStd.Utilities07.RecommendedWrapImpl",
-    "CppStd.Utilities07.RecommendedWrapImpl.small_inline'",
-    "CppStd.Utilities07.RecommendedWrapImpl.copyUnder_small",
-    "CppStd.Utilities07.LambdaExample",
-    "CppStd.Utilities07.LambdaExample_constraints",
-    "CppStd.Utilities07.LambdaExample_deduces",
-    "CppStd.Utilities07.LambdaExample_signature",
-    "CppStd.Utilities07.FunctionDeduction.fromOperator_sig"
+    "CppStd.Utilities.Part07.Wrapper.default",
+    "CppStd.Utilities.Part07.Wrapper.default_hasTarget",
+    "CppStd.Utilities.Part07.Wrapper.copy",
+    "CppStd.Utilities.Part07.Wrapper.copy_eq_owning",
+    "CppStd.Utilities.Part07.Wrapper.copy_empty",
+    "CppStd.Utilities.Part07.Wrapper.copy_hasTarget",
+    "CppStd.Utilities.Part07.Wrapper.copy_throws",
+    "CppStd.Utilities.Part07.Wrapper.copy_nothrow_small",
+    "CppStd.Utilities.Part07.Wrapper.move",
+    "CppStd.Utilities.Part07.Wrapper.move_from_empty",
+    "CppStd.Utilities.Part07.Wrapper.move_to_state",
+    "CppStd.Utilities.Part07.WrapperKind.ctorFConstraints",
+    "CppStd.Utilities.Part07.WrapperKind.ctorFConstraints_function",
+    "CppStd.Utilities.Part07.WrapperKind.ctorFMandates",
+    "CppStd.Utilities.Part07.Wrapper.ctorF",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_null",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_emptyWrapper",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_other",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_ok",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_throws",
+    "CppStd.Utilities.Part07.Wrapper.ctorF_ok_type",
+    "CppStd.Utilities.Part07.FunctionDeduction.operatorType",
+    "CppStd.Utilities.Part07.FunctionDeduction.fromOperator",
+    "CppStd.Utilities.Part07.FunctionDeduction.fromOperator_libraryType",
+    "CppStd.Utilities.Part07.FunctionDeduction.operatorConstraints",
+    "CppStd.Utilities.Part07.Wrapper.assignCopy",
+    "CppStd.Utilities.Part07.Wrapper.assignCopy_eq_owning",
+    "CppStd.Utilities.Part07.Wrapper.assignCopy_eq_swap",
+    "CppStd.Utilities.Part07.Wrapper.assignCopy_hasTarget",
+    "CppStd.Utilities.Part07.Wrapper.assignMove",
+    "CppStd.Utilities.Part07.Wrapper.assignMove_state",
+    "CppStd.Utilities.Part07.Wrapper.assignMove_eq_swap",
+    "CppStd.Utilities.Part07.Wrapper.assignNullptr",
+    "CppStd.Utilities.Part07.Wrapper.assignNullptr_hasTarget",
+    "CppStd.Utilities.Part07.Wrapper.assignNullptr_toBool",
+    "CppStd.Utilities.Part07.Wrapper.assignNullptr_destroys",
+    "CppStd.Utilities.Part07.Wrapper.assignF",
+    "CppStd.Utilities.Part07.Wrapper.assignF_state",
+    "CppStd.Utilities.Part07.Wrapper.destroyedTarget",
+    "CppStd.Utilities.Part07.Wrapper.destroyedTarget_isSome",
+    "CppStd.Utilities.Part07.Wrapper.assignFConstraints_function",
+    "CppStd.Utilities.Part07.Wrapper.assignFConstraints",
+    "CppStd.Utilities.Part07.SmallObjectType",
+    "CppStd.Utilities.Part07.SmallObjectType_of_isReferenceWrapper",
+    "CppStd.Utilities.Part07.SmallObjectType_of_isFunctionPointer",
+    "CppStd.Utilities.Part07.SmallObjectType_of_small",
+    "CppStd.Utilities.Part07.TargetStorage",
+    "CppStd.Utilities.Part07.StoragePolicy",
+    "CppStd.Utilities.Part07.StoragePolicy.storage",
+    "CppStd.Utilities.Part07.StoragePolicy.storage_inline",
+    "CppStd.Utilities.Part07.StoragePolicy.storage_dynamic",
+    "CppStd.Utilities.Part07.RecommendedStoragePolicy",
+    "CppStd.Utilities.Part07.RecommendedStoragePolicy_small",
+    "CppStd.Utilities.Part07.RecommendedStoragePolicy_dynamic",
+    "CppStd.Utilities.Part07.AllocSemantics",
+    "CppStd.Utilities.Part07.StoragePolicy.initTarget",
+    "CppStd.Utilities.Part07.StoragePolicy.initTarget_inline",
+    "CppStd.Utilities.Part07.StoragePolicy.initTarget_throws",
+    "CppStd.Utilities.Part07.StoragePolicy.initTarget_noBadAlloc",
+    "CppStd.Utilities.Part07.StoragePolicy.copyState",
+    "CppStd.Utilities.Part07.StoragePolicy.copyState_some",
+    "CppStd.Utilities.Part07.Wrapper.copyUnder",
+    "CppStd.Utilities.Part07.Wrapper.copyUnder_some",
+    "CppStd.Utilities.Part07.Wrapper.copyUnder_none",
+    "CppStd.Utilities.Part07.Wrapper.copyUnder_inline",
+    "CppStd.Utilities.Part07.Wrapper.copyUnder_recommended_nothrow",
+    "CppStd.Utilities.Part07.Wrapper.ctorFUnder",
+    "CppStd.Utilities.Part07.Wrapper.ctorFUnder_recommended_nothrow",
+    "CppStd.Utilities.Part07.RecommendedWrapImpl",
+    "CppStd.Utilities.Part07.RecommendedWrapImpl.small_inline'",
+    "CppStd.Utilities.Part07.RecommendedWrapImpl.copyUnder_small",
+    "CppStd.Utilities.Part07.LambdaExample",
+    "CppStd.Utilities.Part07.LambdaExample_constraints",
+    "CppStd.Utilities.Part07.LambdaExample_deduces",
+    "CppStd.Utilities.Part07.LambdaExample_signature",
+    "CppStd.Utilities.Part07.FunctionDeduction.fromOperator_sig"
    ],
    "gaps": ""
   },
@@ -522,9 +522,9 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.Wrapper.swap",
-    "CppStd.Utilities07.Wrapper.swap_states",
-    "CppStd.Utilities07.Wrapper.swap_swap"
+    "CppStd.Utilities.Part07.Wrapper.swap",
+    "CppStd.Utilities.Part07.Wrapper.swap_states",
+    "CppStd.Utilities.Part07.Wrapper.swap_swap"
    ],
    "gaps": ""
   },
@@ -533,8 +533,8 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.Wrapper.toBool",
-    "CppStd.Utilities07.Wrapper.default_toBool"
+    "CppStd.Utilities.Part07.Wrapper.toBool",
+    "CppStd.Utilities.Part07.Wrapper.default_toBool"
    ],
    "gaps": ""
   },
@@ -543,10 +543,10 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.Wrapper.invoke",
-    "CppStd.Utilities07.Wrapper.invoke_empty",
-    "CppStd.Utilities07.Wrapper.invoke_some",
-    "CppStd.Utilities07.Wrapper.invoke_throws"
+    "CppStd.Utilities.Part07.Wrapper.invoke",
+    "CppStd.Utilities.Part07.Wrapper.invoke_empty",
+    "CppStd.Utilities.Part07.Wrapper.invoke_some",
+    "CppStd.Utilities.Part07.Wrapper.invoke_throws"
    ],
    "gaps": ""
   },
@@ -555,11 +555,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.Wrapper.targetType",
-    "CppStd.Utilities07.Wrapper.targetType_empty",
-    "CppStd.Utilities07.Wrapper.target",
-    "CppStd.Utilities07.Wrapper.target_type",
-    "CppStd.Utilities07.Wrapper.target_isSome"
+    "CppStd.Utilities.Part07.Wrapper.targetType",
+    "CppStd.Utilities.Part07.Wrapper.targetType_empty",
+    "CppStd.Utilities.Part07.Wrapper.target",
+    "CppStd.Utilities.Part07.Wrapper.target_type",
+    "CppStd.Utilities.Part07.Wrapper.target_isSome"
    ],
    "gaps": ""
   },
@@ -568,8 +568,8 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.Wrapper.eqNullptr",
-    "CppStd.Utilities07.Wrapper.eqNullptr_iff"
+    "CppStd.Utilities.Part07.Wrapper.eqNullptr",
+    "CppStd.Utilities.Part07.Wrapper.eqNullptr_iff"
    ],
    "gaps": ""
   },
@@ -578,7 +578,7 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.Wrapper.swapFree"
+    "CppStd.Utilities.Part07.Wrapper.swapFree"
    ],
    "gaps": ""
   },
@@ -587,7 +587,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities07.WrapperKind.moveOnlyFunction"
+    "CppStd.Utilities.Part07.WrapperKind.moveOnlyFunction"
    ],
    "gaps": ""
   },
@@ -596,9 +596,9 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.WrapperSig",
-    "CppStd.Utilities07.WrapperSig.invQuals",
-    "CppStd.Utilities07.mofSig"
+    "CppStd.Utilities.Part07.WrapperSig",
+    "CppStd.Utilities.Part07.WrapperSig.invQuals",
+    "CppStd.Utilities.Part07.mofSig"
    ],
    "gaps": ""
   },
@@ -607,12 +607,12 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.invocableTrait",
-    "CppStd.Utilities07.isCallableFrom",
-    "CppStd.Utilities07.isCallableFrom'",
-    "CppStd.Utilities07.isCallableFrom'_imp",
-    "CppStd.Utilities07.isCallableFrom_lvalue",
-    "CppStd.Utilities07.mof_eqNullptr"
+    "CppStd.Utilities.Part07.invocableTrait",
+    "CppStd.Utilities.Part07.isCallableFrom",
+    "CppStd.Utilities.Part07.isCallableFrom'",
+    "CppStd.Utilities.Part07.isCallableFrom'_imp",
+    "CppStd.Utilities.Part07.isCallableFrom_lvalue",
+    "CppStd.Utilities.Part07.mof_eqNullptr"
    ],
    "gaps": ""
   },
@@ -621,31 +621,31 @@
    "paragraphs": 28,
    "formalized": 28,
    "decls": [
-    "CppStd.Utilities07.isCallableFrom",
-    "CppStd.Utilities07.invocableTrait",
-    "CppStd.Utilities07.isCallableFrom'",
-    "CppStd.Utilities07.MofCtorConstraints",
-    "CppStd.Utilities07.MofCtorMandates",
-    "CppStd.Utilities07.CtorExpects",
-    "CppStd.Utilities07.mof_ctorF_post",
-    "CppStd.Utilities07.mof_assignF_null",
-    "CppStd.Utilities07.Wrapper.inPlaceConstraints",
-    "CppStd.Utilities07.Wrapper.inPlaceVTisT",
-    "CppStd.Utilities07.Wrapper.ctorInPlace",
-    "CppStd.Utilities07.Wrapper.ctorInPlace_ok",
-    "CppStd.Utilities07.Wrapper.ctorInPlace_throws",
-    "CppStd.Utilities07.Wrapper.ctorInPlaceList",
-    "CppStd.Utilities07.Wrapper.inPlaceListConstraints",
-    "CppStd.Utilities07.mof_ctorInPlace_throws",
-    "CppStd.Utilities07.Wrapper.assignMove",
-    "CppStd.Utilities07.Wrapper.assignMove_eq_swap",
-    "CppStd.Utilities07.Wrapper.assignNullptr",
-    "CppStd.Utilities07.Wrapper.assignNullptr_destroys",
-    "CppStd.Utilities07.Wrapper.assignF",
-    "CppStd.Utilities07.Wrapper.assignF_state",
-    "CppStd.Utilities07.Wrapper.assignFConstraints",
-    "CppStd.Utilities07.Wrapper.assignFConstraints_moveOnly",
-    "CppStd.Utilities07.Wrapper.destroyedTarget"
+    "CppStd.Utilities.Part07.isCallableFrom",
+    "CppStd.Utilities.Part07.invocableTrait",
+    "CppStd.Utilities.Part07.isCallableFrom'",
+    "CppStd.Utilities.Part07.MofCtorConstraints",
+    "CppStd.Utilities.Part07.MofCtorMandates",
+    "CppStd.Utilities.Part07.CtorExpects",
+    "CppStd.Utilities.Part07.mof_ctorF_post",
+    "CppStd.Utilities.Part07.mof_assignF_null",
+    "CppStd.Utilities.Part07.Wrapper.inPlaceConstraints",
+    "CppStd.Utilities.Part07.Wrapper.inPlaceVTisT",
+    "CppStd.Utilities.Part07.Wrapper.ctorInPlace",
+    "CppStd.Utilities.Part07.Wrapper.ctorInPlace_ok",
+    "CppStd.Utilities.Part07.Wrapper.ctorInPlace_throws",
+    "CppStd.Utilities.Part07.Wrapper.ctorInPlaceList",
+    "CppStd.Utilities.Part07.Wrapper.inPlaceListConstraints",
+    "CppStd.Utilities.Part07.mof_ctorInPlace_throws",
+    "CppStd.Utilities.Part07.Wrapper.assignMove",
+    "CppStd.Utilities.Part07.Wrapper.assignMove_eq_swap",
+    "CppStd.Utilities.Part07.Wrapper.assignNullptr",
+    "CppStd.Utilities.Part07.Wrapper.assignNullptr_destroys",
+    "CppStd.Utilities.Part07.Wrapper.assignF",
+    "CppStd.Utilities.Part07.Wrapper.assignF_state",
+    "CppStd.Utilities.Part07.Wrapper.assignFConstraints",
+    "CppStd.Utilities.Part07.Wrapper.assignFConstraints_moveOnly",
+    "CppStd.Utilities.Part07.Wrapper.destroyedTarget"
    ],
    "gaps": ""
   },
@@ -654,12 +654,12 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities07.Wrapper.toBool",
-    "CppStd.Utilities07.Wrapper.invoke",
-    "CppStd.Utilities07.Wrapper.invokeNoex",
-    "CppStd.Utilities07.Wrapper.invokeNoex_nothrow",
-    "CppStd.Utilities07.mof_invoke_nothrow",
-    "CppStd.Utilities07.NothrowTarget"
+    "CppStd.Utilities.Part07.Wrapper.toBool",
+    "CppStd.Utilities.Part07.Wrapper.invoke",
+    "CppStd.Utilities.Part07.Wrapper.invokeNoex",
+    "CppStd.Utilities.Part07.Wrapper.invokeNoex_nothrow",
+    "CppStd.Utilities.Part07.mof_invoke_nothrow",
+    "CppStd.Utilities.Part07.NothrowTarget"
    ],
    "gaps": ""
   },
@@ -668,9 +668,9 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities07.Wrapper.swap",
-    "CppStd.Utilities07.Wrapper.swap_states",
-    "CppStd.Utilities07.Wrapper.eqNullptr"
+    "CppStd.Utilities.Part07.Wrapper.swap",
+    "CppStd.Utilities.Part07.Wrapper.swap_states",
+    "CppStd.Utilities.Part07.Wrapper.eqNullptr"
    ],
    "gaps": ""
   },
@@ -679,7 +679,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities07.WrapperKind.copyableFunction"
+    "CppStd.Utilities.Part07.WrapperKind.copyableFunction"
    ],
    "gaps": ""
   },
@@ -688,10 +688,10 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.WrapperSig",
-    "CppStd.Utilities07.WrapperSig.invQuals",
-    "CppStd.Utilities07.SmallObjectOptimizable",
-    "CppStd.Utilities07.cf_smallObject_only_nothrowMove"
+    "CppStd.Utilities.Part07.WrapperSig",
+    "CppStd.Utilities.Part07.WrapperSig.invQuals",
+    "CppStd.Utilities.Part07.SmallObjectOptimizable",
+    "CppStd.Utilities.Part07.cf_smallObject_only_nothrowMove"
    ],
    "gaps": ""
   },
@@ -700,10 +700,10 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities07.invocableTrait",
-    "CppStd.Utilities07.isCallableFrom'",
-    "CppStd.Utilities07.CfCtorConstraints",
-    "CppStd.Utilities07.CfCtorMandates"
+    "CppStd.Utilities.Part07.invocableTrait",
+    "CppStd.Utilities.Part07.isCallableFrom'",
+    "CppStd.Utilities.Part07.CfCtorConstraints",
+    "CppStd.Utilities.Part07.CfCtorMandates"
    ],
    "gaps": ""
   },
@@ -712,37 +712,37 @@
    "paragraphs": 32,
    "formalized": 32,
    "decls": [
-    "CppStd.Utilities07.invocableTrait",
-    "CppStd.Utilities07.isCallableFrom'",
-    "CppStd.Utilities07.CfCtorConstraints",
-    "CppStd.Utilities07.CfCtorMandates",
-    "CppStd.Utilities07.CtorExpects",
-    "CppStd.Utilities07.cf_ctorF_post",
-    "CppStd.Utilities07.cf_copy",
-    "CppStd.Utilities07.cf_copy_empty",
-    "CppStd.Utilities07.Wrapper.copy_throws",
-    "CppStd.Utilities07.Wrapper.move",
-    "CppStd.Utilities07.Wrapper.move_to_state",
-    "CppStd.Utilities07.Wrapper.inPlaceConstraints",
-    "CppStd.Utilities07.Wrapper.inPlaceVTisT",
-    "CppStd.Utilities07.CfInPlaceMandates",
-    "CppStd.Utilities07.Wrapper.ctorInPlace",
-    "CppStd.Utilities07.Wrapper.ctorInPlace_ok",
-    "CppStd.Utilities07.Wrapper.ctorInPlace_throws",
-    "CppStd.Utilities07.Wrapper.ctorInPlaceList",
-    "CppStd.Utilities07.Wrapper.inPlaceListConstraints",
-    "CppStd.Utilities07.Wrapper.assignCopy",
-    "CppStd.Utilities07.Wrapper.assignCopy_eq_owning",
-    "CppStd.Utilities07.Wrapper.assignCopy_eq_swap",
-    "CppStd.Utilities07.Wrapper.assignMove",
-    "CppStd.Utilities07.Wrapper.assignMove_eq_swap",
-    "CppStd.Utilities07.Wrapper.assignNullptr",
-    "CppStd.Utilities07.Wrapper.assignNullptr_destroys",
-    "CppStd.Utilities07.Wrapper.assignF",
-    "CppStd.Utilities07.Wrapper.assignF_state",
-    "CppStd.Utilities07.Wrapper.assignFConstraints",
-    "CppStd.Utilities07.Wrapper.assignFConstraints_copyable",
-    "CppStd.Utilities07.Wrapper.destroyedTarget"
+    "CppStd.Utilities.Part07.invocableTrait",
+    "CppStd.Utilities.Part07.isCallableFrom'",
+    "CppStd.Utilities.Part07.CfCtorConstraints",
+    "CppStd.Utilities.Part07.CfCtorMandates",
+    "CppStd.Utilities.Part07.CtorExpects",
+    "CppStd.Utilities.Part07.cf_ctorF_post",
+    "CppStd.Utilities.Part07.cf_copy",
+    "CppStd.Utilities.Part07.cf_copy_empty",
+    "CppStd.Utilities.Part07.Wrapper.copy_throws",
+    "CppStd.Utilities.Part07.Wrapper.move",
+    "CppStd.Utilities.Part07.Wrapper.move_to_state",
+    "CppStd.Utilities.Part07.Wrapper.inPlaceConstraints",
+    "CppStd.Utilities.Part07.Wrapper.inPlaceVTisT",
+    "CppStd.Utilities.Part07.CfInPlaceMandates",
+    "CppStd.Utilities.Part07.Wrapper.ctorInPlace",
+    "CppStd.Utilities.Part07.Wrapper.ctorInPlace_ok",
+    "CppStd.Utilities.Part07.Wrapper.ctorInPlace_throws",
+    "CppStd.Utilities.Part07.Wrapper.ctorInPlaceList",
+    "CppStd.Utilities.Part07.Wrapper.inPlaceListConstraints",
+    "CppStd.Utilities.Part07.Wrapper.assignCopy",
+    "CppStd.Utilities.Part07.Wrapper.assignCopy_eq_owning",
+    "CppStd.Utilities.Part07.Wrapper.assignCopy_eq_swap",
+    "CppStd.Utilities.Part07.Wrapper.assignMove",
+    "CppStd.Utilities.Part07.Wrapper.assignMove_eq_swap",
+    "CppStd.Utilities.Part07.Wrapper.assignNullptr",
+    "CppStd.Utilities.Part07.Wrapper.assignNullptr_destroys",
+    "CppStd.Utilities.Part07.Wrapper.assignF",
+    "CppStd.Utilities.Part07.Wrapper.assignF_state",
+    "CppStd.Utilities.Part07.Wrapper.assignFConstraints",
+    "CppStd.Utilities.Part07.Wrapper.assignFConstraints_copyable",
+    "CppStd.Utilities.Part07.Wrapper.destroyedTarget"
    ],
    "gaps": ""
   },
@@ -751,9 +751,9 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities07.Wrapper.invokeNoex",
-    "CppStd.Utilities07.cf_invoke_nothrow",
-    "CppStd.Utilities07.Wrapper.toBool"
+    "CppStd.Utilities.Part07.Wrapper.invokeNoex",
+    "CppStd.Utilities.Part07.cf_invoke_nothrow",
+    "CppStd.Utilities.Part07.Wrapper.toBool"
    ],
    "gaps": ""
   },
@@ -762,9 +762,9 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities07.Wrapper.swap",
-    "CppStd.Utilities07.Wrapper.swapFree",
-    "CppStd.Utilities07.Wrapper.eqNullptr"
+    "CppStd.Utilities.Part07.Wrapper.swap",
+    "CppStd.Utilities.Part07.Wrapper.swapFree",
+    "CppStd.Utilities.Part07.Wrapper.eqNullptr"
    ],
    "gaps": ""
   },
@@ -773,7 +773,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities07.WrapperKind.functionRef"
+    "CppStd.Utilities.Part07.WrapperKind.functionRef"
    ],
    "gaps": ""
   },
@@ -782,7 +782,7 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.FunctionRefStorage"
+    "CppStd.Utilities.Part07.FunctionRefStorage"
    ],
    "gaps": ""
   },
@@ -791,10 +791,10 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities07.FunctionRefStorage",
-    "CppStd.Utilities07.fref_copy_same",
-    "CppStd.Utilities07.fref_destroyedTarget",
-    "CppStd.Utilities07.isInvocableUsing"
+    "CppStd.Utilities.Part07.FunctionRefStorage",
+    "CppStd.Utilities.Part07.fref_copy_same",
+    "CppStd.Utilities.Part07.fref_destroyedTarget",
+    "CppStd.Utilities.Part07.isInvocableUsing"
    ],
    "gaps": ""
   },
@@ -803,30 +803,30 @@
    "paragraphs": 21,
    "formalized": 21,
    "decls": [
-    "CppStd.Utilities07.isInvocableUsing",
-    "CppStd.Utilities07.lvalueFnType",
-    "CppStd.Utilities07.isConvertibleFromSpecialization",
-    "CppStd.Utilities07.isConvertibleFromSpecialization_refl",
-    "CppStd.Utilities07.FrefPtrCtorConstraints",
-    "CppStd.Utilities07.FrefPtrCtorExpects",
-    "CppStd.Utilities07.frefFromPtr",
-    "CppStd.Utilities07.frefFromPtr_invoke",
-    "CppStd.Utilities07.FrefCtorConstraints",
-    "CppStd.Utilities07.frefFromLvalue",
-    "CppStd.Utilities07.frefFromLvalue_invoke",
-    "CppStd.Utilities07.fref_copy_same",
-    "CppStd.Utilities07.FrefConstWrapperConstraints",
-    "CppStd.Utilities07.FrefConstWrapperMandates",
-    "CppStd.Utilities07.frefFromConstWrapper",
-    "CppStd.Utilities07.frefFromConstWrapper_call",
-    "CppStd.Utilities07.FrefConstWrapperObjConstraints",
-    "CppStd.Utilities07.frefFromConstWrapperObj",
-    "CppStd.Utilities07.frefFromConstWrapperObj_call",
-    "CppStd.Utilities07.FrefConstWrapperPtrConstraints",
-    "CppStd.Utilities07.FrefConstWrapperPtrExpects",
-    "CppStd.Utilities07.frefFromConstWrapperPtr",
-    "CppStd.Utilities07.fref_assignCopy_same",
-    "CppStd.Utilities07.FrefAssignDeleted"
+    "CppStd.Utilities.Part07.isInvocableUsing",
+    "CppStd.Utilities.Part07.lvalueFnType",
+    "CppStd.Utilities.Part07.isConvertibleFromSpecialization",
+    "CppStd.Utilities.Part07.isConvertibleFromSpecialization_refl",
+    "CppStd.Utilities.Part07.FrefPtrCtorConstraints",
+    "CppStd.Utilities.Part07.FrefPtrCtorExpects",
+    "CppStd.Utilities.Part07.frefFromPtr",
+    "CppStd.Utilities.Part07.frefFromPtr_invoke",
+    "CppStd.Utilities.Part07.FrefCtorConstraints",
+    "CppStd.Utilities.Part07.frefFromLvalue",
+    "CppStd.Utilities.Part07.frefFromLvalue_invoke",
+    "CppStd.Utilities.Part07.fref_copy_same",
+    "CppStd.Utilities.Part07.FrefConstWrapperConstraints",
+    "CppStd.Utilities.Part07.FrefConstWrapperMandates",
+    "CppStd.Utilities.Part07.frefFromConstWrapper",
+    "CppStd.Utilities.Part07.frefFromConstWrapper_call",
+    "CppStd.Utilities.Part07.FrefConstWrapperObjConstraints",
+    "CppStd.Utilities.Part07.frefFromConstWrapperObj",
+    "CppStd.Utilities.Part07.frefFromConstWrapperObj_call",
+    "CppStd.Utilities.Part07.FrefConstWrapperPtrConstraints",
+    "CppStd.Utilities.Part07.FrefConstWrapperPtrExpects",
+    "CppStd.Utilities.Part07.frefFromConstWrapperPtr",
+    "CppStd.Utilities.Part07.fref_assignCopy_same",
+    "CppStd.Utilities.Part07.FrefAssignDeleted"
    ],
    "gaps": ""
   },
@@ -835,8 +835,8 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities07.Wrapper.invoke",
-    "CppStd.Utilities07.frefFromLvalue_invoke"
+    "CppStd.Utilities.Part07.Wrapper.invoke",
+    "CppStd.Utilities.Part07.frefFromLvalue_invoke"
    ],
    "gaps": ""
   },
@@ -845,14 +845,14 @@
    "paragraphs": 6,
    "formalized": 6,
    "decls": [
-    "CppStd.Utilities07.FunctionRefDeduction.ptr",
-    "CppStd.Utilities07.FunctionRefDeduction.ptr_function",
-    "CppStd.Utilities07.FunctionRefDeduction.ptr_not_function",
-    "CppStd.Utilities07.FunctionRefDeduction.constantWrapper",
-    "CppStd.Utilities07.FunctionRefDeduction.constantWrapper_iff",
-    "CppStd.Utilities07.FunctionRefDeduction.constWrapperObj",
-    "CppStd.Utilities07.FunctionRefDeduction.constWrapperObj_memfn",
-    "CppStd.Utilities07.FunctionRefDeduction.constWrapperObj_fn"
+    "CppStd.Utilities.Part07.FunctionRefDeduction.ptr",
+    "CppStd.Utilities.Part07.FunctionRefDeduction.ptr_function",
+    "CppStd.Utilities.Part07.FunctionRefDeduction.ptr_not_function",
+    "CppStd.Utilities.Part07.FunctionRefDeduction.constantWrapper",
+    "CppStd.Utilities.Part07.FunctionRefDeduction.constantWrapper_iff",
+    "CppStd.Utilities.Part07.FunctionRefDeduction.constWrapperObj",
+    "CppStd.Utilities.Part07.FunctionRefDeduction.constWrapperObj_memfn",
+    "CppStd.Utilities.Part07.FunctionRefDeduction.constWrapperObj_fn"
    ],
    "gaps": ""
   }

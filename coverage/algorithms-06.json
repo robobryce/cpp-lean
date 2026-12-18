@@ -1,17 +1,17 @@
 {
  "unit": "algorithms-06",
- "module": "CppStd.U.Algorithms06",
+ "module": "CppStd.Algorithms.Part06",
  "labels": [
   {
    "label": "alg.min.max",
    "paragraphs": 32,
    "formalized": 32,
    "decls": [
-    "CppStd.Algorithms06.abbrev",
-    "CppStd.Algorithms06.def",
-    "CppStd.Algorithms06.inductive",
-    "CppStd.Algorithms06.structure",
-    "CppStd.Algorithms06.theorem"
+    "CppStd.Algorithms.Part06.abbrev",
+    "CppStd.Algorithms.Part06.def",
+    "CppStd.Algorithms.Part06.inductive",
+    "CppStd.Algorithms.Part06.structure",
+    "CppStd.Algorithms.Part06.theorem"
    ],
    "gaps": ""
   },
@@ -20,8 +20,8 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Algorithms06.def",
-    "CppStd.Algorithms06.theorem"
+    "CppStd.Algorithms.Part06.def",
+    "CppStd.Algorithms.Part06.theorem"
    ],
    "gaps": ""
   },
@@ -30,12 +30,12 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Algorithms06.def",
-    "CppStd.Algorithms06.inductive",
-    "CppStd.Algorithms06.lexCompareOverloads",
-    "CppStd.Algorithms06.lexCompareProj",
-    "CppStd.Algorithms06.structure",
-    "CppStd.Algorithms06.theorem"
+    "CppStd.Algorithms.Part06.def",
+    "CppStd.Algorithms.Part06.inductive",
+    "CppStd.Algorithms.Part06.lexCompareOverloads",
+    "CppStd.Algorithms.Part06.lexCompareProj",
+    "CppStd.Algorithms.Part06.structure",
+    "CppStd.Algorithms.Part06.theorem"
    ],
    "gaps": ""
   },
@@ -51,8 +51,8 @@
    "paragraphs": 10,
    "formalized": 10,
    "decls": [
-    "CppStd.Algorithms06.def",
-    "CppStd.Algorithms06.theorem"
+    "CppStd.Algorithms.Part06.def",
+    "CppStd.Algorithms.Part06.theorem"
    ],
    "gaps": ""
   },
@@ -124,12 +124,12 @@
    "paragraphs": 9,
    "formalized": 9,
    "decls": [
-    "CppStd.Algorithms06.exclusiveScanRight",
-    "CppStd.Algorithms06.exclusiveScanRight_eq",
-    "CppStd.Algorithms06.foldl_shift",
-    "CppStd.Algorithms06.foldrOp",
-    "CppStd.Algorithms06.foldrOp_assoc",
-    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+    "CppStd.Algorithms.Part06.exclusiveScanRight",
+    "CppStd.Algorithms.Part06.exclusiveScanRight_eq",
+    "CppStd.Algorithms.Part06.foldl_shift",
+    "CppStd.Algorithms.Part06.foldrOp",
+    "CppStd.Algorithms.Part06.foldrOp_assoc",
+    "CppStd.Algorithms.Part06.foldrOp_sub_ne_foldl"
    ],
    "gaps": ""
   },
@@ -138,12 +138,12 @@
    "paragraphs": 10,
    "formalized": 10,
    "decls": [
-    "CppStd.Algorithms06.exclusiveScanRight",
-    "CppStd.Algorithms06.exclusiveScanRight_eq",
-    "CppStd.Algorithms06.foldl_shift",
-    "CppStd.Algorithms06.foldrOp",
-    "CppStd.Algorithms06.foldrOp_assoc",
-    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+    "CppStd.Algorithms.Part06.exclusiveScanRight",
+    "CppStd.Algorithms.Part06.exclusiveScanRight_eq",
+    "CppStd.Algorithms.Part06.foldl_shift",
+    "CppStd.Algorithms.Part06.foldrOp",
+    "CppStd.Algorithms.Part06.foldrOp_assoc",
+    "CppStd.Algorithms.Part06.foldrOp_sub_ne_foldl"
    ],
    "gaps": ""
   },
@@ -152,12 +152,12 @@
    "paragraphs": 7,
    "formalized": 7,
    "decls": [
-    "CppStd.Algorithms06.exclusiveScanRight",
-    "CppStd.Algorithms06.exclusiveScanRight_eq",
-    "CppStd.Algorithms06.foldl_shift",
-    "CppStd.Algorithms06.foldrOp",
-    "CppStd.Algorithms06.foldrOp_assoc",
-    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+    "CppStd.Algorithms.Part06.exclusiveScanRight",
+    "CppStd.Algorithms.Part06.exclusiveScanRight_eq",
+    "CppStd.Algorithms.Part06.foldl_shift",
+    "CppStd.Algorithms.Part06.foldrOp",
+    "CppStd.Algorithms.Part06.foldrOp_assoc",
+    "CppStd.Algorithms.Part06.foldrOp_sub_ne_foldl"
    ],
    "gaps": ""
   },
@@ -166,12 +166,12 @@
    "paragraphs": 8,
    "formalized": 8,
    "decls": [
-    "CppStd.Algorithms06.exclusiveScanRight",
-    "CppStd.Algorithms06.exclusiveScanRight_eq",
-    "CppStd.Algorithms06.foldl_shift",
-    "CppStd.Algorithms06.foldrOp",
-    "CppStd.Algorithms06.foldrOp_assoc",
-    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+    "CppStd.Algorithms.Part06.exclusiveScanRight",
+    "CppStd.Algorithms.Part06.exclusiveScanRight_eq",
+    "CppStd.Algorithms.Part06.foldl_shift",
+    "CppStd.Algorithms.Part06.foldrOp",
+    "CppStd.Algorithms.Part06.foldrOp_assoc",
+    "CppStd.Algorithms.Part06.foldrOp_sub_ne_foldl"
    ],
    "gaps": ""
   },
@@ -180,12 +180,12 @@
    "paragraphs": 8,
    "formalized": 8,
    "decls": [
-    "CppStd.Algorithms06.exclusiveScanRight",
-    "CppStd.Algorithms06.exclusiveScanRight_eq",
-    "CppStd.Algorithms06.foldl_shift",
-    "CppStd.Algorithms06.foldrOp",
-    "CppStd.Algorithms06.foldrOp_assoc",
-    "CppStd.Algorithms06.foldrOp_sub_ne_foldl"
+    "CppStd.Algorithms.Part06.exclusiveScanRight",
+    "CppStd.Algorithms.Part06.exclusiveScanRight_eq",
+    "CppStd.Algorithms.Part06.foldl_shift",
+    "CppStd.Algorithms.Part06.foldrOp",
+    "CppStd.Algorithms.Part06.foldrOp_assoc",
+    "CppStd.Algorithms.Part06.foldrOp_sub_ne_foldl"
    ],
    "gaps": ""
   },

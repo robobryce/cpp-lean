@@ -1,6 +1,6 @@
 {
  "unit": "iterators-04",
- "module": "CppStd.U.Iterators04",
+ "module": "CppStd.Iterators.Part04",
  "labels": [
   {
    "label": "move.iterators",
@@ -14,7 +14,7 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.MoveIterator.base_nav"
+    "CppStd.Iterators.Part04.MoveIterator.base_nav"
    ],
    "gaps": "Paragraph 2 (example) is rendered only as a range check on integer positions, not as the vector<string> move/copy program."
   },
@@ -23,20 +23,20 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.MoveIterator",
-    "CppStd.Iterators04.MoveIterator.iteratorConcept",
-    "CppStd.Iterators04.MoveIterator.iteratorCategory",
-    "CppStd.Iterators04.MoveIterator.memberTypes",
-    "CppStd.Iterators04.MoveIterator.iteratorConcept_ne_contiguous",
-    "CppStd.Iterators04.MoveIterator.iteratorConcept_randomAccess_iff",
-    "CppStd.Iterators04.MoveIterator.iteratorConcept_sound",
-    "CppStd.Iterators04.MoveIterator.iteratorCategory_isSome",
-    "CppStd.Iterators04.MoveIterator.iteratorCategory_not_contiguous",
-    "CppStd.Iterators04.MoveIterator.Member",
-    "CppStd.Iterators04.MoveIterator.default",
-    "CppStd.Iterators04.MoveIterator.postInc",
-    "CppStd.Iterators04.MoveIterator.postIncReturnsCopy",
-    "CppStd.Iterators04.MoveIterator.postDec"
+    "CppStd.Iterators.Part04.MoveIterator",
+    "CppStd.Iterators.Part04.MoveIterator.iteratorConcept",
+    "CppStd.Iterators.Part04.MoveIterator.iteratorCategory",
+    "CppStd.Iterators.Part04.MoveIterator.memberTypes",
+    "CppStd.Iterators.Part04.MoveIterator.iteratorConcept_ne_contiguous",
+    "CppStd.Iterators.Part04.MoveIterator.iteratorConcept_randomAccess_iff",
+    "CppStd.Iterators.Part04.MoveIterator.iteratorConcept_sound",
+    "CppStd.Iterators.Part04.MoveIterator.iteratorCategory_isSome",
+    "CppStd.Iterators.Part04.MoveIterator.iteratorCategory_not_contiguous",
+    "CppStd.Iterators.Part04.MoveIterator.Member",
+    "CppStd.Iterators.Part04.MoveIterator.default",
+    "CppStd.Iterators.Part04.MoveIterator.postInc",
+    "CppStd.Iterators.Part04.MoveIterator.postIncReturnsCopy",
+    "CppStd.Iterators.Part04.MoveIterator.postDec"
    ],
    "gaps": ""
   },
@@ -45,11 +45,11 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Iterators04.MoveIterator.Member.required",
-    "CppStd.Iterators04.MoveIterator.meetsLevel",
-    "CppStd.Iterators04.MoveIterator.requirementsMet",
-    "CppStd.Iterators04.MoveIterator.requirementsBehavior",
-    "CppStd.Iterators04.MoveIterator.requirementsMet_of_randomAccess"
+    "CppStd.Iterators.Part04.MoveIterator.Member.required",
+    "CppStd.Iterators.Part04.MoveIterator.meetsLevel",
+    "CppStd.Iterators.Part04.MoveIterator.requirementsMet",
+    "CppStd.Iterators.Part04.MoveIterator.requirementsBehavior",
+    "CppStd.Iterators.Part04.MoveIterator.requirementsMet_of_randomAccess"
    ],
    "gaps": ""
   },
@@ -58,14 +58,14 @@
    "paragraphs": 6,
    "formalized": 6,
    "decls": [
-    "CppStd.Iterators04.MoveIterator.ofIter",
-    "CppStd.Iterators04.MoveIterator.convCtorConstraints",
-    "CppStd.Iterators04.MoveIterator.convCtor",
-    "CppStd.Iterators04.MoveIterator.convAssignConstraints",
-    "CppStd.Iterators04.MoveIterator.convAssign",
-    "CppStd.Iterators04.MoveIterator.conv_not_same",
-    "CppStd.Iterators04.MoveIterator.convAssignConstraints_imp",
-    "CppStd.Iterators04.MoveIterator.base_ofIter"
+    "CppStd.Iterators.Part04.MoveIterator.ofIter",
+    "CppStd.Iterators.Part04.MoveIterator.convCtorConstraints",
+    "CppStd.Iterators.Part04.MoveIterator.convCtor",
+    "CppStd.Iterators.Part04.MoveIterator.convAssignConstraints",
+    "CppStd.Iterators.Part04.MoveIterator.convAssign",
+    "CppStd.Iterators.Part04.MoveIterator.conv_not_same",
+    "CppStd.Iterators.Part04.MoveIterator.convAssignConstraints_imp",
+    "CppStd.Iterators.Part04.MoveIterator.base_ofIter"
    ],
    "gaps": ""
   },
@@ -74,9 +74,9 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.MoveIterator.base",
-    "CppStd.Iterators04.MoveIterator.baseMove",
-    "CppStd.Iterators04.MoveIterator.baseMove_fst"
+    "CppStd.Iterators.Part04.MoveIterator.base",
+    "CppStd.Iterators.Part04.MoveIterator.baseMove",
+    "CppStd.Iterators.Part04.MoveIterator.baseMove_fst"
    ],
    "gaps": ""
   },
@@ -85,9 +85,9 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.MoveIterator.deref",
-    "CppStd.Iterators04.MoveIterator.subscript",
-    "CppStd.Iterators04.MoveIterator.subscript_eq"
+    "CppStd.Iterators.Part04.MoveIterator.deref",
+    "CppStd.Iterators.Part04.MoveIterator.subscript",
+    "CppStd.Iterators.Part04.MoveIterator.subscript_eq"
    ],
    "gaps": ""
   },
@@ -96,14 +96,14 @@
    "paragraphs": 11,
    "formalized": 11,
    "decls": [
-    "CppStd.Iterators04.MoveIterator.preInc",
-    "CppStd.Iterators04.MoveIterator.postIncVoid",
-    "CppStd.Iterators04.MoveIterator.preDec",
-    "CppStd.Iterators04.MoveIterator.add",
-    "CppStd.Iterators04.MoveIterator.addAssign",
-    "CppStd.Iterators04.MoveIterator.sub",
-    "CppStd.Iterators04.MoveIterator.subAssign",
-    "CppStd.Iterators04.MoveIterator.postInc_state"
+    "CppStd.Iterators.Part04.MoveIterator.preInc",
+    "CppStd.Iterators.Part04.MoveIterator.postIncVoid",
+    "CppStd.Iterators.Part04.MoveIterator.preDec",
+    "CppStd.Iterators.Part04.MoveIterator.add",
+    "CppStd.Iterators.Part04.MoveIterator.addAssign",
+    "CppStd.Iterators.Part04.MoveIterator.sub",
+    "CppStd.Iterators.Part04.MoveIterator.subAssign",
+    "CppStd.Iterators.Part04.MoveIterator.postInc_state"
    ],
    "gaps": ""
   },
@@ -112,16 +112,16 @@
    "paragraphs": 11,
    "formalized": 11,
    "decls": [
-    "CppStd.Iterators04.MoveIterator.eq",
-    "CppStd.Iterators04.MoveIterator.eqSentinel",
-    "CppStd.Iterators04.MoveIterator.lt",
-    "CppStd.Iterators04.MoveIterator.gt",
-    "CppStd.Iterators04.MoveIterator.le",
-    "CppStd.Iterators04.MoveIterator.ge",
-    "CppStd.Iterators04.MoveIterator.cmp",
-    "CppStd.Iterators04.MoveIterator.le_eq_not_gt",
-    "CppStd.Iterators04.MoveIterator.lt_xor_ge",
-    "CppStd.Iterators04.MoveIterator.participates"
+    "CppStd.Iterators.Part04.MoveIterator.eq",
+    "CppStd.Iterators.Part04.MoveIterator.eqSentinel",
+    "CppStd.Iterators.Part04.MoveIterator.lt",
+    "CppStd.Iterators.Part04.MoveIterator.gt",
+    "CppStd.Iterators.Part04.MoveIterator.le",
+    "CppStd.Iterators.Part04.MoveIterator.ge",
+    "CppStd.Iterators.Part04.MoveIterator.cmp",
+    "CppStd.Iterators.Part04.MoveIterator.le_eq_not_gt",
+    "CppStd.Iterators.Part04.MoveIterator.lt_xor_ge",
+    "CppStd.Iterators.Part04.MoveIterator.participates"
    ],
    "gaps": ""
   },
@@ -130,16 +130,16 @@
    "paragraphs": 6,
    "formalized": 6,
    "decls": [
-    "CppStd.Iterators04.MoveIterator.diff",
-    "CppStd.Iterators04.MoveIterator.sentinelDiff",
-    "CppStd.Iterators04.MoveIterator.diffSentinel",
-    "CppStd.Iterators04.MoveIterator.nPlus",
-    "CppStd.Iterators04.MoveIterator.iterMove",
-    "CppStd.Iterators04.MoveIterator.iterMoveNoexcept",
-    "CppStd.Iterators04.MoveIterator.iterSwap",
-    "CppStd.Iterators04.MoveIterator.makeMoveIterator",
-    "CppStd.Iterators04.MoveIterator.iterMove_eq_deref",
-    "CppStd.Iterators04.MoveIterator.nPlus_eq"
+    "CppStd.Iterators.Part04.MoveIterator.diff",
+    "CppStd.Iterators.Part04.MoveIterator.sentinelDiff",
+    "CppStd.Iterators.Part04.MoveIterator.diffSentinel",
+    "CppStd.Iterators.Part04.MoveIterator.nPlus",
+    "CppStd.Iterators.Part04.MoveIterator.iterMove",
+    "CppStd.Iterators.Part04.MoveIterator.iterMoveNoexcept",
+    "CppStd.Iterators.Part04.MoveIterator.iterSwap",
+    "CppStd.Iterators.Part04.MoveIterator.makeMoveIterator",
+    "CppStd.Iterators.Part04.MoveIterator.iterMove_eq_deref",
+    "CppStd.Iterators.Part04.MoveIterator.nPlus_eq"
    ],
    "gaps": ""
   },
@@ -148,22 +148,22 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.MoveSentinel",
-    "CppStd.Iterators04.MoveSentinel.convCtorRequires",
-    "CppStd.Iterators04.MoveSentinel.convAssignRequires",
-    "CppStd.Iterators04.MoveSentinel.sentinel_for",
-    "CppStd.Iterators04.copyIf",
-    "CppStd.Iterators04.copyIfSelected",
-    "CppStd.Iterators04.copyIf_fuel",
-    "CppStd.Iterators04.copyIfSelected_fuel",
-    "CppStd.Iterators04.moveIf",
-    "CppStd.Iterators04.moveIfSelected",
-    "CppStd.Iterators04.moveIfSelected_eq_aux",
-    "CppStd.Iterators04.moveIfSelected_eq",
-    "CppStd.Iterators04.moveIf_eq_aux",
-    "CppStd.Iterators04.moveIf_eq",
-    "CppStd.Iterators04.moveIf_fuel",
-    "CppStd.Iterators04.listWrite"
+    "CppStd.Iterators.Part04.MoveSentinel",
+    "CppStd.Iterators.Part04.MoveSentinel.convCtorRequires",
+    "CppStd.Iterators.Part04.MoveSentinel.convAssignRequires",
+    "CppStd.Iterators.Part04.MoveSentinel.sentinel_for",
+    "CppStd.Iterators.Part04.copyIf",
+    "CppStd.Iterators.Part04.copyIfSelected",
+    "CppStd.Iterators.Part04.copyIf_fuel",
+    "CppStd.Iterators.Part04.copyIfSelected_fuel",
+    "CppStd.Iterators.Part04.moveIf",
+    "CppStd.Iterators.Part04.moveIfSelected",
+    "CppStd.Iterators.Part04.moveIfSelected_eq_aux",
+    "CppStd.Iterators.Part04.moveIfSelected_eq",
+    "CppStd.Iterators.Part04.moveIf_eq_aux",
+    "CppStd.Iterators.Part04.moveIf_eq",
+    "CppStd.Iterators.Part04.moveIf_fuel",
+    "CppStd.Iterators.Part04.listWrite"
    ],
    "gaps": ""
   },
@@ -172,13 +172,13 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Iterators04.MoveSentinel.default",
-    "CppStd.Iterators04.MoveSentinel.defaultCtorIsConstexpr",
-    "CppStd.Iterators04.MoveSentinel.ofSentinel",
-    "CppStd.Iterators04.MoveSentinel.convCtor",
-    "CppStd.Iterators04.MoveSentinel.convAssign",
-    "CppStd.Iterators04.MoveSentinel.base",
-    "CppStd.Iterators04.MoveSentinel.base_ofSentinel"
+    "CppStd.Iterators.Part04.MoveSentinel.default",
+    "CppStd.Iterators.Part04.MoveSentinel.defaultCtorIsConstexpr",
+    "CppStd.Iterators.Part04.MoveSentinel.ofSentinel",
+    "CppStd.Iterators.Part04.MoveSentinel.convCtor",
+    "CppStd.Iterators.Part04.MoveSentinel.convAssign",
+    "CppStd.Iterators.Part04.MoveSentinel.base",
+    "CppStd.Iterators.Part04.MoveSentinel.base_ofSentinel"
    ],
    "gaps": ""
   },
@@ -194,30 +194,30 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Iterators04.CommonIterator",
-    "CppStd.Iterators04.CommonIteratorArgs",
-    "CppStd.Iterators04.CommonIteratorArgs.satisfied",
-    "CppStd.Iterators04.CommonIteratorArgs.conformance",
-    "CppStd.Iterators04.CommonIteratorArgs.same_illFormed",
-    "CppStd.Iterators04.CommonIterator.incrementableTraitsDifferenceType",
-    "CppStd.Iterators04.CommonIterator.iteratorTraits",
-    "CppStd.Iterators04.CommonIterator.default",
-    "CppStd.Iterators04.CommonIterator.convCtorRequires",
-    "CppStd.Iterators04.CommonIterator.convAssignRequires",
-    "CppStd.Iterators04.CommonIterator.postIncForward",
-    "CppStd.Iterators04.CommonIterator.common_range",
-    "CppStd.Iterators04.CommonIterator.iterMoveNoexcept",
-    "CppStd.Iterators04.CommonIterator.LegacyAlgorithm",
-    "CppStd.Iterators04.CommonIterator.LegacyAlgorithm.callOn",
-    "CppStd.Iterators04.CommonIterator.legacyDistance",
-    "CppStd.Iterators04.CommonIterator.legacyDistance_denotes",
-    "CppStd.Iterators04.CommonIterator.legacyDistance_callOn",
-    "CppStd.Iterators04.CommonIterator.ExampleCI",
-    "CppStd.Iterators04.CommonIterator.exampleCountedOps",
-    "CppStd.Iterators04.CommonIterator.exampleCross",
-    "CppStd.Iterators04.CommonIterator.exampleEq",
-    "CppStd.Iterators04.CommonIterator.exampleArgs",
-    "CppStd.Iterators04.CommonIterator.example_range"
+    "CppStd.Iterators.Part04.CommonIterator",
+    "CppStd.Iterators.Part04.CommonIteratorArgs",
+    "CppStd.Iterators.Part04.CommonIteratorArgs.satisfied",
+    "CppStd.Iterators.Part04.CommonIteratorArgs.conformance",
+    "CppStd.Iterators.Part04.CommonIteratorArgs.same_illFormed",
+    "CppStd.Iterators.Part04.CommonIterator.incrementableTraitsDifferenceType",
+    "CppStd.Iterators.Part04.CommonIterator.iteratorTraits",
+    "CppStd.Iterators.Part04.CommonIterator.default",
+    "CppStd.Iterators.Part04.CommonIterator.convCtorRequires",
+    "CppStd.Iterators.Part04.CommonIterator.convAssignRequires",
+    "CppStd.Iterators.Part04.CommonIterator.postIncForward",
+    "CppStd.Iterators.Part04.CommonIterator.common_range",
+    "CppStd.Iterators.Part04.CommonIterator.iterMoveNoexcept",
+    "CppStd.Iterators.Part04.CommonIterator.LegacyAlgorithm",
+    "CppStd.Iterators.Part04.CommonIterator.LegacyAlgorithm.callOn",
+    "CppStd.Iterators.Part04.CommonIterator.legacyDistance",
+    "CppStd.Iterators.Part04.CommonIterator.legacyDistance_denotes",
+    "CppStd.Iterators.Part04.CommonIterator.legacyDistance_callOn",
+    "CppStd.Iterators.Part04.CommonIterator.ExampleCI",
+    "CppStd.Iterators.Part04.CommonIterator.exampleCountedOps",
+    "CppStd.Iterators.Part04.CommonIterator.exampleCross",
+    "CppStd.Iterators.Part04.CommonIterator.exampleEq",
+    "CppStd.Iterators.Part04.CommonIterator.exampleArgs",
+    "CppStd.Iterators.Part04.CommonIterator.example_range"
    ],
    "gaps": ""
   },
@@ -226,11 +226,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.CommonIterator.traitsCategory",
-    "CppStd.Iterators04.CommonIterator.traitsConcept",
-    "CppStd.Iterators04.CommonIterator.traitsPointer",
-    "CppStd.Iterators04.CommonIterator.traits_at_most_forward",
-    "CppStd.Iterators04.CommonIterator.traitsCategory_isSome"
+    "CppStd.Iterators.Part04.CommonIterator.traitsCategory",
+    "CppStd.Iterators.Part04.CommonIterator.traitsConcept",
+    "CppStd.Iterators.Part04.CommonIterator.traitsPointer",
+    "CppStd.Iterators.Part04.CommonIterator.traits_at_most_forward",
+    "CppStd.Iterators.Part04.CommonIterator.traitsCategory_isSome"
    ],
    "gaps": ""
   },
@@ -239,12 +239,12 @@
    "paragraphs": 7,
    "formalized": 7,
    "decls": [
-    "CppStd.Iterators04.CommonIterator.ofIter",
-    "CppStd.Iterators04.CommonIterator.ofSentinel",
-    "CppStd.Iterators04.CommonIterator.convCtor",
-    "CppStd.Iterators04.CommonIterator.convAssign",
-    "CppStd.Iterators04.CommonIterator.conv_index",
-    "CppStd.Iterators04.CommonIterator.conv_violation_iff"
+    "CppStd.Iterators.Part04.CommonIterator.ofIter",
+    "CppStd.Iterators.Part04.CommonIterator.ofSentinel",
+    "CppStd.Iterators.Part04.CommonIterator.convCtor",
+    "CppStd.Iterators.Part04.CommonIterator.convAssign",
+    "CppStd.Iterators.Part04.CommonIterator.conv_index",
+    "CppStd.Iterators.Part04.CommonIterator.conv_violation_iff"
    ],
    "gaps": ""
   },
@@ -253,18 +253,18 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Iterators04.CommonIterator.ArrowTraits",
-    "CppStd.Iterators04.CommonIterator.arrowRequires",
-    "CppStd.Iterators04.CommonIterator.ArrowKind",
-    "CppStd.Iterators04.CommonIterator.arrowKind",
-    "CppStd.Iterators04.CommonIterator.proxy_constructible",
-    "CppStd.Iterators04.CommonIterator.arrowType",
-    "CppStd.Iterators04.CommonIterator.deref",
-    "CppStd.Iterators04.CommonIterator.ArrowProxy",
-    "CppStd.Iterators04.CommonIterator.ArrowProxy.arrow",
-    "CppStd.Iterators04.CommonIterator.ArrowResult",
-    "CppStd.Iterators04.CommonIterator.arrow",
-    "CppStd.Iterators04.CommonIterator.deref_ok_iff"
+    "CppStd.Iterators.Part04.CommonIterator.ArrowTraits",
+    "CppStd.Iterators.Part04.CommonIterator.arrowRequires",
+    "CppStd.Iterators.Part04.CommonIterator.ArrowKind",
+    "CppStd.Iterators.Part04.CommonIterator.arrowKind",
+    "CppStd.Iterators.Part04.CommonIterator.proxy_constructible",
+    "CppStd.Iterators.Part04.CommonIterator.arrowType",
+    "CppStd.Iterators.Part04.CommonIterator.deref",
+    "CppStd.Iterators.Part04.CommonIterator.ArrowProxy",
+    "CppStd.Iterators.Part04.CommonIterator.ArrowProxy.arrow",
+    "CppStd.Iterators.Part04.CommonIterator.ArrowResult",
+    "CppStd.Iterators.Part04.CommonIterator.arrow",
+    "CppStd.Iterators.Part04.CommonIterator.deref_ok_iff"
    ],
    "gaps": ""
   },
@@ -273,14 +273,14 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Iterators04.CommonIterator.preInc",
-    "CppStd.Iterators04.CommonIterator.PostIncTraits",
-    "CppStd.Iterators04.CommonIterator.postIncUsesUnderlying",
-    "CppStd.Iterators04.CommonIterator.PostfixProxy",
-    "CppStd.Iterators04.CommonIterator.PostfixProxy.deref",
-    "CppStd.Iterators04.CommonIterator.postInc",
-    "CppStd.Iterators04.CommonIterator.postfixProxy_wellFormed",
-    "CppStd.Iterators04.CommonIterator.postInc_proxy"
+    "CppStd.Iterators.Part04.CommonIterator.preInc",
+    "CppStd.Iterators.Part04.CommonIterator.PostIncTraits",
+    "CppStd.Iterators.Part04.CommonIterator.postIncUsesUnderlying",
+    "CppStd.Iterators.Part04.CommonIterator.PostfixProxy",
+    "CppStd.Iterators.Part04.CommonIterator.PostfixProxy.deref",
+    "CppStd.Iterators.Part04.CommonIterator.postInc",
+    "CppStd.Iterators.Part04.CommonIterator.postfixProxy_wellFormed",
+    "CppStd.Iterators.Part04.CommonIterator.postInc_proxy"
    ],
    "gaps": ""
   },
@@ -289,13 +289,13 @@
    "paragraphs": 6,
    "formalized": 6,
    "decls": [
-    "CppStd.Iterators04.CommonIterator.Cross",
-    "CppStd.Iterators04.CommonIterator.eqWeak",
-    "CppStd.Iterators04.CommonIterator.eq",
-    "CppStd.Iterators04.CommonIterator.diff",
-    "CppStd.Iterators04.CommonIterator.cmp_violation_iff",
-    "CppStd.Iterators04.CommonIterator.eq_agree",
-    "CppStd.Iterators04.CommonIterator.sentinels"
+    "CppStd.Iterators.Part04.CommonIterator.Cross",
+    "CppStd.Iterators.Part04.CommonIterator.eqWeak",
+    "CppStd.Iterators.Part04.CommonIterator.eq",
+    "CppStd.Iterators.Part04.CommonIterator.diff",
+    "CppStd.Iterators.Part04.CommonIterator.cmp_violation_iff",
+    "CppStd.Iterators.Part04.CommonIterator.eq_agree",
+    "CppStd.Iterators.Part04.CommonIterator.sentinels"
    ],
    "gaps": ""
   },
@@ -304,9 +304,9 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Iterators04.CommonIterator.iterMove",
-    "CppStd.Iterators04.CommonIterator.iterSwap",
-    "CppStd.Iterators04.CommonIterator.iterSwap_ok_iff"
+    "CppStd.Iterators.Part04.CommonIterator.iterMove",
+    "CppStd.Iterators.Part04.CommonIterator.iterSwap",
+    "CppStd.Iterators.Part04.CommonIterator.iterSwap_ok_iff"
    ],
    "gaps": ""
   },
@@ -315,8 +315,8 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Iterators04.DefaultSentinel",
-    "CppStd.Iterators04.DefaultSentinel.eq_default"
+    "CppStd.Iterators.Part04.DefaultSentinel",
+    "CppStd.Iterators.Part04.DefaultSentinel.eq_default"
    ],
    "gaps": ""
   },
@@ -332,22 +332,22 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Iterators04.CountedIterator",
-    "CppStd.Iterators04.CountedIterator.SameSequence",
-    "CppStd.Iterators04.CountedIterator.Members",
-    "CppStd.Iterators04.CountedIterator.memberTypes",
-    "CppStd.Iterators04.CountedIterator.iteratorTraits",
-    "CppStd.Iterators04.CountedIterator.iteratorTraits_inherits",
-    "CppStd.Iterators04.CountedIterator.Member",
-    "CppStd.Iterators04.CountedIterator.Member.required",
-    "CppStd.Iterators04.CountedIterator.Member.available",
-    "CppStd.Iterators04.CountedIterator.default",
-    "CppStd.Iterators04.CountedIterator.convRequires",
-    "CppStd.Iterators04.CountedIterator.postIncForward",
-    "CppStd.Iterators04.CountedIterator.postDec",
-    "CppStd.Iterators04.CountedIterator.iterMoveNoexcept",
-    "CppStd.Iterators04.CountedIterator.counted_range",
-    "CppStd.Iterators04.CountedIterator.sameSequence_index"
+    "CppStd.Iterators.Part04.CountedIterator",
+    "CppStd.Iterators.Part04.CountedIterator.SameSequence",
+    "CppStd.Iterators.Part04.CountedIterator.Members",
+    "CppStd.Iterators.Part04.CountedIterator.memberTypes",
+    "CppStd.Iterators.Part04.CountedIterator.iteratorTraits",
+    "CppStd.Iterators.Part04.CountedIterator.iteratorTraits_inherits",
+    "CppStd.Iterators.Part04.CountedIterator.Member",
+    "CppStd.Iterators.Part04.CountedIterator.Member.required",
+    "CppStd.Iterators.Part04.CountedIterator.Member.available",
+    "CppStd.Iterators.Part04.CountedIterator.default",
+    "CppStd.Iterators.Part04.CountedIterator.convRequires",
+    "CppStd.Iterators.Part04.CountedIterator.postIncForward",
+    "CppStd.Iterators.Part04.CountedIterator.postDec",
+    "CppStd.Iterators.Part04.CountedIterator.iterMoveNoexcept",
+    "CppStd.Iterators.Part04.CountedIterator.counted_range",
+    "CppStd.Iterators.Part04.CountedIterator.sameSequence_index"
    ],
    "gaps": "Paragraph 2 (example) is rendered as the counted_range instance for n = 10; ranges::copy itself is not modelled."
   },
@@ -356,11 +356,11 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Iterators04.CountedIterator.ctor",
-    "CppStd.Iterators04.CountedIterator.convCtor",
-    "CppStd.Iterators04.CountedIterator.convAssign",
-    "CppStd.Iterators04.CountedIterator.ctor_ok_iff",
-    "CppStd.Iterators04.CountedIterator.conv_length"
+    "CppStd.Iterators.Part04.CountedIterator.ctor",
+    "CppStd.Iterators.Part04.CountedIterator.convCtor",
+    "CppStd.Iterators.Part04.CountedIterator.convAssign",
+    "CppStd.Iterators.Part04.CountedIterator.ctor_ok_iff",
+    "CppStd.Iterators.Part04.CountedIterator.conv_length"
    ],
    "gaps": ""
   },
@@ -369,9 +369,9 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Iterators04.CountedIterator.base",
-    "CppStd.Iterators04.CountedIterator.baseMove",
-    "CppStd.Iterators04.CountedIterator.count"
+    "CppStd.Iterators.Part04.CountedIterator.base",
+    "CppStd.Iterators.Part04.CountedIterator.baseMove",
+    "CppStd.Iterators.Part04.CountedIterator.count"
    ],
    "gaps": ""
   },
@@ -380,10 +380,10 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Iterators04.CountedIterator.deref",
-    "CppStd.Iterators04.CountedIterator.arrow",
-    "CppStd.Iterators04.CountedIterator.subscript",
-    "CppStd.Iterators04.CountedIterator.at_end_violations"
+    "CppStd.Iterators.Part04.CountedIterator.deref",
+    "CppStd.Iterators.Part04.CountedIterator.arrow",
+    "CppStd.Iterators.Part04.CountedIterator.subscript",
+    "CppStd.Iterators.Part04.CountedIterator.at_end_violations"
    ],
    "gaps": ""
   },
@@ -392,24 +392,24 @@
    "paragraphs": 16,
    "formalized": 16,
    "decls": [
-    "CppStd.Iterators04.CountedIterator.preInc",
-    "CppStd.Iterators04.CountedIterator.postInc",
-    "CppStd.Iterators04.CountedIterator.preDec",
-    "CppStd.Iterators04.CountedIterator.add",
-    "CppStd.Iterators04.CountedIterator.nPlus",
-    "CppStd.Iterators04.CountedIterator.addAssign",
-    "CppStd.Iterators04.CountedIterator.sub",
-    "CppStd.Iterators04.CountedIterator.diff",
-    "CppStd.Iterators04.CountedIterator.diffChecked",
-    "CppStd.Iterators04.CountedIterator.diffDefault",
-    "CppStd.Iterators04.CountedIterator.defaultDiff",
-    "CppStd.Iterators04.CountedIterator.subAssign",
-    "CppStd.Iterators04.CountedIterator.add_eq_addAssign",
-    "CppStd.Iterators04.CountedIterator.sub_eq_subAssign",
-    "CppStd.Iterators04.CountedIterator.preDec_preInc_length",
-    "CppStd.Iterators04.CountedIterator.postInc_length",
-    "CppStd.Iterators04.CountedIterator.diffDefault_neg",
-    "CppStd.Iterators04.CountedIterator.length_ops_correct"
+    "CppStd.Iterators.Part04.CountedIterator.preInc",
+    "CppStd.Iterators.Part04.CountedIterator.postInc",
+    "CppStd.Iterators.Part04.CountedIterator.preDec",
+    "CppStd.Iterators.Part04.CountedIterator.add",
+    "CppStd.Iterators.Part04.CountedIterator.nPlus",
+    "CppStd.Iterators.Part04.CountedIterator.addAssign",
+    "CppStd.Iterators.Part04.CountedIterator.sub",
+    "CppStd.Iterators.Part04.CountedIterator.diff",
+    "CppStd.Iterators.Part04.CountedIterator.diffChecked",
+    "CppStd.Iterators.Part04.CountedIterator.diffDefault",
+    "CppStd.Iterators.Part04.CountedIterator.defaultDiff",
+    "CppStd.Iterators.Part04.CountedIterator.subAssign",
+    "CppStd.Iterators.Part04.CountedIterator.add_eq_addAssign",
+    "CppStd.Iterators.Part04.CountedIterator.sub_eq_subAssign",
+    "CppStd.Iterators.Part04.CountedIterator.preDec_preInc_length",
+    "CppStd.Iterators.Part04.CountedIterator.postInc_length",
+    "CppStd.Iterators.Part04.CountedIterator.diffDefault_neg",
+    "CppStd.Iterators.Part04.CountedIterator.length_ops_correct"
    ],
    "gaps": ""
   },
@@ -418,14 +418,14 @@
    "paragraphs": 6,
    "formalized": 6,
    "decls": [
-    "CppStd.Iterators04.CountedIterator.eq",
-    "CppStd.Iterators04.CountedIterator.eqChecked",
-    "CppStd.Iterators04.CountedIterator.eqDefault",
-    "CppStd.Iterators04.CountedIterator.cmp",
-    "CppStd.Iterators04.CountedIterator.cmpChecked",
-    "CppStd.Iterators04.CountedIterator.eqDefault_iff",
-    "CppStd.Iterators04.CountedIterator.eq_iff_cmp",
-    "CppStd.Iterators04.CountedIterator.cmp_swap"
+    "CppStd.Iterators.Part04.CountedIterator.eq",
+    "CppStd.Iterators.Part04.CountedIterator.eqChecked",
+    "CppStd.Iterators.Part04.CountedIterator.eqDefault",
+    "CppStd.Iterators.Part04.CountedIterator.cmp",
+    "CppStd.Iterators.Part04.CountedIterator.cmpChecked",
+    "CppStd.Iterators.Part04.CountedIterator.eqDefault_iff",
+    "CppStd.Iterators.Part04.CountedIterator.eq_iff_cmp",
+    "CppStd.Iterators.Part04.CountedIterator.cmp_swap"
    ],
    "gaps": ""
   },
@@ -434,8 +434,8 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Iterators04.CountedIterator.iterMove",
-    "CppStd.Iterators04.CountedIterator.iterSwap"
+    "CppStd.Iterators.Part04.CountedIterator.iterMove",
+    "CppStd.Iterators.Part04.CountedIterator.iterSwap"
    ],
    "gaps": ""
   },
@@ -444,9 +444,9 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.UnreachableSentinel",
-    "CppStd.Iterators04.UnreachableSentinel.eq",
-    "CppStd.Iterators04.UnreachableSentinel.unbounded"
+    "CppStd.Iterators.Part04.UnreachableSentinel",
+    "CppStd.Iterators.Part04.UnreachableSentinel.eq",
+    "CppStd.Iterators.Part04.UnreachableSentinel.unbounded"
    ],
    "gaps": "Paragraph 2 (example) is rendered with a local bounded linear search standing in for find."
   },
@@ -455,7 +455,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Iterators04.Addr"
+    "CppStd.Iterators.Part04.Addr"
    ],
    "gaps": ""
   },
@@ -464,7 +464,7 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Iterators04.toyPartialSum"
+    "CppStd.Iterators.Part04.toyPartialSum"
    ],
    "gaps": "The single paragraph is introductory; its example is the toyPartialSum #guard over a toy stream model."
   },
@@ -480,15 +480,15 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.StreamMemberTypes",
-    "CppStd.Iterators04.IstreamIteratorArgs",
-    "CppStd.Iterators04.IstreamIteratorArgs.withDefaults",
-    "CppStd.Iterators04.IstreamIteratorArgs.memberTypes",
-    "CppStd.Iterators04.ValueTypeProps",
-    "CppStd.Iterators04.ValueTypeProps.meetsRequirements",
-    "CppStd.Iterators04.ValueTypeProps.behavior",
-    "CppStd.Iterators04.IstreamIterator",
-    "CppStd.Iterators04.IstreamIterator.postInc"
+    "CppStd.Iterators.Part04.StreamMemberTypes",
+    "CppStd.Iterators.Part04.IstreamIteratorArgs",
+    "CppStd.Iterators.Part04.IstreamIteratorArgs.withDefaults",
+    "CppStd.Iterators.Part04.IstreamIteratorArgs.memberTypes",
+    "CppStd.Iterators.Part04.ValueTypeProps",
+    "CppStd.Iterators.Part04.ValueTypeProps.meetsRequirements",
+    "CppStd.Iterators.Part04.ValueTypeProps.behavior",
+    "CppStd.Iterators.Part04.IstreamIterator",
+    "CppStd.Iterators.Part04.IstreamIterator.postInc"
    ],
    "gaps": ""
   },
@@ -497,16 +497,16 @@
    "paragraphs": 7,
    "formalized": 7,
    "decls": [
-    "CppStd.Iterators04.ValueTypeProps.endCtorIsConstexpr",
-    "CppStd.Iterators04.ValueTypeProps.copyCtorUsableInConstantExpr",
-    "CppStd.Iterators04.ValueTypeProps.copyCtorNoexcept",
-    "CppStd.Iterators04.ValueTypeProps.dtorTrivial",
-    "CppStd.Iterators04.IstreamIterator.endOfStream",
-    "CppStd.Iterators04.IstreamIterator.ofDefaultSentinel",
-    "CppStd.Iterators04.IstreamIterator.endOfStream_post",
-    "CppStd.Iterators04.IstreamIterator.ofStream",
-    "CppStd.Iterators04.IstreamIterator.ofStream_eq_preInc",
-    "CppStd.Iterators04.IstreamIterator.copyCtor"
+    "CppStd.Iterators.Part04.ValueTypeProps.endCtorIsConstexpr",
+    "CppStd.Iterators.Part04.ValueTypeProps.copyCtorUsableInConstantExpr",
+    "CppStd.Iterators.Part04.ValueTypeProps.copyCtorNoexcept",
+    "CppStd.Iterators.Part04.ValueTypeProps.dtorTrivial",
+    "CppStd.Iterators.Part04.IstreamIterator.endOfStream",
+    "CppStd.Iterators.Part04.IstreamIterator.ofDefaultSentinel",
+    "CppStd.Iterators.Part04.IstreamIterator.endOfStream_post",
+    "CppStd.Iterators.Part04.IstreamIterator.ofStream",
+    "CppStd.Iterators.Part04.IstreamIterator.ofStream_eq_preInc",
+    "CppStd.Iterators.Part04.IstreamIterator.copyCtor"
    ],
    "gaps": "Constant-expression and triviality remarks (paragraphs 3, 6, 7) are captured as functions of boolean facts about T supplied as parameters."
   },
@@ -515,15 +515,15 @@
    "paragraphs": 9,
    "formalized": 9,
    "decls": [
-    "CppStd.Iterators04.IstreamIterator.preInc",
-    "CppStd.Iterators04.IstreamIterator.deref",
-    "CppStd.Iterators04.IstreamIterator.arrow",
-    "CppStd.Iterators04.IstreamIterator.eq",
-    "CppStd.Iterators04.IstreamIterator.eqDefault",
-    "CppStd.Iterators04.IstreamIterator.eq_equiv",
-    "CppStd.Iterators04.IstreamIterator.eqDefault_iff",
-    "CppStd.Iterators04.IstreamIterator.undefined_iff_end",
-    "CppStd.Iterators04.IstreamIterator.preInc_spec"
+    "CppStd.Iterators.Part04.IstreamIterator.preInc",
+    "CppStd.Iterators.Part04.IstreamIterator.deref",
+    "CppStd.Iterators.Part04.IstreamIterator.arrow",
+    "CppStd.Iterators.Part04.IstreamIterator.eq",
+    "CppStd.Iterators.Part04.IstreamIterator.eqDefault",
+    "CppStd.Iterators.Part04.IstreamIterator.eq_equiv",
+    "CppStd.Iterators.Part04.IstreamIterator.eqDefault_iff",
+    "CppStd.Iterators.Part04.IstreamIterator.undefined_iff_end",
+    "CppStd.Iterators.Part04.IstreamIterator.preInc_spec"
    ],
    "gaps": ""
   },
@@ -539,10 +539,10 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Iterators04.ostreamIteratorMemberTypes",
-    "CppStd.Iterators04.OstreamIterator",
-    "CppStd.Iterators04.OstreamIterator.write_spec",
-    "CppStd.Iterators04.OstreamIterator.writeAll"
+    "CppStd.Iterators.Part04.ostreamIteratorMemberTypes",
+    "CppStd.Iterators.Part04.OstreamIterator",
+    "CppStd.Iterators.Part04.OstreamIterator.write_spec",
+    "CppStd.Iterators.Part04.OstreamIterator.writeAll"
    ],
    "gaps": ""
   },
@@ -551,8 +551,8 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.OstreamIterator.ofStream",
-    "CppStd.Iterators04.OstreamIterator.ofStreamDelim"
+    "CppStd.Iterators.Part04.OstreamIterator.ofStream",
+    "CppStd.Iterators.Part04.OstreamIterator.ofStreamDelim"
    ],
    "gaps": ""
   },
@@ -561,10 +561,10 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Iterators04.OstreamIterator.assign",
-    "CppStd.Iterators04.OstreamIterator.deref",
-    "CppStd.Iterators04.OstreamIterator.preInc",
-    "CppStd.Iterators04.OstreamIterator.postInc"
+    "CppStd.Iterators.Part04.OstreamIterator.assign",
+    "CppStd.Iterators.Part04.OstreamIterator.deref",
+    "CppStd.Iterators.Part04.OstreamIterator.preInc",
+    "CppStd.Iterators.Part04.OstreamIterator.postInc"
    ],
    "gaps": ""
   },
@@ -580,13 +580,13 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iterators04.IstreambufMemberTypes",
-    "CppStd.Iterators04.istreambufIteratorMemberTypes",
-    "CppStd.Iterators04.IstreambufSpecialization",
-    "CppStd.Iterators04.IstreambufSpecialization.conforming",
-    "CppStd.Iterators04.IstreambufIterator",
-    "CppStd.Iterators04.IstreambufIterator.atEnd",
-    "CppStd.Iterators04.IstreambufIterator.deref_undefined_iff"
+    "CppStd.Iterators.Part04.IstreambufMemberTypes",
+    "CppStd.Iterators.Part04.istreambufIteratorMemberTypes",
+    "CppStd.Iterators.Part04.IstreambufSpecialization",
+    "CppStd.Iterators.Part04.IstreambufSpecialization.conforming",
+    "CppStd.Iterators.Part04.IstreambufIterator",
+    "CppStd.Iterators.Part04.IstreambufIterator.atEnd",
+    "CppStd.Iterators.Part04.IstreambufIterator.deref_undefined_iff"
    ],
    "gaps": "'It is impossible to assign a character via an input iterator' is reflected only by the absence of an assignment operation."
   },
@@ -595,9 +595,9 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Iterators04.IstreambufProxy",
-    "CppStd.Iterators04.IstreambufProxy.deref",
-    "CppStd.Iterators04.IstreambufIterator.postInc_proxy"
+    "CppStd.Iterators.Part04.IstreambufProxy",
+    "CppStd.Iterators.Part04.IstreambufProxy.deref",
+    "CppStd.Iterators.Part04.IstreambufIterator.postInc_proxy"
    ],
    "gaps": ""
   },
@@ -606,13 +606,13 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Iterators04.IstreambufIterator.endOfStream",
-    "CppStd.Iterators04.IstreambufIterator.ofDefaultSentinel",
-    "CppStd.Iterators04.IstreambufIterator.ofStream",
-    "CppStd.Iterators04.IstreambufIterator.ofStreambuf",
-    "CppStd.Iterators04.IstreambufIterator.ofProxy",
-    "CppStd.Iterators04.IstreambufIterator.constructedAtEnd",
-    "CppStd.Iterators04.IstreambufIterator.constructedAtEnd_spec"
+    "CppStd.Iterators.Part04.IstreambufIterator.endOfStream",
+    "CppStd.Iterators.Part04.IstreambufIterator.ofDefaultSentinel",
+    "CppStd.Iterators.Part04.IstreambufIterator.ofStream",
+    "CppStd.Iterators.Part04.IstreambufIterator.ofStreambuf",
+    "CppStd.Iterators.Part04.IstreambufIterator.ofProxy",
+    "CppStd.Iterators.Part04.IstreambufIterator.constructedAtEnd",
+    "CppStd.Iterators.Part04.IstreambufIterator.constructedAtEnd_spec"
    ],
    "gaps": ""
   },
@@ -621,15 +621,15 @@
    "paragraphs": 7,
    "formalized": 7,
    "decls": [
-    "CppStd.Iterators04.IstreambufIterator.deref",
-    "CppStd.Iterators04.IstreambufIterator.preInc",
-    "CppStd.Iterators04.IstreambufIterator.postInc",
-    "CppStd.Iterators04.IstreambufIterator.equal",
-    "CppStd.Iterators04.IstreambufIterator.eq",
-    "CppStd.Iterators04.IstreambufIterator.eqDefault",
-    "CppStd.Iterators04.IstreambufIterator.eqDefault_iff",
-    "CppStd.Iterators04.IstreambufIterator.equal_equiv",
-    "CppStd.Iterators04.IstreambufIterator.equal_regardless"
+    "CppStd.Iterators.Part04.IstreambufIterator.deref",
+    "CppStd.Iterators.Part04.IstreambufIterator.preInc",
+    "CppStd.Iterators.Part04.IstreambufIterator.postInc",
+    "CppStd.Iterators.Part04.IstreambufIterator.equal",
+    "CppStd.Iterators.Part04.IstreambufIterator.eq",
+    "CppStd.Iterators.Part04.IstreambufIterator.eqDefault",
+    "CppStd.Iterators.Part04.IstreambufIterator.eqDefault_iff",
+    "CppStd.Iterators.Part04.IstreambufIterator.equal_equiv",
+    "CppStd.Iterators.Part04.IstreambufIterator.equal_regardless"
    ],
    "gaps": ""
   },
@@ -645,9 +645,9 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Iterators04.ostreambufIteratorMemberTypes",
-    "CppStd.Iterators04.OstreambufIterator",
-    "CppStd.Iterators04.OstreambufIterator.writeAll"
+    "CppStd.Iterators.Part04.ostreambufIteratorMemberTypes",
+    "CppStd.Iterators.Part04.OstreambufIterator",
+    "CppStd.Iterators.Part04.OstreambufIterator.writeAll"
    ],
    "gaps": ""
   },
@@ -656,9 +656,9 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Iterators04.OstreambufIterator.ofStreambuf",
-    "CppStd.Iterators04.OstreambufIterator.ofStream",
-    "CppStd.Iterators04.OstreambufIterator.ofStreambuf_not_failed"
+    "CppStd.Iterators.Part04.OstreambufIterator.ofStreambuf",
+    "CppStd.Iterators.Part04.OstreambufIterator.ofStream",
+    "CppStd.Iterators.Part04.OstreambufIterator.ofStreambuf_not_failed"
    ],
    "gaps": ""
   },
@@ -667,14 +667,14 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Iterators04.OstreambufIterator.failed",
-    "CppStd.Iterators04.OstreambufIterator.assign",
-    "CppStd.Iterators04.OstreambufIterator.deref",
-    "CppStd.Iterators04.OstreambufIterator.preInc",
-    "CppStd.Iterators04.OstreambufIterator.postInc",
-    "CppStd.Iterators04.OstreambufIterator.assign_failed",
-    "CppStd.Iterators04.OstreambufIterator.assign_ok",
-    "CppStd.Iterators04.OstreambufIterator.writeAll_failed"
+    "CppStd.Iterators.Part04.OstreambufIterator.failed",
+    "CppStd.Iterators.Part04.OstreambufIterator.assign",
+    "CppStd.Iterators.Part04.OstreambufIterator.deref",
+    "CppStd.Iterators.Part04.OstreambufIterator.preInc",
+    "CppStd.Iterators.Part04.OstreambufIterator.postInc",
+    "CppStd.Iterators.Part04.OstreambufIterator.assign_failed",
+    "CppStd.Iterators.Part04.OstreambufIterator.assign_ok",
+    "CppStd.Iterators.Part04.OstreambufIterator.writeAll_failed"
    ],
    "gaps": ""
   }

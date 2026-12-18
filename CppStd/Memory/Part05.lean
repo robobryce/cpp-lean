@@ -1,0 +1,11 @@
+import CppStd.Memory.Part05.Basic
+import CppStd.Memory.Part05.MemoryResource
+import CppStd.Memory.Part05.PolymorphicAllocator
+import CppStd.Memory.Part05.Global
+import CppStd.Memory.Part05.Monotonic
+import CppStd.Memory.Part05.Pool
+import CppStd.Memory.Part05.ScopedAdaptor
+import CppStd.Memory.Part05.PolymorphicNotes
+import CppStd.Memory.Part05.PoolGranularity
+import CppStd.Memory.Part05.AdaptorTypes
+import CppStd.Memory.Part05.Examples

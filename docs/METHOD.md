@@ -44,8 +44,8 @@ configured with a model; the endpoint used for this project no longer exists.
 ## Improving a unit
 
 1. Find the unit and its gaps in `COVERAGE.md`.
-2. Edit the files under `CppStd/U/<Unit>/`, keeping to the conventions in
+2. Edit the files under `CppStd/<Clause>/PartNN/`, keeping to the conventions in
    [DESIGN.md](DESIGN.md).
 3. Update `coverage/<unit-id>.json`.
-4. Run `lake build CppStd.U.<Unit>`, then `python3 tools/integrate.py` and
+4. Run `lake build CppStd.<Clause>.PartNN`, then `python3 tools/integrate.py` and
    `lake build`.

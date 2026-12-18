@@ -1,14 +1,14 @@
 {
  "unit": "utilities-04",
- "module": "CppStd.U.Utilities04",
+ "module": "CppStd.Utilities.Part04",
  "labels": [
   {
    "label": "variant",
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.Traits",
-    "CppStd.Utilities04.unitLabels"
+    "CppStd.Utilities.Part04.Traits",
+    "CppStd.Utilities.Part04.unitLabels"
    ],
    "gaps": ""
   },
@@ -17,8 +17,8 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.VariantState",
-    "CppStd.Utilities04.VariantState.GET"
+    "CppStd.Utilities.Part04.VariantState",
+    "CppStd.Utilities.Part04.VariantState.GET"
    ],
    "gaps": ""
   },
@@ -27,15 +27,15 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.HeaderItemStatus",
-    "CppStd.Utilities04.variantSynopsis",
-    "CppStd.Utilities04.variantGetSignatures",
-    "CppStd.Utilities04.variantSynopsis_get_count",
-    "CppStd.Utilities04.variantSynopsis_freestandingDeleted",
-    "CppStd.Utilities04.variantSynopsis_total",
-    "CppStd.Utilities04.variantSynopsisIncludes",
-    "CppStd.Utilities04.variantNpos",
-    "CppStd.Utilities04.HelperArg"
+    "CppStd.Utilities.Part04.HeaderItemStatus",
+    "CppStd.Utilities.Part04.variantSynopsis",
+    "CppStd.Utilities.Part04.variantGetSignatures",
+    "CppStd.Utilities.Part04.variantSynopsis_get_count",
+    "CppStd.Utilities.Part04.variantSynopsis_freestandingDeleted",
+    "CppStd.Utilities.Part04.variantSynopsis_total",
+    "CppStd.Utilities.Part04.variantSynopsisIncludes",
+    "CppStd.Utilities.Part04.variantNpos",
+    "CppStd.Utilities.Part04.HelperArg"
    ],
    "gaps": ""
   },
@@ -44,8 +44,8 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.VariantState",
-    "CppStd.Utilities04.VariantSig"
+    "CppStd.Utilities.Part04.VariantState",
+    "CppStd.Utilities.Part04.VariantSig"
    ],
    "gaps": ""
   },
@@ -54,16 +54,16 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Utilities04.VariantState",
-    "CppStd.Utilities04.templateArgumentEquivalent",
-    "CppStd.Utilities04.templateArgumentEquivalent_refl",
-    "CppStd.Utilities04.templateArgumentEquivalent_symm",
-    "CppStd.Utilities04.templateArgumentEquivalent_trans",
-    "CppStd.Utilities04.VariantSig",
-    "CppStd.Utilities04.VariantSig.alternativesDestructible",
-    "CppStd.Utilities04.VariantSig.instantiationConformance",
-    "CppStd.Utilities04.VariantSig.isStructural",
-    "CppStd.Utilities04.statusProps"
+    "CppStd.Utilities.Part04.VariantState",
+    "CppStd.Utilities.Part04.templateArgumentEquivalent",
+    "CppStd.Utilities.Part04.templateArgumentEquivalent_refl",
+    "CppStd.Utilities.Part04.templateArgumentEquivalent_symm",
+    "CppStd.Utilities.Part04.templateArgumentEquivalent_trans",
+    "CppStd.Utilities.Part04.VariantSig",
+    "CppStd.Utilities.Part04.VariantSig.alternativesDestructible",
+    "CppStd.Utilities.Part04.VariantSig.instantiationConformance",
+    "CppStd.Utilities.Part04.VariantSig.isStructural",
+    "CppStd.Utilities.Part04.statusProps"
    ],
    "gaps": "Storage layout (the contained value being nested within the variant object, no additional allocation) is not modeled beyond the abstract state."
   },
@@ -72,29 +72,29 @@
    "paragraphs": 39,
    "formalized": 39,
    "decls": [
-    "CppStd.Utilities04.VariantSig.occursExactlyOnce",
-    "CppStd.Utilities04.VariantSig.alt",
-    "CppStd.Utilities04.VariantSig.allAlts",
-    "CppStd.Utilities04.defaultCtorProps",
-    "CppStd.Utilities04.copyCtorProps",
-    "CppStd.Utilities04.moveCtorProps",
-    "CppStd.Utilities04.FunCandidates",
-    "CppStd.Utilities04.FunCandidates.built",
-    "CppStd.Utilities04.FunCandidates.selected",
-    "CppStd.Utilities04.FunCandidates.selected_spec",
-    "CppStd.Utilities04.convertingCtorProps",
-    "CppStd.Utilities04.inPlaceTypeCtorProps",
-    "CppStd.Utilities04.inPlaceIndexCtorProps",
-    "CppStd.Utilities04.initializingCtorIsConstexpr",
-    "CppStd.Utilities04.VariantState.defaultCtor",
-    "CppStd.Utilities04.VariantState.defaultCtor_ensures",
-    "CppStd.Utilities04.VariantState.copyCtor",
-    "CppStd.Utilities04.VariantState.copyCtor_index",
-    "CppStd.Utilities04.VariantState.moveCtor",
-    "CppStd.Utilities04.VariantState.moveCtor_source_index",
-    "CppStd.Utilities04.VariantState.initCtor",
-    "CppStd.Utilities04.VariantState.initCtor_ensures",
-    "CppStd.Utilities04.VariantState.initCtor_throws"
+    "CppStd.Utilities.Part04.VariantSig.occursExactlyOnce",
+    "CppStd.Utilities.Part04.VariantSig.alt",
+    "CppStd.Utilities.Part04.VariantSig.allAlts",
+    "CppStd.Utilities.Part04.defaultCtorProps",
+    "CppStd.Utilities.Part04.copyCtorProps",
+    "CppStd.Utilities.Part04.moveCtorProps",
+    "CppStd.Utilities.Part04.FunCandidates",
+    "CppStd.Utilities.Part04.FunCandidates.built",
+    "CppStd.Utilities.Part04.FunCandidates.selected",
+    "CppStd.Utilities.Part04.FunCandidates.selected_spec",
+    "CppStd.Utilities.Part04.convertingCtorProps",
+    "CppStd.Utilities.Part04.inPlaceTypeCtorProps",
+    "CppStd.Utilities.Part04.inPlaceIndexCtorProps",
+    "CppStd.Utilities.Part04.initializingCtorIsConstexpr",
+    "CppStd.Utilities.Part04.VariantState.defaultCtor",
+    "CppStd.Utilities.Part04.VariantState.defaultCtor_ensures",
+    "CppStd.Utilities.Part04.VariantState.copyCtor",
+    "CppStd.Utilities.Part04.VariantState.copyCtor_index",
+    "CppStd.Utilities.Part04.VariantState.moveCtor",
+    "CppStd.Utilities.Part04.VariantState.moveCtor_source_index",
+    "CppStd.Utilities.Part04.VariantState.initCtor",
+    "CppStd.Utilities.Part04.VariantState.initCtor_ensures",
+    "CppStd.Utilities.Part04.VariantState.initCtor_throws"
    ],
    "gaps": "Overload resolution, constructibility and the well-formedness of `Ti x[] = {std::forward<T>(t)}` are explicit parameters (Traits, FunCandidates) rather than derived from a model of the core language."
   },
@@ -103,8 +103,8 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.dtorProps",
-    "CppStd.Utilities04.VariantState.dtorDestroys"
+    "CppStd.Utilities.Part04.dtorProps",
+    "CppStd.Utilities.Part04.VariantState.dtorDestroys"
    ],
    "gaps": ""
   },
@@ -113,24 +113,24 @@
    "paragraphs": 16,
    "formalized": 16,
    "decls": [
-    "CppStd.Utilities04.FunCandidates",
-    "CppStd.Utilities04.FunCandidates.selected",
-    "CppStd.Utilities04.copyAssignProps",
-    "CppStd.Utilities04.moveAssignProps",
-    "CppStd.Utilities04.convertingAssignProps",
-    "CppStd.Utilities04.AltOps",
-    "CppStd.Utilities04.VariantState.moveAssign",
-    "CppStd.Utilities04.VariantState.moveAssign_index",
-    "CppStd.Utilities04.VariantState.moveAssign_construct_throws",
-    "CppStd.Utilities04.VariantState.moveAssign_assign_throws",
-    "CppStd.Utilities04.VariantState.CopyAssignSpec",
-    "CppStd.Utilities04.VariantState.copyAssignDirect",
-    "CppStd.Utilities04.VariantState.CopyAssignSpec.ensures",
-    "CppStd.Utilities04.VariantState.ConvertingAssignTypeChanging",
-    "CppStd.Utilities04.VariantState.ConvertingAssignSpec",
-    "CppStd.Utilities04.VariantState.convertingAssignDirect",
-    "CppStd.Utilities04.VariantState.ConvertingAssignSpec.ensures",
-    "CppStd.Utilities04.VariantState.ConvertingAssignSpec.same_alt_not_valueless"
+    "CppStd.Utilities.Part04.FunCandidates",
+    "CppStd.Utilities.Part04.FunCandidates.selected",
+    "CppStd.Utilities.Part04.copyAssignProps",
+    "CppStd.Utilities.Part04.moveAssignProps",
+    "CppStd.Utilities.Part04.convertingAssignProps",
+    "CppStd.Utilities.Part04.AltOps",
+    "CppStd.Utilities.Part04.VariantState.moveAssign",
+    "CppStd.Utilities.Part04.VariantState.moveAssign_index",
+    "CppStd.Utilities.Part04.VariantState.moveAssign_construct_throws",
+    "CppStd.Utilities.Part04.VariantState.moveAssign_assign_throws",
+    "CppStd.Utilities.Part04.VariantState.CopyAssignSpec",
+    "CppStd.Utilities.Part04.VariantState.copyAssignDirect",
+    "CppStd.Utilities.Part04.VariantState.CopyAssignSpec.ensures",
+    "CppStd.Utilities.Part04.VariantState.ConvertingAssignTypeChanging",
+    "CppStd.Utilities.Part04.VariantState.ConvertingAssignSpec",
+    "CppStd.Utilities.Part04.VariantState.convertingAssignDirect",
+    "CppStd.Utilities.Part04.VariantState.ConvertingAssignSpec.ensures",
+    "CppStd.Utilities.Part04.VariantState.ConvertingAssignSpec.same_alt_not_valueless"
    ],
    "gaps": ""
   },
@@ -139,16 +139,16 @@
    "paragraphs": 18,
    "formalized": 18,
    "decls": [
-    "CppStd.Utilities04.VariantSig.occursExactlyOnce",
-    "CppStd.Utilities04.VariantSig.indexOf",
-    "CppStd.Utilities04.emplaceTypeProps",
-    "CppStd.Utilities04.emplaceIndexProps",
-    "CppStd.Utilities04.emplaceType_participates_iff",
-    "CppStd.Utilities04.VariantState.EmplaceSpec",
-    "CppStd.Utilities04.VariantState.emplace",
-    "CppStd.Utilities04.VariantState.emplace_spec",
-    "CppStd.Utilities04.VariantState.EmplaceSpec.ensures",
-    "CppStd.Utilities04.VariantState.EmplaceSpec.throws"
+    "CppStd.Utilities.Part04.VariantSig.occursExactlyOnce",
+    "CppStd.Utilities.Part04.VariantSig.indexOf",
+    "CppStd.Utilities.Part04.emplaceTypeProps",
+    "CppStd.Utilities.Part04.emplaceIndexProps",
+    "CppStd.Utilities.Part04.emplaceType_participates_iff",
+    "CppStd.Utilities.Part04.VariantState.EmplaceSpec",
+    "CppStd.Utilities.Part04.VariantState.emplace",
+    "CppStd.Utilities.Part04.VariantState.emplace_spec",
+    "CppStd.Utilities.Part04.VariantState.EmplaceSpec.ensures",
+    "CppStd.Utilities.Part04.VariantState.EmplaceSpec.throws"
    ],
    "gaps": ""
   },
@@ -157,13 +157,13 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities04.VariantState.valuelessByException",
-    "CppStd.Utilities04.VariantState.index",
-    "CppStd.Utilities04.VariantState.valueless_false_iff",
-    "CppStd.Utilities04.VariantState.index_eq_npos_iff",
-    "CppStd.Utilities04.VariantState.index_lt",
-    "CppStd.Utilities04.statusProps",
-    "CppStd.Utilities04.VariantState.emplace"
+    "CppStd.Utilities.Part04.VariantState.valuelessByException",
+    "CppStd.Utilities.Part04.VariantState.index",
+    "CppStd.Utilities.Part04.VariantState.valueless_false_iff",
+    "CppStd.Utilities.Part04.VariantState.index_eq_npos_iff",
+    "CppStd.Utilities.Part04.VariantState.index_lt",
+    "CppStd.Utilities.Part04.statusProps",
+    "CppStd.Utilities.Part04.VariantState.emplace"
    ],
    "gaps": ""
   },
@@ -172,12 +172,12 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Utilities04.swapProps",
-    "CppStd.Utilities04.AltOps",
-    "CppStd.Utilities04.VariantState.swapBehavior",
-    "CppStd.Utilities04.VariantState.SwapSpec",
-    "CppStd.Utilities04.VariantState.SwapSpec.exchanges",
-    "CppStd.Utilities04.nonmemberSwap_mandates"
+    "CppStd.Utilities.Part04.swapProps",
+    "CppStd.Utilities.Part04.AltOps",
+    "CppStd.Utilities.Part04.VariantState.swapBehavior",
+    "CppStd.Utilities.Part04.VariantState.SwapSpec",
+    "CppStd.Utilities.Part04.VariantState.SwapSpec.exchanges",
+    "CppStd.Utilities.Part04.nonmemberSwap_mandates"
    ],
    "gaps": ""
   },
@@ -186,13 +186,13 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Utilities04.HelperArg",
-    "CppStd.Utilities04.variantSize",
-    "CppStd.Utilities04.variantSize_const",
-    "CppStd.Utilities04.variantAlternativeConformance",
-    "CppStd.Utilities04.variantAlternative",
-    "CppStd.Utilities04.variantAlternative_const",
-    "CppStd.Utilities04.variantAlternative_isSome_iff"
+    "CppStd.Utilities.Part04.HelperArg",
+    "CppStd.Utilities.Part04.variantSize",
+    "CppStd.Utilities.Part04.variantSize_const",
+    "CppStd.Utilities.Part04.variantAlternativeConformance",
+    "CppStd.Utilities.Part04.variantAlternative",
+    "CppStd.Utilities.Part04.variantAlternative_const",
+    "CppStd.Utilities.Part04.variantAlternative_isSome_iff"
    ],
    "gaps": ""
   },
@@ -201,23 +201,23 @@
    "paragraphs": 13,
    "formalized": 13,
    "decls": [
-    "CppStd.Utilities04.variantSynopsis_freestandingDeleted",
-    "CppStd.Utilities04.VariantSig.occursExactlyOnce",
-    "CppStd.Utilities04.VariantSig.indexOf",
-    "CppStd.Utilities04.byTypeAccessProps",
-    "CppStd.Utilities04.byIndexAccessProps",
-    "CppStd.Utilities04.VariantState.GET",
-    "CppStd.Utilities04.VariantState.GETBehavior",
-    "CppStd.Utilities04.VariantState.get",
-    "CppStd.Utilities04.VariantState.get_eq_GET",
-    "CppStd.Utilities04.VariantState.get_throws_iff",
-    "CppStd.Utilities04.VariantState.getIf",
-    "CppStd.Utilities04.VariantState.getIf_eq_get",
-    "CppStd.Utilities04.VariantState.getIf_null",
-    "CppStd.Utilities04.holdsAlternative",
-    "CppStd.Utilities04.getByType",
-    "CppStd.Utilities04.getIfByType",
-    "CppStd.Utilities04.holdsAlternative_iff"
+    "CppStd.Utilities.Part04.variantSynopsis_freestandingDeleted",
+    "CppStd.Utilities.Part04.VariantSig.occursExactlyOnce",
+    "CppStd.Utilities.Part04.VariantSig.indexOf",
+    "CppStd.Utilities.Part04.byTypeAccessProps",
+    "CppStd.Utilities.Part04.byIndexAccessProps",
+    "CppStd.Utilities.Part04.VariantState.GET",
+    "CppStd.Utilities.Part04.VariantState.GETBehavior",
+    "CppStd.Utilities.Part04.VariantState.get",
+    "CppStd.Utilities.Part04.VariantState.get_eq_GET",
+    "CppStd.Utilities.Part04.VariantState.get_throws_iff",
+    "CppStd.Utilities.Part04.VariantState.getIf",
+    "CppStd.Utilities.Part04.VariantState.getIf_eq_get",
+    "CppStd.Utilities.Part04.VariantState.getIf_null",
+    "CppStd.Utilities.Part04.holdsAlternative",
+    "CppStd.Utilities.Part04.getByType",
+    "CppStd.Utilities.Part04.getIfByType",
+    "CppStd.Utilities.Part04.holdsAlternative_iff"
    ],
    "gaps": ""
   },
@@ -226,26 +226,26 @@
    "paragraphs": 13,
    "formalized": 13,
    "decls": [
-    "CppStd.Utilities04.AltCmp",
-    "CppStd.Utilities04.relopProps",
-    "CppStd.Utilities04.threeWayProps",
-    "CppStd.Utilities04.VariantState.eq",
-    "CppStd.Utilities04.VariantState.ne",
-    "CppStd.Utilities04.VariantState.lt",
-    "CppStd.Utilities04.VariantState.gt",
-    "CppStd.Utilities04.VariantState.le",
-    "CppStd.Utilities04.VariantState.ge",
-    "CppStd.Utilities04.VariantState.threeWay",
-    "CppStd.Utilities04.VariantState.ne_eq_not_eq",
-    "CppStd.Utilities04.VariantState.gt_eq_lt_swap",
-    "CppStd.Utilities04.VariantState.ge_eq_le_swap",
-    "CppStd.Utilities04.VariantState.le_eq_not_lt_swap",
-    "CppStd.Utilities04.VariantState.eq_refl",
-    "CppStd.Utilities04.VariantState.eq_symm",
-    "CppStd.Utilities04.VariantState.lt_irrefl",
-    "CppStd.Utilities04.VariantState.lt_trans",
-    "CppStd.Utilities04.VariantState.threeWay_equivalent_iff",
-    "CppStd.Utilities04.VariantState.threeWay_less_iff"
+    "CppStd.Utilities.Part04.AltCmp",
+    "CppStd.Utilities.Part04.relopProps",
+    "CppStd.Utilities.Part04.threeWayProps",
+    "CppStd.Utilities.Part04.VariantState.eq",
+    "CppStd.Utilities.Part04.VariantState.ne",
+    "CppStd.Utilities.Part04.VariantState.lt",
+    "CppStd.Utilities.Part04.VariantState.gt",
+    "CppStd.Utilities.Part04.VariantState.le",
+    "CppStd.Utilities.Part04.VariantState.ge",
+    "CppStd.Utilities.Part04.VariantState.threeWay",
+    "CppStd.Utilities.Part04.VariantState.ne_eq_not_eq",
+    "CppStd.Utilities.Part04.VariantState.gt_eq_lt_swap",
+    "CppStd.Utilities.Part04.VariantState.ge_eq_le_swap",
+    "CppStd.Utilities.Part04.VariantState.le_eq_not_lt_swap",
+    "CppStd.Utilities.Part04.VariantState.eq_refl",
+    "CppStd.Utilities.Part04.VariantState.eq_symm",
+    "CppStd.Utilities.Part04.VariantState.lt_irrefl",
+    "CppStd.Utilities.Part04.VariantState.lt_trans",
+    "CppStd.Utilities.Part04.VariantState.threeWay_equivalent_iff",
+    "CppStd.Utilities.Part04.VariantState.threeWay_less_iff"
    ],
    "gaps": "The return type common_comparison_category_t<...> of operator<=> is not computed; results use a single four-valued comparison type."
   },
@@ -254,27 +254,27 @@
    "paragraphs": 13,
    "formalized": 13,
    "decls": [
-    "CppStd.Utilities04.RefKind",
-    "CppStd.Utilities04.VisitArg",
-    "CppStd.Utilities04.asVariant",
-    "CppStd.Utilities04.visitProps",
-    "CppStd.Utilities04.validPack",
-    "CppStd.Utilities04.allValidPacks",
-    "CppStd.Utilities04.mem_allValidPacks",
-    "CppStd.Utilities04.length_allValidPacks",
-    "CppStd.Utilities04.visitMandates",
-    "CppStd.Utilities04.visitConformance",
-    "CppStd.Utilities04.visitReturnType",
-    "CppStd.Utilities04.visit",
-    "CppStd.Utilities04.visit_throws_iff",
-    "CppStd.Utilities04.visitComplexity",
-    "CppStd.Utilities04.VariantState.visit1",
-    "CppStd.Utilities04.VariantState.visit2",
-    "CppStd.Utilities04.VariantState.visit1_eq_get",
-    "CppStd.Utilities04.VariantState.visit1_throws_iff",
-    "CppStd.Utilities04.VariantState.memberVisit",
-    "CppStd.Utilities04.memberVisitV",
-    "CppStd.Utilities04.memberVisitProps"
+    "CppStd.Utilities.Part04.RefKind",
+    "CppStd.Utilities.Part04.VisitArg",
+    "CppStd.Utilities.Part04.asVariant",
+    "CppStd.Utilities.Part04.visitProps",
+    "CppStd.Utilities.Part04.validPack",
+    "CppStd.Utilities.Part04.allValidPacks",
+    "CppStd.Utilities.Part04.mem_allValidPacks",
+    "CppStd.Utilities.Part04.length_allValidPacks",
+    "CppStd.Utilities.Part04.visitMandates",
+    "CppStd.Utilities.Part04.visitConformance",
+    "CppStd.Utilities.Part04.visitReturnType",
+    "CppStd.Utilities.Part04.visit",
+    "CppStd.Utilities.Part04.visit_throws_iff",
+    "CppStd.Utilities.Part04.visitComplexity",
+    "CppStd.Utilities.Part04.VariantState.visit1",
+    "CppStd.Utilities.Part04.VariantState.visit2",
+    "CppStd.Utilities.Part04.VariantState.visit1_eq_get",
+    "CppStd.Utilities.Part04.VariantState.visit1_throws_iff",
+    "CppStd.Utilities.Part04.VariantState.memberVisit",
+    "CppStd.Utilities.Part04.memberVisitV",
+    "CppStd.Utilities.Part04.memberVisitProps"
    ],
    "gaps": "INVOKE/INVOKE<R> expression validity and type are parameters ([func.require] is outside this unit)."
   },
@@ -283,8 +283,8 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities04.Monostate",
-    "CppStd.Utilities04.monostate_first_default_constructible"
+    "CppStd.Utilities.Part04.Monostate",
+    "CppStd.Utilities.Part04.monostate_first_default_constructible"
    ],
    "gaps": ""
   },
@@ -293,9 +293,9 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities04.Monostate.eq",
-    "CppStd.Utilities04.Monostate.cmp",
-    "CppStd.Utilities04.Monostate.all_eq"
+    "CppStd.Utilities.Part04.Monostate.eq",
+    "CppStd.Utilities.Part04.Monostate.cmp",
+    "CppStd.Utilities.Part04.Monostate.all_eq"
    ],
    "gaps": ""
   },
@@ -304,9 +304,9 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities04.nonmemberSwapProps",
-    "CppStd.Utilities04.NonmemberSwapSpec",
-    "CppStd.Utilities04.nonmemberSwap_mandates"
+    "CppStd.Utilities.Part04.nonmemberSwapProps",
+    "CppStd.Utilities.Part04.NonmemberSwapSpec",
+    "CppStd.Utilities.Part04.nonmemberSwap_mandates"
    ],
    "gaps": ""
   },
@@ -315,12 +315,12 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.LibException",
-    "CppStd.Utilities04.LibException.base",
-    "CppStd.Utilities04.ConstexprWhat",
-    "CppStd.Utilities04.throwsBadVariantAccess",
-    "CppStd.Utilities04.BadVariantAccessImpl",
-    "CppStd.Utilities04.badVariantAccessWhatProps"
+    "CppStd.Utilities.Part04.LibException",
+    "CppStd.Utilities.Part04.LibException.base",
+    "CppStd.Utilities.Part04.ConstexprWhat",
+    "CppStd.Utilities.Part04.throwsBadVariantAccess",
+    "CppStd.Utilities.Part04.BadVariantAccessImpl",
+    "CppStd.Utilities.Part04.badVariantAccessWhatProps"
    ],
    "gaps": ""
   },
@@ -329,9 +329,9 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.VariantHashEnv",
-    "CppStd.Utilities04.hashCallNoexceptGuaranteed",
-    "CppStd.Utilities04.VariantHashEnv.monostate_variant_enabled"
+    "CppStd.Utilities.Part04.VariantHashEnv",
+    "CppStd.Utilities.Part04.hashCallNoexceptGuaranteed",
+    "CppStd.Utilities.Part04.VariantHashEnv.monostate_variant_enabled"
    ],
    "gaps": "Only enablement and the withdrawn noexcept guarantee are captured; hash values are not modeled."
   },
@@ -340,8 +340,8 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.Traits",
-    "CppStd.Utilities04.AnyState"
+    "CppStd.Utilities.Part04.Traits",
+    "CppStd.Utilities.Part04.AnyState"
    ],
    "gaps": ""
   },
@@ -350,8 +350,8 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.AnyState",
-    "CppStd.Utilities04.exX5"
+    "CppStd.Utilities.Part04.AnyState",
+    "CppStd.Utilities.Part04.exX5"
    ],
    "gaps": "Paragraph 2 is a note; it has no named declaration and is captured by an example check (5 held as int is not accessible as double or string)."
   },
@@ -360,11 +360,11 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.HeaderItemStatus",
-    "CppStd.Utilities04.anySynopsis",
-    "CppStd.Utilities04.anySynopsisIncludes",
-    "CppStd.Utilities04.anySynopsis_noexcept",
-    "CppStd.Utilities04.anySynopsis_hosted"
+    "CppStd.Utilities.Part04.HeaderItemStatus",
+    "CppStd.Utilities.Part04.anySynopsis",
+    "CppStd.Utilities.Part04.anySynopsisIncludes",
+    "CppStd.Utilities.Part04.anySynopsis_noexcept",
+    "CppStd.Utilities.Part04.anySynopsis_hosted"
    ],
    "gaps": ""
   },
@@ -373,12 +373,12 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.badAnyCast_base",
-    "CppStd.Utilities04.BadAnyCastImpl",
-    "CppStd.Utilities04.badAnyCastWhatProps",
-    "CppStd.Utilities04.anyCast_error",
-    "CppStd.Utilities04.LibException",
-    "CppStd.Utilities04.LibException.base"
+    "CppStd.Utilities.Part04.badAnyCast_base",
+    "CppStd.Utilities.Part04.BadAnyCastImpl",
+    "CppStd.Utilities.Part04.badAnyCastWhatProps",
+    "CppStd.Utilities.Part04.anyCast_error",
+    "CppStd.Utilities.Part04.LibException",
+    "CppStd.Utilities.Part04.LibException.base"
    ],
    "gaps": ""
   },
@@ -387,8 +387,8 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.AnyState",
-    "CppStd.Utilities04.AnyOps"
+    "CppStd.Utilities.Part04.AnyState",
+    "CppStd.Utilities.Part04.AnyOps"
    ],
    "gaps": ""
   },
@@ -397,14 +397,14 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities04.AnyState",
-    "CppStd.Utilities04.AnyState.Equivalent",
-    "CppStd.Utilities04.AnyState.Equivalent.refl",
-    "CppStd.Utilities04.AnyState.Equivalent.symm",
-    "CppStd.Utilities04.AnyState.Equivalent.trans",
-    "CppStd.Utilities04.AnyStorageImpl",
-    "CppStd.Utilities04.AnyStorageImpl.not_inline",
-    "CppStd.Utilities04.anyCastPtr_typeSafe"
+    "CppStd.Utilities.Part04.AnyState",
+    "CppStd.Utilities.Part04.AnyState.Equivalent",
+    "CppStd.Utilities.Part04.AnyState.Equivalent.refl",
+    "CppStd.Utilities.Part04.AnyState.Equivalent.symm",
+    "CppStd.Utilities.Part04.AnyState.Equivalent.trans",
+    "CppStd.Utilities.Part04.AnyStorageImpl",
+    "CppStd.Utilities.Part04.AnyStorageImpl.not_inline",
+    "CppStd.Utilities.Part04.anyCastPtr_typeSafe"
    ],
    "gaps": "The recommendation to avoid dynamic allocation for small values is non-binding and only its normative restriction is a constraint."
   },
@@ -413,27 +413,27 @@
    "paragraphs": 22,
    "formalized": 22,
    "decls": [
-    "CppStd.Utilities04.anyDefaultCtorProps",
-    "CppStd.Utilities04.anyCopyCtorProps",
-    "CppStd.Utilities04.anyMoveCtorProps",
-    "CppStd.Utilities04.anyValueCtorProps",
-    "CppStd.Utilities04.anyInPlaceProps",
-    "CppStd.Utilities04.anyVTPrecondition",
-    "CppStd.Utilities04.anyValueAssign_of_valueCtor",
-    "CppStd.Utilities04.AnyOps",
-    "CppStd.Utilities04.AnyState.defaultCtor",
-    "CppStd.Utilities04.AnyState.defaultCtor_ensures",
-    "CppStd.Utilities04.AnyState.initCtor",
-    "CppStd.Utilities04.AnyState.initCtor_ensures",
-    "CppStd.Utilities04.AnyState.initCtor_throws",
-    "CppStd.Utilities04.AnyState.copyCtor",
-    "CppStd.Utilities04.AnyState.copyCtor_type",
-    "CppStd.Utilities04.AnyState.copyCtor_equivalent",
-    "CppStd.Utilities04.AnyState.MoveCtorSpec",
-    "CppStd.Utilities04.AnyState.moveCtorBehavior",
-    "CppStd.Utilities04.AnyState.MoveCtorSpec.type_eq",
-    "CppStd.Utilities04.AnyState.MoveCtorSpec.equivalent",
-    "CppStd.Utilities04.AnyState.dtorDestroys"
+    "CppStd.Utilities.Part04.anyDefaultCtorProps",
+    "CppStd.Utilities.Part04.anyCopyCtorProps",
+    "CppStd.Utilities.Part04.anyMoveCtorProps",
+    "CppStd.Utilities.Part04.anyValueCtorProps",
+    "CppStd.Utilities.Part04.anyInPlaceProps",
+    "CppStd.Utilities.Part04.anyVTPrecondition",
+    "CppStd.Utilities.Part04.anyValueAssign_of_valueCtor",
+    "CppStd.Utilities.Part04.AnyOps",
+    "CppStd.Utilities.Part04.AnyState.defaultCtor",
+    "CppStd.Utilities.Part04.AnyState.defaultCtor_ensures",
+    "CppStd.Utilities.Part04.AnyState.initCtor",
+    "CppStd.Utilities.Part04.AnyState.initCtor_ensures",
+    "CppStd.Utilities.Part04.AnyState.initCtor_throws",
+    "CppStd.Utilities.Part04.AnyState.copyCtor",
+    "CppStd.Utilities.Part04.AnyState.copyCtor_type",
+    "CppStd.Utilities.Part04.AnyState.copyCtor_equivalent",
+    "CppStd.Utilities.Part04.AnyState.MoveCtorSpec",
+    "CppStd.Utilities.Part04.AnyState.moveCtorBehavior",
+    "CppStd.Utilities.Part04.AnyState.MoveCtorSpec.type_eq",
+    "CppStd.Utilities.Part04.AnyState.MoveCtorSpec.equivalent",
+    "CppStd.Utilities.Part04.AnyState.dtorDestroys"
    ],
    "gaps": "Cpp17CopyConstructible conformance of VT is a parameter predicate; the moved-from state of `other` is left unconstrained."
   },
@@ -442,18 +442,18 @@
    "paragraphs": 12,
    "formalized": 12,
    "decls": [
-    "CppStd.Utilities04.anyVTPrecondition",
-    "CppStd.Utilities04.anyCopyAssignProps",
-    "CppStd.Utilities04.anyMoveAssignProps",
-    "CppStd.Utilities04.anyValueAssignProps",
-    "CppStd.Utilities04.anyValueAssign_of_valueCtor",
-    "CppStd.Utilities04.AnyState.copyAssign",
-    "CppStd.Utilities04.AnyState.copyAssign_throws",
-    "CppStd.Utilities04.AnyState.copyAssign_type",
-    "CppStd.Utilities04.AnyState.MoveAssignSpec",
-    "CppStd.Utilities04.AnyState.MoveAssignSpec.ensures",
-    "CppStd.Utilities04.AnyState.valueAssign",
-    "CppStd.Utilities04.AnyState.valueAssign_spec"
+    "CppStd.Utilities.Part04.anyVTPrecondition",
+    "CppStd.Utilities.Part04.anyCopyAssignProps",
+    "CppStd.Utilities.Part04.anyMoveAssignProps",
+    "CppStd.Utilities.Part04.anyValueAssignProps",
+    "CppStd.Utilities.Part04.anyValueAssign_of_valueCtor",
+    "CppStd.Utilities.Part04.AnyState.copyAssign",
+    "CppStd.Utilities.Part04.AnyState.copyAssign_throws",
+    "CppStd.Utilities.Part04.AnyState.copyAssign_type",
+    "CppStd.Utilities.Part04.AnyState.MoveAssignSpec",
+    "CppStd.Utilities.Part04.AnyState.MoveAssignSpec.ensures",
+    "CppStd.Utilities.Part04.AnyState.valueAssign",
+    "CppStd.Utilities.Part04.AnyState.valueAssign_spec"
    ],
    "gaps": ""
   },
@@ -462,17 +462,17 @@
    "paragraphs": 19,
    "formalized": 19,
    "decls": [
-    "CppStd.Utilities04.anyInPlaceProps",
-    "CppStd.Utilities04.anyVTPrecondition",
-    "CppStd.Utilities04.anyNoexceptMemberProps",
-    "CppStd.Utilities04.AnyState.reset",
-    "CppStd.Utilities04.AnyState.reset_ensures",
-    "CppStd.Utilities04.AnyState.reset_destroys",
-    "CppStd.Utilities04.AnyState.swap",
-    "CppStd.Utilities04.AnyState.swap_swap",
-    "CppStd.Utilities04.AnyState.emplace",
-    "CppStd.Utilities04.AnyState.emplace_ensures",
-    "CppStd.Utilities04.AnyState.emplace_throws"
+    "CppStd.Utilities.Part04.anyInPlaceProps",
+    "CppStd.Utilities.Part04.anyVTPrecondition",
+    "CppStd.Utilities.Part04.anyNoexceptMemberProps",
+    "CppStd.Utilities.Part04.AnyState.reset",
+    "CppStd.Utilities.Part04.AnyState.reset_ensures",
+    "CppStd.Utilities.Part04.AnyState.reset_destroys",
+    "CppStd.Utilities.Part04.AnyState.swap",
+    "CppStd.Utilities.Part04.AnyState.swap_swap",
+    "CppStd.Utilities.Part04.AnyState.emplace",
+    "CppStd.Utilities.Part04.AnyState.emplace_ensures",
+    "CppStd.Utilities.Part04.AnyState.emplace_throws"
    ],
    "gaps": ""
   },
@@ -481,11 +481,11 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Utilities04.anyNoexceptMemberProps",
-    "CppStd.Utilities04.AnyState.hasValue",
-    "CppStd.Utilities04.AnyState.type",
-    "CppStd.Utilities04.AnyState.type_eq_void_iff",
-    "CppStd.Utilities04.anyCastPtr_isSome_iff"
+    "CppStd.Utilities.Part04.anyNoexceptMemberProps",
+    "CppStd.Utilities.Part04.AnyState.hasValue",
+    "CppStd.Utilities.Part04.AnyState.type",
+    "CppStd.Utilities.Part04.AnyState.type_eq_void_iff",
+    "CppStd.Utilities.Part04.anyCastPtr_isSome_iff"
    ],
    "gaps": ""
   },
@@ -494,20 +494,20 @@
    "paragraphs": 11,
    "formalized": 11,
    "decls": [
-    "CppStd.Utilities04.anyNoexceptMemberProps",
-    "CppStd.Utilities04.anySwap",
-    "CppStd.Utilities04.makeAny",
-    "CppStd.Utilities04.makeAnyConformance",
-    "CppStd.Utilities04.anyCastPtr",
-    "CppStd.Utilities04.anyCastPtrProps",
-    "CppStd.Utilities04.anyCastPtr_isSome_iff",
-    "CppStd.Utilities04.AnyCastOverload",
-    "CppStd.Utilities04.anyCastProps",
-    "CppStd.Utilities04.anyCast",
-    "CppStd.Utilities04.anyCast_throws_iff",
-    "CppStd.Utilities04.anyCast_ok_iff",
-    "CppStd.Utilities04.ExTy",
-    "CppStd.Utilities04.exIsString"
+    "CppStd.Utilities.Part04.anyNoexceptMemberProps",
+    "CppStd.Utilities.Part04.anySwap",
+    "CppStd.Utilities.Part04.makeAny",
+    "CppStd.Utilities.Part04.makeAnyConformance",
+    "CppStd.Utilities.Part04.anyCastPtr",
+    "CppStd.Utilities.Part04.anyCastPtrProps",
+    "CppStd.Utilities.Part04.anyCastPtr_isSome_iff",
+    "CppStd.Utilities.Part04.AnyCastOverload",
+    "CppStd.Utilities.Part04.anyCastProps",
+    "CppStd.Utilities.Part04.anyCast",
+    "CppStd.Utilities.Part04.anyCast_throws_iff",
+    "CppStd.Utilities.Part04.anyCast_ok_iff",
+    "CppStd.Utilities.Part04.ExTy",
+    "CppStd.Utilities.Part04.exIsString"
    ],
    "gaps": "static_cast<T> of the contained object is a parameter function; reference identity (writing through any_cast<T&>) is modeled only as state replacement."
   },
@@ -516,8 +516,8 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.Traits",
-    "CppStd.Utilities04.ExpectedState"
+    "CppStd.Utilities.Part04.Traits",
+    "CppStd.Utilities.Part04.ExpectedState"
    ],
    "gaps": ""
   },
@@ -526,9 +526,9 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities04.ExpectedState",
-    "CppStd.Utilities04.ExpectedState.hasValue",
-    "CppStd.Utilities04.ExpectedState.holds_one"
+    "CppStd.Utilities.Part04.ExpectedState",
+    "CppStd.Utilities.Part04.ExpectedState.hasValue",
+    "CppStd.Utilities.Part04.ExpectedState.holds_one"
    ],
    "gaps": ""
   },
@@ -537,9 +537,9 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.UnexpectT",
-    "CppStd.Utilities04.unexpect",
-    "CppStd.Utilities04.expectedSynopsis"
+    "CppStd.Utilities.Part04.UnexpectT",
+    "CppStd.Utilities.Part04.unexpect",
+    "CppStd.Utilities.Part04.expectedSynopsis"
    ],
    "gaps": "Declarations of expected<T,E> and its void specialization are listed but specified outside this unit."
   },
@@ -548,7 +548,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Utilities04.Unexpected"
+    "CppStd.Utilities.Part04.Unexpected"
    ],
    "gaps": ""
   },
@@ -557,12 +557,12 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.Unexpected",
-    "CppStd.Utilities04.UnexpectedArg",
-    "CppStd.Utilities04.unexpectedInstantiationConformance",
-    "CppStd.Utilities04.unexpectedInstantiation_wellFormed_iff",
-    "CppStd.Utilities04.unexpectedDeduce",
-    "CppStd.Utilities04.unexpectedDefaultedProps"
+    "CppStd.Utilities.Part04.Unexpected",
+    "CppStd.Utilities.Part04.UnexpectedArg",
+    "CppStd.Utilities.Part04.unexpectedInstantiationConformance",
+    "CppStd.Utilities.Part04.unexpectedInstantiation_wellFormed_iff",
+    "CppStd.Utilities.Part04.unexpectedDeduce",
+    "CppStd.Utilities.Part04.unexpectedDefaultedProps"
    ],
    "gaps": "Defaulted copy/move members are captured only by their deletedness condition."
   },
@@ -571,11 +571,11 @@
    "paragraphs": 9,
    "formalized": 9,
    "decls": [
-    "CppStd.Utilities04.unexpectedValueCtorProps",
-    "CppStd.Utilities04.unexpectedInPlaceCtorProps",
-    "CppStd.Utilities04.Unexpected.ctor",
-    "CppStd.Utilities04.Unexpected.ctor_ok",
-    "CppStd.Utilities04.Unexpected.ctor_throws"
+    "CppStd.Utilities.Part04.unexpectedValueCtorProps",
+    "CppStd.Utilities.Part04.unexpectedInPlaceCtorProps",
+    "CppStd.Utilities.Part04.Unexpected.ctor",
+    "CppStd.Utilities.Part04.Unexpected.ctor_ok",
+    "CppStd.Utilities.Part04.Unexpected.ctor_throws"
    ],
    "gaps": ""
   },
@@ -584,11 +584,11 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.RefKind",
-    "CppStd.Utilities04.errorAccessor",
-    "CppStd.Utilities04.Unexpected.error",
-    "CppStd.Utilities04.errorAccessorProps",
-    "CppStd.Utilities04.Unexpected.error_spec"
+    "CppStd.Utilities.Part04.RefKind",
+    "CppStd.Utilities.Part04.errorAccessor",
+    "CppStd.Utilities.Part04.Unexpected.error",
+    "CppStd.Utilities.Part04.errorAccessorProps",
+    "CppStd.Utilities.Part04.Unexpected.error_spec"
    ],
    "gaps": ""
   },
@@ -597,12 +597,12 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Utilities04.unexpectedSwapProps",
-    "CppStd.Utilities04.Unexpected.swap",
-    "CppStd.Utilities04.unexpectedFriendSwapProps",
-    "CppStd.Utilities04.Unexpected.friendSwap",
-    "CppStd.Utilities04.unexpectedFriendSwap_mandates",
-    "CppStd.Utilities04.Unexpected.swap_exchanges"
+    "CppStd.Utilities.Part04.unexpectedSwapProps",
+    "CppStd.Utilities.Part04.Unexpected.swap",
+    "CppStd.Utilities.Part04.unexpectedFriendSwapProps",
+    "CppStd.Utilities.Part04.Unexpected.friendSwap",
+    "CppStd.Utilities.Part04.unexpectedFriendSwap_mandates",
+    "CppStd.Utilities.Part04.Unexpected.swap_exchanges"
    ],
    "gaps": ""
   },
@@ -611,9 +611,9 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Utilities04.unexpectedEqConformance",
-    "CppStd.Utilities04.Unexpected.eq",
-    "CppStd.Utilities04.Unexpected.eq_iff"
+    "CppStd.Utilities.Part04.unexpectedEqConformance",
+    "CppStd.Utilities.Part04.Unexpected.eq",
+    "CppStd.Utilities.Part04.Unexpected.eq_iff"
    ],
    "gaps": ""
   },
@@ -622,24 +622,24 @@
    "paragraphs": 5,
    "formalized": 5,
    "decls": [
-    "CppStd.Utilities04.LibException",
-    "CppStd.Utilities04.LibException.base",
-    "CppStd.Utilities04.ConstexprWhat",
-    "CppStd.Utilities04.RefKind",
-    "CppStd.Utilities04.ExpectedState.hasValue",
-    "CppStd.Utilities04.errorAccessor",
-    "CppStd.Utilities04.errorAccessorProps",
-    "CppStd.Utilities04.BadExpectedAccess",
-    "CppStd.Utilities04.BadExpectedAccess.ctor",
-    "CppStd.Utilities04.badExpectedAccessCtorProps",
-    "CppStd.Utilities04.BadExpectedAccess.error",
-    "CppStd.Utilities04.BadExpectedAccess.error_ctor",
-    "CppStd.Utilities04.ExpectedState.checkedValue",
-    "CppStd.Utilities04.ExpectedState.checkedValue_throws_iff",
-    "CppStd.Utilities04.badExpectedAccess_base",
-    "CppStd.Utilities04.BadExpectedAccessImpl",
-    "CppStd.Utilities04.badExpectedAccessWhatProps",
-    "CppStd.Utilities04.badExpectedAccess_caught"
+    "CppStd.Utilities.Part04.LibException",
+    "CppStd.Utilities.Part04.LibException.base",
+    "CppStd.Utilities.Part04.ConstexprWhat",
+    "CppStd.Utilities.Part04.RefKind",
+    "CppStd.Utilities.Part04.ExpectedState.hasValue",
+    "CppStd.Utilities.Part04.errorAccessor",
+    "CppStd.Utilities.Part04.errorAccessorProps",
+    "CppStd.Utilities.Part04.BadExpectedAccess",
+    "CppStd.Utilities.Part04.BadExpectedAccess.ctor",
+    "CppStd.Utilities.Part04.badExpectedAccessCtorProps",
+    "CppStd.Utilities.Part04.BadExpectedAccess.error",
+    "CppStd.Utilities.Part04.BadExpectedAccess.error_ctor",
+    "CppStd.Utilities.Part04.ExpectedState.checkedValue",
+    "CppStd.Utilities.Part04.ExpectedState.checkedValue_throws_iff",
+    "CppStd.Utilities.Part04.badExpectedAccess_base",
+    "CppStd.Utilities.Part04.BadExpectedAccessImpl",
+    "CppStd.Utilities.Part04.badExpectedAccessWhatProps",
+    "CppStd.Utilities.Part04.badExpectedAccess_caught"
    ],
    "gaps": ""
   },
@@ -648,17 +648,17 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Utilities04.LibException",
-    "CppStd.Utilities04.LibException.base",
-    "CppStd.Utilities04.ConstexprWhat",
-    "CppStd.Utilities04.badExpectedAccessWhatProps",
-    "CppStd.Utilities04.badExpectedAccessVoid_base",
-    "CppStd.Utilities04.BadExpectedAccessVoidMember.access",
-    "CppStd.Utilities04.BadExpectedAccessVoidMember.props",
-    "CppStd.Utilities04.BadExpectedAccessVoidMember.accessible",
-    "CppStd.Utilities04.BadExpectedAccessVoidImpl",
-    "CppStd.Utilities04.badExpectedAccess_caught",
-    "CppStd.Utilities04.unitLabels"
+    "CppStd.Utilities.Part04.LibException",
+    "CppStd.Utilities.Part04.LibException.base",
+    "CppStd.Utilities.Part04.ConstexprWhat",
+    "CppStd.Utilities.Part04.badExpectedAccessWhatProps",
+    "CppStd.Utilities.Part04.badExpectedAccessVoid_base",
+    "CppStd.Utilities.Part04.BadExpectedAccessVoidMember.access",
+    "CppStd.Utilities.Part04.BadExpectedAccessVoidMember.props",
+    "CppStd.Utilities.Part04.BadExpectedAccessVoidMember.accessible",
+    "CppStd.Utilities.Part04.BadExpectedAccessVoidImpl",
+    "CppStd.Utilities.Part04.badExpectedAccess_caught",
+    "CppStd.Utilities.Part04.unitLabels"
    ],
    "gaps": ""
   }

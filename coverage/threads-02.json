@@ -1,6 +1,6 @@
 {
  "unit": "threads-02",
- "module": "Threads02",
+ "module": "Threads.Part02",
  "source": "threads.tex lines 2595-4671",
  "labels": [
   {
@@ -63,7 +63,7 @@
    "decls": [
     "atomic_ref"
    ],
-   "gaps": "Synopsis captured in Threads02.RefGeneral (AtomicRef with referenced object, lifetime and operations)."
+   "gaps": "Synopsis captured in Threads.Part02.RefGeneral (AtomicRef with referenced object, lifetime and operations)."
   },
   {
    "label": "atomics.ref.generic.general",

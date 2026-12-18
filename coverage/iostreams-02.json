@@ -1,13 +1,13 @@
 {
  "unit": "iostreams-02",
- "module": "CppStd.U.Iostreams02",
+ "module": "CppStd.Iostreams.Part02",
  "labels": [
   {
    "label": "iostreams.base",
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Iostreams02.baseClauseSummary"
+    "CppStd.Iostreams.Part02.baseClauseSummary"
    ],
    "gaps": "Section heading with no numbered paragraphs; the clause summary is data (baseClauseSummary)."
   },
@@ -16,10 +16,10 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Iostreams02.iosSynopsis",
-    "CppStd.Iostreams02.IostreamsImpl",
-    "CppStd.Iostreams02.IoErrc",
-    "CppStd.Iostreams02.isErrorCodeEnum_ioErrc"
+    "CppStd.Iostreams.Part02.iosSynopsis",
+    "CppStd.Iostreams.Part02.IostreamsImpl",
+    "CppStd.Iostreams.Part02.IoErrc",
+    "CppStd.Iostreams.Part02.isErrorCodeEnum_ioErrc"
    ],
    "gaps": "Header synopsis (no numbered paragraphs): captured as the index table iosSynopsis; the manipulators are proved to be exactly the 24 formalized manipulators."
   },
@@ -28,7 +28,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Iostreams02.IosGlobal"
+    "CppStd.Iostreams.Part02.IosGlobal"
    ],
    "gaps": "Section heading only (0 paragraphs); the shared static data of ios_base (index, init count) is modeled by IosGlobal."
   },
@@ -37,14 +37,14 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Iostreams02.Event",
-    "CppStd.Iostreams02.IosBase",
-    "CppStd.Iostreams02.FmtFlags",
-    "CppStd.Iostreams02.Iostate",
-    "CppStd.Iostreams02.Openmode",
-    "CppStd.Iostreams02.IosBaseMember",
-    "CppStd.Iostreams02.iosBaseSynopsis",
-    "CppStd.Iostreams02.iosBaseTypes"
+    "CppStd.Iostreams.Part02.Event",
+    "CppStd.Iostreams.Part02.IosBase",
+    "CppStd.Iostreams.Part02.FmtFlags",
+    "CppStd.Iostreams.Part02.Iostate",
+    "CppStd.Iostreams.Part02.Openmode",
+    "CppStd.Iostreams.Part02.IosBaseMember",
+    "CppStd.Iostreams.Part02.iosBaseSynopsis",
+    "CppStd.Iostreams.Part02.iosBaseTypes"
    ],
    "gaps": "The synopsis is an index table (iosBaseSynopsis) naming the Lean declaration of each member; /1 (list of member types) is captured by iosBaseTypes."
   },
@@ -60,10 +60,10 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Iostreams02.Failure",
-    "CppStd.Iostreams02.Failure",
-    "CppStd.Iostreams02.Failure",
-    "CppStd.Iostreams02.IdentifiesReason"
+    "CppStd.Iostreams.Part02.Failure",
+    "CppStd.Iostreams.Part02.Failure",
+    "CppStd.Iostreams.Part02.Failure",
+    "CppStd.Iostreams.Part02.IdentifiesReason"
    ],
    "gaps": ""
   },
@@ -72,10 +72,10 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iostreams02.FmtElem",
-    "CppStd.Iostreams02.FmtFlags.integerBase",
-    "CppStd.Iostreams02.FmtFlags.FmtEffect",
-    "CppStd.Iostreams02.FmtFlags.fmtflagsEffects"
+    "CppStd.Iostreams.Part02.FmtElem",
+    "CppStd.Iostreams.Part02.FmtFlags.integerBase",
+    "CppStd.Iostreams.Part02.FmtFlags.FmtEffect",
+    "CppStd.Iostreams.Part02.FmtFlags.fmtflagsEffects"
    ],
    "gaps": "Unspecified constant values are modeled by a Bitmask with distinct bits."
   },
@@ -84,9 +84,9 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iostreams02.IostateElem",
-    "CppStd.Iostreams02.Iostate.goodbit",
-    "CppStd.Iostreams02.Iostate.iostateEffects"
+    "CppStd.Iostreams.Part02.IostateElem",
+    "CppStd.Iostreams.Part02.Iostate.goodbit",
+    "CppStd.Iostreams.Part02.Iostate.iostateEffects"
    ],
    "gaps": "Unspecified constant values are modeled by a Bitmask with distinct bits."
   },
@@ -95,11 +95,11 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Iostreams02.OpenmodeElem",
-    "CppStd.Iostreams02.Openmode.OpenmodeEffect",
-    "CppStd.Iostreams02.Openmode.openmodeEffects",
-    "CppStd.Iostreams02.Openmode.appends",
-    "CppStd.Iostreams02.Openmode.isExclusive"
+    "CppStd.Iostreams.Part02.OpenmodeElem",
+    "CppStd.Iostreams.Part02.Openmode.OpenmodeEffect",
+    "CppStd.Iostreams.Part02.Openmode.openmodeEffects",
+    "CppStd.Iostreams.Part02.Openmode.appends",
+    "CppStd.Iostreams.Part02.Openmode.isExclusive"
    ],
    "gaps": "Unspecified constant values are modeled by a Bitmask with distinct bits."
   },
@@ -108,8 +108,8 @@
    "paragraphs": 1,
    "formalized": 1,
    "decls": [
-    "CppStd.Iostreams02.SeekDir",
-    "CppStd.Iostreams02.seekdirEffects"
+    "CppStd.Iostreams.Part02.SeekDir",
+    "CppStd.Iostreams.Part02.seekdirEffects"
    ],
    "gaps": "The constants beg, cur, end are an enumeration; their unspecified values are not modeled."
   },
@@ -118,9 +118,9 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Iostreams02.IosBase.initCtor",
-    "CppStd.Iostreams02.IosBase.initDtor",
-    "CppStd.Iostreams02.IosBase.standardStreams"
+    "CppStd.Iostreams.Part02.IosBase.initCtor",
+    "CppStd.Iostreams.Part02.IosBase.initDtor",
+    "CppStd.Iostreams.Part02.IosBase.standardStreams"
    ],
    "gaps": "The constructed standard stream objects are abstract (standardStreams); construction of std::cin etc. is not modeled."
   },
@@ -129,15 +129,15 @@
    "paragraphs": 14,
    "formalized": 14,
    "decls": [
-    "CppStd.Iostreams02.IosBase.getFlags",
-    "CppStd.Iostreams02.IosBase.flagsSet",
-    "CppStd.Iostreams02.IosBase.setf",
-    "CppStd.Iostreams02.IosBase.setfMask",
-    "CppStd.Iostreams02.IosBase.unsetf",
-    "CppStd.Iostreams02.IosBase.getPrecision",
-    "CppStd.Iostreams02.IosBase.precisionSet",
-    "CppStd.Iostreams02.IosBase.getWidth",
-    "CppStd.Iostreams02.IosBase.widthSet"
+    "CppStd.Iostreams.Part02.IosBase.getFlags",
+    "CppStd.Iostreams.Part02.IosBase.flagsSet",
+    "CppStd.Iostreams.Part02.IosBase.setf",
+    "CppStd.Iostreams.Part02.IosBase.setfMask",
+    "CppStd.Iostreams.Part02.IosBase.unsetf",
+    "CppStd.Iostreams.Part02.IosBase.getPrecision",
+    "CppStd.Iostreams.Part02.IosBase.precisionSet",
+    "CppStd.Iostreams.Part02.IosBase.getWidth",
+    "CppStd.Iostreams.Part02.IosBase.widthSet"
    ],
    "gaps": ""
   },
@@ -146,10 +146,10 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Iostreams02.IosEnv",
-    "CppStd.Iostreams02.IosBase.getloc",
-    "CppStd.Iostreams02.IosBase.imbue",
-    "CppStd.Iostreams02.IosBase.imbue_ensures"
+    "CppStd.Iostreams.Part02.IosEnv",
+    "CppStd.Iostreams.Part02.IosBase.getloc",
+    "CppStd.Iostreams.Part02.IosBase.imbue",
+    "CppStd.Iostreams.Part02.IosBase.imbue_ensures"
    ],
    "gaps": ""
   },
@@ -158,9 +158,9 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Iostreams02.IosBase.syncWithStdio",
-    "CppStd.Iostreams02.IosBase.COp",
-    "CppStd.Iostreams02.IosBase.SynchronizedWith"
+    "CppStd.Iostreams.Part02.IosBase.syncWithStdio",
+    "CppStd.Iostreams.Part02.IosBase.COp",
+    "CppStd.Iostreams.Part02.IosBase.SynchronizedWith"
    ],
    "gaps": ""
   },
@@ -169,15 +169,15 @@
    "paragraphs": 9,
    "formalized": 9,
    "decls": [
-    "CppStd.Iostreams02.IosBase.xalloc",
-    "CppStd.Iostreams02.IosBase.xalloc_unique",
-    "CppStd.Iostreams02.IosBase.xalloc_serial_orders_distinct",
-    "CppStd.Iostreams02.IosBase.iword",
-    "CppStd.Iostreams02.IosBase.pword",
-    "CppStd.Iostreams02.IosBase.iword_new_elements_zero",
-    "CppStd.Iostreams02.IosBase.pword_new_elements_null",
-    "CppStd.Iostreams02.IosBase.extendWith_idempotent",
-    "CppStd.Iostreams02.IosBase.pword_may_reallocate"
+    "CppStd.Iostreams.Part02.IosBase.xalloc",
+    "CppStd.Iostreams.Part02.IosBase.xalloc_unique",
+    "CppStd.Iostreams.Part02.IosBase.xalloc_serial_orders_distinct",
+    "CppStd.Iostreams.Part02.IosBase.iword",
+    "CppStd.Iostreams.Part02.IosBase.pword",
+    "CppStd.Iostreams.Part02.IosBase.iword_new_elements_zero",
+    "CppStd.Iostreams.Part02.IosBase.pword_new_elements_null",
+    "CppStd.Iostreams.Part02.IosBase.extendWith_idempotent",
+    "CppStd.Iostreams.Part02.IosBase.pword_may_reallocate"
    ],
    "gaps": "iarray/parray are modeled as finite lists extended with zeros; the \"allocated array\" and its lifetime are abstract."
   },
@@ -186,9 +186,9 @@
    "paragraphs": 3,
    "formalized": 3,
    "decls": [
-    "CppStd.Iostreams02.IosBase.registerCallback",
-    "CppStd.Iostreams02.IosBase.registerCallback_twice",
-    "CppStd.Iostreams02.IosBase.runCallbacks"
+    "CppStd.Iostreams.Part02.IosBase.registerCallback",
+    "CppStd.Iostreams.Part02.IosBase.registerCallback_twice",
+    "CppStd.Iostreams.Part02.IosBase.runCallbacks"
    ],
    "gaps": "Callbacks are modeled as pure functions IosBase L \u2192 IosBase L invoked in reverse order of registration; the requirement that fn does not throw is not modeled as a property (no exceptions in the model)."
   },
@@ -197,9 +197,9 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iostreams02.IosBase.ctor",
-    "CppStd.Iostreams02.IosBase.useBeforeInitIsUB",
-    "CppStd.Iostreams02.IosBase.destroy"
+    "CppStd.Iostreams.Part02.IosBase.ctor",
+    "CppStd.Iostreams.Part02.IosBase.useBeforeInitIsUB",
+    "CppStd.Iostreams.Part02.IosBase.destroy"
    ],
    "gaps": ""
   },
@@ -215,7 +215,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Iostreams02.Fpos"
+    "CppStd.Iostreams.Part02.Fpos"
    ],
    "gaps": ""
   },
@@ -224,8 +224,8 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iostreams02.Fpos.setState",
-    "CppStd.Iostreams02.Fpos.state"
+    "CppStd.Iostreams.Part02.Fpos.setState",
+    "CppStd.Iostreams.Part02.Fpos.state"
    ],
    "gaps": ""
   },
@@ -234,27 +234,27 @@
    "paragraphs": 2,
    "formalized": 2,
    "decls": [
-    "CppStd.Iostreams02.StateT",
-    "CppStd.Iostreams02.Fpos.ofOffset",
-    "CppStd.Iostreams02.Fpos.init",
-    "CppStd.Iostreams02.Fpos.toOffset",
-    "CppStd.Iostreams02.Fpos.eq",
-    "CppStd.Iostreams02.Fpos.ne",
-    "CppStd.Iostreams02.Fpos.addOffset",
-    "CppStd.Iostreams02.Fpos.addOffsetSelf",
-    "CppStd.Iostreams02.Fpos.subOffset",
-    "CppStd.Iostreams02.Fpos.subOffsetSelf",
-    "CppStd.Iostreams02.Fpos.offsetAdd",
-    "CppStd.Iostreams02.Fpos.distance",
-    "CppStd.Iostreams02.Fpos.OperationRow",
-    "CppStd.Iostreams02.Fpos.operationRows",
-    "CppStd.Iostreams02.Fpos.invalid",
-    "CppStd.Iostreams02.Fpos.posArgBehavior",
-    "CppStd.Iostreams02.Fpos.SpecialMembers",
-    "CppStd.Iostreams02.Fpos.specialMembers",
-    "CppStd.Iostreams02.Fpos.MeetsRequirements",
-    "CppStd.Iostreams02.Fpos.meetsRequirements",
-    "CppStd.Iostreams02.Off"
+    "CppStd.Iostreams.Part02.StateT",
+    "CppStd.Iostreams.Part02.Fpos.ofOffset",
+    "CppStd.Iostreams.Part02.Fpos.init",
+    "CppStd.Iostreams.Part02.Fpos.toOffset",
+    "CppStd.Iostreams.Part02.Fpos.eq",
+    "CppStd.Iostreams.Part02.Fpos.ne",
+    "CppStd.Iostreams.Part02.Fpos.addOffset",
+    "CppStd.Iostreams.Part02.Fpos.addOffsetSelf",
+    "CppStd.Iostreams.Part02.Fpos.subOffset",
+    "CppStd.Iostreams.Part02.Fpos.subOffsetSelf",
+    "CppStd.Iostreams.Part02.Fpos.offsetAdd",
+    "CppStd.Iostreams.Part02.Fpos.distance",
+    "CppStd.Iostreams.Part02.Fpos.OperationRow",
+    "CppStd.Iostreams.Part02.Fpos.operationRows",
+    "CppStd.Iostreams.Part02.Fpos.invalid",
+    "CppStd.Iostreams.Part02.Fpos.posArgBehavior",
+    "CppStd.Iostreams.Part02.Fpos.SpecialMembers",
+    "CppStd.Iostreams.Part02.Fpos.specialMembers",
+    "CppStd.Iostreams.Part02.Fpos.MeetsRequirements",
+    "CppStd.Iostreams.Part02.Fpos.meetsRequirements",
+    "CppStd.Iostreams.Part02.Off"
    ],
    "gaps": "The EqualityComparable remark is modeled with offset equality; the exact meaning of stateT equality, the \"trivial\" special members (modeled by the three Booleans of StateT mirrored by specialMembers) and the undefined behavior for the invalid value (posArgBehavior) are modeled abstractly, not as C++ type traits."
   },
@@ -270,9 +270,9 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Iostreams02.BasicIos",
-    "CppStd.Iostreams02.BasicIosMember",
-    "CppStd.Iostreams02.basicIosSynopsis"
+    "CppStd.Iostreams.Part02.BasicIos",
+    "CppStd.Iostreams.Part02.BasicIosMember",
+    "CppStd.Iostreams.Part02.basicIosSynopsis"
    ],
    "gaps": "Synopsis captured as the index table basicIosSynopsis; the five member typedefs (char_type, int_type, pos_type, off_type, traits_type) are parameters of BasicIos (charT) and of the stream-buffer model (SB), not derived from a char_traits model."
   },
@@ -281,15 +281,15 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Iostreams02.BasicIos.defaultCtor",
-    "CppStd.Iostreams02.BasicIos.useBeforeInitIsUB",
-    "CppStd.Iostreams02.BasicIos.init",
-    "CppStd.Iostreams02.BasicIos.ctor",
-    "CppStd.Iostreams02.BasicIos.dtor",
-    "CppStd.Iostreams02.BasicIos.initTable",
-    "CppStd.Iostreams02.BasicIos.init_rdbuf",
-    "CppStd.Iostreams02.IosBase.markInitialized",
-    "CppStd.Iostreams02.FmtFlags.initFlags"
+    "CppStd.Iostreams.Part02.BasicIos.defaultCtor",
+    "CppStd.Iostreams.Part02.BasicIos.useBeforeInitIsUB",
+    "CppStd.Iostreams.Part02.BasicIos.init",
+    "CppStd.Iostreams.Part02.BasicIos.ctor",
+    "CppStd.Iostreams.Part02.BasicIos.dtor",
+    "CppStd.Iostreams.Part02.BasicIos.initTable",
+    "CppStd.Iostreams.Part02.BasicIos.init_rdbuf",
+    "CppStd.Iostreams.Part02.IosBase.markInitialized",
+    "CppStd.Iostreams.Part02.FmtFlags.initFlags"
    ],
    "gaps": ""
   },
@@ -298,24 +298,24 @@
    "paragraphs": 25,
    "formalized": 25,
    "decls": [
-    "CppStd.Iostreams02.BasicIos.getTie",
-    "CppStd.Iostreams02.BasicIos.tieSet",
-    "CppStd.Iostreams02.BasicIos.tiePrecondition",
-    "CppStd.Iostreams02.BasicIos.getRdbuf",
-    "CppStd.Iostreams02.BasicIos.rdbufSet",
-    "CppStd.Iostreams02.BasicIos.imbue",
-    "CppStd.Iostreams02.BasicIos.narrow",
-    "CppStd.Iostreams02.BasicIos.widen",
-    "CppStd.Iostreams02.BasicIos.getFill",
-    "CppStd.Iostreams02.BasicIos.fillSet",
-    "CppStd.Iostreams02.BasicIos.copyMembers",
-    "CppStd.Iostreams02.BasicIos.copyfmt",
-    "CppStd.Iostreams02.BasicIos.copyfmt_callbacks_copied",
-    "CppStd.Iostreams02.BasicIos.copyMembers_arrays",
-    "CppStd.Iostreams02.BasicIos.copyfmt_returns_this",
-    "CppStd.Iostreams02.BasicIos.move",
-    "CppStd.Iostreams02.BasicIos.swap",
-    "CppStd.Iostreams02.BasicIos.setRdbuf"
+    "CppStd.Iostreams.Part02.BasicIos.getTie",
+    "CppStd.Iostreams.Part02.BasicIos.tieSet",
+    "CppStd.Iostreams.Part02.BasicIos.tiePrecondition",
+    "CppStd.Iostreams.Part02.BasicIos.getRdbuf",
+    "CppStd.Iostreams.Part02.BasicIos.rdbufSet",
+    "CppStd.Iostreams.Part02.BasicIos.imbue",
+    "CppStd.Iostreams.Part02.BasicIos.narrow",
+    "CppStd.Iostreams.Part02.BasicIos.widen",
+    "CppStd.Iostreams.Part02.BasicIos.getFill",
+    "CppStd.Iostreams.Part02.BasicIos.fillSet",
+    "CppStd.Iostreams.Part02.BasicIos.copyMembers",
+    "CppStd.Iostreams.Part02.BasicIos.copyfmt",
+    "CppStd.Iostreams.Part02.BasicIos.copyfmt_callbacks_copied",
+    "CppStd.Iostreams.Part02.BasicIos.copyMembers_arrays",
+    "CppStd.Iostreams.Part02.BasicIos.copyfmt_returns_this",
+    "CppStd.Iostreams.Part02.BasicIos.move",
+    "CppStd.Iostreams.Part02.BasicIos.swap",
+    "CppStd.Iostreams.Part02.BasicIos.setRdbuf"
    ],
    "gaps": "copyfmt: the postcondition table (copyfmt_table) is derivable only under CallbacksKeepControl (callbacks that do not alter the copied control information), since copyfmt_event callbacks may legitimately change flags()/width()/etc.; the deep-copy of pword referents is a parameter (deepCopy/external); move/swap leave the moved-from state \"valid but unspecified\", modeled as rdbuf unchanged and tie = null."
   },
@@ -324,21 +324,21 @@
    "paragraphs": 13,
    "formalized": 13,
    "decls": [
-    "CppStd.Iostreams02.BasicIos.fail",
-    "CppStd.Iostreams02.BasicIos.opBool",
-    "CppStd.Iostreams02.BasicIos.opNot",
-    "CppStd.Iostreams02.BasicIos.getRdstate",
-    "CppStd.Iostreams02.BasicIos.good",
-    "CppStd.Iostreams02.BasicIos.eof",
-    "CppStd.Iostreams02.BasicIos.bad",
-    "CppStd.Iostreams02.BasicIos.exceptionsGet",
-    "CppStd.Iostreams02.BasicIos.clear",
-    "CppStd.Iostreams02.BasicIos.clear_ensures_nonnull",
-    "CppStd.Iostreams02.BasicIos.clear_ensures_null",
-    "CppStd.Iostreams02.BasicIos.setstate",
-    "CppStd.Iostreams02.BasicIos.exceptionsSet",
-    "CppStd.Iostreams02.BasicIos.exceptionsSet_ensures",
-    "CppStd.Iostreams02.Iostate.eq_zero_iff_eq_goodbit"
+    "CppStd.Iostreams.Part02.BasicIos.fail",
+    "CppStd.Iostreams.Part02.BasicIos.opBool",
+    "CppStd.Iostreams.Part02.BasicIos.opNot",
+    "CppStd.Iostreams.Part02.BasicIos.getRdstate",
+    "CppStd.Iostreams.Part02.BasicIos.good",
+    "CppStd.Iostreams.Part02.BasicIos.eof",
+    "CppStd.Iostreams.Part02.BasicIos.bad",
+    "CppStd.Iostreams.Part02.BasicIos.exceptionsGet",
+    "CppStd.Iostreams.Part02.BasicIos.clear",
+    "CppStd.Iostreams.Part02.BasicIos.clear_ensures_nonnull",
+    "CppStd.Iostreams.Part02.BasicIos.clear_ensures_null",
+    "CppStd.Iostreams.Part02.BasicIos.setstate",
+    "CppStd.Iostreams.Part02.BasicIos.exceptionsSet",
+    "CppStd.Iostreams.Part02.BasicIos.exceptionsSet_ensures",
+    "CppStd.Iostreams.Part02.Iostate.eq_zero_iff_eq_goodbit"
    ],
    "gaps": "clear()/setstate()/exceptions() throwing behavior is modeled via a Failure value and Except; the basic_ios::failure object constructed by throw is not modeled as a C++ exception object."
   },
@@ -347,7 +347,7 @@
    "paragraphs": 0,
    "formalized": 0,
    "decls": [
-    "CppStd.Iostreams02.iosSynopsis_manipulators"
+    "CppStd.Iostreams.Part02.iosSynopsis_manipulators"
    ],
    "gaps": "Heading only (0 paragraphs); the manipulators are formalized under the four subclauses."
   },
@@ -356,23 +356,23 @@
    "paragraphs": 29,
    "formalized": 29,
    "decls": [
-    "CppStd.Iostreams02.Manipulator.DesignatedAddressable",
-    "CppStd.Iostreams02.Manipulator.setfManip_sets",
-    "CppStd.Iostreams02.FmtManip.boolalpha",
-    "CppStd.Iostreams02.FmtManip.noboolalpha",
-    "CppStd.Iostreams02.FmtManip.showbase",
-    "CppStd.Iostreams02.FmtManip.noshowbase",
-    "CppStd.Iostreams02.FmtManip.showpoint",
-    "CppStd.Iostreams02.FmtManip.noshowpoint",
-    "CppStd.Iostreams02.FmtManip.showpos",
-    "CppStd.Iostreams02.FmtManip.noshowpos",
-    "CppStd.Iostreams02.FmtManip.skipws",
-    "CppStd.Iostreams02.FmtManip.noskipws",
-    "CppStd.Iostreams02.FmtManip.uppercase",
-    "CppStd.Iostreams02.FmtManip.nouppercase",
-    "CppStd.Iostreams02.FmtManip.unitbuf",
-    "CppStd.Iostreams02.FmtManip.nounitbuf",
-    "CppStd.Iostreams02.FmtManip.fmtflagsManipulators"
+    "CppStd.Iostreams.Part02.Manipulator.DesignatedAddressable",
+    "CppStd.Iostreams.Part02.Manipulator.setfManip_sets",
+    "CppStd.Iostreams.Part02.FmtManip.boolalpha",
+    "CppStd.Iostreams.Part02.FmtManip.noboolalpha",
+    "CppStd.Iostreams.Part02.FmtManip.showbase",
+    "CppStd.Iostreams.Part02.FmtManip.noshowbase",
+    "CppStd.Iostreams.Part02.FmtManip.showpoint",
+    "CppStd.Iostreams.Part02.FmtManip.noshowpoint",
+    "CppStd.Iostreams.Part02.FmtManip.showpos",
+    "CppStd.Iostreams.Part02.FmtManip.noshowpos",
+    "CppStd.Iostreams.Part02.FmtManip.skipws",
+    "CppStd.Iostreams.Part02.FmtManip.noskipws",
+    "CppStd.Iostreams.Part02.FmtManip.uppercase",
+    "CppStd.Iostreams.Part02.FmtManip.nouppercase",
+    "CppStd.Iostreams.Part02.FmtManip.unitbuf",
+    "CppStd.Iostreams.Part02.FmtManip.nounitbuf",
+    "CppStd.Iostreams.Part02.FmtManip.fmtflagsManipulators"
    ],
    "gaps": ""
   },
@@ -381,10 +381,10 @@
    "paragraphs": 7,
    "formalized": 7,
    "decls": [
-    "CppStd.Iostreams02.AdjustManip.internal",
-    "CppStd.Iostreams02.AdjustManip.left",
-    "CppStd.Iostreams02.AdjustManip.right",
-    "CppStd.Iostreams02.AdjustManip.adjustfieldManipulators"
+    "CppStd.Iostreams.Part02.AdjustManip.internal",
+    "CppStd.Iostreams.Part02.AdjustManip.left",
+    "CppStd.Iostreams.Part02.AdjustManip.right",
+    "CppStd.Iostreams.Part02.AdjustManip.adjustfieldManipulators"
    ],
    "gaps": ""
   },
@@ -393,9 +393,9 @@
    "paragraphs": 7,
    "formalized": 7,
    "decls": [
-    "CppStd.Iostreams02.BaseManip.dec",
-    "CppStd.Iostreams02.BaseManip.hex",
-    "CppStd.Iostreams02.BaseManip.oct"
+    "CppStd.Iostreams.Part02.BaseManip.dec",
+    "CppStd.Iostreams.Part02.BaseManip.hex",
+    "CppStd.Iostreams.Part02.BaseManip.oct"
    ],
    "gaps": ""
   },
@@ -404,12 +404,12 @@
    "paragraphs": 10,
    "formalized": 10,
    "decls": [
-    "CppStd.Iostreams02.FmtFlags.hex_not_in_floatfield",
-    "CppStd.Iostreams02.FloatManip.fixed",
-    "CppStd.Iostreams02.FloatManip.scientific",
-    "CppStd.Iostreams02.FloatManip.hexfloat",
-    "CppStd.Iostreams02.FloatManip.defaultfloat",
-    "CppStd.Iostreams02.FloatManip.hexfloat_not_hex"
+    "CppStd.Iostreams.Part02.FmtFlags.hex_not_in_floatfield",
+    "CppStd.Iostreams.Part02.FloatManip.fixed",
+    "CppStd.Iostreams.Part02.FloatManip.scientific",
+    "CppStd.Iostreams.Part02.FloatManip.hexfloat",
+    "CppStd.Iostreams.Part02.FloatManip.defaultfloat",
+    "CppStd.Iostreams.Part02.FloatManip.hexfloat_not_hex"
    ],
    "gaps": ""
   },
@@ -418,10 +418,10 @@
    "paragraphs": 4,
    "formalized": 4,
    "decls": [
-    "CppStd.Iostreams02.iostreamCategory",
-    "CppStd.Iostreams02.makeErrorCode",
-    "CppStd.Iostreams02.makeErrorCondition",
-    "CppStd.Iostreams02.iostreamCategory_behaves"
+    "CppStd.Iostreams.Part02.iostreamCategory",
+    "CppStd.Iostreams.Part02.makeErrorCode",
+    "CppStd.Iostreams.Part02.makeErrorCondition",
+    "CppStd.Iostreams.Part02.iostreamCategory_behaves"
    ],
    "gaps": "/4 (the referenced object is of a type derived from error_category) is captured by the ErrorCategory structure and BehavesAsErrorCategory; the is_error_code_enum specialization is a Boolean predicate on IoErrc, not a class template."
   }

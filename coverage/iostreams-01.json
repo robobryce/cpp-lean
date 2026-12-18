@@ -2,7 +2,7 @@
   "unit": "iostreams-01",
   "file": "iostreams.tex",
   "lines": "1-678",
-  "module": "CppStd.U.Iostreams01",
+  "module": "CppStd.Iostreams.Part01",
   "labels": [
     {
       "label": "input.output",

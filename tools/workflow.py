@@ -24,7 +24,7 @@ PROMPT = """You are one worker in a project that formalizes the C++ standard wor
 ## Unit
 - unit id: {id}
 - draft file: source/{file}, lines {first_line}-{last_line} ({lines} lines)
-- Lean module to write: CppStd.U.{module}  (file CppStd/U/{module}.lean; you may add helper modules under CppStd/U/{module}/ and import them from it)
+- Lean module to write: CppStd.{module}  (file CppStd/{module_path}.lean; you may add helper modules under CppStd/{module_path}/ and import them from it)
 - Lean namespace for everything you declare: CppStd.{module}
 - subclause labels in this unit ({n_labels}): {labels}
 
@@ -47,10 +47,10 @@ For every numbered paragraph (\\pnum) and every table, grammar block, synopsis a
 - Every declaration gets a docstring citing the subclause label and paragraph, e.g. `/-- [expr.add]/4 ... -/`.
 
 Hard rules (your output is machine-checked against them and rejected otherwise):
-- `lake build` passes with your module imported from CppStd.lean (add `import CppStd.U.{module}` there for your own build; that edit is not part of your deliverable).
+- `lake build` passes with your module imported from CppStd.lean (add `import CppStd.{module}` there for your own build; that edit is not part of your deliverable).
 - No `sorry`, no `axiom`, no `unsafe`, no `native_decide`, no `partial def` used to dodge termination of specification functions, no `opaque` or `constant` to hide content.
 - No vacuous placeholders: nothing like `def foo : Prop := True`, `theorem x : True`, structures with no meaningful fields, String-only restatements of prose, or declarations that merely name a paragraph. If a paragraph cannot be given real content, record it as not formalized in the coverage file with the reason. An honest gap is acceptable; a fake is not.
-- Only create files CppStd/U/{module}.lean, CppStd/U/{module}/**, and coverage/{id}.json. Import only CppStd.Core, CppStd.Grammar, CppStd.Lex.*, your own helper modules, and Lean core/Std that ships with the toolchain. Do not import other CppStd.U modules (they are being written concurrently and you cannot see them).
+- Only create files CppStd/{module_path}.lean, CppStd/{module_path}/**, and coverage/{id}.json. Import only CppStd.Core, CppStd.Grammar, CppStd.Lex.*, your own helper modules, and Lean core/Std that ships with the toolchain. Do not import other CppStd.U modules (they are being written concurrently and you cannot see them).
 - Declare everything inside `namespace CppStd.{module}`.
 - Keep individual files under about 1500 lines so they compile quickly; split into helper modules as needed.
 
@@ -58,12 +58,12 @@ Work through the range in order. Depth over speed: this unit is your entire job,
 
 ## Coverage file
 Write cpp-lean/coverage/{id}.json:
-{{"unit": "{id}", "module": "CppStd.U.{module}", "labels": [{{"label": "<subclause label>", "paragraphs": <number of \\pnum in that subclause within your range>, "formalized": <number of those paragraphs captured by real Lean content>, "decls": ["<fully qualified Lean names>", ...], "gaps": "<what is not captured and why; empty string if nothing>"}}, ...]}}
+{{"unit": "{id}", "module": "CppStd.{module}", "labels": [{{"label": "<subclause label>", "paragraphs": <number of \\pnum in that subclause within your range>, "formalized": <number of those paragraphs captured by real Lean content>, "decls": ["<fully qualified Lean names>", ...], "gaps": "<what is not captured and why; empty string if nothing>"}}, ...]}}
 One entry per label listed above, in order. Count honestly.
 
 ## Deliver
-1. Final check from cpp-lean/: `lake build` succeeds; `grep -rnE "\\b(sorry|axiom|native_decide|unsafe)\\b" CppStd/U/{module}.lean CppStd/U/{module}/` finds nothing outside comments.
-2. From cpp-lean/: tar czf /tmp/{id}.tar.gz CppStd/U/{module}.lean $(test -d CppStd/U/{module} && echo CppStd/U/{module}) coverage/{id}.json
+1. Final check from cpp-lean/: `lake build` succeeds; `grep -rnE "\\b(sorry|axiom|native_decide|unsafe)\\b" CppStd/{module_path}.lean CppStd/{module_path}/` finds nothing outside comments.
+2. From cpp-lean/: tar czf /tmp/{id}.tar.gz CppStd/{module_path}.lean $(test -d CppStd/{module_path} && echo CppStd/{module_path}) coverage/{id}.json
 3. Upload /tmp/{id}.tar.gz with the upload_attachment tool and report the returned URL as attachment_url in your structured output, together with build_passed, the number of labels fully formalized (labels_full), partially (labels_partial), not at all (labels_none), and a two-sentence summary.{retry}
 """
 
@@ -71,7 +71,7 @@ One entry per label listed above, in order. Count honestly.
 def prompt_for(u, retry=""):
     return PROMPT.format(base=BASE, commit=COMMIT, retry=retry,
                          labels=", ".join(u["labels"]),
-                         **{k: u[k] for k in ("id", "file", "first_line", "last_line", "lines", "module", "n_labels")})
+                         **{k: u[k] for k in ("id", "file", "first_line", "last_line", "lines", "module", "module_path", "n_labels")})
 
 
 async def run_unit(u):

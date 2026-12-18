@@ -2,7 +2,7 @@
  "unit": "time-01",
  "file": "time.tex",
  "lines": [1, 2212],
- "module": "CppStd/U/Time01.lean",
+ "module": "CppStd/Time/Part01.lean",
  "labels": [
   {"label": "time", "paragraphs": 0, "formalized": 0, "gaps": "Clause heading only; its content is the subclauses below and the summary table of [time.general]."},
   {"label": "time.general", "paragraphs": 1, "formalized": 1, "gaps": ""},

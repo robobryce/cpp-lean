@@ -39,7 +39,7 @@ def units(src):
                 out.append({'id': '%s-%02d' % (f, k), 'file': f + '.tex', 'first_line': a + 1,
                             'last_line': b, 'lines': b - a, 'first_label': labels[0] if labels else '',
                             'last_label': labels[-1] if labels else '', 'n_labels': len(labels), 'labels': labels,
-                            'module': ''.join(w.capitalize() for w in f.split('-')) + '%02d' % k})
+                            'module': ''.join(w.capitalize() for w in f.split('-')) + '.Part%02d' % k})
             cur = None
         for a, b in segs:
             if cur and (b - cur[0]) > LIMIT: flush()
@@ -49,4 +49,5 @@ def units(src):
 
 if __name__ == '__main__':
     u = units(sys.argv[1])
+    for x in u: x['module_path'] = x['module'].replace('.', '/')
     json.dump(u, sys.stdout, indent=1)

@@ -21,22 +21,22 @@ def strip_comments(s):
     return re.sub(r'--.*', '', s)
 
 def files(u, d):
-    m = u['module']; r = []
-    if os.path.exists(f'{d}/CppStd/U/{m}.lean'): r.append(f'CppStd/U/{m}.lean')
-    for root, _, fs in os.walk(f'{d}/CppStd/U/{m}'):
+    m = u['module']; mp = u['module_path']; r = []
+    if os.path.exists(f'{d}/CppStd/{mp}.lean'): r.append(f'CppStd/{mp}.lean')
+    for root, _, fs in os.walk(f'{d}/CppStd/{mp}'):
         r += [os.path.relpath(os.path.join(root, f), d) for f in fs if f.endswith('.lean')]
     return r
 
 def check(u, d):
     """Return (errors, nudge). errors must be fixed; nudge asks for more depth."""
-    m, uid = u['module'], u['id']; errs = []
+    m, uid = u['module'], u['id']; mp = u['module_path']; errs = []
     fs = files(u, d)
-    if f'CppStd/U/{m}.lean' not in fs: return [f'CppStd/U/{m}.lean does not exist'], None
+    if f'CppStd/{mp}.lean' not in fs: return [f'CppStd/{mp}.lean does not exist'], None
     for f in fs:
         src = open(f'{d}/{f}').read(); code = strip_comments(src)
         for h in sorted(set(FORBIDDEN.findall(code))): errs.append(f'{f}: uses forbidden `{h}`')
         for imp in re.findall(r'^import\s+(\S+)', src, re.M):
-            if imp.startswith('CppStd.U.') and not (imp + '.').startswith(f'CppStd.U.{m}.'):
+            if imp.startswith('CppStd.') and imp.split('.')[1] not in ('Core','Grammar','Lex') and not (imp + '.').startswith(f'CppStd.{m}.'):
                 errs.append(f'{f}: imports {imp}')
             if imp.startswith('Mathlib'): errs.append(f'{f}: imports Mathlib')
         ns = re.findall(r'^namespace\s+(\S+)', code, re.M)
@@ -44,10 +44,10 @@ def check(u, d):
             errs.append(f'{f}: first namespace must be CppStd.{m}, found {ns[0]}')
         if len(re.findall(r':\s*Prop\s*:=\s*True\b', code)) > 0:
             errs.append(f'{f}: contains vacuous `: Prop := True` placeholders')
-    b = subprocess.run(['lake', 'build', f'CppStd.U.{m}'], cwd=d, env=ENV, capture_output=True, text=True)
+    b = subprocess.run(['lake', 'build', f'CppStd.{m}'], cwd=d, env=ENV, capture_output=True, text=True)
     if b.returncode:
         lines = [l for l in (b.stdout + b.stderr).splitlines() if not l.startswith(('✔', 'ℹ'))]
-        errs.append('`lake build CppStd.U.%s` fails:\n%s' % (m, '\n'.join(lines)[:6000]))
+        errs.append('`lake build CppStd.%s` fails:\n%s' % (m, '\n'.join(lines)[:6000]))
     nudge = None
     try:
         cov = json.load(open(f'{d}/coverage/{uid}.json'))
@@ -77,11 +77,11 @@ def pi(d, msg, log, cont):
                               stdin=subprocess.DEVNULL).returncode
 
 def run(u):
-    uid, m = u['id'], u['module']; d = f'{WORK}/{uid}'; log = f'{WORK}/{uid}.log'
+    uid, m = u['id'], u['module']; mp = u['module_path']; d = f'{WORK}/{uid}'; log = f'{WORK}/{uid}.log'
     if os.path.exists(f'{OUT}/{uid}.tar.gz'): return uid, 'cached'
     if not os.path.exists(d):
         subprocess.run(['cp', '-r', BASE, d], check=True)
-        open(f'{d}/CppStd/Units.lean', 'w').write(f'import CppStd.U.{m}\n')
+        open(f'{d}/CppStd/Units.lean', 'w').write(f'import CppStd.{m}\n')
         open(f'{d}/TASK.md', 'w').write(TASK.format(**dict(u, labels=', '.join(u['labels']), draft=DRAFT)))
     msg, cont, nudges = 'Read TASK.md in the current directory and carry it out completely.', False, 0
     status = 'failed'
@@ -90,7 +90,7 @@ def run(u):
         errs, nudge = check(u, d)
         open(log, 'a').write(f'\n===== CHECK round {r}: errs={errs} nudge={nudge}\n')
         if errs:
-            msg = ('The automatic check of your work failed. Fix every item, re-run `lake build CppStd.U.%s` '
+            msg = ('The automatic check of your work failed. Fix every item, re-run `lake build CppStd.%s` '
                    'until it passes, and do not remove formalized content to get there:\n- ' % m) + '\n- '.join(errs)
         elif nudge and nudges < 3:
             nudges += 1; msg = nudge
